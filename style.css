@@ -1,0 +1,147 @@
+:root{--delayCol:5.6em;--frame:#1a1c1f;--edge:#3b3f45;--head:#e4e6e7;--ink:#101010;--sub:#4a4f55;--plate:#1565d8;--led:#ff8c1a;
+--glow:0 0 5px rgba(255,140,26,.7),0 0 14px rgba(255,140,26,.3);--label:#8a8f96;
+--ledSize:clamp(17px,4.2vw,36px);--ledSmall:clamp(12px,2.6vw,22px);--labelSize:clamp(10px,1.6vw,12px);
+--headSize:clamp(20px,3.8vw,34px);--enSize:clamp(10px,1.8vw,14px);--plateSize:clamp(26px,5vw,46px);
+--mono:ui-monospace,"SFMono-Regular","Noto Sans Mono CJK JP","Noto Sans CJK JP","Osaka-Mono","MS Gothic",monospace}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans CJK TC","Noto Sans CJK JP",sans-serif;color:#1d1f22;background:#fafafa}
+main{max-width:1100px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:26px;margin:8px 0}
+h1 small{font-size:16px;color:#5a6068;font-weight:600}
+h2{font-size:20px;margin:22px 0 10px}
+.lead{color:#4a4f55;font-size:14px;line-height:1.6}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:14px}
+.controls label{display:flex;flex-direction:column;font-size:12px;color:#4a4f55;gap:3px}
+select{font-size:15px;padding:5px 6px;border:1px solid #c4c8cd;border-radius:6px;background:#fff;max-width:78vw}
+.seg{display:inline-flex;border:1px solid #c4c8cd;border-radius:6px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:7px 11px;font-size:14px;cursor:pointer}
+.seg button+button{border-left:1px solid #c4c8cd}
+.seg button.on{background:#1d1f22;color:#fff}
+button.quiet{border:1px solid #c4c8cd;background:#fff;border-radius:6px;padding:7px 12px;font-size:14px;cursor:pointer}
+button.quiet:disabled{opacity:.5}
+.titlebar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:12px}
+#stname{font-size:20px;font-weight:600}
+#clock{font-family:var(--mono);color:#5a6068}
+#boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+.board{background:var(--frame);border:2px solid var(--edge);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.bhead{background:var(--head);border-radius:6px;padding:8px 12px;display:flex;flex-wrap:nowrap;align-items:center;gap:6px 12px;border-left:8px solid var(--lc,#888)}
+.bhead .en{flex:0 1 auto;font-size:var(--enSize);color:var(--sub);line-height:1.25;max-width:9em;min-width:3.2em}
+.bhead .en b{display:block;color:var(--ink);font-size:1.1em}
+.bhead .dest{flex:1 1 auto;min-width:0;font-size:var(--headSize);font-weight:700;color:var(--ink);line-height:1.2}
+.plate{flex:none;min-width:1.5em;padding:0 .25em;background:var(--plate);color:#fff;font-size:var(--plateSize);font-weight:700;line-height:1.3;text-align:center;font-family:system-ui,sans-serif}
+.led{background:#000;border-radius:6px;padding:8px 14px 10px}
+.grid{display:grid;gap:0 .9em;align-items:baseline}
+.lbl{color:var(--label);font-size:var(--labelSize);letter-spacing:.08em;padding-bottom:2px}
+.l{font-family:var(--mono);color:var(--led);text-shadow:var(--glow);letter-spacing:.06em;font-weight:600;font-size:var(--ledSize);line-height:1.25;white-space:nowrap;padding:3px 0}
+.l.sm{font-size:var(--ledSmall)}
+.l.dest{overflow:hidden;text-overflow:clip}
+.empty{font-family:var(--mono);color:var(--led);text-shadow:var(--glow);font-size:var(--ledSmall);padding:10px 0;text-align:center}
+.msg{margin-top:8px;overflow:hidden;text-align:center;min-height:1.4em}
+.msg span{font-family:var(--mono);color:var(--led);text-shadow:var(--glow);font-weight:600;font-size:var(--ledSmall);display:inline-block;letter-spacing:.06em}
+.msg.sc{text-align:left}
+.msg span.scroll{white-space:nowrap;animation:scroll linear infinite}
+@keyframes scroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.foot{margin-top:12px;font-size:13px;color:#5a6068;display:flex;flex-direction:column;gap:2px}
+.callout{border:1px solid #d6d9dd;border-radius:8px;padding:12px 14px;background:#fff;font-size:14px;line-height:1.7}
+.small{font-size:13px;color:#5a6068}
+a{color:#1565d8}
+
+/* 方面名は「・」の区切りでだけ折り返す */
+.dir-part{display:inline-block;white-space:nowrap;max-width:100%}
+/* スマホ幅：収まらない場合は少し文字を小さくする */
+@media (max-width:480px){
+  main{padding:12px 10px 32px}
+  .bhead{gap:4px 8px;padding:8px 10px}
+  .bhead .dest{font-size:18px}
+  .plate{font-size:24px}
+  .led{padding:8px 10px 10px}
+  .grid{gap:0 .45em}
+  .l{font-size:16px}
+  .l.sm{font-size:12px}
+  .lbl{white-space:nowrap}
+}
+@media (max-width:350px){
+  .l{font-size:14px}
+  .grid{gap:0 .3em}
+}
+.ar{text-align:right}
+/* 遅れ欄：常に表示し、固定幅にする */
+.dcol{min-width:0}
+
+/* 左側の英語（for ...）を小さく、方面名を中央揃えに */
+.bhead .en-for{display:block}
+.bhead .en{font-size:calc(var(--enSize) * .85)}
+.bhead .en b{font-size:calc(var(--enSize) * 1.1)}
+.bhead .dest{text-align:center}
+
+/* --- 路線記号は行先の直前（JR式：白地＋路線色の太枠＋黒字）、のりば番号は右端（青地・白文字） --- */
+.bhead .lcode{flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-width:1.95em;height:1.95em;padding:0 .16em;background:#fff;color:#111;border:4px solid var(--lc,#888);border-radius:4px;font-weight:800;font-size:clamp(12px,2.2vw,18px);line-height:1;text-align:center;font-family:system-ui,sans-serif;letter-spacing:-.02em}
+.bhead .lcode + .dest{margin-left:-4px}
+.plate-sm{font-size:calc(var(--plateSize) * .72)}
+@media (max-width:480px){
+  .bhead .lcode{font-size:13px;min-width:2.05em;height:2.05em;border-width:3.5px;border-radius:3px;padding:0 .12em}
+  .plate{font-size:24px}
+  .plate-sm{font-size:17px}
+}
+
+/* 時分欄を右へ15px寄せる */
+.tcol{padding-left:15px}
+
+/* --- 駅名検索（実験） --- */
+.sechead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:22px 0 8px}
+.sechead h2{margin:0 auto 0 0;flex:none}
+.sfields{position:relative;order:2;flex:1 1 auto;max-width:560px;min-width:0;display:flex;gap:8px}
+.tools{order:3;position:relative;display:flex;gap:8px;align-items:center}
+.qi{flex:1 1 0;min-width:0;width:100%;font-size:16px;padding:7px 10px 7px 12px;border:1px solid #c4c8cd;border-radius:999px;background:#fff;font-family:inherit;-webkit-appearance:none;appearance:none}
+#q{padding-left:32px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%238a8f96' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5'/%3E%3Cpath d='M13 13l4 4'/%3E%3C/svg%3E") no-repeat 10px 50%/16px}
+.qi:focus{outline:2px solid #1565d8;outline-offset:0;border-color:#1565d8}
+#qlist{position:absolute;z-index:20;left:0;top:calc(100% + 4px);width:min(380px,100%);max-height:56vh;overflow:auto;margin:0;padding:4px;list-style:none;background:#fff;border:1px solid #c4c8cd;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#qlist[hidden]{display:none}
+.ddbtn{border:1px solid #c4c8cd;background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;font-family:inherit;cursor:pointer;color:#1d1f22;white-space:nowrap}
+.ddbtn i{font-style:normal;font-size:11px;color:#6a7078}
+.ddbtn[aria-expanded="true"]{background:#eef3fb;border-color:#1565d8}
+.ddmenu{position:absolute;z-index:20;right:0;top:calc(100% + 4px);width:min(340px,calc(100vw - 20px));max-height:60vh;overflow:auto;margin:0;padding:4px;list-style:none;background:#fff;border:1px solid #c4c8cd;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.ddmenu[hidden]{display:none}
+/* 候補：鉄道会社／路線／駅を縦3行で表示 */
+.cand{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;line-height:1.3;list-style:none}
+.cand:hover,.cand.on{background:#eef3fb}
+.cand .sw{flex:none;align-self:stretch;width:8px;border-radius:3px;background:var(--lc,#888)}
+.cand .col{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.cand .op{font-size:12px;color:#5a6068}
+.cand .ln{font-size:13px;color:#2b2f33}
+.cand .nm{font-size:17px;font-weight:700;color:#101010}
+.cand .op,.cand .ln,.cand .nm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cand .dist{flex:none;font-weight:700;font-size:15px;color:#1565d8;font-variant-numeric:tabular-nums}
+li.note{display:block;cursor:default;font-size:13px;color:#5a6068;padding:6px 10px;list-style:none}
+li.note.err{color:#b3261e}
+li.note.warn{color:#8a5a00}
+/* 履歴バー（最大8件・新しい順） */
+.histbar{display:flex;align-items:flex-start;gap:8px;margin:0 0 12px;min-width:0}
+.hist-t{flex:none;font-size:12px;color:#4a4f55;font-weight:600;padding-top:6px}
+#histchips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;min-width:0}
+#histchips li{flex:none;max-width:100%}
+#histchips button{display:flex;flex-direction:column;align-items:flex-start;border:1px solid #c4c8cd;border-left:6px solid var(--lc,#888);background:#fff;border-radius:8px;padding:2px 9px 2px 7px;font-family:inherit;cursor:pointer;line-height:1.25;text-align:left;max-width:100%}
+#histchips button b{font-size:14px;color:#101010;white-space:nowrap}
+#histchips button span{font-size:10px;color:#5a6068;white-space:nowrap;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+#histchips button.on{background:#eef3fb;border-color:#1565d8;border-left-color:var(--lc,#888)}
+#histchips .empty-h{font-size:12px;color:#7a8088;padding:6px 0}
+@media (max-width:480px){
+  .sechead{margin-top:18px}
+  .sfields{order:3;flex:1 0 100%;max-width:none}
+  .tools{order:2}
+  #qlist{width:100%}
+}
+
+/* スマホ：ドロップダウンの右端を「更新」ボタンの右端（390px幅で246px）までに収めるため、文字と余白を小さくする */
+@media (max-width:480px){
+  .sechead{position:relative}
+  .tools{position:static}
+  #qlist,.ddmenu{left:0;right:auto;width:236px;padding:3px}
+  .cand{gap:6px;padding:5px 6px;line-height:1.25}
+  .cand .sw{width:5px}
+  .cand .op{font-size:11px}
+  .cand .ln{font-size:11px}
+  .cand .nm{font-size:13px}
+  .cand .dist{font-size:12px}
+  #qlist li.note,.ddmenu li.note{font-size:11px;padding:4px 6px}
+}
