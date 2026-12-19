@@ -87,7 +87,7 @@ button{font-family:inherit;color:inherit}
 }
 .hud-clock{
   font-family:var(--mono);font-size:12px;font-weight:700;color:#8eeeff;
-  padding-left:8px;border-left:1px solid rgba(0,240,255,.3);letter-spacing:.05em;white-space:nowrap;
+  padding-left:8px;border-left:1px solid rgba(0,240,255,.3);letter-spacing:.05em;white-space:nowrap;font-variant-numeric:tabular-nums;
 }
 
 /* Mode Switcher Tabs (matching concept image 2) */

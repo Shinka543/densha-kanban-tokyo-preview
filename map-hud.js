@@ -58,7 +58,7 @@
   function updateClock() {
     var d = new Date(Date.now() + 9 * 3600000);
     var p = function (n) { return (n < 10 ? "0" : "") + n; };
-    if ($("hudClock")) $("hudClock").textContent = p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()) + " JST";
+    if ($("hudClock")) $("hudClock").textContent = p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()) + ":" + p(d.getUTCSeconds()) + " JST";
   }
 
   // ---------- Build Transit Graph & GeoJSON from real data/index.json + data/coords.json ----------
@@ -1144,7 +1144,7 @@
 
   // ---------- Boot ----------
   updateClock();
-  setInterval(updateClock, 15000);
+  setInterval(updateClock, 1000);
   bindEvents();
 
   function bootWithIndex(idx) {
