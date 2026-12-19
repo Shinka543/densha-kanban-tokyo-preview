@@ -17,14 +17,169 @@
     { id: "haneda", name: "羽田空港", nameEn: "Haneda Airport", cat: "空港・ハブ / Airport", lat: 35.54939, lng: 139.77984, near: "羽田空港第１・第２ターミナル", nearEn: "Haneda Airport T1 & T2", desc: "東京の空の玄関口。京急線・東京モノレールで都心へ直結（ODPT航空API連携予定）。", descEn: "Tokyo's closest international airport, linked by Keikyu & Monorail (ODPT Flight API ready).", showMobile: true }
   ];
 
+  // Official verified Tokyo Tourist Information Centers (GO TOKYO / JNTO Certified TICs)
+  var TOURIST_INFO_CENTERS = {
+    skytree: {
+      name: "東京ソラマチ 1階 インフォメーションカウンター",
+      nameEn: "Tokyo Solamachi 1F Information Counter",
+      access: "押上駅・とうきょうスカイツリー駅直結 / Direct from Oshiage Sta.",
+      hours: "平日 10:00-21:00 / 土日祝 9:30-21:00",
+      services: "英語常勤・館内＆周辺観光案内 / English staff, area info",
+      source: "JNTO認定TIC",
+      lat: 35.71015, lng: 139.81240, near: "押上", nearEn: "Oshiage"
+    },
+    sensoji: {
+      name: "浅草文化観光センター",
+      nameEn: "Asakusa Culture Tourist Information Center",
+      access: "雷門前（浅草駅 徒歩1〜2分） / Across Kaminarimon",
+      hours: "9:00-20:00（年中無休）",
+      services: "日英中韓対応・外貨両替・車いす貸出・授乳室・充電 / EN/ZH/KO, exchange, wheelchair",
+      source: "JNTO認定TIC",
+      lat: 35.71072, lng: 139.79660, near: "浅草", nearEn: "Asakusa"
+    },
+    tokyotower: {
+      name: "東京タワー 1階総合インフォメーション",
+      nameEn: "Tokyo Tower 1F Information Counter",
+      access: "芝公園4-2-8（赤羽橋駅 徒歩5分） / 5 min from Akabanebashi Sta.",
+      hours: "9:00-22:30（年中無休）",
+      services: "英語（中韓シフト対応）・車いす貸出・バリアフリー / EN, wheelchair rental",
+      source: "JNTO認定TIC",
+      lat: 35.65858, lng: 139.74543, near: "赤羽橋", nearEn: "Akabanebashi"
+    },
+    shibuya: {
+      name: "SHIBU HACHI BOX（渋谷観光案内所）",
+      nameEn: "SHIBU HACHI BOX Tourist Info",
+      access: "道玄坂2-1（渋谷駅ハチ公前 徒歩2分） / 2 min from Hachiko Exit",
+      hours: "10:00-20:00（12/29-1/3休）",
+      services: "英語常勤・車いすスロープ・街歩き＆ツアー案内 / EN staff, barrier-free ramp",
+      source: "JNTO認定TIC",
+      lat: 35.65902, lng: 139.70062, near: "渋谷", nearEn: "Shibuya"
+    },
+    gyoen: {
+      name: "東京観光情報センター バスタ新宿",
+      nameEn: "Tokyo Tourist Info Center (Busta Shinjuku 3F)",
+      access: "バスタ新宿3階（新宿駅南口直結） / Shinjuku South Exit",
+      hours: "6:30-21:00（年中無休）",
+      services: "日英中韓・手荷物預かり/宅配・両替・交通券・車いす/ベビーカー貸出・無料Wi-Fi",
+      source: "東京都公式",
+      lat: 35.68846, lng: 139.70080, near: "新宿", nearEn: "Shinjuku"
+    },
+    imperial: {
+      name: "TIC TOKYO（丸の内） / 東京観光情報センター 八重洲",
+      nameEn: "TIC TOKYO (Marunouchi) & Tokyo TIC Yaesu",
+      access: "丸の内トラストタワーN館1F（東京駅徒歩1分）・八重洲TOFROM BF",
+      hours: "丸の内 10:00-19:00 / 八重洲 6:30-21:00",
+      services: "日英中韓仏対応・外貨両替・Wi-Fiレンタル・無料Wi-Fi / EN/ZH/KO/FR, exchange",
+      source: "JNTO / 東京都",
+      lat: 35.68265, lng: 139.76955, near: "東京", nearEn: "Tokyo"
+    },
+    odaiba: {
+      name: "お台場SKYツーリストインフォメーション",
+      nameEn: "Odaiba SKY Tourist Information",
+      access: "りんかい線 東京テレポート駅前広場 徒歩1分 / Tokyo Teleport Sta.",
+      hours: "10:00-18:00（火・金・年末年始休）",
+      services: "英語常勤・中国語対応・ベイエリア観光案内 / EN staff, bay area guidance",
+      source: "JNTO認定TIC",
+      lat: 35.62735, lng: 139.77915, near: "東京テレポート", nearEn: "Tokyo Teleport"
+    },
+    ueno: {
+      name: "東京観光情報センター 京成上野",
+      nameEn: "Tokyo Tourist Info Center (Keisei Ueno)",
+      access: "京成上野駅改札口前（上野公園1-60） / Keisei Ueno Sta. Gate",
+      hours: "9:30-18:30（年中無休）",
+      services: "日英中韓対応・無料Wi-Fi・都内/全国観光＆交通アクセス案内 / EN/ZH/KO, Wi-Fi",
+      source: "東京都公式",
+      lat: 35.71165, lng: 139.77380, near: "上野", nearEn: "Ueno"
+    },
+    meiji: {
+      name: "H.I.S. 原宿ツーリストインフォメーションセンター",
+      nameEn: "H.I.S. Harajuku Tourist Information Center",
+      access: "JR原宿駅 竹下口 徒歩1分（神宮前1-19-11 1F） / 1 min from Harajuku Sta.",
+      hours: "10:00-18:00（12/31-1/1休）",
+      services: "日英中・台湾語・広東語対応・手荷物一時預かり（有料）・両替・SIM/Wi-Fi・充電",
+      source: "JNTO認定TIC",
+      lat: 35.67140, lng: 139.70370, near: "原宿", nearEn: "Harajuku"
+    },
+    akiba: {
+      name: "秋葉原駅前インフォメーション",
+      nameEn: "Akihabara Ekimae Information",
+      access: "JR秋葉原駅 徒歩1分（ソフマップAKIBA駅前館1F） / 1 min from JR Akihabara",
+      hours: "12:00-17:00（年中無休）",
+      services: "英語常勤・中韓翻訳・Tokyo Subway Ticket販売・SIM販売 / Subway Ticket & SIM",
+      source: "JNTO認定TIC",
+      lat: 35.69870, lng: 139.77205, near: "秋葉原", nearEn: "Akihabara"
+    },
+    haneda: {
+      name: "東京観光情報センター 羽田空港",
+      nameEn: "Tokyo Tourist Info Center (Haneda Airport T3)",
+      access: "羽田空港第3ターミナル2階 到着ロビー / Haneda Airport T3 2F",
+      hours: "24時間営業（年中無休） / Open 24/7",
+      services: "日英中韓対応・無料Wi-Fi・都内アクセス＆宿泊・観光案内 / 24h EN/ZH/KO, Wi-Fi",
+      source: "東京都公式",
+      lat: 35.54460, lng: 139.76790, near: "羽田空港第３ターミナル", nearEn: "Haneda Airport T3"
+    }
+  };
+
   var HUB_STATIONS = ["東京", "新宿", "渋谷", "池袋", "品川", "新橋", "国際展示場", "上野", "浅草", "秋葉原", "羽田空港第１・第２ターミナル"];
 
   var ROUTE_COLORS = ["#00f0ff", "#e843ff", "#00ff9d"];
+  var GTFS_PATHWAYS_HUBS = {
+    "東京": true, "新宿": true, "池袋": true, "渋谷": true, "品川": true, "高輪ゲートウェイ": true
+  };
+
+  var TOURIST_QUESTS = {
+    classic: {
+      id: "classic",
+      icon: "🗼",
+      title: "王道ハイライト周遊",
+      titleEn: "Classic Tokyo Highlights",
+      sub: "下町・展望タワー・東京夜景を1本で巡る定番観光ループ。",
+      subEn: "Iconic temple-to-tower loop connecting Asakusa, Skytree, and Tokyo Tower.",
+      spots: ["sensoji", "skytree", "tokyotower"]
+    },
+    shrine: {
+      id: "shrine",
+      icon: "🌿",
+      title: "神社・公園リラックス回遊",
+      titleEn: "Shrines & Parks Oasis",
+      sub: "都心の杜と庭園・美術館をゆったり巡る癒やしの街歩きルート。",
+      subEn: "Green urban sanctuaries from Meiji Jingu to Shinjuku Gyoen and Ueno Park.",
+      spots: ["meiji", "gyoen", "ueno"]
+    },
+    neon: {
+      id: "neon",
+      icon: "⚡",
+      title: "サブカル＆夜景ネオン回遊",
+      titleEn: "Pop Culture & Neon Night",
+      sub: "秋葉原から渋谷、そして臨海副都心の夜景へ繋ぐ極限シティコース。",
+      subEn: "Electric town, Shibuya Scramble, and Tokyo Bay waterfront night views.",
+      spots: ["akiba", "shibuya", "odaiba"]
+    },
+    haneda: {
+      id: "haneda",
+      icon: "✈️",
+      title: "羽田トランジット極限観光",
+      titleEn: "Haneda Layover Sprint",
+      sub: "乗り継ぎの数時間で羽田空港→東京駅・皇居→浅草寺を制覇する弾丸ルート。",
+      subEn: "Maximize a Tokyo layover: Haneda Airport to Tokyo Station and Senso-ji.",
+      spots: ["haneda", "imperial", "sensoji"]
+    }
+  };
+
+  function spotById(id) {
+    for (var i = 0; i < TOURIST_SPOTS.length; i++) {
+      if (TOURIST_SPOTS[i].id === id) return TOURIST_SPOTS[i];
+    }
+    return null;
+  }
+
+  var ROUTE_COLORS_QUEST = ["#00f0ff", "#e843ff", "#00ff9d"];
+
   var MODE_META = {
     fastest: { label: "最速", badge: "おすすめ・時短" },
     cheapest: { label: "最安", badge: "最安候補" },
     fewest: { label: "乗換少", badge: "最少乗換" },
-    lesswalk: { label: "徒歩少", badge: "徒歩少" }
+    lesswalk: { label: "徒歩少", badge: "スーツケース・徒歩少" }
   };
 
   var state = {
@@ -38,12 +193,18 @@
     mode: "fastest",
     routes: [],
     activeIdx: 0,
+    activeQuest: null,
+    stopover: null,
+    simDelayLine: null,
+    bypassRoute: null,
     tilt3d: true,
     showSpots: true,
+    showTics: false,
     pickerTarget: null,
     calloutMarkers: [],
     beaconMarkers: [],
     spotMarkers: [],
+    ticMarkers: [],
     trainCorridors: [],
     animFrame: null
   };
@@ -319,7 +480,107 @@
     };
   }
 
+  function runLegBetween(fromName, toName, profile, edgePenalty) {
+    var g = state.graph;
+    if (!g || fromName === toName) return null;
+    var sNodes = g.byName[fromName] || [];
+    var dNodes = g.byName[toName] || [];
+    if (!sNodes.length || !dNodes.length) return null;
+    var goalSet = {};
+    dNodes.forEach(function (idx) { goalSet[idx] = true; });
+    return runDijkstra(g, sNodes, goalSet, profile || state.mode, edgePenalty || null);
+  }
+
+  function computeQuestRoutes(quest) {
+    var spots = quest.spots.map(spotById).filter(Boolean);
+    var legs = [];
+    for (var i = 0; i < spots.length - 1; i++) {
+      var r = runLegBetween(spots[i].near, spots[i + 1].near, state.mode, null);
+      if (r && r.fullCoords.length >= 2) {
+        r.color = ROUTE_COLORS_QUEST[i % ROUTE_COLORS_QUEST.length];
+        r.badge = "区間" + (i + 1) + "：" + spots[i].name.slice(0, 5) + "→";
+        r.questLegIdx = i;
+        r.fromSpot = spots[i];
+        r.toSpot = spots[i + 1];
+        r.calloutCoord = r.fullCoords[Math.floor(r.fullCoords.length * 0.5)];
+        legs.push(r);
+      }
+    }
+    return legs;
+  }
+
+  function computeStopoverRoutes(spot) {
+    var r1 = runLegBetween(state.origin.name, spot.near, state.mode, null);
+    var r2 = runLegBetween(spot.near, state.dest.name, state.mode, null);
+    var legs = [];
+    if (r1 && r1.fullCoords.length >= 2) {
+      r1.color = "#00f0ff";
+      r1.badge = "① 寄り道へ";
+      r1.calloutCoord = r1.fullCoords[Math.floor(r1.fullCoords.length * 0.5)];
+      legs.push(r1);
+    }
+    if (r2 && r2.fullCoords.length >= 2) {
+      r2.color = "#ffd166";
+      r2.badge = "② 目的地へ";
+      r2.calloutCoord = r2.fullCoords[Math.floor(r2.fullCoords.length * 0.5)];
+      legs.push(r2);
+    }
+    return legs;
+  }
+
+  function findEnRouteStopovers(route) {
+    if (!route || !route.fullCoords || route.fullCoords.length < 2) return [];
+    var hits = [];
+    TOURIST_SPOTS.forEach(function (spot) {
+      if (spot.near === state.origin.name || spot.near === state.dest.name) return;
+      if (state.stopover && state.stopover.id === spot.id) return;
+      var minD = 1e9;
+      for (var i = 0; i < route.fullCoords.length; i++) {
+        var pt = route.fullCoords[i];
+        var d = hav(spot.lat, spot.lng, pt[1], pt[0]);
+        if (d < minD) minD = d;
+      }
+      if (minD <= 2600) {
+        hits.push({ spot: spot, dist: Math.round(minD) });
+      }
+    });
+    hits.sort(function (a, b) { return a.dist - b.dist; });
+    return hits.slice(0, 2);
+  }
+
+  function computeBypassRoute(avoidOp, avoidLine) {
+    var g = state.graph;
+    if (!g || !avoidOp || !avoidLine) return null;
+    var pen = {};
+    for (var u = 0; u < g.nodes.length; u++) {
+      var nu = g.nodes[u];
+      if (nu.op !== avoidOp || nu.line !== avoidLine) continue;
+      var adj = nu.edges || [];
+      for (var j = 0; j < adj.length; j++) {
+        var v = adj[j].to;
+        if (g.nodes[v].op === avoidOp && g.nodes[v].line === avoidLine) {
+          pen[u + "_" + v] = 500;
+        }
+      }
+    }
+    var r = runLegBetween(state.origin.name, state.dest.name, "fastest", pen);
+    if (!r) return null;
+    // Check if it actually avoided the line
+    var stillUses = r.railLegs.some(function (l) { return l.op === avoidOp && l.line === avoidLine; });
+    if (stillUses) return null;
+    r.color = "#00ff9d";
+    r.badge = "迂回ルート";
+    r.calloutCoord = r.fullCoords[Math.floor(r.fullCoords.length * 0.5)];
+    return r;
+  }
+
   function computeCandidateRoutes() {
+    if (state.activeQuest) {
+      return computeQuestRoutes(state.activeQuest);
+    }
+    if (state.stopover) {
+      return computeStopoverRoutes(state.stopover);
+    }
     var g = state.graph;
     if (!g) return [];
     var sNodes = g.byName[state.origin.name] || [];
@@ -638,18 +899,136 @@
     });
   }
 
-  function openSpotCard(spot) {
-    $("spotCat").textContent = spot.cat;
-    $("spotName").innerHTML = spot.name + '<span class="spot-name-en">' + spot.nameEn + '</span>';
-    $("spotDesc").innerHTML = spot.desc + '<span class="spot-desc-en">' + spot.descEn + '</span>';
-    $("spotNear").textContent = "最寄り駅 / Nearest: " + spot.near + " (" + spot.nearEn + ")";
-    $("spotGoBtn").textContent = "ここへ行く / Set Destination";
+  function renderTicMarkers() {
+    state.ticMarkers.forEach(function (m) { m.remove(); });
+    state.ticMarkers = [];
+    if (!state.mapReady || !state.showTics) return;
+
+    Object.keys(TOURIST_INFO_CENTERS).forEach(function (key) {
+      var tic = TOURIST_INFO_CENTERS[key];
+      var el = document.createElement("div");
+      el.className = "tic-pin";
+      el.innerHTML = '<span class="tic-badge-dot">i</span><span class="tic-pill">' + tic.name.split("（")[0].slice(0, 14) + '</span>';
+      el.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        openTicCard(tic, key);
+      });
+      var m = new maplibregl.Marker({ element: el, anchor: "left" })
+        .setLngLat([tic.lng, tic.lat])
+        .addTo(state.map);
+      state.ticMarkers.push(m);
+    });
+  }
+
+  function openTicCard(tic, spotKey) {
+    $("spotCat").textContent = "観光案内所 / Tourist Info Center (" + tic.source + ")";
+    $("spotName").innerHTML = tic.name + '<span class="spot-name-en">' + tic.nameEn + '</span>';
+    $("spotDesc").innerHTML =
+      "<strong>営業時間 / Hours:</strong> " + tic.hours + "<br>" +
+      "<strong>場所 / Access:</strong> " + tic.access +
+      '<span class="spot-desc-en">' + tic.services + '</span>';
+    var pwTag = GTFS_PATHWAYS_HUBS[tic.near] ? ' <span class="pathways-badge">♿ GTFS-Pathways 対象駅</span>' : "";
+    $("spotNear").innerHTML = "最寄り駅 / Nearest: " + tic.near + " (" + tic.nearEn + ")" + pwTag;
+    if ($("spotTic")) $("spotTic").hidden = true;
+    if ($("spotNearby")) $("spotNearby").hidden = true;
+
+    $("spotGoBtn").textContent = "ここへ行く / Set Dest";
     $("spotGoBtn").onclick = function () {
-      state.dest = { name: spot.near, op: null, line: null };
+      state.activeQuest = null;
+      state.stopover = null;
+      syncQuestChips();
+      state.dest = { name: tic.near, op: null, line: null };
+      $("spotCard").hidden = true;
+      recalcAndRender(true);
+    };
+    $("spotViaBtn").textContent = "+ 寄り道 / Stopover";
+    $("spotViaBtn").onclick = function () {
+      state.activeQuest = null;
+      syncQuestChips();
+      var linkedSpot = spotById(spotKey) || { id: "tic-" + spotKey, name: tic.name, nameEn: tic.nameEn, near: tic.near, lat: tic.lat, lng: tic.lng };
+      state.stopover = linkedSpot;
       $("spotCard").hidden = true;
       recalcAndRender(true);
     };
     $("spotCard").hidden = false;
+  }
+
+  function openSpotCard(spot) {
+    $("spotCat").textContent = spot.cat;
+    $("spotName").innerHTML = spot.name + '<span class="spot-name-en">' + spot.nameEn + '</span>';
+    $("spotDesc").innerHTML = spot.desc + '<span class="spot-desc-en">' + spot.descEn + '</span>';
+    var pwTag = GTFS_PATHWAYS_HUBS[spot.near] ? ' <span class="pathways-badge">♿ GTFS-Pathways 対象駅</span>' : "";
+    $("spotNear").innerHTML = "最寄り駅 / Nearest: " + spot.near + " (" + spot.nearEn + ")" + pwTag;
+
+    // Show verified nearest Tokyo Tourist Information Center (観光案内所)
+    var ticEl = $("spotTic");
+    var tic = TOURIST_INFO_CENTERS[spot.id];
+    if (ticEl) {
+      if (tic) {
+        ticEl.innerHTML =
+          '<div class="stic-head"><span class="stic-tag">ℹ 最寄り観光案内所 / Tourist Info</span><span class="stic-src">' + tic.source + '</span></div>' +
+          '<div class="stic-name">' + tic.name + '<span class="stic-name-en">' + tic.nameEn + '</span></div>' +
+          '<div class="stic-meta">🕒 ' + tic.hours + '<br>📍 ' + tic.access + '<br>🌐 ' + tic.services + '</div>';
+        ticEl.hidden = false;
+      } else {
+        ticEl.hidden = true;
+      }
+    }
+
+    // Auto-compute 3 closest walkable/roaming spots
+    var nearby = TOURIST_SPOTS
+      .filter(function (s) { return s.id !== spot.id; })
+      .map(function (s) {
+        var d = Math.round(hav(spot.lat, spot.lng, s.lat, s.lng));
+        return { spot: s, dist: d, walkMin: Math.max(1, Math.round(d / 80)) };
+      })
+      .sort(function (a, b) { return a.dist - b.dist; })
+      .slice(0, 3);
+
+    var nbEl = $("spotNearby");
+    if (nbEl) {
+      nbEl.innerHTML = '<div class="sn-title">周辺回遊スポット / Nearby Spots</div><div class="sn-list"></div>';
+      var list = nbEl.querySelector(".sn-list");
+      nearby.forEach(function (it) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "sn-btn";
+        var distLabel = it.dist >= 1000 ? (it.dist / 1000).toFixed(1) + "km" : it.dist + "m";
+        b.innerHTML = '<span>' + it.spot.name + ' <small style="color:#8aa8c8">(' + it.spot.nameEn + ')</small></span><span class="sn-btn-dist">' + distLabel + '・徒歩約' + it.walkMin + '分</span>';
+        b.addEventListener("click", function () {
+          openSpotCard(it.spot);
+          if (state.map) state.map.easeTo({ center: [it.spot.lng, it.spot.lat], duration: 450 });
+        });
+        list.appendChild(b);
+      });
+      nbEl.hidden = false;
+    }
+
+    $("spotGoBtn").textContent = "ここへ行く / Set Dest";
+    $("spotGoBtn").onclick = function () {
+      state.activeQuest = null;
+      state.stopover = null;
+      syncQuestChips();
+      state.dest = { name: spot.near, op: null, line: null };
+      $("spotCard").hidden = true;
+      recalcAndRender(true);
+    };
+    $("spotViaBtn").textContent = "+ 寄り道 / Stopover";
+    $("spotViaBtn").onclick = function () {
+      state.activeQuest = null;
+      syncQuestChips();
+      state.stopover = spot;
+      $("spotCard").hidden = true;
+      recalcAndRender(true);
+    };
+    $("spotCard").hidden = false;
+  }
+
+  function syncQuestChips() {
+    Array.prototype.forEach.call(document.querySelectorAll(".quest-chip"), function (btn) {
+      var qid = btn.getAttribute("data-quest");
+      btn.classList.toggle("on", !!(state.activeQuest && state.activeQuest.id === qid));
+    });
   }
 
   // ---------- Render Routes, Beacons, Callouts & HUD Panels ----------
@@ -705,10 +1084,23 @@
     state.beaconMarkers.forEach(function (m) { m.remove(); });
     state.beaconMarkers = [];
     if (state.routes.length) {
-      var r0 = state.routes[state.activeIdx] || state.routes[0];
-      var startPt = r0.fullCoords[0], endPt = r0.fullCoords[r0.fullCoords.length - 1];
-      addBeacon(startPt, "現在地：" + state.origin.name, "#00f0ff");
-      addBeacon(endPt, "目的地：" + state.dest.name, "#e843ff");
+      if (state.activeQuest) {
+        var qSpots = state.activeQuest.spots.map(spotById).filter(Boolean);
+        var qCols = ["#00f0ff", "#ffd166", "#e843ff"];
+        qSpots.forEach(function (sp, idx) {
+          addBeacon([sp.lng, sp.lat], (idx + 1) + ". " + sp.name, qCols[idx % qCols.length]);
+        });
+      } else if (state.stopover && state.routes.length >= 2) {
+        addBeacon(state.routes[0].fullCoords[0], "現在地：" + state.origin.name, "#00f0ff");
+        addBeacon([state.stopover.lng, state.stopover.lat], "★ 寄り道：" + state.stopover.name, "#ffd166");
+        var lastLeg = state.routes[state.routes.length - 1];
+        addBeacon(lastLeg.fullCoords[lastLeg.fullCoords.length - 1], "目的地：" + state.dest.name, "#e843ff");
+      } else {
+        var r0 = state.routes[state.activeIdx] || state.routes[0];
+        var startPt = r0.fullCoords[0], endPt = r0.fullCoords[r0.fullCoords.length - 1];
+        addBeacon(startPt, "現在地：" + state.origin.name, "#00f0ff");
+        addBeacon(endPt, "目的地：" + state.dest.name, "#e843ff");
+      }
     }
 
     state.calloutMarkers.forEach(function (m) { m.remove(); });
@@ -760,17 +1152,132 @@
     });
   }
 
+  function appendSegmentStep(stepsEl, seg) {
+    if (seg.type === "rail") {
+      var dis = lineDisruption(seg.rws);
+      var div = document.createElement("div");
+      div.className = "step-leg";
+      div.style.setProperty("--lc", seg.lineColor || "#38bdf8");
+      var hubNames = [];
+      if (GTFS_PATHWAYS_HUBS[seg.fromName]) hubNames.push(seg.fromName);
+      if (GTFS_PATHWAYS_HUBS[seg.toName] && hubNames.indexOf(seg.toName) < 0) hubNames.push(seg.toName);
+      var pwRailBadge = hubNames.length
+        ? '<div style="margin-top:4px"><span class="pathways-badge">♿ GTFS-Pathways 対象駅（' + hubNames.join("・") + '）</span></div>'
+        : '';
+      div.innerHTML =
+        '<div class="step-line"><span>' + seg.line + '</span><span class="step-op">' + seg.opName + '</span></div>' +
+        '<div class="step-path">' + seg.fromName + ' → ' + seg.toName + '（' + seg.stops + '駅）</div>' +
+        '<span class="step-status ' + (dis ? "warn" : "ok") + '">' + (dis ? "⚠ " + dis.label : "● 平常運転") + '</span>' +
+        pwRailBadge;
+      stepsEl.appendChild(div);
+    } else {
+      var bfMin = Math.max(1, Math.round(seg.dist / 55));
+      var isPw = !!(GTFS_PATHWAYS_HUBS[seg.fromName] || GTFS_PATHWAYS_HUBS[seg.toName]);
+      var w = document.createElement("div");
+      w.className = "step-walk";
+      w.innerHTML =
+        '<span>⇣ 乗換徒歩 約' + seg.dist + 'm（' + seg.fromName + ' → ' + seg.toName + '）</span>' +
+        '<span class="walk-bf-note">🧳 スーツケース・バリアフリー目安 約' + bfMin + '分（概算）</span>' +
+        (isPw ? '<span class="pathways-badge">♿ 歩行空間ネットワーク / GTFS-Pathways 対象駅</span>' : '');
+      stepsEl.appendChild(w);
+    }
+  }
+
   function renderRoutePanel() {
     var cardsEl = $("routeCards"), stepsEl = $("routeSteps");
+    var qBanner = $("questBanner"), sBanner = $("stopoverBanner"), radarEl = $("stopoverRadar");
     if (!cardsEl || !stepsEl) return;
     cardsEl.innerHTML = "";
     stepsEl.innerHTML = "";
+    if (qBanner) qBanner.hidden = true;
+    if (sBanner) sBanner.hidden = true;
+    if (radarEl) { radarEl.innerHTML = ""; radarEl.hidden = true; }
 
     if (!state.routes.length) {
       cardsEl.innerHTML = '<div style="font-size:12px;color:#8aa8c8;padding:8px">出発地と目的地を別の駅に設定してください。</div>';
       $("mobileRouteBadge").textContent = "待機中";
       $("mobileRouteMain").textContent = "出発地と目的地を選択";
       return;
+    }
+
+    // --- Mode A: Curated Bilingual Sightseeing Quest ---
+    if (state.activeQuest) {
+      var q = state.activeQuest;
+      var qSpots = q.spots.map(spotById).filter(Boolean);
+      var totalMin = state.routes.reduce(function (acc, r) { return acc + r.estMin; }, 0);
+      var totalWalk = state.routes.reduce(function (acc, r) { return acc + r.walkM; }, 0);
+      if (qBanner) {
+        qBanner.innerHTML =
+          '<div class="qb-top">' +
+            '<div class="qb-title">' + q.icon + ' ' + q.title + '<span class="qb-title-en">' + q.titleEn + '</span></div>' +
+            '<button type="button" id="btnExitQuest" class="qb-clear">通常ルートへ</button>' +
+          '</div>' +
+          '<div class="qb-sub">' + q.sub + '<br><span style="color:#9bc0e6">' + q.subEn + '</span></div>' +
+          '<div class="qb-stats"><span>移動計 約' + totalMin + '分（概算）</span><span>乗換徒歩 約' + totalWalk + 'm</span><span>IC運賃：ODPT連携後表示</span></div>';
+        qBanner.hidden = false;
+        var exitBtn = $("btnExitQuest");
+        if (exitBtn) exitBtn.onclick = function () {
+          state.activeQuest = null;
+          syncQuestChips();
+          recalcAndRender(true);
+        };
+      }
+
+      qSpots.forEach(function (sp, idx) {
+        var sc = document.createElement("div");
+        sc.className = "quest-stop-card";
+        sc.innerHTML =
+          '<div class="qsc-head"><span class="qsc-num">' + (idx + 1) + '</span><span>' + sp.name + '（最寄：' + sp.near + '）</span></div>' +
+          '<div class="qsc-en">' + sp.nameEn + ' — ' + sp.nearEn + '</div>' +
+          '<div class="qsc-desc">' + sp.desc + '<br><span style="color:#93b6db">' + sp.descEn + '</span></div>';
+        stepsEl.appendChild(sc);
+        if (state.routes[idx]) {
+          state.routes[idx].segments.forEach(function (seg) { appendSegmentStep(stepsEl, seg); });
+        }
+      });
+
+      $("mobileRouteBadge").textContent = q.icon + " 観光回遊";
+      $("mobileRouteBadge").style.borderColor = "#ffd166";
+      $("mobileRouteMain").textContent = q.title + " ｜ 移動計 約" + totalMin + "分（概算）";
+      $("mobileRouteFare").textContent = "IC運賃：ODPT連携後表示 ・ 3スポット周遊";
+      return;
+    }
+
+    // --- Mode B: Stopover Chained Route (Origin -> Stopover -> Dest) ---
+    if (state.stopover) {
+      var spv = state.stopover;
+      var sumMin = state.routes.reduce(function (acc, r) { return acc + r.estMin; }, 0);
+      var sumWalk = state.routes.reduce(function (acc, r) { return acc + r.walkM; }, 0);
+      if (sBanner) {
+        sBanner.innerHTML =
+          '<div class="qb-top">' +
+            '<div class="qb-title">★ 寄り道ルート：' + spv.name + '<span class="qb-title-en">Stopover: ' + spv.nameEn + ' (' + spv.near + ')</span></div>' +
+            '<button type="button" id="btnExitStopover" class="qb-clear">寄り道解除</button>' +
+          '</div>' +
+          '<div class="qb-stats"><span>' + state.origin.name + ' → ' + spv.near + ' → ' + state.dest.name + '</span><span>計 約' + sumMin + '分（概算）</span></div>';
+        sBanner.hidden = false;
+        var exS = $("btnExitStopover");
+        if (exS) exS.onclick = function () {
+          state.stopover = null;
+          recalcAndRender(true);
+        };
+      }
+      state.routes.forEach(function (leg) {
+        leg.segments.forEach(function (seg) { appendSegmentStep(stepsEl, seg); });
+      });
+      $("mobileRouteBadge").textContent = "★ 寄り道中";
+      $("mobileRouteBadge").style.borderColor = "#ffd166";
+      $("mobileRouteMain").textContent = state.origin.name + "→" + spv.name + "→" + state.dest.name + "（約" + sumMin + "分）";
+      $("mobileRouteFare").textContent = "IC運賃：ODPT連携後表示 ・ 徒歩約" + sumWalk + "m";
+      return;
+    }
+
+    // --- Mode C: Standard A->B Candidate Routes ---
+    if (state.mode === "lesswalk") {
+      var hint = document.createElement("div");
+      hint.className = "bf-hint-bar";
+      hint.textContent = "🧳 スーツケース・ベビーカー優先：乗換徒歩距離が短い経路を優先表示しています（JR6大拠点はGTFS-Pathways対象駅）。";
+      cardsEl.appendChild(hint);
     }
 
     state.routes.forEach(function (r, idx) {
@@ -798,24 +1305,36 @@
     });
 
     var act = state.routes[state.activeIdx] || state.routes[0];
-    act.segments.forEach(function (seg) {
-      if (seg.type === "rail") {
-        var dis = lineDisruption(seg.rws);
-        var div = document.createElement("div");
-        div.className = "step-leg";
-        div.style.setProperty("--lc", seg.lineColor || "#38bdf8");
-        div.innerHTML =
-          '<div class="step-line"><span>' + seg.line + '</span><span class="step-op">' + seg.opName + '</span></div>' +
-          '<div class="step-path">' + seg.fromName + ' → ' + seg.toName + '（' + seg.stops + '駅）</div>' +
-          '<span class="step-status ' + (dis ? "warn" : "ok") + '">' + (dis ? "⚠ " + dis.label : "● 平常運転") + '</span>';
-        stepsEl.appendChild(div);
-      } else {
-        var w = document.createElement("div");
-        w.className = "step-walk";
-        w.textContent = "⇣ 乗換徒歩 約" + seg.dist + "m（" + seg.fromName + " → " + seg.toName + "）";
-        stepsEl.appendChild(w);
+    act.segments.forEach(function (seg) { appendSegmentStep(stepsEl, seg); });
+
+    // En-route Stopover / Detour Radar
+    if (radarEl) {
+      var detours = findEnRouteStopovers(act);
+      if (detours.length) {
+        radarEl.innerHTML =
+          '<div class="sr-head">' +
+            '<span class="sr-title">✨ 途中下車・寄り道チャンス</span>' +
+            '<span class="sr-sub">En-Route Stopover</span>' +
+          '</div>';
+        detours.forEach(function (it) {
+          var row = document.createElement("div");
+          row.className = "sr-item";
+          var dTxt = it.dist >= 1000 ? (it.dist / 1000).toFixed(1) + "km" : it.dist + "m";
+          row.innerHTML =
+            '<div class="sr-info">' +
+              '<div class="sr-name">' + it.spot.name + '<span>' + it.spot.nameEn + '</span></div>' +
+              '<div class="sr-meta">最寄：' + it.spot.near + ' ・ 経路から約' + dTxt + '</div>' +
+            '</div>' +
+            '<button type="button" class="sr-add-btn">+ 寄り道</button>';
+          row.querySelector(".sr-add-btn").addEventListener("click", function () {
+            state.stopover = it.spot;
+            recalcAndRender(true);
+          });
+          radarEl.appendChild(row);
+        });
+        radarEl.hidden = false;
       }
-    });
+    }
 
     var lineSummary = act.railLegs.map(function (l) { return l.line; }).join(" → ");
     $("mobileRouteBadge").textContent = act.badge;
@@ -896,10 +1415,107 @@
     var banner = $("altBanner");
     if (curAlert) {
       banner.className = "alt-banner warn";
-      banner.innerHTML = "<strong>⚠ " + sel.line + "：" + curAlert.label + "</strong><br>周辺の他社・別路線を代替移動候補として距離順に表示しています。";
+      banner.innerHTML = "<strong>⚠ " + sel.line + "：" + curAlert.label + "（実運行情報）</strong><br>迂回ルート・待ち時間で寄れる周辺スポット・別路線候補を表示しています。";
     } else {
       banner.className = "alt-banner";
-      banner.innerHTML = "<strong>● 現在の路線は平常運転です</strong><br>万が一の遅延時にすぐ切り替えられる周辺1.2km以内の別路線・他社駅を表示しています。";
+      banner.innerHTML = "<strong>● 現在の路線は平常運転です（実運行情報）</strong><br>万が一の遅延時にすぐ切り替えられる周辺1.2km以内の別路線・他社駅を表示しています。";
+    }
+
+    var actRoute = state.routes[state.activeIdx] || state.routes[0];
+    var firstLeg = actRoute && actRoute.railLegs && actRoute.railLegs[0] ? actRoute.railLegs[0] : null;
+    var simBar = $("simControlBar"), simBtn = $("btnSimToggle"), simNote = $("simNote");
+    if (simBar && simBtn) {
+      var isSim = !!state.simDelayLine;
+      simBar.classList.toggle("active", isSim);
+      simBtn.classList.toggle("on", isSim);
+      if (isSim) {
+        simBtn.textContent = "シミュレーション解除";
+        if (simNote) simNote.textContent = "現在「" + state.simDelayLine.line + "」の仮想遅延テスト中（※実運行は平常運転です）。";
+      } else {
+        simBtn.textContent = "⚡ 仮想遅延をテスト";
+        if (simNote) simNote.textContent = firstLeg
+          ? "実運行には影響しません。「" + firstLeg.line + "」遅延時の迂回＆観光リカバリーを体験できます。"
+          : "実運行には影響しません。ルート設定後に仮想遅延リカバリーを体験できます。";
+      }
+      simBtn.onclick = function () {
+        if (state.simDelayLine) {
+          state.simDelayLine = null;
+          state.bypassRoute = null;
+        } else if (firstLeg) {
+          state.simDelayLine = { op: firstLeg.op, line: firstLeg.line, opName: firstLeg.opName };
+        }
+        renderAltMobility();
+      };
+    }
+
+    var activeDisrupt = curAlert
+      ? { op: sel.op, line: sel.line, isSim: false }
+      : (state.simDelayLine ? { op: state.simDelayLine.op, line: state.simDelayLine.line, isSim: true } : null);
+
+    var bypassEl = $("altBypassBox");
+    var waitEl = $("altWaitSpots");
+    if (bypassEl) { bypassEl.innerHTML = ""; bypassEl.hidden = true; }
+    if (waitEl) { waitEl.innerHTML = ""; waitEl.hidden = true; }
+
+    if (activeDisrupt && bypassEl) {
+      var bypass = computeBypassRoute(activeDisrupt.op, activeDisrupt.line);
+      state.bypassRoute = bypass;
+      var modeTag = activeDisrupt.isSim ? "仮想遅延テスト（シミュレーション）" : "実運行・迂回提案";
+      if (bypass) {
+        var bLines = bypass.railLegs.map(function (l) { return l.line; }).join(" → ");
+        bypassEl.innerHTML =
+          '<div class="ab-head"><h4>🛡 ' + activeDisrupt.line + ' を回避する迂回ルート</h4><span class="ab-pill">' + modeTag + '</span></div>' +
+          '<div class="ab-body">' + state.origin.name + ' → ' + state.dest.name + '：<strong>' + bLines + '</strong><br>' +
+          '所要目安 約' + bypass.estMin + '分（概算）・乗換 ' + bypass.transfers + '回・徒歩 約' + bypass.walkM + 'm ・ IC運賃：ODPT連携後表示</div>' +
+          '<button type="button" id="btnShowBypass" class="ab-btn">🗺 この迂回ルートを3Dマップに表示</button>';
+        bypassEl.hidden = false;
+        $("btnShowBypass").onclick = function () {
+          state.activeQuest = null;
+          state.stopover = null;
+          syncQuestChips();
+          state.routes = [bypass];
+          state.activeIdx = 0;
+          paintMapRoutes();
+          renderRoutePanel();
+          fitMapToRoutes();
+          closeDrawer();
+        };
+      } else {
+        bypassEl.innerHTML =
+          '<div class="ab-head"><h4>🛡 ' + activeDisrupt.line + ' の迂回探索</h4><span class="ab-pill">' + modeTag + '</span></div>' +
+          '<div class="ab-body">同一出発駅からの完全回避鉄道ルートが見つからないため、下の「半径1.2kmの別路線駅」またはバス・シェアサイクルをご利用ください。</div>';
+        bypassEl.hidden = false;
+      }
+    }
+
+    if (activeDisrupt && waitEl && ref) {
+      var nearSpots = TOURIST_SPOTS.map(function (s) {
+        var d = Math.round(hav(ref.lat, ref.lng, s.lat, s.lng));
+        return { spot: s, dist: d, walkMin: Math.max(1, Math.round(d / 80)) };
+      }).sort(function (a, b) { return a.dist - b.dist; }).slice(0, 3);
+
+      waitEl.innerHTML =
+        '<div class="ab-head"><h4>☕ 待ち時間で寄れる周辺スポット / Nearby Spots While Waiting</h4><span class="ab-pill gold">遅延時の観光リカバリー</span></div>' +
+        '<div class="ab-body">運転再開を待つ時間を有効活用して、現在地周辺から立ち寄れる観光スポットを提案します。</div>' +
+        '<div class="wait-spot-grid"></div>';
+      var grid = waitEl.querySelector(".wait-spot-grid");
+      nearSpots.forEach(function (it) {
+        var c = document.createElement("button");
+        c.type = "button";
+        c.className = "wait-spot-card";
+        var dStr = it.dist >= 1000 ? (it.dist / 1000).toFixed(1) + "km" : it.dist + "m";
+        c.innerHTML =
+          '<div class="wsc-nm">' + it.spot.name + '</div>' +
+          '<div class="wsc-en">' + it.spot.nameEn + '</div>' +
+          '<div class="wsc-meta">現在駅から約' + dStr + '（徒歩目安 約' + it.walkMin + '分）</div>';
+        c.addEventListener("click", function () {
+          closeDrawer();
+          openSpotCard(it.spot);
+          if (state.map) state.map.easeTo({ center: [it.spot.lng, it.spot.lat], duration: 500 });
+        });
+        grid.appendChild(c);
+      });
+      waitEl.hidden = false;
     }
 
     var listEl = $("altRailList");
@@ -966,6 +1582,10 @@
   function closePicker() { $("pickerModal").hidden = true; }
 
   function applyStationPick(name, entry) {
+    state.activeQuest = null;
+    state.stopover = null;
+    state.simDelayLine = null;
+    syncQuestChips();
     if (state.pickerTarget === "origin") {
       state.origin = { name: name, op: entry && entry.op, line: entry && entry.line };
       if (entry && window.DKT && window.DKT.pickStation) window.DKT.pickStation(entry);
@@ -1050,11 +1670,15 @@
   }
   function switchDrawerTab(tab) {
     var isBoard = tab === "board";
+    var isAlt = tab === "alt";
+    var isData = tab === "data";
     $("tabBoard").classList.toggle("on", isBoard);
-    $("tabAlt").classList.toggle("on", !isBoard);
+    $("tabAlt").classList.toggle("on", isAlt);
+    if ($("tabData")) $("tabData").classList.toggle("on", isData);
     $("paneBoard").hidden = !isBoard;
-    $("paneAlt").hidden = isBoard;
-    if (!isBoard) renderAltMobility();
+    $("paneAlt").hidden = !isAlt;
+    if ($("paneData")) $("paneData").hidden = !isData;
+    if (isAlt) renderAltMobility();
   }
 
   // ---------- Wire UI Events ----------
@@ -1076,6 +1700,14 @@
       if (!state.showSpots) $("spotCard").hidden = true;
       renderTouristSpots();
     });
+    if ($("btnTics")) {
+      $("btnTics").addEventListener("click", function () {
+        state.showTics = !state.showTics;
+        $("btnTics").classList.toggle("on", state.showTics);
+        $("btnTics").setAttribute("aria-pressed", state.showTics ? "true" : "false");
+        renderTicMarkers();
+      });
+    }
     $("spotClose").addEventListener("click", function () { $("spotCard").hidden = true; });
 
     $("btnRecenter").addEventListener("click", function () { fitMapToRoutes(); });
@@ -1126,6 +1758,20 @@
     $("drawerBackdrop").addEventListener("click", closeDrawer);
     $("tabBoard").addEventListener("click", function () { switchDrawerTab("board"); });
     $("tabAlt").addEventListener("click", function () { switchDrawerTab("alt"); });
+    if ($("tabData")) $("tabData").addEventListener("click", function () { switchDrawerTab("data"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".quest-chip"), function (btn) {
+      btn.addEventListener("click", function () {
+        var qid = btn.getAttribute("data-quest");
+        if (state.activeQuest && state.activeQuest.id === qid) {
+          state.activeQuest = null;
+        } else if (TOURIST_QUESTS[qid]) {
+          state.activeQuest = TOURIST_QUESTS[qid];
+          state.stopover = null;
+        }
+        syncQuestChips();
+        recalcAndRender(true);
+      });
+    });
 
     window.addEventListener("dkt:select", function (ev) {
       var s = ev.detail && ev.detail.sel;

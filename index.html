@@ -34,7 +34,15 @@
       <button type="button" class="mode-tab" data-mode="fewest">乗換少</button>
       <button type="button" class="mode-tab" data-mode="lesswalk">徒歩少</button>
       <button type="button" id="btnSpots" class="mode-tab spot-toggle on" aria-pressed="true" title="観光スポット表示切替">★ 観光</button>
+      <button type="button" id="btnTics" class="mode-tab tic-toggle" aria-pressed="false" title="東京各観光案内所（TIC）表示切替">ℹ 案内所</button>
     </nav>
+    <div class="quest-ribbon" id="questRibbon" aria-label="テーマ別・観光回遊ループ">
+      <span class="qr-label">観光回遊</span>
+      <button type="button" class="quest-chip" data-quest="classic">🗼 王道ハイライト</button>
+      <button type="button" class="quest-chip" data-quest="shrine">🌿 神社・公園</button>
+      <button type="button" class="quest-chip" data-quest="neon">⚡ サブカル＆夜景</button>
+      <button type="button" class="quest-chip" data-quest="haneda">✈️ 羽田極限観光</button>
+    </div>
   </header>
 
   <!-- Desktop Left Route HUD Panel (also expandable on mobile) -->
@@ -43,8 +51,11 @@
       <span class="panel-tag">ROUTE TELEMETRY</span>
       <button type="button" id="routePanelClose" class="icon-btn mobile-only" aria-label="ルート詳細を閉じる">✕</button>
     </div>
+    <div id="questBanner" class="quest-banner" hidden></div>
+    <div id="stopoverBanner" class="stopover-banner" hidden></div>
     <div id="routeCards" class="route-cards"></div>
     <div id="routeSteps" class="route-steps"></div>
+    <div id="stopoverRadar" class="stopover-radar" hidden></div>
     <div class="panel-footnote">※所要時間は距離・停車駅数・乗換から算出した概算値です。IC運賃は ODPT API（odpt:RailwayFare）連携後に表示します。</div>
   </aside>
 
@@ -63,7 +74,12 @@
     <h3 id="spotName" class="spot-name">東京スカイツリー</h3>
     <p id="spotDesc" class="spot-desc"></p>
     <div id="spotNear" class="spot-near"></div>
-    <button type="button" id="spotGoBtn" class="spot-go-btn">ここへ行く（目的地に設定）</button>
+    <div id="spotTic" class="spot-tic" hidden></div>
+    <div id="spotNearby" class="spot-nearby" hidden></div>
+    <div class="spot-actions">
+      <button type="button" id="spotGoBtn" class="spot-go-btn">ここへ行く / Set Dest</button>
+      <button type="button" id="spotViaBtn" class="spot-via-btn">+ 寄り道 / Stopover</button>
+    </div>
   </div>
 
   <!-- Bottom Neon HUD -->
@@ -145,7 +161,8 @@
       <span class="drawer-handle" aria-hidden="true"></span>
       <div class="drawer-tabs" role="tablist">
         <button type="button" id="tabBoard" class="dtab on" role="tab" aria-selected="true">発車標</button>
-        <button type="button" id="tabAlt" class="dtab" role="tab" aria-selected="false">代替移動（別路線・バス・単車）</button>
+        <button type="button" id="tabAlt" class="dtab" role="tab" aria-selected="false">代替・遅延観光</button>
+        <button type="button" id="tabData" class="dtab" role="tab" aria-selected="false">データ連携</button>
       </div>
       <button type="button" id="drawerClose" class="icon-btn" aria-label="閉じる">✕</button>
     </div>
@@ -196,9 +213,18 @@
         </div>
       </div>
 
-      <!-- Tab 2: Alternative Mobility (Nearby Rail + Bus/Bikeshare ODPT Ready) -->
+      <!-- Tab 2: Alternative Mobility & Tourist Delay Rescue -->
       <div id="paneAlt" class="dpane" hidden>
         <div id="altBanner" class="alt-banner"></div>
+        <div id="simControlBar" class="sim-bar">
+          <div class="sim-copy">
+            <span class="sim-tag">仮想遅延テスト（シミュレーション）</span>
+            <span id="simNote" class="sim-note">実運行には影響しません。審査・デモ用に第1路線の遅延時リカバリーを体験できます。</span>
+          </div>
+          <button type="button" id="btnSimToggle" class="sim-toggle-btn">⚡ 仮想遅延をテスト</button>
+        </div>
+        <div id="altBypassBox" class="alt-bypass-box" hidden></div>
+        <div id="altWaitSpots" class="alt-wait-spots" hidden></div>
         <div class="alt-section">
           <div class="alt-sec-head">
             <h3>附近の別路線・他社駅（半径 1.2km）</h3>
@@ -206,14 +232,14 @@
           </div>
           <div id="altRailList" class="alt-rail-list"></div>
         </div>
-        <div class="alt-grid-2">
+        <div class="alt-grid-3">
           <div class="alt-card odpt-ready">
             <div class="alt-card-head">
               <span class="alt-badge cyan">BUS / GTFS-RT</span>
               <span class="alt-status-tag">ODPT連携準備中</span>
             </div>
             <h4>周辺路線バス（都営・西武・京王ほか）</h4>
-            <p>ODPT APIキー連携後、選択中の駅周辺500m以内のバス停・次発時刻・リアルタイム位置・混雑度を自動表示します。</p>
+            <p>ODPT APIキー連携後、選択駅周辺500m以内のバス停・次発時刻・リアルタイム位置を表示します。</p>
           </div>
           <div class="alt-card odpt-ready">
             <div class="alt-card-head">
@@ -221,7 +247,56 @@
               <span class="alt-status-tag">ODPT連携準備中</span>
             </div>
             <h4>シェアサイクル（docomo / HELLO CYCLING）</h4>
-            <p>ODPT File API（GBFS）連携後、最寄りポートまでの距離とリアルタイム貸出可能台数・返却可能台数を表示します。</p>
+            <p>ODPT File API（GBFS）連携後、最寄りポート距離と貸出・返却可能台数をリアルタイム表示します。</p>
+          </div>
+          <div class="alt-card odpt-ready">
+            <div class="alt-card-head">
+              <span class="alt-badge purple">DEMAND / GTFS-Flex</span>
+              <span class="alt-status-tag">ODPT連携準備中</span>
+            </div>
+            <h4>デマンド交通・観光シャトル</h4>
+            <p>国土交通省COMmmmONS準拠のGTFS-Flexデータ連携後、交通空白・観光エリアのオンデマンド移動を案内します。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Open Data Cross-Combination Matrix -->
+      <div id="paneData" class="dpane" hidden>
+        <div class="data-hero">
+          <span class="data-pill">ODPT Open Data Challenge 2026 × COMmmmONS</span>
+          <h3>データの掛け合わせ構成（マルチモーダル観光回遊）</h3>
+          <p>鉄道・歩行空間・代替モビリティ・日英観光データを3D地図上で統合し、「旅の回遊性向上」と「突発的な交通空白（遅延）の観光リカバリー」を同時に実現します。</p>
+        </div>
+        <div class="data-grid">
+          <div class="data-card active">
+            <div class="data-card-top"><span class="data-badge ok">稼働中</span><span class="data-std">GTFS / ODPT</span></div>
+            <h4>関東鉄道路線網・2,567駅ルート探索</h4>
+            <p>最速・最安候補・乗換少・スーツケース徒歩少の4プロファイルと、複数スポット周遊クエスト・途中下車ルートをリアルタイム計算。</p>
+          </div>
+          <div class="data-card active">
+            <div class="data-card-top"><span class="data-badge ok">稼働中</span><span class="data-std">Live Feed</span></div>
+            <h4>リアルタイム発車標・運行状況</h4>
+            <p>Mini Tokyo 3D（ODPT由来）とYahoo!路線情報から、平常運転／遅延を正確に反映。仮想遅延テストは実運行と明確に分離。</p>
+          </div>
+          <div class="data-card active">
+            <div class="data-card-top"><span class="data-badge ok">稼働中</span><span class="data-std">JA / EN Tourism</span></div>
+            <h4>日英バイリンガル観光回遊・公式観光案内所（TIC）</h4>
+            <p>11主要スポットの4テーマ回遊ループ、途中下車提案、遅延待ち時間スポットに加え、東京都公式・JNTO認定観光案内所（営業時間・多言語・手荷物預かり）を統合。</p>
+          </div>
+          <div class="data-card hybrid">
+            <div class="data-card-top"><span class="data-badge hybrid">対象駅対応 / API準備中</span><span class="data-std">GTFS-Pathways</span></div>
+            <h4>歩行空間ネットワーク・バリアフリー乗換</h4>
+            <p>JR東日本6大拠点（東京・新宿・池袋・渋谷・品川・高輪ゲートウェイ）を対象駅として明示。乗換徒歩距離とスーツケース概算時間を算出。</p>
+          </div>
+          <div class="data-card ready">
+            <div class="data-card-top"><span class="data-badge ready">ODPT連携準備中</span><span class="data-std">odpt:Train / RailwayFare</span></div>
+            <h4>リアルタイム在線列車・実IC運賃</h4>
+            <p>ODPT Challenge 2026 APIキー接続後、3D地図上の移動光を実在列車位置へ切替し、正確なIC運賃を表示します。</p>
+          </div>
+          <div class="data-card ready">
+            <div class="data-card-top"><span class="data-badge ready">ODPT連携準備中</span><span class="data-std">GTFS-RT / GBFS / GTFS-Flex</span></div>
+            <h4>路線バス・シェアサイクル・デマンド交通</h4>
+            <p>遅延時や観光エリアのラストワンマイルを補完するマルチモーダル代替手段を同一ドロワー内で統合表示します。</p>
           </div>
         </div>
       </div>
