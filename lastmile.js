@@ -371,6 +371,100 @@
     }
   }
 
+  // ---------- T-42: localized station names paired with mini station icons ----------
+  var stationLabelState = { base: null, lang: null };
+  function currentStationLang() {
+    return (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : (document.documentElement.lang || "ja");
+  }
+  function havM(a, b) {
+    var R = 6371000, dLat = (b[1] - a[1]) * Math.PI / 180, dLng = (b[0] - a[0]) * Math.PI / 180;
+    var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[1] * Math.PI / 180) * Math.cos(b[1] * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.sqrt(x));
+  }
+  // One point per station name (average of its platforms), splitting far-apart namesakes (>1.5 km).
+  function buildStationLabelBase(map) {
+    var src = map.getSource("station-bg");
+    var data = src && (src._data || src._options && src._options.data);
+    if (!data || typeof data === "string" || !data.features) return null;
+    var groups = {};
+    data.features.forEach(function (f) {
+      var n = f.properties && f.properties.name;
+      if (!n || !f.geometry || f.geometry.type !== "Point") return;
+      var c = f.geometry.coordinates;
+      var list = groups[n] || (groups[n] = []);
+      for (var i = 0; i < list.length; i++) {
+        if (havM([list[i].sum[0] / list[i].k, list[i].sum[1] / list[i].k], c) < 1500) {
+          list[i].sum[0] += c[0]; list[i].sum[1] += c[1]; list[i].k++; return;
+        }
+      }
+      list.push({ sum: [c[0], c[1]], k: 1 });
+    });
+    var feats = [];
+    Object.keys(groups).forEach(function (n) {
+      groups[n].forEach(function (g) {
+        feats.push({ type: "Feature", properties: { name: n, label: n, lines: g.k }, geometry: { type: "Point", coordinates: [g.sum[0] / g.k, g.sum[1] / g.k] } });
+      });
+    });
+    return { type: "FeatureCollection", features: feats };
+  }
+  function refreshStationLabels(map, force) {
+    if (!map || !map.getSource("station-labels-src")) return;
+    if (!stationLabelState.base) stationLabelState.base = buildStationLabelBase(map);
+    var base = stationLabelState.base;
+    if (!base) return;
+    var l = currentStationLang();
+    if (!force && stationLabelState.lang === l) return;
+    stationLabelState.lang = l;
+    var tr = window.DKT_TR && window.DKT_TR.trStation;
+    var out = base.features.map(function (f) {
+      var n = f.properties.name;
+      var label = tr ? tr(n) : n;
+      return { type: "Feature", properties: { name: n, label: label || n, lines: f.properties.lines }, geometry: f.geometry };
+    });
+    map.getSource("station-labels-src").setData({ type: "FeatureCollection", features: out });
+  }
+  function setupStationLabels(map) {
+    if (!map || !map.getSource("station-bg")) return;
+    stationLabelState.base = buildStationLabelBase(map);
+    if (!map.getSource("station-labels-src")) {
+      map.addSource("station-labels-src", { type: "geojson", data: stationLabelState.base || { type: "FeatureCollection", features: [] } });
+    }
+    if (!map.getLayer("station-mini-labels")) {
+      map.addLayer({
+        id: "station-mini-labels",
+        type: "symbol",
+        source: "station-labels-src",
+        minzoom: 12.8,
+        layout: {
+          "text-field": ["get", "label"],
+          "text-font": ["Noto Sans Regular"],
+          "text-size": ["interpolate", ["linear"], ["zoom"], 12.8, 11, 15, 12.5],
+          "text-anchor": "bottom",
+          "text-offset": [0, -0.9],
+          "text-allow-overlap": false,
+          "text-padding": 2,
+          "text-max-width": 9,
+          "text-pitch-alignment": "viewport",
+          "text-rotation-alignment": "viewport",
+          "symbol-sort-key": ["-", ["get", "lines"]]
+        },
+        paint: {
+          "text-color": "#e8f4ff",
+          "text-halo-color": "#050a18",
+          "text-halo-width": 1.8,
+          "text-halo-blur": 0.4
+        }
+      });
+    }
+    refreshStationLabels(map, true);
+    var menu = document.getElementById("langMenu");
+    if (menu && !menu._stLabelBound) {
+      menu._stLabelBound = true;
+      menu.addEventListener("click", function () { setTimeout(function () { refreshStationLabels(map); refreshBusStopLabels(); }, 0); }, true);
+    }
+    window.addEventListener("dkt-dict-ready", function () { refreshStationLabels(map, true); refreshBusStopLabels(); });
+  }
+
   // ---------- Toei Bus Data + Square Dot Layer + Mini Bus Stop Layer ----------
   function loadToeiStops() {
     if (busState.stops) return Promise.resolve(busState.stops);
@@ -424,6 +518,23 @@
     });
   }
 
+  // T-42: single-language bus stop name (English when EN and available, otherwise the Japanese source name)
+  function busStopLabel(ja, en) {
+    var l = currentStationLang();
+    if (l === "en" && en) return en;
+    return ja || en || "";
+  }
+  function refreshBusStopLabels() {
+    var sSrc = mapRef && mapRef.getSource("toei-busstops-src");
+    if (!sSrc || !sSrc._loadedStops || !busState.stopsArr) return;
+    sSrc.setData({
+      type: "FeatureCollection",
+      features: busState.stopsArr.map(function (st) {
+        return { type: "Feature", properties: { ja: st.ja, en: st.en, label: busStopLabel(st.ja, st.en) }, geometry: { type: "Point", coordinates: [st.lng, st.lat] } };
+      })
+    });
+  }
+
   function setupBusLayers() {
     var map = mapRef;
     if (!map || busState.layersReady) return;
@@ -447,7 +558,25 @@
           "icon-size": ["interpolate", ["linear"], ["zoom"], 14.0, 0.78, 16, 1.0],
           "icon-allow-overlap": false,
           "icon-padding": 3,
+          // T-42: bus stop name paired with each mini bus-stop icon
+          "text-field": ["get", "label"],
+          "text-font": ["Noto Sans Regular"],
+          "text-size": ["interpolate", ["linear"], ["zoom"], 14, 10.5, 16, 12],
+          "text-anchor": "bottom",
+          "text-offset": [0, -0.85],
+          "text-allow-overlap": false,
+          "text-optional": true,
+          "text-padding": 2,
+          "text-max-width": 8,
+          "text-pitch-alignment": "viewport",
+          "text-rotation-alignment": "viewport",
           visibility: "none"
+        },
+        paint: {
+          "text-color": "#ffd98a",
+          "text-halo-color": "#050a18",
+          "text-halo-width": 1.8,
+          "text-halo-blur": 0.4
         }
       });
     }
@@ -523,7 +652,7 @@
         features: busState.stopsArr.map(function (st) {
           return {
             type: "Feature",
-            properties: { ja: st.ja, en: st.en },
+            properties: { ja: st.ja, en: st.en, label: busStopLabel(st.ja, st.en) },
             geometry: { type: "Point", coordinates: [st.lng, st.lat] }
           };
         })
@@ -894,6 +1023,7 @@
     mapRef = map;
     refProvider = getRefFn;
     setupMiniStationIcons(map);
+    setupStationLabels(map);
     setupBusLayers();
     setupBikeLayers();
     updateToggleButtons();
