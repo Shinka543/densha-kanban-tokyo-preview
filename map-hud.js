@@ -58,6 +58,7 @@
       planeArr: "ARR 到着", planeDep: "DEP 出発", planeSched: "定刻", planeAct: "実績/見込",
       planeAircraft: "機材", planeStatus: "状況",
       planeNote: "※ 羽田 ODPT 時刻表に基づく推定航跡",
+      btnToilets: "トイレ", toiletAll: "すべて", toiletW: "多機能・車いす", toiletB: "おむつ交換台", toiletF: "無料", toiletH: "24時間", toiletNearTitle: "近くのトイレ3件", toiletRefGps: "現在地から", toiletRefMap: "地図の中心から", toiletFallback: "公衆トイレ", toiletDist: "約{d}・徒歩約{n}分（目安）", toiletPaid: "有料", toiletNone: "条件に合うトイレが見つかりません", toiletLoading: "読み込み中…", toiletError: "トイレ情報を読み込めませんでした",
       spotNearest: "最寄り駅",
       ticNearest: "最寄り観光案内所", ticHours: "営業時間", ticAccess: "アクセス", ticAddr: "住所", ticStraight: "スポットから直線 約{d}", ticClosed: "休業日", srcLabel: "出典", lockerTitle: "最寄り大型ロッカー・手荷物", lockerSuitcase: "スーツケース対応", lockerStaffed: "有人預かり", lockerAvail: "空き状況は現地・公式案内で確認", lockerFallback: "最寄り駅 新宿御苑前の最寄り確認済み拠点：新宿駅・バスタ新宿", pathwaysHub: "GTFS-Pathways 対象駅", ticCat1: "JNTO認定 カテゴリー1", ticCat2: "JNTO認定 カテゴリー2", ticCat3: "JNTO認定 カテゴリー3", ticCatP: "JNTO認定パートナー施設", spotGo: "ここへ行く", spotVia: "+ 寄り道", spotNearby: "周辺回遊スポット", spotWalk: "徒歩約{n}分", questNear: "最寄：{st}",
     },
@@ -114,6 +115,7 @@
       planeArr: "ARRIVAL", planeDep: "DEPARTURE", planeSched: "Sched", planeAct: "Actual/Est",
       planeAircraft: "Aircraft", planeStatus: "Status",
       planeNote: "* Estimated trajectory from Haneda ODPT timetable",
+      btnToilets: "Toilets", toiletAll: "All", toiletW: "Wheelchair", toiletB: "Baby", toiletF: "Free", toiletH: "24h", toiletNearTitle: "3 nearest toilets", toiletRefGps: "from your location", toiletRefMap: "from map center", toiletFallback: "Public Restroom", toiletDist: "~{d} · ~{n} min walk (estimate)", toiletPaid: "Paid", toiletNone: "No toilets match this filter", toiletLoading: "Loading…", toiletError: "Could not load toilet data",
       spotNearest: "Nearest station",
       ticNearest: "Nearest Tourist Info", ticHours: "Hours", ticAccess: "Access", ticAddr: "Address", ticStraight: "Approx. {d} straight-line from spot", ticClosed: "Closed", srcLabel: "Source", lockerTitle: "Nearest Suitcase Lockers & Storage", lockerSuitcase: "Suitcase OK", lockerStaffed: "Staffed", lockerAvail: "Check availability on-site or via official info", lockerFallback: "Nearest verified storage hub to Shinjuku-gyoemmae: Shinjuku Sta. / Busta Shinjuku", pathwaysHub: "GTFS-Pathways station", ticCat1: "JNTO Certified Category 1", ticCat2: "JNTO Certified Category 2", ticCat3: "JNTO Certified Category 3", ticCatP: "JNTO Certified Partner Facility", spotGo: "Go here", spotVia: "+ Stopover", spotNearby: "Nearby spots", spotWalk: "about {n} min walk", questNear: "Nearest: {st}",
     },
@@ -170,6 +172,7 @@
       planeArr: "ARR 抵達", planeDep: "DEP 起飛", planeSched: "表定", planeAct: "實際/預估",
       planeAircraft: "機型", planeStatus: "狀態",
       planeNote: "※ 依羽田 ODPT 時刻表推估之航跡",
+      btnToilets: "公廁", toiletAll: "全部", toiletW: "無障礙", toiletB: "尿布台", toiletF: "免費", toiletH: "24小時", toiletNearTitle: "最近的3間公廁", toiletRefGps: "從目前位置", toiletRefMap: "從地圖中心", toiletFallback: "公共廁所", toiletDist: "約{d}・步行約{n}分（估算）", toiletPaid: "付費", toiletNone: "找不到符合條件的公廁", toiletLoading: "載入中…", toiletError: "無法載入公廁資料",
       spotNearest: "最近車站",
       ticNearest: "最近觀光服務處", ticHours: "營業時間", ticAccess: "交通方式", ticAddr: "地址", ticStraight: "距景點直線約{d}", ticClosed: "休息日", srcLabel: "資料來源", lockerTitle: "最近大型置物櫃・行李寄放", lockerSuitcase: "可放行李箱", lockerStaffed: "人工寄放", lockerAvail: "空位狀況請於現場或官方資訊確認", lockerFallback: "距最近車站新宿御苑前最近的已確認寄放據點：新宿站・Busta新宿", pathwaysHub: "GTFS-Pathways 對象車站", ticCat1: "JNTO認證 第1類", ticCat2: "JNTO認證 第2類", ticCat3: "JNTO認證 第3類", ticCatP: "JNTO認證合作設施", spotGo: "前往這裡", spotVia: "+ 順遊", spotNearby: "周邊順遊景點", spotWalk: "步行約{n}分", questNear: "最近：{st}",
     },
@@ -226,6 +229,7 @@
       planeArr: "ARR 到达", planeDep: "DEP 起飞", planeSched: "计划", planeAct: "实际/预计",
       planeAircraft: "机型", planeStatus: "状态",
       planeNote: "※ 依据羽田 ODPT 时刻表推算的航迹",
+      btnToilets: "公厕", toiletAll: "全部", toiletW: "无障碍", toiletB: "尿布台", toiletF: "免费", toiletH: "24小时", toiletNearTitle: "最近的3间公厕", toiletRefGps: "从当前位置", toiletRefMap: "从地图中心", toiletFallback: "公共厕所", toiletDist: "约{d}・步行约{n}分钟（估算）", toiletPaid: "收费", toiletNone: "找不到符合条件的公厕", toiletLoading: "加载中…", toiletError: "无法加载公厕数据",
       spotNearest: "最近车站",
       ticNearest: "最近旅游咨询处", ticHours: "营业时间", ticAccess: "交通方式", ticAddr: "地址", ticStraight: "距景点直线约{d}", ticClosed: "休息日", srcLabel: "资料来源", lockerTitle: "最近大型储物柜・行李寄存", lockerSuitcase: "可放行李箱", lockerStaffed: "人工寄存", lockerAvail: "空位情况请在现场或官方信息确认", lockerFallback: "距最近车站新宿御苑前最近的已确认寄存点：新宿站・Busta新宿", pathwaysHub: "GTFS-Pathways 对象车站", ticCat1: "JNTO认证 第1类", ticCat2: "JNTO认证 第2类", ticCat3: "JNTO认证 第3类", ticCatP: "JNTO认证合作设施", spotGo: "前往这里", spotVia: "+ 顺游", spotNearby: "周边顺游景点", spotWalk: "步行约{n}分钟", questNear: "最近：{st}",
     },
@@ -282,6 +286,7 @@
       planeArr: "ARR 도착", planeDep: "DEP 출발", planeSched: "정시", planeAct: "실제/예상",
       planeAircraft: "기종", planeStatus: "상태",
       planeNote: "※ 하네다 ODPT 시간표 기반 추정 항적",
+      btnToilets: "화장실", toiletAll: "전체", toiletW: "휠체어", toiletB: "기저귀", toiletF: "무료", toiletH: "24시간", toiletNearTitle: "가까운 화장실 3곳", toiletRefGps: "현재 위치 기준", toiletRefMap: "지도 중심 기준", toiletFallback: "공중화장실", toiletDist: "약 {d}・도보 약 {n}분(예상)", toiletPaid: "유료", toiletNone: "조건에 맞는 화장실이 없습니다", toiletLoading: "불러오는 중…", toiletError: "화장실 정보를 불러오지 못했습니다",
       spotNearest: "가장 가까운 역",
       ticNearest: "가장 가까운 관광안내소", ticHours: "영업시간", ticAccess: "교통편", ticAddr: "주소", ticStraight: "명소에서 직선 약 {d}", ticClosed: "휴무일", srcLabel: "출처", lockerTitle: "가장 가까운 대형 물품보관함·수하물", lockerSuitcase: "캐리어 보관 가능", lockerStaffed: "유인 보관", lockerAvail: "빈 공간은 현장·공식 안내에서 확인", lockerFallback: "가장 가까운 역 신주쿠교엔마에에서 가장 가까운 확인된 보관 거점: 신주쿠역·버스타 신주쿠", pathwaysHub: "GTFS-Pathways 대상 역", ticCat1: "JNTO 인정 카테고리 1", ticCat2: "JNTO 인정 카테고리 2", ticCat3: "JNTO 인정 카테고리 3", ticCatP: "JNTO 인정 파트너 시설", spotGo: "여기로 가기", spotVia: "+ 경유", spotNearby: "주변 관광 명소", spotWalk: "도보 약 {n}분", questNear: "가까운 역: {st}",
     }
@@ -328,6 +333,7 @@
     });
     if ($("btnSpots")) $("btnSpots").textContent = t("btnSpots");
     if ($("btnTics")) $("btnTics").textContent = t("btnTics");
+    refreshToiletsLanguage();
     var ql = document.querySelector(".qr-label"); if (ql) ql.textContent = t("questLabel");
     var qMap = { classic: "questClassic", shrine: "questShrine", neon: "questNeon", haneda: "questHaneda" };
     Object.keys(qMap).forEach(function (k) {
@@ -833,7 +839,7 @@
     simDelayLine: null,
     bypassRoute: null,
     tilt3d: true,
-    showSpots: true,
+    showSpots: false,
     showTics: false,
     pickerTarget: null,
     calloutMarkers: [],
@@ -1781,6 +1787,336 @@
     scheduleSpotDeclutter();
   }
 
+
+  // ---------- Kanto Public Toilets (OSM, lazy-loaded) + Emergency Nearest-3 ----------
+  var toilets = { on: false, items: null, loading: null, error: false, filter: "all", layersReady: false, popup: null, popupIdx: null, handlersBound: false };
+  var TOILET_LAYERS = ["toilet-clusters", "toilet-cluster-count", "toilet-points"];
+  var TOILET_FILTERS = [
+    { key: "all", icon: "", label: "toiletAll" },
+    { key: "w", icon: "♿", label: "toiletW" },
+    { key: "b", icon: "👶", label: "toiletB" },
+    { key: "f", icon: "🆓", label: "toiletF" },
+    { key: "h", icon: "🕒", label: "toiletH" }
+  ];
+
+  function loadToilets() {
+    if (toilets.items) return Promise.resolve(toilets.items);
+    if (toilets.loading) return toilets.loading;
+    toilets.loading = fetch("data/kanto-toilets.json")
+      .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
+      .then(function (d) {
+        var list = d && Array.isArray(d.items) ? d.items : [];
+        toilets.items = list.filter(function (x) { return Array.isArray(x) && typeof x[0] === "number" && typeof x[1] === "number"; })
+          .map(function (x, i) { return { idx: i, lng: x[0], lat: x[1], name: x[2] || "", flags: x[3] || "", loc: x[4] || null }; });
+        toilets.loading = null;
+        return toilets.items;
+      })
+      .catch(function (err) { toilets.loading = null; toilets.error = true; throw err; });
+    return toilets.loading;
+  }
+
+  function toiletMatches(tl) {
+    return toilets.filter === "all" || (tl.flags || "").indexOf(toilets.filter) >= 0;
+  }
+
+  function toiletName(tl) {
+    if (tl && tl.name) {
+      if (currentLang === "en" && tl.loc && tl.loc.en) return tl.loc.en;
+      return tl.name;
+    }
+    return t("toiletFallback");
+  }
+
+  function toiletRefPoint() {
+    if (gps.on && gps.pos) return { lat: gps.pos.lat, lng: gps.pos.lng, gps: true };
+    if (state.map) { var c = state.map.getCenter(); return { lat: c.lat, lng: c.lng, gps: false }; }
+    return null;
+  }
+
+  function fmtToiletDist(m) {
+    return m >= 1000 ? (m / 1000).toFixed(1) + "km" : Math.round(m) + "m";
+  }
+
+  function toiletDistLabel(m) {
+    return t("toiletDist", { d: fmtToiletDist(m), n: Math.max(1, Math.round(m / 80)) });
+  }
+
+  function toiletBadgesHtml(tl) {
+    var f = tl.flags || "";
+    var out = [];
+    if (f.indexOf("w") >= 0) out.push('<span class="tl-badge">♿ ' + escHtml(t("toiletW")) + '</span>');
+    if (f.indexOf("b") >= 0) out.push('<span class="tl-badge">👶 ' + escHtml(t("toiletB")) + '</span>');
+    if (f.indexOf("f") >= 0) out.push('<span class="tl-badge">🆓 ' + escHtml(t("toiletF")) + '</span>');
+    if (f.indexOf("p") >= 0) out.push('<span class="tl-badge paid">💴 ' + escHtml(t("toiletPaid")) + '</span>');
+    if (f.indexOf("h") >= 0) out.push('<span class="tl-badge">🕒 ' + escHtml(t("toiletH")) + '</span>');
+    return out.length ? '<div class="tl-badges">' + out.join("") + '</div>' : "";
+  }
+
+  function toiletPopupHtml(tl) {
+    var ref = toiletRefPoint();
+    var dist = ref ? hav(ref.lat, ref.lng, tl.lat, tl.lng) : null;
+    return '<div class="toilet-pop">' +
+      '<div class="tl-name">🚻 ' + escHtml(toiletName(tl)) + '</div>' +
+      (dist != null ? '<div class="tl-dist">' + escHtml(toiletDistLabel(dist)) + ' <small>' + escHtml(t(ref.gps ? "toiletRefGps" : "toiletRefMap")) + '</small></div>' : "") +
+      toiletBadgesHtml(tl) +
+      '<div class="tl-src">© OpenStreetMap contributors (ODbL)</div>' +
+      '</div>';
+  }
+
+  function createToiletIcon() {
+    var size = 64;
+    var c = document.createElement("canvas");
+    c.width = size; c.height = size;
+    var ctx = c.getContext("2d");
+    ctx.beginPath();
+    ctx.arc(32, 32, 27, 0, Math.PI * 2);
+    ctx.fillStyle = "#06323a";
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#2dd4bf";
+    ctx.stroke();
+    ctx.font = "30px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#e6fffb";
+    ctx.fillText("🚻", 32, 34);
+    return ctx.getImageData(0, 0, size, size);
+  }
+
+  function toiletGeoJson() {
+    var items = (toilets.items || []).filter(toiletMatches);
+    return {
+      type: "FeatureCollection",
+      features: items.map(function (tl) {
+        return { type: "Feature", properties: { idx: tl.idx }, geometry: { type: "Point", coordinates: [tl.lng, tl.lat] } };
+      })
+    };
+  }
+
+  function setupToiletLayers() {
+    var map = state.map;
+    if (!map || toilets.layersReady) return;
+    map.addSource("kanto-toilets-src", { type: "geojson", data: toiletGeoJson(), cluster: true, clusterMaxZoom: 14, clusterRadius: 46 });
+    map.addLayer({
+      id: "toilet-clusters", type: "circle", source: "kanto-toilets-src", filter: ["has", "point_count"],
+      paint: {
+        "circle-color": ["step", ["get", "point_count"], "rgba(13,148,136,.88)", 50, "rgba(8,120,140,.9)", 200, "rgba(14,90,160,.92)"],
+        "circle-radius": ["step", ["get", "point_count"], 14, 25, 18, 100, 23, 500, 28],
+        "circle-stroke-width": 2, "circle-stroke-color": "#5eead4"
+      }
+    });
+    map.addLayer({
+      id: "toilet-cluster-count", type: "symbol", source: "kanto-toilets-src", filter: ["has", "point_count"],
+      layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-allow-overlap": true },
+      paint: { "text-color": "#f0fffd", "text-halo-color": "#022c2a", "text-halo-width": 1 }
+    });
+    if (!map.hasImage("toilet-pin")) {
+      try { map.addImage("toilet-pin", createToiletIcon(), { pixelRatio: 2 }); } catch (e) {}
+    }
+    map.addLayer({
+      id: "toilet-points", type: "symbol", source: "kanto-toilets-src", filter: ["!", ["has", "point_count"]],
+      layout: { "icon-image": "toilet-pin", "icon-size": ["interpolate", ["linear"], ["zoom"], 12, 0.55, 15, 0.8, 18, 1], "icon-allow-overlap": true, "icon-ignore-placement": true }
+    });
+    toilets.layersReady = true;
+
+    if (!toilets.handlersBound) {
+      toilets.handlersBound = true;
+      var onCluster = function (e) {
+        var f = e.features && e.features[0];
+        if (!f) return;
+        var src = map.getSource("kanto-toilets-src");
+        var coords = f.geometry.coordinates.slice();
+        var go = function (zoom) { map.easeTo({ center: coords, zoom: Math.min(Math.max(zoom, map.getZoom() + 1) + 0.3, 18), duration: 600 }); };
+        var fallback = function () { map.easeTo({ center: coords, zoom: Math.min(map.getZoom() + 2, 18), duration: 600 }); };
+        try {
+          var pr = src.getClusterExpansionZoom(f.properties.cluster_id);
+          if (pr && typeof pr.then === "function") pr.then(go).catch(fallback);
+          else src.getClusterExpansionZoom(f.properties.cluster_id, function (err, zoom) { if (err) fallback(); else go(zoom); });
+        } catch (err) { fallback(); }
+      };
+      map.on("click", "toilet-clusters", onCluster);
+      map.on("click", "toilet-cluster-count", onCluster);
+      map.on("click", "toilet-points", function (e) {
+        var f = e.features && e.features[0];
+        if (!f) return;
+        openToiletPopup(f.properties.idx);
+      });
+      ["toilet-clusters", "toilet-cluster-count", "toilet-points"].forEach(function (ly) {
+        map.on("mouseenter", ly, function () { map.getCanvas().style.cursor = "pointer"; });
+        map.on("mouseleave", ly, function () { map.getCanvas().style.cursor = ""; });
+      });
+      map.on("moveend", function () {
+        if (!toilets.on) return;
+        renderToiletNearest();
+        if (toilets.popup && toilets.popupIdx != null) {
+          var tl = toiletByIdx(toilets.popupIdx);
+          if (tl) toilets.popup.setHTML(toiletPopupHtml(tl));
+        }
+      });
+    }
+  }
+
+  function toiletByIdx(idx) {
+    if (!toilets.items) return null;
+    for (var i = 0; i < toilets.items.length; i++) if (toilets.items[i].idx === idx) return toilets.items[i];
+    return null;
+  }
+
+  function openToiletPopup(idx) {
+    var tl = toiletByIdx(idx);
+    if (!tl || !state.map) return;
+    if (toilets.popup) { var old = toilets.popup; toilets.popup = null; old.remove(); }
+    if ($("spotCard")) $("spotCard").hidden = true;
+    toilets.popupIdx = idx;
+    var pop = new maplibregl.Popup({ closeButton: true, maxWidth: "290px", offset: 16, className: "toilet-popup" })
+      .setLngLat([tl.lng, tl.lat])
+      .setHTML(toiletPopupHtml(tl))
+      .addTo(state.map);
+    toilets.popup = pop;
+    pop.on("close", function () { if (toilets.popup === pop) { toilets.popup = null; toilets.popupIdx = null; } });
+  }
+
+  function setToiletVisibility() {
+    var map = state.map;
+    if (!map || !toilets.layersReady) return;
+    TOILET_LAYERS.forEach(function (ly) {
+      if (map.getLayer(ly)) map.setLayoutProperty(ly, "visibility", toilets.on ? "visible" : "none");
+    });
+  }
+
+  function refreshToiletSource() {
+    if (!state.map || !toilets.layersReady) return;
+    var src = state.map.getSource("kanto-toilets-src");
+    if (src) src.setData(toiletGeoJson());
+  }
+
+  function updateToiletButton() {
+    var btn = $("btnToilets");
+    if (!btn) return;
+    var lbl = btn.querySelector(".tt-lbl");
+    if (lbl) lbl.textContent = t("btnToilets");
+    btn.title = t("btnToilets");
+    btn.setAttribute("aria-label", t("btnToilets"));
+    btn.classList.toggle("on", toilets.on);
+    btn.setAttribute("aria-pressed", toilets.on ? "true" : "false");
+  }
+
+  function renderToiletFilters() {
+    var wrap = $("toiletFilters");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    TOILET_FILTERS.forEach(function (f) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tf-chip" + (toilets.filter === f.key ? " on" : "");
+      b.setAttribute("data-tf", f.key);
+      b.setAttribute("aria-pressed", toilets.filter === f.key ? "true" : "false");
+      b.textContent = (f.icon ? f.icon + " " : "") + t(f.label);
+      b.addEventListener("click", function () {
+        toilets.filter = f.key;
+        renderToiletFilters();
+        refreshToiletSource();
+        renderToiletNearest();
+        if (toilets.popup && toilets.popupIdx != null) {
+          var tl = toiletByIdx(toilets.popupIdx);
+          if (tl && !toiletMatches(tl)) { var pp = toilets.popup; toilets.popup = null; pp.remove(); }
+        }
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function renderToiletNearest() {
+    var panel = $("toiletPanel");
+    var list = $("toiletNearList");
+    if (!panel || !list) return;
+    if ($("toiletNearTitle")) $("toiletNearTitle").textContent = "🚻 " + t("toiletNearTitle");
+    var ref = toiletRefPoint();
+    if ($("toiletNearRef")) $("toiletNearRef").textContent = ref ? t(ref.gps ? "toiletRefGps" : "toiletRefMap") : "";
+    list.innerHTML = "";
+    if (!toilets.items) {
+      list.innerHTML = '<div class="tn-msg">' + escHtml(t(toilets.error ? "toiletError" : "toiletLoading")) + '</div>';
+      return;
+    }
+    if (!ref) return;
+    var near = toilets.items.filter(toiletMatches).map(function (tl) {
+      return { tl: tl, d: hav(ref.lat, ref.lng, tl.lat, tl.lng) };
+    }).sort(function (a, b) { return a.d - b.d; }).slice(0, 3);
+    if (!near.length) {
+      list.innerHTML = '<div class="tn-msg">' + escHtml(t("toiletNone")) + '</div>';
+      return;
+    }
+    near.forEach(function (it, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tn-item";
+      b.setAttribute("data-idx", String(it.tl.idx));
+      var fl = it.tl.flags || "";
+      var icons = (fl.indexOf("w") >= 0 ? "♿" : "") + (fl.indexOf("b") >= 0 ? "👶" : "") + (fl.indexOf("f") >= 0 ? "🆓" : "") + (fl.indexOf("h") >= 0 ? "🕒" : "");
+      b.innerHTML = '<span class="tn-num">' + (i + 1) + '</span><span class="tn-name">' + escHtml(toiletName(it.tl)) + (icons ? ' <small>' + icons + '</small>' : '') + '</span><span class="tn-dist">' + escHtml(toiletDistLabel(it.d)) + '</span>';
+      b.addEventListener("click", function () {
+        if (!state.map) return;
+        if (window.innerWidth < 900) {
+          var nl = $("toiletNearList");
+          if (nl) nl.classList.add("collapsed");
+          var nt = $("toiletNearToggle");
+          if (nt) nt.setAttribute("aria-expanded", "false");
+        }
+        state.map.flyTo({ center: [it.tl.lng, it.tl.lat], zoom: Math.max(state.map.getZoom(), 16), duration: 900 });
+        setTimeout(function () { openToiletPopup(it.tl.idx); }, 950);
+      });
+      list.appendChild(b);
+    });
+  }
+
+  function refreshToiletsLanguage() {
+    updateToiletButton();
+    if (!toilets.on) return;
+    renderToiletFilters();
+    renderToiletNearest();
+    if (toilets.popup && toilets.popupIdx != null) {
+      var tl = toiletByIdx(toilets.popupIdx);
+      if (tl) toilets.popup.setHTML(toiletPopupHtml(tl));
+    }
+  }
+
+  function setToiletsOn(on) {
+    toilets.on = !!on;
+    updateToiletButton();
+    var panel = $("toiletPanel");
+    if (!toilets.on) {
+      if (panel) panel.hidden = true;
+      if (toilets.popup) { var pp = toilets.popup; toilets.popup = null; pp.remove(); }
+      setToiletVisibility();
+      return;
+    }
+    if (panel) panel.hidden = false;
+    toilets.error = false;
+    renderToiletFilters();
+    renderToiletNearest();
+    loadToilets().then(function () {
+      if (!state.map) return;
+      setupToiletLayers();
+      refreshToiletSource();
+      setToiletVisibility();
+      renderToiletNearest();
+      updateToiletButton();
+    }).catch(function () { renderToiletNearest(); });
+  }
+
+  function bindToiletUi() {
+    var btn = $("btnToilets");
+    if (btn) btn.addEventListener("click", function () { setToiletsOn(!toilets.on); });
+    var nt = $("toiletNearToggle");
+    if (nt) nt.addEventListener("click", function () {
+      var list = $("toiletNearList");
+      if (!list) return;
+      var collapsed = list.classList.toggle("collapsed");
+      nt.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    });
+    updateToiletButton();
+  }
+
   // ---------- Kanto JNTO Tourist Information Centers (WebGL clustered) ----------
   var TIC_LAYERS = ["tic-clusters", "tic-cluster-count", "tic-points", "tic-point-label"];
 
@@ -2193,7 +2529,9 @@
 
     state.calloutMarkers.forEach(function (m) { m.remove(); });
     state.calloutMarkers = [];
+    // Floating on-map route callout cards removed per user request (route lines, bottom summary & drawer stay).
     state.routes.forEach(function (r, idx) {
+      return;
       var el = document.createElement("div");
       el.className = "map-callout" + (idx === state.activeIdx ? " active" : "");
       el.style.setProperty("--rc", r.color);
@@ -3655,6 +3993,7 @@
   function onGpsPosition(pos) {
     if (!gps.on) return;
     gps.pos = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy || 0 };
+    if (toilets.on) renderToiletNearest();
     gps.nearest = nearestStationTo(gps.pos.lat, gps.pos.lng);
     gps.msg = "";
     drawGpsPosition();
@@ -4146,6 +4485,7 @@
       $("btnSpots").classList.toggle("on", state.showSpots);
       $("btnSpots").setAttribute("aria-pressed", state.showSpots ? "true" : "false");
       if (!state.showSpots) $("spotCard").hidden = true;
+      if ($("questRibbon")) $("questRibbon").hidden = !state.showSpots;
       renderTouristSpots();
     });
     if ($("btnTics")) {
@@ -4157,6 +4497,7 @@
       });
     }
     $("spotClose").addEventListener("click", function () { $("spotCard").hidden = true; });
+    bindToiletUi();
 
     // Top-right ◎ shares the same live GPS tracking as the bottom-left crosshair
     $("btnRecenter").addEventListener("click", function () { onLocateButton(); });

@@ -1279,3 +1279,141 @@ button{font-family:inherit;color:inherit}
   .maplibregl-map.spots-zoomed .spot-pin .spot-pill{display:inline-block}
   .maplibregl-map.spots-zoomed .spot-pin.label-hidden .spot-pill{display:none!important}
 }
+
+/* ===== T-36: Kanto public toilets layer + nearest-3 finder ===== */
+.toilet-toggle{white-space:nowrap}
+.toilet-toggle.on{background:rgba(45,212,191,.22);border-color:#2dd4bf;color:#d6fffa;box-shadow:0 0 12px rgba(45,212,191,.35)}
+.toilet-panel{
+  position:absolute;z-index:24;left:50%;transform:translateX(-50%);top:184px;
+  width:min(440px,calc(100vw - 64px));
+  display:flex;flex-direction:column;gap:6px;padding:8px;
+  border-radius:12px;background:rgba(4,20,30,.92);
+  border:1px solid rgba(45,212,191,.55);
+  box-shadow:0 8px 26px rgba(0,0,0,.6),0 0 16px rgba(45,212,191,.18);
+  backdrop-filter:blur(12px);
+}
+.toilet-panel[hidden]{display:none}
+.toilet-filters{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.toilet-filters::-webkit-scrollbar{display:none}
+.tf-chip{
+  flex:none;padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  font-size:12.5px;font-weight:800;color:#c9f5ee;
+  background:rgba(8,40,46,.85);border:1px solid rgba(45,212,191,.4);
+}
+.tf-chip.on{background:rgba(45,212,191,.28);border-color:#5eead4;color:#fff;box-shadow:0 0 10px rgba(45,212,191,.35)}
+.toilet-near-toggle{
+  width:100%;display:flex;align-items:center;gap:8px;padding:4px 4px 2px;cursor:pointer;
+  background:transparent;border:0;color:#e6fffb;font-size:13px;font-weight:900;text-align:left;
+}
+.toilet-near-toggle .tn-ref{margin-left:auto;font-size:11.5px;font-weight:700;color:#8fd8cf}
+.toilet-near-toggle i{font-style:normal;color:#8fd8cf}
+.toilet-near-list{display:flex;flex-direction:column;gap:4px}
+.toilet-near-list.collapsed{display:none}
+.tn-item{
+  display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;border-radius:8px;cursor:pointer;text-align:left;
+  background:rgba(6,34,42,.8);border:1px solid rgba(45,212,191,.28);color:#eafffb;
+}
+.tn-item:hover{border-color:#5eead4}
+.tn-num{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;
+  font-size:11px;font-weight:900;background:rgba(45,212,191,.25);border:1px solid #2dd4bf;color:#d6fffa;
+}
+.tn-name{flex:1;min-width:0;font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tn-name small{font-size:11px}
+.tn-dist{flex:none;font-size:12px;font-weight:700;color:#9fe8dc;font-family:var(--mono)}
+.tn-msg{padding:6px 8px;font-size:12.5px;color:#bfeee7}
+
+.toilet-popup .maplibregl-popup-content{
+  background:rgba(4,22,30,.96);border:1px solid rgba(45,212,191,.65);border-radius:11px;
+  padding:10px 12px;color:#e9fffb;box-shadow:0 10px 28px rgba(0,0,0,.72),0 0 16px rgba(45,212,191,.22);
+}
+.toilet-popup .maplibregl-popup-tip{border-top-color:rgba(4,22,30,.96)!important;border-bottom-color:rgba(4,22,30,.96)!important}
+.toilet-popup .maplibregl-popup-close-button{color:#a8efe4;font-size:18px;padding:4px 8px}
+.toilet-pop{display:flex;flex-direction:column;gap:6px;min-width:200px}
+.tl-name{font-size:15px;font-weight:900;color:#fff;padding-right:18px;line-height:1.35}
+.tl-dist{font-size:13px;font-weight:700;color:#b9f3ea}
+.tl-dist small{font-size:11.5px;color:#8fd8cf;margin-left:4px}
+.tl-badges{display:flex;flex-wrap:wrap;gap:5px}
+.tl-badge{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(45,212,191,.18);border:1px solid rgba(94,234,212,.55);color:#d6fffa}
+.tl-badge.paid{background:rgba(255,209,102,.16);border-color:rgba(255,209,102,.6);color:#ffe9a8}
+.tl-src{font-size:10.5px;color:#8fb8b2;border-top:1px dashed rgba(143,184,178,.3);padding-top:4px}
+
+@media (max-width:899px){
+  .toilet-panel{top:214px;width:calc(100vw - 60px);}
+  .tf-chip{font-size:12px;padding:5px 9px}
+}
+@media (min-width:900px){
+  .toilet-panel{left:auto;right:64px;top:118px;transform:none;width:380px}
+}
+
+/* ===== T-36 UI fixes: safe-area (iPhone X–18), scrollable pill bars, GPS pill vs tools, LED board edges ===== */
+.hud-top{
+  padding-top:calc(env(safe-area-inset-top, 0px) + 8px);
+  padding-left:max(8px, env(safe-area-inset-left, 0px));
+  padding-right:max(8px, env(safe-area-inset-right, 0px));
+}
+.hud-modes, .quest-ribbon{
+  justify-content:flex-start;
+  overflow-x:auto;
+  max-width:100%;
+  box-sizing:border-box;
+  padding-inline:max(4px, env(safe-area-inset-left, 0px));
+  scroll-padding-inline:12px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.hud-modes::-webkit-scrollbar, .quest-ribbon::-webkit-scrollbar{display:none}
+.hud-modes > :first-child, .quest-ribbon > :first-child{margin-left:0}
+@media (min-width:900px){
+  .hud-modes, .quest-ribbon{justify-content:center}
+  .hud-modes{overflow-x:visible}
+}
+.hud-bottom{
+  padding-left:max(8px, env(safe-area-inset-left, 0px));
+  padding-right:max(8px, env(safe-area-inset-right, 0px));
+  padding-bottom:max(10px, env(safe-area-inset-bottom, 0px));
+}
+.map-led-board{
+  left:max(10px, env(safe-area-inset-left, 0px));
+  right:max(10px, env(safe-area-inset-right, 0px));
+  transform:none;
+  width:auto;
+  max-width:calc(100vw - 20px);
+  margin-inline:auto;
+  box-sizing:border-box;
+  padding:10px 12px;
+}
+@media (min-width:900px){
+  .map-led-board{left:auto;right:16px;margin-inline:0;width:min(420px,calc(100vw - 32px))}
+}
+@media (max-width:899px){
+  .gps-live-pill{
+    left:max(10px, env(safe-area-inset-left, 0px));
+    right:64px;
+    transform:none;
+    max-width:none;
+  }
+  .map-tools{
+    right:max(8px, env(safe-area-inset-right, 0px));
+    top:calc(138px + env(safe-area-inset-top, 0px));
+  }
+  .odpt-live-pill{top:calc(138px + env(safe-area-inset-top, 0px))}
+  .toilet-panel{
+    left:max(10px, env(safe-area-inset-left, 0px));
+    right:60px;
+    transform:none;
+    width:auto;
+    top:calc(214px + env(safe-area-inset-top, 0px));
+  }
+}
+
+.quest-ribbon[hidden]{display:none!important}
+
+.toilet-popup{z-index:26}
+
+/* ===== T-36: smaller tourist spot diamond markers (~68%) with padded tap area ===== */
+.spot-pin{padding:6px 4px;margin:-6px -4px}
+.spot-gem{
+  width:10px;height:10px;border-radius:2px;border-width:1.2px;
+  box-shadow:0 0 7px rgba(255,184,0,.8),0 0 13px rgba(255,184,0,.4);
+}

@@ -7,7 +7,7 @@
 <title>関東観光マップ</title>
 <meta name="description" content="関東の鉄道路線を3Dネオン地図で可視化し、最速・乗換少・徒歩少のルート比較、観光スポット案内、リアルタイム駅看板情報・代替移動を一体表示します。">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=20261219g">
+<link rel="stylesheet" href="style.css?v=20261219h">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%222%22 fill=%22%23040814%22/%3E%3Ctext x=%228%22 y=%2212%22 font-size=%2211%22 text-anchor=%22middle%22 fill=%22%2300f0ff%22%3E%E9%9B%BB%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -32,10 +32,11 @@
       <button type="button" class="mode-tab on" data-mode="fastest">最速</button>
       <button type="button" class="mode-tab" data-mode="fewest">乗換少</button>
       <button type="button" class="mode-tab" data-mode="lesswalk">徒歩少</button>
-      <button type="button" id="btnSpots" class="mode-tab spot-toggle on" aria-pressed="true" title="観光スポット表示切替">★ 観光</button>
+      <button type="button" id="btnSpots" class="mode-tab spot-toggle" aria-pressed="false" title="観光スポット表示切替">★ 観光</button>
       <button type="button" id="btnTics" class="mode-tab tic-toggle" aria-pressed="false" title="関東全域 JNTO認定観光案内所（TIC）表示切替">ℹ 案内所</button>
+      <button type="button" id="btnToilets" class="mode-tab toilet-toggle" aria-pressed="false" title="トイレ">🚻 <span class="tt-lbl">トイレ</span></button>
     </nav>
-    <div class="quest-ribbon" id="questRibbon" aria-label="テーマ別・観光回遊ループ">
+    <div class="quest-ribbon" id="questRibbon" aria-label="テーマ別・観光回遊ループ" hidden>
       <span class="qr-label">観光回遊</span>
       <button type="button" class="quest-chip" data-quest="classic">🗼 王道ハイライト</button>
       <button type="button" class="quest-chip" data-quest="shrine">🌿 神社・公園</button>
@@ -79,6 +80,21 @@
       </div>
     </div>
   </div>
+
+  <!-- Kanto public toilets: filter strip + emergency nearest-3 (visible only while 🚻 layer is ON) -->
+  <section id="toiletPanel" class="toilet-panel" aria-label="トイレ" hidden>
+    <div class="toilet-filters" id="toiletFilters" role="group">
+      <button type="button" class="tf-chip on" data-tf="all" aria-pressed="true">すべて</button>
+      <button type="button" class="tf-chip" data-tf="w" aria-pressed="false">♿ 多機能・車いす</button>
+      <button type="button" class="tf-chip" data-tf="b" aria-pressed="false">👶 おむつ交換台</button>
+      <button type="button" class="tf-chip" data-tf="f" aria-pressed="false">🆓 無料</button>
+      <button type="button" class="tf-chip" data-tf="h" aria-pressed="false">🕒 24時間</button>
+    </div>
+    <div class="toilet-near">
+      <button type="button" id="toiletNearToggle" class="toilet-near-toggle" aria-expanded="true"><span id="toiletNearTitle">🚻 近くのトイレ3件</span><span id="toiletNearRef" class="tn-ref"></span><i>▾</i></button>
+      <div id="toiletNearList" class="toilet-near-list"></div>
+    </div>
+  </section>
 
   <!-- Tourist Spot Floating Info Card -->
   <div id="spotCard" class="spot-card" role="dialog" aria-label="観光スポット情報" hidden>
@@ -330,7 +346,7 @@
 </div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="app.js?v=20261219g"></script>
-<script src="map-hud.js?v=20261219g"></script>
+<script src="app.js?v=20261219h"></script>
+<script src="map-hud.js?v=20261219h"></script>
 </body>
 </html>
