@@ -425,6 +425,9 @@
     beaconMarkers: [],
     spotMarkers: [],
     ticMarkers: [],
+    kantoTics: null,
+    ticLayersReady: false,
+    ticHandlersBound: false,
     trainCorridors: [],
     animFrame: null,
     odpt: {
@@ -1025,6 +1028,8 @@
       } catch (e) {}
       setupMapLayers();
       renderTouristSpots();
+      renderTicMarkers();
+      loadKantoTics();
       recalcAndRender(true);
       startTrainAnimation();
     });
@@ -1193,54 +1198,250 @@
     });
   }
 
-  function renderTicMarkers() {
-    state.ticMarkers.forEach(function (m) { m.remove(); });
-    state.ticMarkers = [];
-    if (!state.mapReady || !state.showTics) return;
+  // ---------- Kanto JNTO Tourist Information Centers (WebGL clustered) ----------
+  var TIC_LAYERS = ["tic-clusters", "tic-cluster-count", "tic-points", "tic-point-label"];
 
-    Object.keys(TOURIST_INFO_CENTERS).forEach(function (key) {
-      var tic = TOURIST_INFO_CENTERS[key];
-      var el = document.createElement("div");
-      el.className = "tic-pin";
-      el.innerHTML = '<span class="tic-badge-dot">i</span><span class="tic-pill">' + tic.name.split("（")[0].slice(0, 14) + '</span>';
-      el.addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        openTicCard(tic, key);
-      });
-      var m = new maplibregl.Marker({ element: el, anchor: "left" })
-        .setLngLat([tic.lng, tic.lat])
-        .addTo(state.map);
-      state.ticMarkers.push(m);
+  function escHtml(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
   }
 
+  function fallbackTicList() {
+    return Object.keys(TOURIST_INFO_CENTERS).map(function (key) {
+      var t = TOURIST_INFO_CENTERS[key];
+      return {
+        id: "tic-local-" + key, pref: "東京都", prefEn: "Tokyo", name: t.name, nameEn: t.nameEn,
+        cat: t.source, catEn: "", lat: t.lat, lng: t.lng, station: t.near, stationEn: t.nearEn,
+        hours: t.hours, access: t.access, services: t.services, source: t.source, existingKey: key
+      };
+    });
+  }
+
+  function ticList() {
+    return state.kantoTics && state.kantoTics.length ? state.kantoTics : fallbackTicList();
+  }
+
+  function ticGeoJson() {
+    return {
+      type: "FeatureCollection",
+      features: ticList().map(function (t, i) {
+        return {
+          type: "Feature",
+          properties: { idx: i, name: t.name },
+          geometry: { type: "Point", coordinates: [t.lng, t.lat] }
+        };
+      })
+    };
+  }
+
+  function setupTicLayers() {
+    var map = state.map;
+    if (!map || state.ticLayersReady) return;
+    map.addSource("kanto-tics-src", {
+      type: "geojson",
+      data: ticGeoJson(),
+      cluster: true,
+      clusterMaxZoom: 13,
+      clusterRadius: 42
+    });
+    map.addLayer({
+      id: "tic-clusters",
+      type: "circle",
+      source: "kanto-tics-src",
+      filter: ["has", "point_count"],
+      paint: {
+        "circle-color": "rgba(6,28,58,.88)",
+        "circle-radius": ["step", ["get", "point_count"], 15, 10, 19, 30, 24, 80, 29],
+        "circle-stroke-width": 2.2,
+        "circle-stroke-color": "#00f0ff",
+        "circle-blur": 0.05
+      }
+    });
+    map.addLayer({
+      id: "tic-cluster-count",
+      type: "symbol",
+      source: "kanto-tics-src",
+      filter: ["has", "point_count"],
+      layout: {
+        "text-field": ["get", "point_count_abbreviated"],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 12,
+        "text-allow-overlap": true
+      },
+      paint: { "text-color": "#e9feff", "text-halo-color": "#03101f", "text-halo-width": 1 }
+    });
+    map.addLayer({
+      id: "tic-points",
+      type: "circle",
+      source: "kanto-tics-src",
+      filter: ["!", ["has", "point_count"]],
+      paint: {
+        "circle-radius": 8.5,
+        "circle-color": "#06243a",
+        "circle-stroke-width": 2,
+        "circle-stroke-color": "#38d9ff",
+        "circle-opacity": 0.96
+      }
+    });
+    map.addLayer({
+      id: "tic-point-label",
+      type: "symbol",
+      source: "kanto-tics-src",
+      filter: ["!", ["has", "point_count"]],
+      layout: {
+        "text-field": "i",
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 12,
+        "text-allow-overlap": true,
+        "text-ignore-placement": true
+      },
+      paint: { "text-color": "#9ef6ff" }
+    });
+    state.ticLayersReady = true;
+
+    if (!state.ticHandlersBound) {
+      state.ticHandlersBound = true;
+      var onTicClusterClick = function (e) {
+        var f = e.features && e.features[0];
+        if (!f) return;
+        var src = map.getSource("kanto-tics-src");
+        var cid = f.properties.cluster_id;
+        var coords = f.geometry.coordinates.slice();
+        var go = function (zoom) { map.easeTo({ center: coords, zoom: Math.min(zoom, 17), duration: 600 }); };
+        try {
+          var p = src.getClusterExpansionZoom(cid);
+          if (p && typeof p.then === "function") p.then(go).catch(function () {});
+          else src.getClusterExpansionZoom(cid, function (err, zoom) { if (!err) go(zoom); });
+        } catch (err) {}
+      };
+      map.on("click", "tic-points", function (e) {
+        var f = e.features && e.features[0];
+        if (!f) return;
+        var t = ticList()[f.properties.idx];
+        if (t) openTicCard(t, t.existingKey || null);
+      });
+      map.on("click", "tic-clusters", onTicClusterClick);
+      map.on("click", "tic-cluster-count", onTicClusterClick);
+      ["tic-clusters", "tic-cluster-count", "tic-points"].forEach(function (ly) {
+        map.on("mouseenter", ly, function () { map.getCanvas().style.cursor = "pointer"; });
+        map.on("mouseleave", ly, function () { map.getCanvas().style.cursor = ""; });
+      });
+    }
+    setTicVisibility();
+  }
+
+  function setTicVisibility() {
+    var map = state.map;
+    if (!map || !state.ticLayersReady) return;
+    TIC_LAYERS.forEach(function (ly) {
+      if (map.getLayer(ly)) map.setLayoutProperty(ly, "visibility", state.showTics ? "visible" : "none");
+    });
+  }
+
+  function updateTicButton() {
+    var btn = $("btnTics");
+    if (!btn) return;
+    var n = state.kantoTics && state.kantoTics.length ? state.kantoTics.length : 0;
+    btn.textContent = (state.showTics && n) ? "ℹ 案内所 (" + n + ")" : "ℹ 案内所";
+  }
+
+  function renderTicMarkers() {
+    state.ticMarkers.forEach(function (m) { m.remove(); });
+    state.ticMarkers = [];
+    if (!state.mapReady) return;
+    if (!state.ticLayersReady) setupTicLayers();
+    var src = state.map.getSource("kanto-tics-src");
+    if (src) src.setData(ticGeoJson());
+    setTicVisibility();
+    updateTicButton();
+  }
+
+  function loadKantoTics() {
+    fetch("data/kanto-tics.json")
+      .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
+      .then(function (d) {
+        var list = d && Array.isArray(d.centers) ? d.centers : (Array.isArray(d) ? d : []);
+        list = list.filter(function (t) { return t && typeof t.lat === "number" && typeof t.lng === "number"; });
+        if (!list.length) return;
+        state.kantoTics = list;
+        renderTicMarkers();
+        if (state.routes.length) renderRoutePanel();
+        if (!$("spotCard").hidden && state.openSpotId) {
+          var sp = spotById(state.openSpotId);
+          if (sp) openSpotCard(sp);
+        }
+      })
+      .catch(function () {});
+  }
+
+  function stationNodeForTic(tic) {
+    var g = state.graph;
+    if (!g) return null;
+    var cands = [];
+    if (tic.station) {
+      String(tic.station).split(/[・\/／]/).forEach(function (s) { cands.push(s.trim()); });
+    }
+    for (var i = 0; i < cands.length; i++) {
+      var nm = cands[i];
+      if (g.byName[nm] && g.byName[nm].length) return g.nodes[g.byName[nm][0]];
+    }
+    var best = null, bd = Infinity;
+    for (var k = 0; k < g.nodes.length; k++) {
+      var nd = g.nodes[k];
+      var dd = hav(tic.lat, tic.lng, nd.lat, nd.lng);
+      if (dd < bd) { bd = dd; best = nd; }
+    }
+    return best;
+  }
+
+  function nearestTicForSpot(spot) {
+    var list = ticList();
+    var best = null, bd = Infinity;
+    for (var i = 0; i < list.length; i++) {
+      var t = list[i];
+      var d = hav(spot.lat, spot.lng, t.lat, t.lng);
+      if (d < bd) { bd = d; best = t; }
+    }
+    return best ? { tic: best, dist: Math.round(bd) } : null;
+  }
+
   function openTicCard(tic, spotKey) {
-    $("spotCat").textContent = "観光案内所 / Tourist Info Center (" + tic.source + ")";
-    $("spotName").innerHTML = tic.name + '<span class="spot-name-en">' + tic.nameEn + '</span>';
-    $("spotDesc").innerHTML =
-      "<strong>営業時間 / Hours:</strong> " + tic.hours + "<br>" +
-      "<strong>場所 / Access:</strong> " + tic.access +
-      '<span class="spot-desc-en">' + tic.services + '</span>';
-    var pwTag = GTFS_PATHWAYS_HUBS[tic.near] ? ' <span class="pathways-badge">♿ GTFS-Pathways 対象駅</span>' : "";
-    $("spotNear").innerHTML = "最寄り駅 / Nearest: " + tic.near + " (" + tic.nearEn + ")" + pwTag;
+    state.openSpotId = null;
+    var catLabel = tic.cat || tic.source || "JNTO";
+    $("spotCat").textContent = tic.pref + " / " + tic.prefEn + " ・ " + catLabel;
+    $("spotName").innerHTML = escHtml(tic.name) + '<span class="spot-name-en">' + escHtml(tic.nameEn) + '</span>';
+    var desc = "<strong>営業時間 / Hours:</strong> " + escHtml(tic.hours);
+    if (tic.access) desc += "<br><strong>アクセス / Access:</strong> " + escHtml(tic.access);
+    if (tic.addr) desc += "<br><strong>住所 / Address:</strong> " + escHtml(tic.addr);
+    desc += '<span class="spot-desc-en">' + escHtml(tic.services || "") + (tic.servicesEn ? "<br>" + escHtml(tic.servicesEn) : "") + '</span>';
+    $("spotDesc").innerHTML = desc;
+    var nearNode = stationNodeForTic(tic);
+    var nearName = nearNode ? nearNode.name : (tic.station || "");
+    var nearEn = tic.stationEn && nearNode && tic.station === nearNode.name ? tic.stationEn : (nearNode && nearNode.name || "");
+    var pwTag = GTFS_PATHWAYS_HUBS[nearName] ? ' <span class="pathways-badge">♿ GTFS-Pathways 対象駅</span>' : "";
+    $("spotNear").innerHTML = (tic.station ? "最寄り駅 / Nearest: " + escHtml(tic.station) + (tic.stationEn ? " (" + escHtml(tic.stationEn) + ")" : "") : "最寄り駅 / Nearest: " + escHtml(nearName)) + pwTag +
+      '<br><span class="stic-src">出典 / Source: ' + escHtml(tic.source || "JNTO TIC") + '</span>';
     if ($("spotTic")) $("spotTic").hidden = true;
     if ($("spotNearby")) $("spotNearby").hidden = true;
-    renderSpotLocker(null, tic.near);
+    if ($("spotLocker")) renderSpotLocker(null, nearName);
 
     $("spotGoBtn").textContent = "ここへ行く / Set Dest";
     $("spotGoBtn").onclick = function () {
+      if (!nearName) return;
       state.activeQuest = null;
       state.stopover = null;
       syncQuestChips();
-      state.dest = { name: tic.near, op: null, line: null };
+      state.dest = { name: nearName, op: null, line: null };
       $("spotCard").hidden = true;
       recalcAndRender(true);
     };
     $("spotViaBtn").textContent = "+ 寄り道 / Stopover";
     $("spotViaBtn").onclick = function () {
+      if (!nearName) return;
       state.activeQuest = null;
       syncQuestChips();
-      var linkedSpot = spotById(spotKey) || { id: "tic-" + spotKey, name: tic.name, nameEn: tic.nameEn, near: tic.near, lat: tic.lat, lng: tic.lng };
+      var linkedSpot = spotById(spotKey) || { id: "tic-" + tic.id, name: tic.name, nameEn: tic.nameEn, near: nearName, lat: tic.lat, lng: tic.lng };
       state.stopover = linkedSpot;
       $("spotCard").hidden = true;
       recalcAndRender(true);
@@ -1255,15 +1456,18 @@
     var pwTag = GTFS_PATHWAYS_HUBS[spot.near] ? ' <span class="pathways-badge">♿ GTFS-Pathways 対象駅</span>' : "";
     $("spotNear").innerHTML = "最寄り駅 / Nearest: " + spot.near + " (" + spot.nearEn + ")" + pwTag;
 
-    // Show verified nearest Tokyo Tourist Information Center (観光案内所)
+    // Show nearest verified JNTO Tourist Information Center across Kanto (観光案内所)
+    state.openSpotId = spot.id;
     var ticEl = $("spotTic");
-    var tic = TOURIST_INFO_CENTERS[spot.id];
+    var nt = nearestTicForSpot(spot);
+    var tic = nt && nt.tic;
     if (ticEl) {
       if (tic) {
+        var dStr = nt.dist >= 1000 ? (nt.dist / 1000).toFixed(1) + "km" : nt.dist + "m";
         ticEl.innerHTML =
-          '<div class="stic-head"><span class="stic-tag">ℹ 最寄り観光案内所 / Tourist Info</span><span class="stic-src">' + tic.source + '</span></div>' +
-          '<div class="stic-name">' + tic.name + '<span class="stic-name-en">' + tic.nameEn + '</span></div>' +
-          '<div class="stic-meta">🕒 ' + tic.hours + '<br>📍 ' + tic.access + '<br>🌐 ' + tic.services + '</div>';
+          '<div class="stic-head"><span class="stic-tag">ℹ 最寄り観光案内所 / Nearest Tourist Info</span><span class="stic-src">' + escHtml(tic.pref) + ' ・ ' + escHtml(tic.cat || tic.source || "") + '</span></div>' +
+          '<div class="stic-name">' + escHtml(tic.name) + '<span class="stic-name-en">' + escHtml(tic.nameEn) + '</span></div>' +
+          '<div class="stic-meta">📏 スポットから直線 約' + dStr + ' / approx. straight-line<br>🕒 ' + escHtml(tic.hours) + (tic.access ? '<br>📍 ' + escHtml(tic.access) : '') + (tic.services ? '<br>🌐 ' + escHtml(tic.services) : '') + '</div>';
         ticEl.hidden = false;
       } else {
         ticEl.hidden = true;
