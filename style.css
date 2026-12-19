@@ -1535,3 +1535,30 @@ button{font-family:inherit;color:inherit}
 #paneBoard #histchips .favchip .favpick.on,#paneBoard #favchips .favchip .favpick.on{background:transparent}
 #paneBoard #histchips .favchip .favdel,#paneBoard #favchips .favchip .favdel{display:inline-flex;flex:none;align-items:center;justify-content:center;width:24px;height:24px;margin:0 1px 0 0;padding:0;border:0;border-left:0;border-radius:50%;background:transparent;color:#8fb0d3;font-size:15px;line-height:1}
 #paneBoard #histchips .favchip .favdel:hover,#paneBoard #favchips .favchip .favdel:hover{color:#fff;background:rgba(255,255,255,.1)}
+
+/* ===== T-43: compact toggleable map legend ===== */
+.legend-btn{position:absolute;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 196px);z-index:19;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:999px;border:1px solid rgba(0,240,255,.38);background:rgba(7,16,38,.86);color:#bceeff;font:800 12px/1 inherit;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.legend-btn.on{border-color:#38d9ff;color:#fff;background:rgba(0,120,160,.35)}
+@media (min-width:900px){.legend-btn{left:16px;bottom:96px}}
+.map-legend{position:absolute;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 232px);z-index:26;width:min(330px,calc(100vw - 20px));max-height:min(58dvh,520px);overflow:auto;box-sizing:border-box;padding:10px 12px 12px;border-radius:14px;border:1px solid rgba(56,217,255,.4);background:rgba(6,14,32,.94);color:#e2e8f0;backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.map-legend[hidden]{display:none}
+@media (min-width:900px){.map-legend{left:16px;bottom:134px;max-height:min(70dvh,600px)}}
+.lg-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.lg-title{margin:0;font-size:15px;font-weight:800;color:#bff4ff}
+.lg-close{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(4,10,22,.7);color:#fff;font-size:14px;cursor:pointer}
+.lg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.lg-row{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.lg-sw{flex:none;width:46px;height:24px;display:inline-flex;align-items:center;justify-content:center;gap:3px;margin-top:1px}
+.lg-txt{min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.lg-name{font-size:13px;font-weight:700;color:#fff}
+.lg-desc{font-size:11.5px;color:#a9c3de}
+.lg-live{width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid #38d9ff;box-shadow:0 0 6px 4px rgba(56,217,255,.6)}
+.lg-est{width:8px;height:8px;border-radius:50%;background:#0b1736;border:2px solid #a78bfa;box-shadow:0 0 7px 3px rgba(167,139,250,.4);opacity:.9}
+.lg-bus{width:12px;height:12px;background:#f59e0b;border:2px solid #fef3c7;box-shadow:0 0 8px 2px rgba(251,191,36,.75);position:relative}
+.lg-bus::after{content:"";position:absolute;left:3px;top:3px;width:6px;height:6px;background:#fffbeb}
+.lg-spot{width:10px;height:10px;transform:rotate(45deg);border-radius:2px;background:radial-gradient(circle,#fff6d6 15%,#ffb800 68%,#b45309 100%);border:1.2px solid #ffe49c;box-shadow:0 0 7px rgba(255,184,0,.8)}
+.lg-toilet{font-style:normal;font-size:13px;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#06323a;border:1.6px solid #2dd4bf}
+.lg-tic{font-style:normal;width:19px;height:19px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#06243a;border:2px solid #38d9ff}
+.lg-tic b{font-size:11px;color:#9ef6ff;font-weight:800}
+.lg-gold{width:22px;height:22px;border-radius:50%;border:2.2px solid #fbbf24;box-sizing:border-box}
+.lg-name,.lg-desc{word-break:normal;overflow-wrap:anywhere;line-break:strict}

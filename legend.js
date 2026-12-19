@@ -1,0 +1,149 @@
+"use strict";
+// T-43: compact toggleable map legend (5 languages, single-language only).
+(function () {
+  var L = {
+    ja: {
+      btn: "凡例", title: "地図の凡例", close: "閉じる",
+      live: "リアルタイム列車", liveD: "ODPTによるリアルタイムの位置。対象はJR東日本・東武・京王・京急",
+      est: "時刻表による推定列車", estD: "公式の時刻表から推定した位置。対象は西武・東京メトロ・都営・東急・小田急・京成など",
+      bus: "リアルタイム都営バス", busD: "ODPTのバス位置（バス表示をオンにしたとき）",
+      plane: "羽田空港の飛行機", planeD: "ODPTの時刻表から推定した飛行位置",
+      bike: "シェアサイクルポート", bikeD: "docomo と HELLO CYCLING のリアルタイムの空き状況。自転車表示をオンにしたとき",
+      station: "駅", stationD: "ズーム12.8以上で表示、駅名つき",
+      busstop: "都営バス停", busstopD: "ズーム14.0以上、バス表示をオンにしたとき",
+      spot: "観光スポット", spotD: "名前をタップすると写真を表示",
+      toilet: "公衆トイレ", toiletD: "トイレ表示をオンにしたとき",
+      tic: "観光案内所", ticD: "金色のリングはマンホールカード配布あり"
+    },
+    en: {
+      btn: "Legend", title: "Map Legend", close: "Close",
+      live: "Live train", liveD: "Real-time position from ODPT: JR East, Tobu, Keio, Keikyu",
+      est: "Timetable-estimated train", estD: "Position estimated from the official timetable (Seibu, Tokyo Metro, Toei, Tokyu, Odakyu, Keisei, etc.)",
+      bus: "Live Toei Bus", busD: "ODPT bus position (when the bus layer is on)",
+      plane: "Haneda Airport flight", planeD: "Position estimated from the ODPT timetable",
+      bike: "Bike-share port", bikeD: "Live availability from docomo and HELLO CYCLING (when the bike layer is on)",
+      station: "Station", stationD: "Shown from zoom 12.8, with station name",
+      busstop: "Toei bus stop", busstopD: "From zoom 14.0, when the bus layer is on",
+      spot: "Tourist spot", spotD: "Tap the name to see a photo",
+      toilet: "Public toilet", toiletD: "When the toilet layer is on",
+      tic: "Tourist information center", ticD: "Gold ring = distributes manhole cards"
+    },
+    "zh-TW": {
+      btn: "圖例", title: "地圖圖例", close: "關閉",
+      live: "即時列車", liveD: "ODPT 即時位置（JR東日本、東武、京王、京急）",
+      est: "依時刻表推估的列車", estD: "依官方時刻表推估的位置（西武、東京地鐵、都營、東急、小田急、京成等）",
+      bus: "即時都營公車", busD: "ODPT 公車位置（開啟公車圖層時）",
+      plane: "羽田機場航班", planeD: "依 ODPT 時刻表推估的飛行位置",
+      bike: "共享單車站點", bikeD: "docomo、HELLO CYCLING 即時空位（開啟單車圖層時）",
+      station: "車站", stationD: "縮放 12.8 以上顯示，附站名",
+      busstop: "都營公車站", busstopD: "縮放 14.0 以上，開啟公車圖層時",
+      spot: "觀光景點", spotD: "點擊名稱可看照片",
+      toilet: "公共廁所", toiletD: "開啟廁所圖層時",
+      tic: "旅客服務中心", ticD: "金色圓環＝可領取人孔蓋卡"
+    },
+    "zh-CN": {
+      btn: "图例", title: "地图图例", close: "关闭",
+      live: "实时列车", liveD: "ODPT 实时位置（JR东日本、东武、京王、京急）",
+      est: "按时刻表推算的列车", estD: "按官方时刻表推算的位置（西武、东京地铁、都营、东急、小田急、京成等）",
+      bus: "实时都营公交", busD: "ODPT 公交位置（开启公交图层时）",
+      plane: "羽田机场航班", planeD: "按 ODPT 时刻表推算的飞行位置",
+      bike: "共享单车站点", bikeD: "docomo、HELLO CYCLING 实时空位（开启单车图层时）",
+      station: "车站", stationD: "缩放 12.8 以上显示，附站名",
+      busstop: "都营公交站", busstopD: "缩放 14.0 以上，开启公交图层时",
+      spot: "旅游景点", spotD: "点击名称可查看照片",
+      toilet: "公共厕所", toiletD: "开启厕所图层时",
+      tic: "旅游咨询处", ticD: "金色圆环＝可领取井盖卡"
+    },
+    ko: {
+      btn: "범례", title: "지도 범례", close: "닫기",
+      live: "실시간 열차", liveD: "ODPT 실시간 위치 (JR동일본·도부·게이오·게이큐)",
+      est: "시간표 기반 추정 열차", estD: "공식 시간표로 추정한 위치 (세이부·도쿄메트로·도에이·도큐·오다큐·게이세이 등)",
+      bus: "실시간 도에이 버스", busD: "ODPT 버스 위치 (버스 표시를 켰을 때)",
+      plane: "하네다 공항 항공기", planeD: "ODPT 시간표로 추정한 비행 위치",
+      bike: "공유 자전거 포트", bikeD: "docomo·HELLO CYCLING 실시간 현황 (자전거 표시를 켰을 때)",
+      station: "역", stationD: "줌 12.8 이상에서 역 이름과 함께 표시",
+      busstop: "도에이 버스 정류장", busstopD: "줌 14.0 이상, 버스 표시를 켰을 때",
+      spot: "관광 명소", spotD: "이름을 누르면 사진 표시",
+      toilet: "공중화장실", toiletD: "화장실 표시를 켰을 때",
+      tic: "관광안내소", ticD: "금색 링 = 맨홀 카드 배포"
+    }
+  };
+  function lang() {
+    var l = (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : (document.documentElement.lang || "ja");
+    return L[l] ? l : "ja";
+  }
+  function t(k) { return L[lang()][k] || L.ja[k] || ""; }
+
+  var STATION_SVG = '<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="6" fill="rgba(8,22,42,.92)" stroke="#38bdf8" stroke-width="2"/><rect x="10" y="8" width="12" height="12" rx="3" fill="#e0f2fe"/><rect x="12" y="10" width="8" height="4.5" fill="#082f49"/><circle cx="13" cy="17.5" r="1.3" fill="#38bdf8"/><circle cx="19" cy="17.5" r="1.3" fill="#38bdf8"/><path d="M12 21 L10 24.5 M20 21 L22 24.5" stroke="#7dd3fc" stroke-width="1.6"/></svg>';
+  var BUSSTOP_SVG = '<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 17 V28 M11 28 H21" stroke="#fcd34d" stroke-width="2.4"/><circle cx="16" cy="11" r="8" fill="#1c1917" stroke="#f59e0b" stroke-width="2.2"/><rect x="12" y="8" width="8" height="6" fill="#fef3c7"/><rect x="13.2" y="9.2" width="5.6" height="2.5" fill="#b45309"/></svg>';
+  var BIKE_SVG = '<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#14532d" stroke="#86efac" stroke-width="1.6"/><g fill="none" stroke="#f0fdf4" stroke-width="1.8"><circle cx="10" cy="19" r="4"/><circle cx="22" cy="19" r="4"/><path d="M10 19 L15 19 L19 12 L14 12 M15 19 L19 12 M22 19 L19 12 L21.5 11.5 M12 11.5 H15"/></g></svg>';
+  var PLANE_SVG = '<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 2.5c1.2 0 2 1.4 2 3.2v5.1l10.5 6.2v2.6L18 16.4v6.3l3.6 2.6v2.1L16 26l-5.6 1.4v-2.1l3.6-2.6v-6.3L3.5 19.6V17L14 10.8V5.7c0-1.8.8-3.2 2-3.2z" fill="#e0f7ff" stroke="#38d9ff" stroke-width="1"/></svg>';
+
+  var ROWS = [
+    ["live", '<span class="lg-sw"><i class="lg-live"></i></span>'],
+    ["est", '<span class="lg-sw"><i class="lg-est"></i></span>'],
+    ["bus", '<span class="lg-sw"><i class="lg-bus"></i></span>'],
+    ["plane", '<span class="lg-sw">' + PLANE_SVG + '</span>'],
+    ["bike", '<span class="lg-sw">' + BIKE_SVG + '</span>'],
+    ["station", '<span class="lg-sw">' + STATION_SVG + '</span>'],
+    ["busstop", '<span class="lg-sw">' + BUSSTOP_SVG + '</span>'],
+    ["spot", '<span class="lg-sw"><i class="lg-spot"></i></span>'],
+    ["toilet", '<span class="lg-sw"><i class="lg-toilet">🚻</i></span>'],
+    ["tic", '<span class="lg-sw"><i class="lg-tic"><b>ℹ</b></i><i class="lg-gold"></i></span>']
+  ];
+
+  var btn, pop;
+  function render() {
+    if (!btn || !pop) return;
+    btn.querySelector(".lg-btn-t").textContent = t("btn");
+    btn.setAttribute("aria-label", t("title"));
+    btn.title = t("title");
+    pop.querySelector(".lg-title").textContent = t("title");
+    var c = pop.querySelector(".lg-close");
+    c.setAttribute("aria-label", t("close"));
+    c.title = t("close");
+    ROWS.forEach(function (r) {
+      var row = pop.querySelector('[data-lg="' + r[0] + '"]');
+      if (!row) return;
+      row.querySelector("b.lg-name").textContent = t(r[0]);
+      row.querySelector(".lg-desc").textContent = t(r[0] + "D");
+    });
+  }
+  function open() { pop.hidden = false; btn.setAttribute("aria-expanded", "true"); btn.classList.add("on"); }
+  function close() { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.classList.remove("on"); }
+
+  function build() {
+    var host = document.getElementById("map") || document.body;
+    var wrap = host.parentNode || document.body;
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "legendBtn";
+    btn.className = "legend-btn";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "mapLegend");
+    btn.innerHTML = '<span aria-hidden="true">ⓘ</span> <span class="lg-btn-t"></span>';
+    pop = document.createElement("section");
+    pop.id = "mapLegend";
+    pop.className = "map-legend";
+    pop.hidden = true;
+    pop.setAttribute("role", "dialog");
+    pop.innerHTML = '<div class="lg-head"><h2 class="lg-title"></h2><button type="button" class="lg-close">✕</button></div><ul class="lg-list">' +
+      ROWS.map(function (r) {
+        return '<li class="lg-row" data-lg="' + r[0] + '">' + r[1] + '<span class="lg-txt"><b class="lg-name"></b><span class="lg-desc"></span></span></li>';
+      }).join("") + "</ul>";
+    wrap.appendChild(btn);
+    wrap.appendChild(pop);
+    btn.addEventListener("click", function (ev) { ev.stopPropagation(); if (pop.hidden) open(); else close(); });
+    pop.querySelector(".lg-close").addEventListener("click", function (ev) { ev.stopPropagation(); close(); });
+    pop.addEventListener("click", function (ev) { ev.stopPropagation(); });
+    document.addEventListener("click", function (ev) {
+      if (!pop.hidden && !pop.contains(ev.target) && ev.target !== btn && !btn.contains(ev.target)) close();
+    });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !pop.hidden) close(); });
+    var menu = document.getElementById("langMenu");
+    if (menu) menu.addEventListener("click", function () { setTimeout(render, 0); }, true);
+    window.addEventListener("dkt-dict-ready", render);
+    render();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
