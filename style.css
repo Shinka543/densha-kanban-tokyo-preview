@@ -1077,3 +1077,53 @@ button{font-family:inherit;color:inherit}
   }
   .hud-top{padding-top:max(8px,env(safe-area-inset-top))}
 }
+
+/* ===== T-33: floating on-map LED departure board + shared GPS button state ===== */
+.map-tool-btn.gps-on{color:#fff;background:rgba(47,140,255,.55);border-color:#7fc0ff;animation:gpsBtnPulse 1.4s ease-out infinite}
+.map-tool-btn.gps-paused{color:#fff;background:rgba(47,140,255,.28);border-color:#7fc0ff;box-shadow:0 0 10px rgba(47,140,255,.5)}
+.glp-board{border-color:rgba(255,154,46,.75);background:rgba(255,154,46,.18);color:#ffd9a8}
+.map-led-board{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:176px;z-index:19;
+  width:min(420px,calc(100vw - 20px));box-sizing:border-box;
+  padding:7px 8px 8px;border-radius:10px;
+  background:linear-gradient(180deg,rgba(12,21,40,.96),rgba(5,9,20,.97));
+  border:1.5px solid rgba(255,154,46,.55);
+  box-shadow:0 8px 26px rgba(0,0,0,.65),0 0 16px rgba(255,154,46,.22);
+  font-family:var(--mono);
+}
+.map-led-board[hidden]{display:none}
+.mlb-head{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.mlb-title{flex:1 1 auto;min-width:0;font-family:system-ui,-apple-system,sans-serif;font-size:12px;font-weight:800;color:#ffe2bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlb-btn{flex:none;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:800;cursor:pointer;border:1px solid rgba(0,240,255,.5);background:rgba(0,240,255,.12);color:#d9fbff}
+.mlb-close{font-size:14px;line-height:1;padding:1px 7px;border-color:rgba(255,180,120,.5);color:#ffd9c0;background:rgba(255,120,60,.12)}
+.mlb-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.mlb-dir{background:#000;border-radius:6px;padding:4px 6px 5px;min-width:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.mlb-dirhead{font-size:11px;font-weight:800;color:#ffd9a8;padding:1px 0 3px;border-bottom:1px dashed rgba(255,154,46,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlb-row{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:5px;align-items:baseline;padding:2px 0;color:var(--led);text-shadow:var(--glow);font-weight:700;font-size:13px;white-space:nowrap}
+.mlb-seq{font-size:9px;color:#c98a3a;text-shadow:none;font-weight:700}
+.mlb-type{font-size:11px}
+.mlb-dest{overflow:hidden;text-overflow:ellipsis}
+.mlb-time{font-variant-numeric:tabular-nums}
+.mlb-empty{grid-column:1 / -1;color:var(--led);font-size:11px;text-align:center;padding:6px 0}
+@media (min-width:900px){ .map-led-board{bottom:104px} }
+@media (max-width:360px){ .mlb-body{grid-template-columns:1fr} }
+/* Keep the GPS pill clear of the right-side map tools (◎ / 3D) on phones */
+@media (max-width:899px){
+  .gps-live-pill{top:172px;left:8px;right:8px;transform:none;max-width:none;justify-content:center;flex-wrap:wrap;white-space:normal;border-radius:14px}
+  .gps-live-pill .glp-text{white-space:nowrap;max-width:100%}
+}
+
+/* ===== Multi-line hub switcher on the floating on-map LED board ===== */
+.mlb-lines{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 0 6px;padding:1px 0;min-height:24px}
+.mlb-lines[hidden]{display:none}
+.mlb-lines::-webkit-scrollbar{display:none}
+.mlb-line-pill{
+  flex:none;display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(140,170,210,.35);background:rgba(10,20,44,.85);color:#cfe2f7;
+  font-family:system-ui,-apple-system,sans-serif;font-size:11px;font-weight:800;white-space:nowrap;
+}
+.mlb-line-pill .mlp-sw{width:8px;height:8px;border-radius:2px;background:var(--lc,#38bdf8);box-shadow:0 0 5px var(--lc,#38bdf8)}
+.mlb-line-pill .mlp-st{font-size:9.5px;font-weight:600;color:#8fb0d3}
+.mlb-line-pill .mlp-plan{color:#ffd166;font-size:10px}
+.mlb-line-pill.on{border-color:var(--lc,#38bdf8);background:color-mix(in srgb,var(--lc,#38bdf8) 22%,rgba(8,16,36,.9));color:#fff;box-shadow:0 0 8px color-mix(in srgb,var(--lc,#38bdf8) 45%,transparent)}
+.mlb-body{min-height:86px}

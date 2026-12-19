@@ -1654,7 +1654,9 @@
       el.setAttribute("title", "🚉 乗車準備・駅看板 / Boarding departure board");
       el.addEventListener("click", function (ev) {
         ev.stopPropagation();
-        openBoardingBoard(state.origin.name, state.origin.op, state.origin.line);
+        var dist = null;
+        if (gps.on && gps.pos && gps.nearest && gps.nearest.name === state.origin.name) dist = gps.nearest.dist;
+        showMapBoard({ name: state.origin.name, op: state.origin.op, line: state.origin.line, dist: dist }, false);
       });
     }
     var m = new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat(lngLat).addTo(state.map);
@@ -2738,6 +2740,7 @@
     pill.setAttribute("aria-live", "polite");
     pill.innerHTML = '<span id="gpsLiveText" class="glp-text"></span>' +
       '<button type="button" id="gpsSetOrigin" class="glp-btn">出発に設定</button>' +
+      '<button type="button" id="gpsShowBoard" class="glp-btn glp-board">看板</button>' +
       '<button type="button" id="gpsFollowBtn" class="glp-btn" hidden>追従に戻る</button>' +
       '<button type="button" id="gpsStopBtn" class="glp-btn glp-stop">GPS終了</button>';
     var host = document.querySelector(".hud-top") || document.body;
@@ -2753,14 +2756,24 @@
       gps.msg = "出発駅を " + n.name + " に設定しました";
       updateGpsUi();
     });
+    $("gpsShowBoard").addEventListener("click", function () {
+      if (gps.nearest) showMapBoard(gps.nearest, false);
+    });
     $("gpsFollowBtn").addEventListener("click", function () { resumeGpsFollow(); });
     $("gpsStopBtn").addEventListener("click", function () { stopGpsTracking(); });
     return pill;
   }
 
   function updateGpsUi() {
-    var btn = $("btnOriginGps");
     var pill = ensureGpsPill();
+    ["btnOriginGps", "btnRecenter"].forEach(function (id) {
+      var btn = $(id);
+      if (!btn) return;
+      btn.classList.toggle("gps-on", gps.on && gps.follow);
+      btn.classList.toggle("gps-paused", gps.on && !gps.follow);
+      btn.setAttribute("aria-pressed", gps.on ? "true" : "false");
+    });
+    var btn = null;
     if (btn) {
       btn.classList.toggle("gps-on", gps.on && gps.follow);
       btn.classList.toggle("gps-paused", gps.on && !gps.follow);
@@ -2781,6 +2794,7 @@
     }
     $("gpsLiveText").textContent = txt;
     $("gpsSetOrigin").hidden = !(gps.on && gps.nearest);
+    $("gpsShowBoard").hidden = !(gps.on && gps.nearest);
     $("gpsFollowBtn").hidden = !(gps.on && !gps.follow && gps.pos);
     $("gpsStopBtn").hidden = !gps.on;
   }
@@ -2831,7 +2845,261 @@
     maybeAutoShowApproachBoard();
   }
 
-  // ---------- GPS approach → auto-show 駅看板情報 (within 200m) ----------
+
+  // ---------- Floating on-map 2-train LED departure board ----------
+  var mapBoardStation = null; // { key, name, op, line, dist, auto }
+  var mapBoardTimer = null;
+  var stFileCache = {};
+
+  function ensureMapBoard() {
+    var el = $("mapLedBoard");
+    if (el) return el;
+    el = document.createElement("section");
+    el.id = "mapLedBoard";
+    el.className = "map-led-board";
+    el.hidden = true;
+    el.setAttribute("aria-label", "駅接近 LED発車案内");
+    el.innerHTML = '<div class="mlb-head"><span id="mlbTitle" class="mlb-title"></span>' +
+      '<button type="button" id="mlbDetail" class="mlb-btn">詳細</button>' +
+      '<button type="button" id="mlbClose" class="mlb-btn mlb-close" aria-label="閉じる">×</button></div>' +
+      '<div id="mlbLines" class="mlb-lines" role="tablist" aria-label="路線切替" hidden></div>' +
+      '<div id="mlbBody" class="mlb-body"></div>';
+    ($("map").parentNode || document.body).appendChild(el);
+    $("mlbClose").addEventListener("click", function () {
+      if (mapBoardStation) dismissedAutoBoardStationKey = mapBoardStation.key;
+      hideMapBoard();
+    });
+    $("mlbDetail").addEventListener("click", function () {
+      if (!mapBoardStation) return;
+      var m = mapBoardStation;
+      hideMapBoard();
+      openBoardingBoard(m.boardSt || m.name, m.op, m.line);
+    });
+    return el;
+  }
+
+  function hideMapBoard() {
+    var el = $("mapLedBoard");
+    if (el) el.hidden = true;
+    mapBoardStation = null;
+    if (mapBoardTimer) { clearInterval(mapBoardTimer); mapBoardTimer = null; }
+  }
+
+  function updateMapBoardHeader(n) {
+    if (!mapBoardStation) return;
+    if (n && n.dist !== undefined && n.dist !== null) mapBoardStation.dist = n.dist;
+    var t = $("mlbTitle");
+    if (!t) return;
+    var d = mapBoardStation.dist;
+    var hName = mapBoardStation.boardSt || mapBoardStation.name;
+    t.textContent = "📍 " + hName + (mapBoardStation.line ? "（" + mapBoardStation.line + "）" : "") +
+      (d !== undefined && d !== null ? " · 約" + Math.round(d) + "m" : "");
+  }
+
+
+  // ---------- Multi-line hub line switcher for the floating board ----------
+  function stationCoordByName(name) {
+    var ids = (state.graph && state.graph.byName[name]) || [];
+    if (!ids.length) return null;
+    var n = state.graph.nodes[ids[0]];
+    return { lat: n.lat, lng: n.lng };
+  }
+
+  function hubLineOptions(name) {
+    var idx = state.index || (window.DKT && window.DKT.getIndex && window.DKT.getIndex());
+    if (!idx || !state.graph) return [];
+    var base = stationCoordByName(name);
+    var names = {};
+    names[name] = true;
+    if (base) {
+      state.graph.nodes.forEach(function (nd) {
+        if (names[nd.name]) return;
+        if (hav(base.lat, base.lng, nd.lat, nd.lng) <= 200) names[nd.name] = true; // co-located transfer stations (e.g. 武蔵溝ノ口 ↔ 溝の口 ≈179m)
+      });
+    }
+    var out = [], seen = {};
+    idx.operators.forEach(function (o) {
+      o.lines.forEach(function (ln) {
+        ln.stations.forEach(function (st) {
+          if (!names[st.n]) return;
+          var k = o.id + "|" + ln.name;
+          if (seen[k]) return;
+          seen[k] = true;
+          out.push({ op: o.id, opName: o.name, line: ln.name, color: ln.color || "#38bdf8", st: st.n, ids: st.ids || [] });
+        });
+      });
+    });
+    // Same station name first, then co-located names
+    out.sort(function (a, b) { return (a.st === name ? 0 : 1) - (b.st === name ? 0 : 1); });
+    return out;
+  }
+
+  function plannedLegForHub(options) {
+    if (!state.routes || !state.routes.length) return null;
+    var act = state.routes[state.activeIdx] || state.routes[0];
+    var legs = (act && act.railLegs) || [];
+    for (var i = 0; i < legs.length; i++) {
+      for (var j = 0; j < options.length; j++) {
+        var o = options[j];
+        if (legs[i].fromName === o.st && legs[i].op === o.op && legs[i].line === o.line) return o;
+      }
+    }
+    // Fallback: leg departing from the station on a matching line name
+    for (var a = 0; a < legs.length; a++) {
+      for (var b = 0; b < options.length; b++) {
+        if (legs[a].fromName === options[b].st && legs[a].line === options[b].line) return options[b];
+      }
+    }
+    return null;
+  }
+
+  function renderMapBoardLines() {
+    var m = mapBoardStation;
+    var strip = $("mlbLines");
+    if (!m || !strip) return;
+    var opts = m.options || [];
+    if (opts.length < 2) { strip.hidden = true; strip.innerHTML = ""; return; }
+    strip.hidden = false;
+    strip.innerHTML = "";
+    opts.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "mlb-line-pill" + (i === m.lineIdx ? " on" : "");
+      b.style.setProperty("--lc", o.color);
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", i === m.lineIdx ? "true" : "false");
+      b.setAttribute("data-line", o.line);
+      var planned = m.plannedKey && m.plannedKey === (o.op + "|" + o.line);
+      b.innerHTML = '<span class="mlp-sw" aria-hidden="true"></span><span>' + escHtml(o.line) + '</span>' +
+        (o.st !== m.name ? '<span class="mlp-st">' + escHtml(o.st) + '</span>' : '') +
+        (planned ? '<span class="mlp-plan" title="利用路線">★</span>' : '');
+      b.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        if (!mapBoardStation || mapBoardStation.lineIdx === i) return;
+        mapBoardStation.lineIdx = i;
+        mapBoardStation.op = o.op;
+        mapBoardStation.line = o.line;
+        mapBoardStation.boardSt = o.st;
+        renderMapBoardLines();
+        updateMapBoardHeader();
+        renderMapBoardBody();
+      });
+      strip.appendChild(b);
+    });
+    var on = strip.querySelector(".mlb-line-pill.on");
+    if (on && on.scrollIntoView) on.scrollIntoView({ inline: "nearest", block: "nearest" });
+  }
+
+  function showMapBoard(n, auto) {
+    if (!n || !n.name) return;
+    var e = resolveBoardEntry(n.name, n.op, n.line) || { op: n.op, line: n.line, st: n.name };
+    ensureMapBoard();
+    var options = hubLineOptions(n.name);
+    var planned = plannedLegForHub(options);
+    var lineIdx = 0;
+    if (planned) lineIdx = options.indexOf(planned);
+    else {
+      for (var oi = 0; oi < options.length; oi++) {
+        if (options[oi].op === e.op && options[oi].line === e.line && options[oi].st === n.name) { lineIdx = oi; break; }
+      }
+    }
+    var chosen = options[lineIdx] || { op: e.op, line: e.line, st: n.name };
+    mapBoardStation = { key: approachKey({ name: n.name, op: n.op, line: n.line }), name: n.name, op: chosen.op, line: chosen.line, boardSt: chosen.st,
+      options: options, lineIdx: lineIdx, plannedKey: planned ? planned.op + "|" + planned.line : null, dist: n.dist, auto: !!auto };
+    if (!auto) dismissedAutoBoardStationKey = null;
+    $("mapLedBoard").hidden = false;
+    updateMapBoardHeader(n);
+    renderMapBoardLines();
+    renderMapBoardBody();
+    if (mapBoardTimer) clearInterval(mapBoardTimer);
+    mapBoardTimer = setInterval(renderMapBoardBody, 30000);
+  }
+
+  function jstParts() {
+    var d = new Date(Date.now() + 9 * 3600000);
+    return { dow: d.getUTCDay(), mon: d.getUTCMonth(), day: d.getUTCDate(), mins: d.getUTCHours() * 60 + d.getUTCMinutes() };
+  }
+  function calKeysFor(c) {
+    if (c === "Weekday") return ["Weekday"];
+    if (c === "Saturday") return ["SaturdayHoliday", "Saturday"];
+    return ["SaturdayHoliday", "Holiday"];
+  }
+
+  function upcomingFromFiles(files) {
+    var jp = jstParts();
+    var today = (jp.dow === 0 || jp.dow === 6 || (jp.mon === 11 && jp.day >= 30) || (jp.mon === 0 && jp.day <= 3)) ? (jp.dow === 6 ? "Saturday" : "Holiday") : "Weekday";
+    var groups = {}, order = [];
+    files.forEach(function (file) {
+      if (!file || !file.s || !file.c) return;
+      var S = file.s;
+      [[today, 0, false], [null, 1440, true]].forEach(function (spec) {
+        var keys;
+        if (spec[2]) {
+          var t2 = new Date(Date.now() + 9 * 3600000 + 86400000);
+          var dw = t2.getUTCDay();
+          keys = calKeysFor((dw === 0 || dw === 6) ? (dw === 6 ? "Saturday" : "Holiday") : "Weekday");
+        } else keys = calKeysFor(today);
+        keys.forEach(function (k) {
+          (file.c[k] || []).forEach(function (r) {
+            var dir = S[r[5]];
+            if (!groups[dir]) { groups[dir] = []; order.push(dir); }
+            groups[dir].push({ m: r[0] + spec[1], type: S[r[1]], name: S[r[2]], dest: String(S[r[3]] || "").replace(/[〈(（][^〉)）]*[〉)）]/g, "") });
+          });
+        });
+      });
+    });
+    var DIR_ORDER = ["Inbound", "Outbound", "OuterLoop", "InnerLoop", "Northbound", "Southbound", "Eastbound", "Westbound"];
+    order.sort(function (a, b) { var ia = DIR_ORDER.indexOf(a), ib = DIR_ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
+    return order.map(function (dir) {
+      var rows = groups[dir].filter(function (r) { return r.m >= jp.mins; }).sort(function (a, b) { return a.m - b.m; });
+      var seen = {}, uniq = [];
+      rows.forEach(function (r) { var k = r.m + "|" + r.dest; if (!seen[k]) { seen[k] = 1; uniq.push(r); } });
+      return { dir: dir, rows: uniq.slice(0, 2) };
+    });
+  }
+
+  function fmtHM(m) {
+    var x = m % 1440, h = Math.floor(x / 60), mm = x % 60;
+    return (m >= 1440 ? "翌" : "") + (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm;
+  }
+
+  function renderMapBoardBody() {
+    var m = mapBoardStation;
+    if (!m) return;
+    var idx = state.index || (window.DKT && window.DKT.getIndex && window.DKT.getIndex());
+    var ids = [];
+    if (idx) idx.operators.forEach(function (o) {
+      if (o.id !== m.op) return;
+      o.lines.forEach(function (ln) {
+        if (ln.name !== m.line) return;
+        ln.stations.forEach(function (st) { if (st.n === (m.boardSt || m.name)) ids = st.ids || []; });
+      });
+    });
+    var body = $("mlbBody");
+    if (!ids.length) { body.innerHTML = '<div class="mlb-empty">この駅の時刻表データがありません</div>'; return; }
+    Promise.all(ids.map(function (id) {
+      if (!stFileCache[id]) stFileCache[id] = fetch("data/st/" + id + ".json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function (e) { delete stFileCache[id]; throw e; });
+      return stFileCache[id];
+    })).then(function (files) {
+      if (mapBoardStation !== m) return;
+      var dirs = upcomingFromFiles(files);
+      if (!dirs.length) { body.innerHTML = '<div class="mlb-empty">この駅の時刻表データがありません</div>'; return; }
+      body.innerHTML = dirs.map(function (g) {
+        var counts = {};
+        g.rows.forEach(function (r) { counts[r.dest] = (counts[r.dest] || 0) + 1; });
+        var head = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0] || g.dir;
+        var rows = g.rows.length ? g.rows.map(function (r, i) {
+          return '<div class="mlb-row"><span class="mlb-seq">' + (i === 0 ? "先発" : "次発") + '</span><span class="mlb-type">' + escHtml(r.name || r.type || "") +
+            '</span><span class="mlb-dest">' + escHtml(r.dest) + '</span><span class="mlb-time">' + fmtHM(r.m) + '</span></div>';
+        }).join("") : '<div class="mlb-empty">本日の運転は終了しました</div>';
+        return '<div class="mlb-dir"><div class="mlb-dirhead">' + escHtml(head) + (/(方面|ゆき)$/.test(head) ? "" : "方面") + '</div>' + rows + '</div>';
+      }).join("");
+    }).catch(function () {
+      if (mapBoardStation === m) body.innerHTML = '<div class="mlb-empty">時刻表データを読み込めませんでした</div>';
+    });
+  }
+
+  // ---------- GPS approach → floating on-map LED board (within 80m) ----------
   var dismissedAutoBoardStationKey = null;
   var autoBoardStationKey = null;
 
@@ -2854,7 +3122,7 @@
     if (!gps.on || !gps.pos || !gps.nearest) return;
     var n = gps.nearest;
     var key = approachKey(n);
-    // Reset the dismissal once the user is > 280m from the dismissed station
+    // Reset the dismissal once the user is > 120m from the dismissed station (or nears a different station within 80m)
     if (dismissedAutoBoardStationKey && dismissedAutoBoardStationKey !== key) {
       var dn = dismissedAutoBoardStationKey.split("|")[0];
       var dd = Infinity;
@@ -2862,32 +3130,22 @@
         var nd = state.graph.nodes[ni];
         dd = Math.min(dd, hav(gps.pos.lat, gps.pos.lng, nd.lat, nd.lng));
       });
-      if (dd > 280 || n.dist <= 200) dismissedAutoBoardStationKey = null;
+      if (dd > 120 || n.dist <= 80) dismissedAutoBoardStationKey = null;
     } else if (dismissedAutoBoardStationKey === key) {
-      if (n.dist > 280) dismissedAutoBoardStationKey = null;
+      if (n.dist > 120) dismissedAutoBoardStationKey = null;
     }
-    if (n.dist > 200) {
-      if (autoBoardStationKey && autoBoardStationKey !== key) autoBoardStationKey = null;
-      if (!$("drawer").hidden) showApproachIndicator(null);
+    if (n.dist > 80) {
+      // Left the station: hide the GPS-triggered floating board
+      if (mapBoardStation && mapBoardStation.auto) hideMapBoard();
       return;
     }
     if (dismissedAutoBoardStationKey === key) return;
-    var drawerOpen = !$("drawer").hidden;
-    var boardTab = $("tabBoard") && $("tabBoard").classList.contains("on");
-    var cur = window.DKT && window.DKT.getSel ? window.DKT.getSel() : null;
-    if (drawerOpen && boardTab && cur && cur.st === n.name) {
-      showApproachIndicator(n);
-      autoBoardStationKey = key;
-      return;
-    }
-    if (autoBoardStationKey === key && drawerOpen && boardTab) { showApproachIndicator(n); return; }
-    openBoardingBoard(n.name, n.op, n.line);
-    autoBoardStationKey = key;
-    showApproachIndicator(n);
+    if (mapBoardStation && mapBoardStation.key === key) { updateMapBoardHeader(n); return; }
+    showMapBoard(n, true);
   }
 
   function noteBoardClosedByUser() {
-    if (!$("drawer").hidden && gps.on && gps.nearest && gps.nearest.dist <= 200 && $("tabBoard") && $("tabBoard").classList.contains("on")) {
+    if (!$("drawer").hidden && gps.on && gps.nearest && gps.nearest.dist <= 80 && $("tabBoard") && $("tabBoard").classList.contains("on")) {
       dismissedAutoBoardStationKey = approachKey(gps.nearest);
     }
     autoBoardStationKey = null;
@@ -2933,6 +3191,7 @@
     dismissedAutoBoardStationKey = null; autoBoardStationKey = null;
     if (!keepMsg) gps.msg = "";
     clearGpsDrawing();
+    if (mapBoardStation && mapBoardStation.auto) hideMapBoard();
     updateGpsUi();
     renderRoutePanel();
   }
@@ -3078,7 +3337,10 @@
     }
     $("spotClose").addEventListener("click", function () { $("spotCard").hidden = true; });
 
-    $("btnRecenter").addEventListener("click", function () { fitMapToRoutes(); });
+    // Top-right ◎ shares the same live GPS tracking as the bottom-left crosshair
+    $("btnRecenter").addEventListener("click", function () { onLocateButton(); });
+    $("btnRecenter").setAttribute("title", "GPS時時定位 / 現在地を追跡");
+    $("btnRecenter").setAttribute("aria-label", "GPS時時定位");
     $("btnTilt").addEventListener("click", function () {
       state.tilt3d = !state.tilt3d;
       $("btnTilt").classList.toggle("on", state.tilt3d);
