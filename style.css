@@ -1004,3 +1004,61 @@ button{font-family:inherit;color:inherit}
   #paneBoard .titlebar #stname{font-size:16px}
   .drawer-body{padding:6px 10px}
 }
+
+/* ===== T-31: route details, transfer estimates, stops, live GPS ===== */
+.route-steps{flex:0 0 auto;overflow:visible;min-height:0}
+.route-panel{overflow-y:auto}
+.walk-normal-note{font-size:10px;color:#bfe3ff;font-weight:700}
+.leg-stops-toggle{
+  display:inline-flex;align-items:center;margin:6px 0 0 6px;padding:3px 9px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(0,240,255,.4);background:rgba(0,240,255,.08);color:#a9ecff;font-size:10.5px;font-weight:800;
+}
+.leg-stops{list-style:none;margin:6px 0 2px 4px;padding:0 0 0 6px;position:relative}
+.leg-stops[hidden]{display:none}
+.leg-stop{position:relative;display:flex;align-items:center;gap:8px;padding:3px 0 3px 14px;font-size:11.5px;color:#d6e9fb}
+.leg-stop::before{content:"";position:absolute;left:3px;top:0;bottom:0;width:2px;background:var(--lc,#38bdf8);opacity:.7}
+.leg-stop.first::before{top:50%}
+.leg-stop.last::before{bottom:50%}
+.leg-stop .ls-dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#07122a;border:2px solid var(--lc,#38bdf8)}
+.leg-stop.first .ls-dot,.leg-stop.last .ls-dot{background:var(--lc,#38bdf8);box-shadow:0 0 6px var(--lc,#38bdf8)}
+.leg-stop .ls-role{font-size:9.5px;font-weight:800;color:#8eeeff;border:1px solid rgba(0,240,255,.4);border-radius:4px;padding:0 4px}
+.leg-stop .ls-here{font-size:10px;font-weight:800;color:#9fd0ff}
+.gps-near-badge{
+  display:inline-block;margin-top:5px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;
+  color:#dceeff;background:rgba(47,140,255,.22);border:1px solid rgba(90,170,255,.7);
+}
+.od-gps.gps-on{color:#fff;background:rgba(47,140,255,.55);border-color:#7fc0ff;animation:gpsBtnPulse 1.4s ease-out infinite}
+.od-gps.gps-paused{color:#fff;background:rgba(47,140,255,.28);border-color:#7fc0ff;box-shadow:0 0 10px rgba(47,140,255,.5)}
+@keyframes gpsBtnPulse{0%{box-shadow:0 0 0 0 rgba(64,160,255,.75)}100%{box-shadow:0 0 0 12px rgba(64,160,255,0)}}
+.gps-live-pill{
+  position:absolute;top:132px;left:50%;transform:translateX(-50%);z-index:22;
+  display:flex;align-items:center;gap:6px;max-width:calc(100vw - 16px);
+  padding:5px 8px 5px 11px;border-radius:999px;
+  background:rgba(6,18,44,.92);border:1px solid rgba(90,170,255,.75);
+  box-shadow:0 4px 18px rgba(0,0,0,.55),0 0 14px rgba(47,140,255,.35);
+  font-size:11px;font-weight:700;color:#e6f2ff;white-space:nowrap;
+}
+.gps-live-pill[hidden]{display:none}
+.gps-live-pill .glp-text{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gps-live-pill.paused{border-color:rgba(255,196,46,.7)}
+.gps-live-pill.error{border-color:rgba(255,120,120,.75);color:#ffd9d9;white-space:normal}
+.glp-btn{
+  flex:none;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;cursor:pointer;
+  border:1px solid rgba(0,240,255,.55);background:rgba(0,240,255,.14);color:#d9fbff;
+}
+.glp-btn[hidden]{display:none}
+.glp-stop{border-color:rgba(255,140,140,.6);background:rgba(255,90,90,.14);color:#ffdede}
+.gps-user-dot{position:absolute;width:18px;height:18px;pointer-events:none}
+.gps-user-core{position:absolute;inset:3px;border-radius:50%;background:#2f8cff;border:2.5px solid #fff;box-shadow:0 0 10px rgba(47,140,255,.9)}
+.gps-user-pulse{position:absolute;inset:-6px;border-radius:50%;background:rgba(47,140,255,.35);animation:gpsDotPulse 1.8s ease-out infinite}
+@keyframes gpsDotPulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@media (max-width:899px){
+  .gps-live-pill{top:124px;font-size:10.5px}
+}
+.gps-approach-note{
+  display:inline-flex;align-items:center;gap:6px;margin:0 0 6px;padding:3px 10px;border-radius:999px;
+  font-size:11px;font-weight:800;color:#e3f1ff;background:rgba(47,140,255,.22);border:1px solid rgba(90,170,255,.75);
+  box-shadow:0 0 10px rgba(47,140,255,.3);
+}
+.gps-approach-note[hidden]{display:none}
+.maplibregl-marker:has(.gps-user-dot){z-index:6}

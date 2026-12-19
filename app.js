@@ -6,7 +6,7 @@
   var FALLBACK_URL = "https://raw.githubusercontent.com/" + REPO + "/status/status.json";
   var LIVE_EVERY = 60000; // ブラウザから直接取りに行く間隔
   var YAHOO_MAX_AGE = 60 * 60000; // status.json の Yahoo!路線情報がこれより古いときは使わない
-  var ROWS = 4;
+  var ROWS = 2; // 先発 + 次発のみ表示
   var JST = 9 * 3600000;
   var DOW = ["日", "月", "火", "水", "木", "金", "土"];
   var HOLIDAYS = {

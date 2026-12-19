@@ -259,7 +259,10 @@
       stepsEl.appendChild(buildLockerTip(LUGGAGE_STORAGE[key], name, ja, en));
     }
     segments.forEach(function (seg, i) {
-      appendSegmentStep(stepsEl, seg);
+      var prevRail = null, nextRail = null;
+      for (var pi = i - 1; pi >= 0; pi--) { if (segments[pi].type === "rail") { prevRail = segments[pi]; break; } }
+      for (var ni2 = i + 1; ni2 < segments.length; ni2++) { if (segments[ni2].type === "rail") { nextRail = segments[ni2]; break; } }
+      appendSegmentStep(stepsEl, seg, { prevRail: prevRail, nextRail: nextRail });
       var next = segments[i + 1];
       var isLast = i === segments.length - 1;
       if (seg.type === "xfer") {
@@ -681,13 +684,14 @@
           curSeg = {
             type: "rail", op: u.op, opName: u.opName, line: u.line, lineColor: u.lineColor,
             rws: u.rws, fromName: u.name, toName: v.name, fromId: u.id, toId: v.id, stops: 1,
-            coords: [[u.lng, u.lat], [v.lng, v.lat]]
+            stations: [u.name], coords: [[u.lng, u.lat], [v.lng, v.lat]]
           };
           segments.push(curSeg);
         } else {
           curSeg.toName = v.name;
           curSeg.toId = v.id;
           curSeg.stops++;
+          curSeg.stations.push(v.name);
           curSeg.coords.push([v.lng, v.lat]);
         }
       } else {
@@ -872,15 +876,23 @@
       } else break;
     }
 
-    // Limit to 3 routes and assign neon colors & badges
+    // Limit to 3 routes. The fastest (lowest estimated minutes, tie -> fewer transfers -> less walking)
+    // is listed first, selected by default, and badged 最短・おすすめ. Other badges must match the metrics:
+    // 最少乗換 only if no other candidate has fewer transfers, 徒歩最小 only if none has less walking.
     found = found.slice(0, 3);
-    var badgePool = ["おすすめ", "最少乗換", "徒歩少"];
+    found.sort(function (a, b) {
+      return (a.estMin - b.estMin) || (a.transfers - b.transfers) || (a.walkM - b.walkM);
+    });
+    var minTransfers = Math.min.apply(null, found.map(function (r) { return r.transfers; }));
+    var minWalk = Math.min.apply(null, found.map(function (r) { return r.walkM; }));
     found.forEach(function (r, idx) {
       r.color = ROUTE_COLORS[idx % ROUTE_COLORS.length];
-      if (idx === 0) r.badge = (state.mode === "fastest") ? "おすすめ・時短" : MODE_META[state.mode].badge;
-      else if (r.profile === "fewest") r.badge = "最少乗換";
-      else if (r.profile === "lesswalk") r.badge = "徒歩少";
-      else r.badge = badgePool[idx] || "別ルート";
+      if (idx === 0) { r.badge = "最短・おすすめ"; return; }
+      var tags = [];
+      if (r.transfers === minTransfers && r.transfers < found[0].transfers) tags.push("最少乗換");
+      if (r.walkM === minWalk && r.walkM < found[0].walkM) tags.push("徒歩最小");
+      if (!tags.length && r.transfers === minTransfers) tags.push("乗換同数");
+      r.badge = tags.length ? tags.join("・") : "別ルート";
     });
 
     // Pick well-separated callout points on each route so floating HUD cards never collide
@@ -1663,7 +1675,37 @@
     });
   }
 
-  function appendSegmentStep(stepsEl, seg) {
+  // Transparent transfer-time estimates (目安 / 概算 only, not official transfer schedules)
+  function transferEstimates(xfer, prevRail, nextRail) {
+    var dist = Math.max(0, xfer.dist || 0);
+    var sameStation = xfer.fromName === xfer.toName;
+    var opChange = !!(prevRail && nextRail && prevRail.op !== nextRail.op);
+    var normal = Math.max(1, Math.ceil(dist / 80)) + (sameStation ? 1 : 2) + (opChange ? 1 : 0);
+    var bf = Math.max(normal + 2, Math.ceil(dist / 45) + (sameStation ? 3 : 5) + (opChange ? 1 : 0));
+    return { normal: normal, bf: bf };
+  }
+  function routeTransferMinutes(route) {
+    var segs = (route && route.segments) || [];
+    var total = 0;
+    segs.forEach(function (sg, i) {
+      if (sg.type !== "xfer") return;
+      total += transferEstimates(sg, segs[i - 1], segs[i + 1]).normal;
+    });
+    return total;
+  }
+  var expandedLegs = {};
+  function legKeyOf(seg) { return [seg.op, seg.line, seg.fromName, seg.toName].join("|"); }
+  function fmtDist(m) { return m >= 1000 ? (m / 1000).toFixed(1) + "km" : Math.round(m) + "m"; }
+
+  function legStationList(seg) {
+    var list = (seg.stations && seg.stations.length) ? seg.stations.slice() : [seg.fromName, seg.toName];
+    var out = [];
+    list.forEach(function (n) { if (out[out.length - 1] !== n) out.push(n); });
+    return out;
+  }
+
+  function appendSegmentStep(stepsEl, seg, ctx) {
+    ctx = ctx || {};
     if (seg.type === "rail") {
       var dis = lineDisruption(seg.rws);
       var div = document.createElement("div");
@@ -1692,15 +1734,54 @@
         openBoardingBoard(seg.fromName, seg.op, seg.line);
       });
       div.appendChild(boardBtn);
+
+      var stations = legStationList(seg);
+      var near = gpsNearOnRoute();
+      if (near && near.legKey === legKeyOf(seg)) {
+        var nb = document.createElement("div");
+        nb.className = "gps-near-badge";
+        nb.textContent = "📍 現在地付近：" + near.name + "（約" + fmtDist(near.dist) + "）";
+        div.appendChild(nb);
+      }
+
+      var key = legKeyOf(seg);
+      var toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "leg-stops-toggle";
+      var listEl = document.createElement("ol");
+      listEl.className = "leg-stops";
+      function paintStops() {
+        var open = !!expandedLegs[key];
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.textContent = open ? "▲ 経由駅を閉じる" : "▼ 経由駅を表示（" + stations.length + "駅）";
+        listEl.hidden = !open;
+      }
+      stations.forEach(function (nm, k) {
+        var li = document.createElement("li");
+        li.className = "leg-stop" + (k === 0 ? " first" : "") + (k === stations.length - 1 ? " last" : "");
+        var role = k === 0 ? '<span class="ls-role">乗車</span>' : (k === stations.length - 1 ? '<span class="ls-role">下車</span>' : "");
+        var here = (near && near.name === nm) ? '<span class="ls-here">📍 現在地付近（約' + fmtDist(near.dist) + '）</span>' : "";
+        li.innerHTML = '<span class="ls-dot" aria-hidden="true"></span><span class="ls-name">' + escHtml(nm) + '</span>' + role + here;
+        listEl.appendChild(li);
+      });
+      toggle.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        expandedLegs[key] = !expandedLegs[key];
+        paintStops();
+      });
+      paintStops();
+      div.appendChild(toggle);
+      div.appendChild(listEl);
       stepsEl.appendChild(div);
     } else {
-      var bfMin = Math.max(1, Math.round(seg.dist / 55));
+      var est = transferEstimates(seg, ctx.prevRail, ctx.nextRail);
       var isPw = !!(GTFS_PATHWAYS_HUBS[seg.fromName] || GTFS_PATHWAYS_HUBS[seg.toName]);
       var w = document.createElement("div");
       w.className = "step-walk";
       w.innerHTML =
-        '<span>⇣ 乗換徒歩 約' + seg.dist + 'm（' + seg.fromName + ' → ' + seg.toName + '）</span>' +
-        '<span class="walk-bf-note">🧳 スーツケース・バリアフリー目安 約' + bfMin + '分（概算）</span>' +
+        '<span>⇣ 乗換徒歩 約' + seg.dist + 'm（' + escHtml(seg.fromName) + ' → ' + escHtml(seg.toName) + '）</span>' +
+        '<span class="walk-normal-note">🚶 通常乗換 目安 約' + est.normal + '分</span>' +
+        '<span class="walk-bf-note">🧳 スーツケース・バリアフリー目安 約' + est.bf + '分（概算）</span>' +
         (isPw ? '<span class="pathways-badge">♿ 歩行空間ネットワーク / GTFS-Pathways 対象駅</span>' : '');
       stepsEl.appendChild(w);
     }
@@ -1832,7 +1913,7 @@
           '<span class="rcard-time">約' + r.estMin + '分（概算）</span>' +
         '</div>' +
         '<div class="rcard-meta">' +
-          '<span>乗換 ' + r.transfers + '回</span>' +
+          '<span>乗換 ' + r.transfers + '回' + (r.transfers ? '（目安 約' + routeTransferMinutes(r) + '分）' : '') + '</span>' +
           '<span>徒歩 約' + r.walkM + 'm</span>' +
           '<span>' + r.opCount + '社利用</span>' +
         '</div>';
@@ -2581,6 +2662,292 @@
     }, { enableHighAccuracy: true, timeout: 9000 });
   }
 
+
+  // ---------- Real-time GPS tracking (GPS時時定位) ----------
+  var gps = { on: false, follow: false, watchId: null, pos: null, marker: null, nearest: null, msg: "", programmatic: false };
+
+
+  function nearestStationTo(lat, lng) {
+    if (!state.graph) return null;
+    var best = null, bestD = Infinity;
+    state.graph.nodes.forEach(function (n) {
+      var d = hav(lat, lng, n.lat, n.lng);
+      if (d < bestD) { bestD = d; best = n; }
+    });
+    return best ? { name: best.name, op: best.op, line: best.line, dist: bestD } : null;
+  }
+
+  // Closest station on the active route to the live GPS position
+  function gpsNearOnRoute() {
+    if (!gps.on || !gps.pos || !state.graph || !state.routes.length) return null;
+    var act = state.routes[state.activeIdx] || state.routes[0];
+    if (!act || !act.segments) return null;
+    var best = null;
+    act.segments.forEach(function (seg) {
+      if (seg.type !== "rail") return;
+      var names = (seg.stations && seg.stations.length) ? seg.stations : [seg.fromName, seg.toName];
+      names.forEach(function (nm) {
+        (state.graph.byName[nm] || []).forEach(function (ni) {
+          var n = state.graph.nodes[ni];
+          var d = hav(gps.pos.lat, gps.pos.lng, n.lat, n.lng);
+          if (!best || d < best.dist) best = { name: nm, dist: d, legKey: [seg.op, seg.line, seg.fromName, seg.toName].join("|") };
+        });
+      });
+    });
+    return best;
+  }
+
+  function accuracyPolygon(lng, lat, r) {
+    var pts = [], n = 64;
+    var dLat = r / 111320, dLng = r / (111320 * Math.cos(lat * Math.PI / 180));
+    for (var i = 0; i <= n; i++) {
+      var a = (i / n) * Math.PI * 2;
+      pts.push([lng + Math.cos(a) * dLng, lat + Math.sin(a) * dLat]);
+    }
+    return { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [pts] } };
+  }
+
+  function ensureGpsPill() {
+    var pill = $("gpsLivePill");
+    if (pill) return pill;
+    pill = document.createElement("div");
+    pill.id = "gpsLivePill";
+    pill.className = "gps-live-pill";
+    pill.hidden = true;
+    pill.setAttribute("role", "status");
+    pill.setAttribute("aria-live", "polite");
+    pill.innerHTML = '<span id="gpsLiveText" class="glp-text"></span>' +
+      '<button type="button" id="gpsSetOrigin" class="glp-btn">出発に設定</button>' +
+      '<button type="button" id="gpsFollowBtn" class="glp-btn" hidden>追従に戻る</button>' +
+      '<button type="button" id="gpsStopBtn" class="glp-btn glp-stop">GPS終了</button>';
+    var host = document.querySelector(".hud-top") || document.body;
+    host.parentNode.insertBefore(pill, host.nextSibling);
+    $("gpsSetOrigin").addEventListener("click", function () {
+      if (!gps.nearest) return;
+      var n = gps.nearest;
+      state.origin = { name: n.name, op: n.op, line: n.line };
+      suppressOriginFromBoard = true;
+      try { if (window.DKT && window.DKT.pickStation) window.DKT.pickStation({ op: n.op, line: n.line, st: n.name }); }
+      finally { suppressOriginFromBoard = false; }
+      recalcAndRender(true);
+      gps.msg = "出発駅を " + n.name + " に設定しました";
+      updateGpsUi();
+    });
+    $("gpsFollowBtn").addEventListener("click", function () { resumeGpsFollow(); });
+    $("gpsStopBtn").addEventListener("click", function () { stopGpsTracking(); });
+    return pill;
+  }
+
+  function updateGpsUi() {
+    var btn = $("btnOriginGps");
+    var pill = ensureGpsPill();
+    if (btn) {
+      btn.classList.toggle("gps-on", gps.on && gps.follow);
+      btn.classList.toggle("gps-paused", gps.on && !gps.follow);
+      btn.setAttribute("aria-pressed", gps.on ? "true" : "false");
+      btn.title = !gps.on ? "GPS時時定位を開始" : (gps.follow ? "GPS追跡 ON（追従中）・タップでGPS終了" : "GPS追跡中（追従一時停止）・タップで現在地へ戻る");
+    }
+    if (!gps.on && !gps.msg) { pill.hidden = true; return; }
+    pill.hidden = false;
+    pill.classList.toggle("paused", gps.on && !gps.follow);
+    pill.classList.toggle("error", !gps.on && !!gps.msg);
+    var txt;
+    if (!gps.on) txt = "📍 " + gps.msg;
+    else if (!gps.pos) txt = "📍 GPS測位中…";
+    else {
+      var st = gps.follow ? "GPS追跡中" : "GPS追跡中（追従停止）";
+      txt = "📍 " + st + (gps.nearest ? " · 最寄り: " + gps.nearest.name + "（約" + fmtDist(gps.nearest.dist) + "）" : "");
+      if (gps.msg) txt += " · " + gps.msg;
+    }
+    $("gpsLiveText").textContent = txt;
+    $("gpsSetOrigin").hidden = !(gps.on && gps.nearest);
+    $("gpsFollowBtn").hidden = !(gps.on && !gps.follow && gps.pos);
+    $("gpsStopBtn").hidden = !gps.on;
+  }
+
+  function drawGpsPosition() {
+    if (!state.map || !state.mapReady || !gps.pos) return;
+    var map = state.map;
+    var lngLat = [gps.pos.lng, gps.pos.lat];
+    if (!gps.marker) {
+      var el = document.createElement("div");
+      el.className = "gps-user-dot";
+      el.innerHTML = '<span class="gps-user-pulse"></span><span class="gps-user-core"></span>';
+      gps.marker = new maplibregl.Marker({ element: el }).setLngLat(lngLat).addTo(map);
+    } else {
+      gps.marker.setLngLat(lngLat);
+    }
+    var data = accuracyPolygon(gps.pos.lng, gps.pos.lat, Math.max(5, gps.pos.acc || 20));
+    if (map.getSource("gps-accuracy")) {
+      map.getSource("gps-accuracy").setData(data);
+    } else {
+      map.addSource("gps-accuracy", { type: "geojson", data: data });
+      map.addLayer({ id: "gps-accuracy-fill", type: "fill", source: "gps-accuracy", paint: { "fill-color": "#2f8cff", "fill-opacity": 0.16 } });
+      map.addLayer({ id: "gps-accuracy-line", type: "line", source: "gps-accuracy", paint: { "line-color": "#4aa3ff", "line-opacity": 0.55, "line-width": 1.2 } });
+    }
+  }
+
+  function clearGpsDrawing() {
+    if (gps.marker) { gps.marker.remove(); gps.marker = null; }
+    var map = state.map;
+    if (!map) return;
+    ["gps-accuracy-fill", "gps-accuracy-line"].forEach(function (id) { if (map.getLayer(id)) map.removeLayer(id); });
+    if (map.getSource("gps-accuracy")) map.removeSource("gps-accuracy");
+  }
+
+  function onGpsPosition(pos) {
+    if (!gps.on) return;
+    gps.pos = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy || 0 };
+    gps.nearest = nearestStationTo(gps.pos.lat, gps.pos.lng);
+    gps.msg = "";
+    drawGpsPosition();
+    if (gps.follow && state.map) {
+      gps.programmatic = true;
+      state.map.easeTo({ center: [gps.pos.lng, gps.pos.lat], zoom: Math.max(state.map.getZoom(), 14.5), duration: 700 });
+      setTimeout(function () { gps.programmatic = false; }, 800);
+    }
+    updateGpsUi();
+    renderRoutePanel();
+    maybeAutoShowApproachBoard();
+  }
+
+  // ---------- GPS approach → auto-show 駅看板情報 (within 200m) ----------
+  var dismissedAutoBoardStationKey = null;
+  var autoBoardStationKey = null;
+
+  function approachKey(n) { return n.name + "|" + (n.op || "") + "|" + (n.line || ""); }
+
+  function showApproachIndicator(n) {
+    var el = $("gpsApproachNote");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "gpsApproachNote";
+      el.className = "gps-approach-note";
+      var tb = document.querySelector("#paneBoard .titlebar");
+      if (tb) tb.parentNode.insertBefore(el, tb);
+    }
+    el.hidden = !n;
+    if (n) el.textContent = "📍 駅接近（" + n.name + "・約" + fmtDist(n.dist) + "）";
+  }
+
+  function maybeAutoShowApproachBoard() {
+    if (!gps.on || !gps.pos || !gps.nearest) return;
+    var n = gps.nearest;
+    var key = approachKey(n);
+    // Reset the dismissal once the user is > 280m from the dismissed station
+    if (dismissedAutoBoardStationKey && dismissedAutoBoardStationKey !== key) {
+      var dn = dismissedAutoBoardStationKey.split("|")[0];
+      var dd = Infinity;
+      (state.graph.byName[dn] || []).forEach(function (ni) {
+        var nd = state.graph.nodes[ni];
+        dd = Math.min(dd, hav(gps.pos.lat, gps.pos.lng, nd.lat, nd.lng));
+      });
+      if (dd > 280 || n.dist <= 200) dismissedAutoBoardStationKey = null;
+    } else if (dismissedAutoBoardStationKey === key) {
+      if (n.dist > 280) dismissedAutoBoardStationKey = null;
+    }
+    if (n.dist > 200) {
+      if (autoBoardStationKey && autoBoardStationKey !== key) autoBoardStationKey = null;
+      if (!$("drawer").hidden) showApproachIndicator(null);
+      return;
+    }
+    if (dismissedAutoBoardStationKey === key) return;
+    var drawerOpen = !$("drawer").hidden;
+    var boardTab = $("tabBoard") && $("tabBoard").classList.contains("on");
+    var cur = window.DKT && window.DKT.getSel ? window.DKT.getSel() : null;
+    if (drawerOpen && boardTab && cur && cur.st === n.name) {
+      showApproachIndicator(n);
+      autoBoardStationKey = key;
+      return;
+    }
+    if (autoBoardStationKey === key && drawerOpen && boardTab) { showApproachIndicator(n); return; }
+    openBoardingBoard(n.name, n.op, n.line);
+    autoBoardStationKey = key;
+    showApproachIndicator(n);
+  }
+
+  function noteBoardClosedByUser() {
+    if (!$("drawer").hidden && gps.on && gps.nearest && gps.nearest.dist <= 200 && $("tabBoard") && $("tabBoard").classList.contains("on")) {
+      dismissedAutoBoardStationKey = approachKey(gps.nearest);
+    }
+    autoBoardStationKey = null;
+    showApproachIndicator(null);
+  }
+
+  function onGpsError(err) {
+    var code = err && err.code;
+    var msg = code === 1 ? "位置情報の利用が許可されていません。ブラウザの設定で許可してください。"
+      : code === 3 ? "位置情報の取得がタイムアウトしました。電波状況の良い場所で再度お試しください。"
+      : "位置情報を取得できませんでした。";
+    if (code === 1 || !gps.pos) {
+      stopGpsTracking(true);
+      gps.msg = msg;
+    } else {
+      gps.msg = msg;
+    }
+    updateGpsUi();
+  }
+
+  function startGpsTracking() {
+    if (!navigator.geolocation) {
+      gps.msg = "このブラウザでは位置情報（GPS）を利用できません。";
+      updateGpsUi();
+      return;
+    }
+    gps.on = true; gps.follow = true; gps.msg = "";
+    ensureGpsMapEvents();
+    updateGpsUi();
+    try {
+      gps.watchId = navigator.geolocation.watchPosition(onGpsPosition, onGpsError, { enableHighAccuracy: true, maximumAge: 3000, timeout: 10000 });
+    } catch (e) {
+      gps.on = false; gps.msg = "位置情報を開始できませんでした。";
+      updateGpsUi();
+    }
+  }
+
+  function stopGpsTracking(keepMsg) {
+    if (gps.watchId !== null && navigator.geolocation) {
+      try { navigator.geolocation.clearWatch(gps.watchId); } catch (e) {}
+    }
+    gps.watchId = null; gps.on = false; gps.follow = false; gps.pos = null; gps.nearest = null;
+    dismissedAutoBoardStationKey = null; autoBoardStationKey = null;
+    if (!keepMsg) gps.msg = "";
+    clearGpsDrawing();
+    updateGpsUi();
+    renderRoutePanel();
+  }
+
+  function resumeGpsFollow() {
+    if (!gps.on) return;
+    gps.follow = true;
+    if (gps.pos && state.map) {
+      gps.programmatic = true;
+      state.map.easeTo({ center: [gps.pos.lng, gps.pos.lat], zoom: Math.max(state.map.getZoom(), 14.5), duration: 600 });
+      setTimeout(function () { gps.programmatic = false; }, 700);
+    }
+    updateGpsUi();
+  }
+
+  function onLocateButton() {
+    if (!gps.on) startGpsTracking();
+    else if (!gps.follow) resumeGpsFollow();
+    else stopGpsTracking();
+  }
+
+  var gpsMapEventsBound = false;
+  function ensureGpsMapEvents() {
+    if (gpsMapEventsBound || !state.map) return;
+    gpsMapEventsBound = true;
+    ["dragstart", "rotatestart", "pitchstart"].forEach(function (evName) {
+      state.map.on(evName, function (e) {
+        if (gps.on && gps.follow && e && e.originalEvent) { gps.follow = false; updateGpsUi(); }
+      });
+    });
+    state.map.on("wheel", function (e) {
+      if (gps.on && gps.follow && e && e.originalEvent) { gps.follow = false; updateGpsUi(); }
+    });
+  }
+
   // ---------- Boarding station → 駅看板情報 (LED departure board) ----------
   var boardSyncKey = "";
   var suppressOriginFromBoard = false;
@@ -2639,6 +3006,7 @@
     switchDrawerTab(tab || "board");
   }
   function closeDrawer() {
+    noteBoardClosedByUser();
     $("drawerBackdrop").hidden = true;
     $("drawer").hidden = true;
   }
@@ -2702,7 +3070,7 @@
 
     $("btnOrigin").addEventListener("click", function () { openPicker("origin"); });
     $("btnDest").addEventListener("click", function () { openPicker("dest"); });
-    $("btnOriginGps").addEventListener("click", function () { locateNearestStation(false); });
+    $("btnOriginGps").addEventListener("click", function () { onLocateButton(); });
     $("btnSwap").addEventListener("click", function () {
       var tmp = state.origin; state.origin = state.dest; state.dest = tmp;
       recalcAndRender(true);
