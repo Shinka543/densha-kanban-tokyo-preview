@@ -1537,6 +1537,7 @@
     if (!state.graph) return;
     $("originLabel").textContent = state.origin.name;
     $("destLabel").textContent = state.dest.name;
+    syncBoardToOrigin();
 
     state.routes = computeCandidateRoutes();
     state.activeIdx = 0;
@@ -1635,6 +1636,15 @@
     el.className = "beacon-marker";
     el.style.setProperty("--bc", color);
     el.innerHTML = '<span class="beacon-label">' + label + '</span><span class="beacon-pad"><span class="beacon-core"></span></span>';
+    if (label.indexOf("現在地：") === 0) {
+      el.classList.add("beacon-origin");
+      el.setAttribute("role", "button");
+      el.setAttribute("title", "🚉 乗車準備・駅看板 / Boarding departure board");
+      el.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        openBoardingBoard(state.origin.name, state.origin.op, state.origin.line);
+      });
+    }
     var m = new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat(lngLat).addTo(state.map);
     state.beaconMarkers.push(m);
   }
@@ -1670,6 +1680,18 @@
         '<div class="step-path">' + seg.fromName + ' → ' + seg.toName + '（' + seg.stops + '駅）</div>' +
         '<span class="step-status ' + (dis ? "warn" : "ok") + '">' + (dis ? "⚠ " + dis.label : "● 平常運転") + '</span>' +
         pwRailBadge;
+      var boardBtn = document.createElement("button");
+      boardBtn.type = "button";
+      boardBtn.className = "leg-board-btn";
+      boardBtn.setAttribute("data-st", seg.fromName);
+      boardBtn.setAttribute("data-op", seg.op || "");
+      boardBtn.setAttribute("data-line", seg.line || "");
+      boardBtn.innerHTML = '<span>🚉 乗車準備・駅看板</span><span class="lbb-sub">' + escHtml(seg.fromName) + ' ' + escHtml(seg.line) + '</span>';
+      boardBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        openBoardingBoard(seg.fromName, seg.op, seg.line);
+      });
+      div.appendChild(boardBtn);
       stepsEl.appendChild(div);
     } else {
       var bfMin = Math.max(1, Math.round(seg.dist / 55));
@@ -1690,6 +1712,15 @@
     if (!cardsEl || !stepsEl) return;
     cardsEl.innerHTML = "";
     stepsEl.innerHTML = "";
+    if (state.routes.length) {
+      var originBoard = document.createElement("button");
+      originBoard.type = "button";
+      originBoard.id = "btnBoardOrigin";
+      originBoard.className = "origin-board-btn";
+      originBoard.innerHTML = '<span class="obb-main">🚉 乗車準備（発車看板）</span><span class="obb-sub">' + escHtml(state.origin.name) + ' の駅看板情報をすぐ表示 / Show departure board</span>';
+      originBoard.addEventListener("click", function () { openBoardingBoard(state.origin.name, state.origin.op, state.origin.line); });
+      stepsEl.appendChild(originBoard);
+    }
     if (qBanner) qBanner.hidden = true;
     if (sBanner) sBanner.hidden = true;
     if (radarEl) { radarEl.innerHTML = ""; radarEl.hidden = true; }
@@ -2550,6 +2581,57 @@
     }, { enableHighAccuracy: true, timeout: 9000 });
   }
 
+  // ---------- Boarding station → 駅看板情報 (LED departure board) ----------
+  var boardSyncKey = "";
+  var suppressOriginFromBoard = false;
+
+  function resolveBoardEntry(name, op, line) {
+    var idx = state.index || (window.DKT && window.DKT.getIndex && window.DKT.getIndex());
+    if (!idx || !name) return null;
+    function find(useOp, useLine) {
+      var hit = null;
+      idx.operators.forEach(function (o) {
+        if (hit || (useOp && o.id !== useOp)) return;
+        o.lines.forEach(function (ln) {
+          if (hit || (useLine && ln.name !== useLine)) return;
+          if (ln.stations.some(function (st) { return st.n === name; })) hit = { op: o.id, line: ln.name, st: name };
+        });
+      });
+      return hit;
+    }
+    return find(op, line) || find(op, null) || find(null, null);
+  }
+
+  function selectBoardStation(name, op, line) {
+    var e = resolveBoardEntry(name, op, line);
+    if (!e || !window.DKT || !window.DKT.pickStation) return false;
+    var cur = window.DKT.getSel ? window.DKT.getSel() : null;
+    boardSyncKey = state.origin.name + "|" + (state.origin.op || "") + "|" + (state.origin.line || "");
+    if (cur && cur.op === e.op && cur.line === e.line && cur.st === e.st) return true;
+    // Viewing a transfer station's board must not change the route origin (現在地)
+    suppressOriginFromBoard = true;
+    try { window.DKT.pickStation(e); } finally { suppressOriginFromBoard = false; }
+    return true;
+  }
+
+  function syncBoardToOrigin() {
+    var key = state.origin.name + "|" + (state.origin.op || "") + "|" + (state.origin.line || "");
+    if (key === boardSyncKey) return;
+    boardSyncKey = key;
+    selectBoardStation(state.origin.name, state.origin.op, state.origin.line);
+  }
+
+  function openBoardingBoard(name, op, line) {
+    selectBoardStation(name, op, line);
+    if (window.innerWidth < 900) {
+      var rp = $("routePanel");
+      if (rp) rp.classList.remove("open");
+    }
+    openDrawer("board");
+    var body = document.querySelector("#drawer .drawer-body");
+    if (body) body.scrollTop = 0;
+  }
+
   // ---------- Slide-up Drawer ----------
   function openDrawer(tab) {
     $("drawerBackdrop").hidden = false;
@@ -2650,7 +2732,7 @@
       });
     });
 
-    $("btnBoard").addEventListener("click", function () { openDrawer("board"); });
+        $("btnBoard").addEventListener("click", function () { openBoardingBoard(state.origin.name, state.origin.op, state.origin.line); });
     $("btnAlt").addEventListener("click", function () { openDrawer("alt"); });
     $("drawerClose").addEventListener("click", closeDrawer);
     $("drawerBackdrop").addEventListener("click", closeDrawer);
@@ -2673,7 +2755,7 @@
 
     window.addEventListener("dkt:select", function (ev) {
       var s = ev.detail && ev.detail.sel;
-      if (s && s.st && s.st !== state.origin.name) {
+      if (s && s.st && s.st !== state.origin.name && !suppressOriginFromBoard) {
         state.origin = { name: s.st, op: s.op, line: s.line };
         if (state.graph) recalcAndRender(true);
       }
