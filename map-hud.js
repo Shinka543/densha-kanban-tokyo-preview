@@ -441,7 +441,18 @@
       statusOk: false,
       flights: null,
       flightsOk: false,
-      pollStarted: false
+      pollStarted: false,
+      hybrid: {
+        loaded: false,
+        ops: [],
+        stCoords: [],
+        pats: [],
+        patDur: [],
+        cal: null,
+        activeRuns: [],
+        activeCount: 0,
+        lastBuildMs: 0
+      }
     }
   };
 
@@ -1126,7 +1137,7 @@
       }
     });
 
-    // Real-time ODPT live trains (smooth moving dots + amber delay glow + stopped station pulse)
+    // Hybrid trains: Live ODPT (solid bright neon core) + Timetable-based (translucent neon ring)
     map.addLayer({
       id: "trains-glow",
       type: "circle",
@@ -1134,12 +1145,17 @@
       paint: {
         "circle-radius": [
           "+",
-          ["case", ["==", ["get", "delayed"], 1], 11, ["==", ["get", "moving"], 1], 8.5, 6.5],
-          ["*", ["coalesce", ["get", "pulse"], 0], 3.2]
+          ["case",
+            ["==", ["get", "delayed"], 1], 11,
+            ["==", ["get", "live"], 0], 6.8,
+            ["==", ["get", "moving"], 1], 8.5,
+            6.5
+          ],
+          ["*", ["coalesce", ["get", "pulse"], 0], 3.0]
         ],
         "circle-color": ["get", "color"],
         "circle-blur": 0.85,
-        "circle-opacity": ["case", ["==", ["get", "delayed"], 1], 0.9, 0.72]
+        "circle-opacity": ["case", ["==", ["get", "delayed"], 1], 0.9, ["==", ["get", "live"], 1], 0.74, 0.46]
       }
     });
     map.addLayer({
@@ -1147,11 +1163,11 @@
       type: "circle",
       source: "trains-src",
       paint: {
-        "circle-radius": ["case", ["==", ["get", "delayed"], 1], 3.8, ["==", ["get", "moving"], 1], 3.0, 2.5],
-        "circle-color": ["case", ["==", ["get", "delayed"], 1], "#fff6cc", "#ffffff"],
-        "circle-stroke-width": 1.1,
+        "circle-radius": ["case", ["==", ["get", "delayed"], 1], 3.8, ["==", ["get", "live"], 0], 2.5, ["==", ["get", "moving"], 1], 3.0, 2.5],
+        "circle-color": ["case", ["==", ["get", "delayed"], 1], "#fff6cc", ["==", ["get", "live"], 1], "#ffffff", "#0b1736"],
+        "circle-stroke-width": ["case", ["==", ["get", "live"], 1], 1.1, 1.6],
         "circle-stroke-color": ["get", "color"],
-        "circle-opacity": 0.98
+        "circle-opacity": ["case", ["==", ["get", "live"], 1], 0.98, 0.88]
       }
     });
   }
@@ -1638,10 +1654,18 @@
     "Tobu": "#38bdf8",
     "Keio": "#ec4899",
     "Keikyu": "#fb7185",
-    "Tokyu": "#e843ff",
-    "Seibu": "#22d3ee",
-    "TokyoMetro": "#00f0ff",
-    "Toei": "#c084fc"
+    "Seibu": "#00a0e9",
+    "TokyoMetro": "#38bdf8",
+    "Toei": "#10b981",
+    "Tokyu": "#f43f5e",
+    "Odakyu": "#60a5fa",
+    "Keisei": "#818cf8",
+    "Sotetsu": "#2563eb",
+    "TWR": "#22d3ee",
+    "Yurikamome": "#a78bfa",
+    "MIR": "#f97316",
+    "TokyoMonorail": "#38bdf8",
+    "Minatomirai": "#06b6d4"
   };
   var ODPT_STATION_ALIASES = {
     "JR-East.Keiyo.KasaiRinkaiPark": "JR-East.Keiyo.KasaiRinkaikoen"
@@ -1685,11 +1709,16 @@
   function updateOdptPill() {
     var pill = $("odptLivePill"), txt = $("odptLiveText");
     if (!pill || !txt) return;
+    var hCnt = state.odpt.hybrid.activeCount || 0;
     if (state.odpt.trainsOk) {
       pill.className = "odpt-live-pill";
-      var msg = "LIVE ODPT · " + state.odpt.trainsMatched + "列車";
-      if (state.odpt.trainsDelayed > 0) msg += "（遅延 " + state.odpt.trainsDelayed + "）";
+      var msg = "LIVE ODPT · " + state.odpt.trainsMatched;
+      if (hCnt > 0) msg += " ＋ 時刻表 · " + hCnt;
+      else msg += "列車";
       txt.textContent = msg;
+    } else if (hCnt > 0) {
+      pill.className = "odpt-live-pill";
+      txt.textContent = "時刻表 · " + hCnt + "列車";
     } else if (state.odpt.pollStarted) {
       pill.className = "odpt-live-pill offline";
       txt.textContent = "ODPT 再接続待機中";
@@ -1863,7 +1892,8 @@
       tCard.className = "data-card active";
       if (tBadge) { tBadge.className = "data-badge ok"; tBadge.textContent = "稼働中（LIVE）"; }
       if (tDesc) {
-        tDesc.textContent = "ODPT Challenge 2026 実データ接続中：現在 " + state.odpt.trainsMatched + "列車を3D地図上でリアルタイム移動表示（全" + state.odpt.trainsCount + "件・運行情報" + state.odpt.statusItems.length + "件）。";
+        var hCnt2 = state.odpt.hybrid.activeCount || 0;
+        tDesc.textContent = "Mini Tokyo 3D 方式ハイブリッド稼働中：LIVE ODPT " + state.odpt.trainsMatched + "列車（JR東日本・東武・京王・京急）＋ 実時刻表ベース推定 " + hCnt2 + "列車（西武・東京メトロ・都営・東急・小田急・京成ほか12社局）・運行情報" + state.odpt.statusItems.length + "件。";
       }
     }
     var fCard = $("odptFlightsCard"), fBadge = $("odptFlightsBadge"), fDesc = $("odptFlightsDesc"), fList = $("odptFlightsList");
@@ -1889,9 +1919,101 @@
     }
   }
 
+  function jstTimeInfo() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    var dow = d.getUTCDay();
+    var minFloat = d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60 + d.getUTCMilliseconds() / 60000;
+    var cal = (dow === 0 || dow === 6) ? "SaturdayHoliday" : "Weekday";
+    return { cal: cal, min: minFloat };
+  }
+
+  function refreshActiveHybridRuns(nowMs) {
+    var hb = state.odpt.hybrid;
+    if (!hb.loaded || !hb.cal) return;
+    var ti = jstTimeInfo();
+    var runs = hb.cal[ti.cal] || [];
+    var nowMin = ti.min;
+    var active = [];
+    for (var i = 0; i < runs.length; i++) {
+      var r = runs[i]; // [opIdx, t0, patIdx]
+      var t0 = r[1], dur = hb.patDur[r[2]];
+      var m = nowMin;
+      if (m < 180 && t0 >= 1200) m = nowMin + 1440; // post-midnight service
+      if (m >= t0 && m <= t0 + dur) {
+        active.push(r);
+      }
+    }
+    hb.activeRuns = active;
+    hb.activeCount = active.length;
+    hb.lastBuildMs = nowMs;
+    updateOdptPill();
+    renderOdptDataCards();
+  }
+
+  function evalHybridRunPos(run, nowMin, hb) {
+    var pat = hb.pats[run[2]]; // [s0, dt1, s1, dt2, s2, ...]
+    var t0 = run[1];
+    var m = nowMin;
+    if (m < 180 && t0 >= 1200) m = nowMin + 1440;
+    var elapsed = m - t0;
+    if (elapsed < 0) return null;
+    var acc = 0;
+    var prevSt = pat[0];
+    for (var k = 1; k < pat.length; k += 2) {
+      var dt = pat[k];
+      var nextSt = pat[k + 1];
+      if (elapsed <= acc + dt) {
+        var cA = hb.stCoords[prevSt];
+        var cB = hb.stCoords[nextSt];
+        if (!cA) return null;
+        if (!cB || dt <= 0) return { pt: cA, moving: 0 };
+        var segElapsed = elapsed - acc;
+        // Brief realistic station dwell (~12s) then smooth ease-in-out glide to next station
+        var dwell = Math.min(0.2, dt * 0.18);
+        if (segElapsed <= dwell) return { pt: cA, moving: 0 };
+        var u = Math.max(0, Math.min(1, (segElapsed - dwell) / Math.max(0.05, dt - dwell)));
+        var ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        return {
+          pt: [cA[0] + (cB[0] - cA[0]) * ease, cA[1] + (cB[1] - cA[1]) * ease],
+          moving: 1
+        };
+      }
+      acc += dt;
+      prevSt = nextSt;
+    }
+    var lastC = hb.stCoords[prevSt];
+    return lastC ? { pt: lastC, moving: 0 } : null;
+  }
+
+  function loadHybridTimetables() {
+    if (!state.coords) return;
+    fetch("data/hybrid-trains.json")
+      .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
+      .then(function (d) {
+        if (!d || !Array.isArray(d.st) || !Array.isArray(d.p) || !d.c) return;
+        var hb = state.odpt.hybrid;
+        hb.ops = d.ops || [];
+        hb.stCoords = d.st.map(function (sid) {
+          var c = state.coords[sid];
+          return c ? [c[1], c[0]] : null;
+        });
+        hb.pats = d.p;
+        hb.patDur = d.p.map(function (pat) {
+          var tot = 0;
+          for (var i = 1; i < pat.length; i += 2) tot += pat[i];
+          return tot;
+        });
+        hb.cal = d.c;
+        hb.loaded = true;
+        refreshActiveHybridRuns(performance.now());
+      })
+      .catch(function () {});
+  }
+
   function startOdptPolling() {
     if (state.odpt.pollStarted) return;
     state.odpt.pollStarted = true;
+    loadHybridTimetables();
     fetchOdptTrains();
     fetchOdptStatus();
     fetchOdptFlights();
@@ -1908,10 +2030,39 @@
       if (state.mapReady && !document.hidden && state.map && now - lastPaint >= 80) {
         lastPaint = now;
         var feats = [];
+        var tSec = now / 1000;
+
+        // 1) Real-timetable interpolated trains (Seibu, Tokyo Metro, Toei, Tokyu, Odakyu, Keisei, etc.)
+        var hb = state.odpt.hybrid;
+        if (hb.loaded) {
+          if (now - hb.lastBuildMs > 15000) refreshActiveHybridRuns(now);
+          var nowMin = jstTimeInfo().min;
+          var runs = hb.activeRuns;
+          for (var h = 0; h < runs.length; h++) {
+            var run = runs[h];
+            var res = evalHybridRunPos(run, nowMin, hb);
+            if (!res) continue;
+            var opName = hb.ops[run[0]] || "";
+            var col = ODPT_OP_COLORS[opName] || "#38bdf8";
+            var hpulse = res.moving ? 0 : (0.5 + 0.5 * Math.sin(tSec * 2.2 + (h * 0.53)));
+            feats.push({
+              type: "Feature",
+              properties: {
+                color: col,
+                live: 0,
+                delayed: 0,
+                moving: res.moving,
+                pulse: hpulse
+              },
+              geometry: { type: "Point", coordinates: res.pt }
+            });
+          }
+        }
+
+        // 2) Real-time ODPT live trains (JR-East, Tobu, Keio, Keikyu) rendered on top
         if (state.odpt.trainsOk) {
           var mapObj = state.odpt.trainMap;
           var ids = Object.keys(mapObj);
-          var tSec = now / 1000;
           for (var i = 0; i < ids.length; i++) {
             var rec = mapObj[ids[i]];
             var pt = evalTrainPos(rec, now);
@@ -1920,6 +2071,7 @@
               type: "Feature",
               properties: {
                 color: rec.color,
+                live: 1,
                 delayed: rec.delayed,
                 moving: rec.inTransit ? 1 : 0,
                 pulse: pulse
@@ -1928,6 +2080,7 @@
             });
           }
         }
+
         var src = state.map.getSource("trains-src");
         if (src) src.setData({ type: "FeatureCollection", features: feats });
       }
