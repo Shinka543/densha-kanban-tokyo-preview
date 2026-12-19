@@ -1,0 +1,933 @@
+"use strict";
+// Live Last-Mile Module: Toei Bus (■ square dots + mini bus-stop icons),
+// docomo & HELLO CYCLING GBFS (bicycle icon + clusters + nearest-5),
+// Mini Station icons (zoom >= 12.8), and verified Kanto GTFS-Flex static info.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var TOEI_BUS_URL = "https://api-public.odpt.org/api/v4/odpt:Bus?odpt:operator=odpt.Operator:Toei";
+  var GBFS_DOCOMO_INFO = "https://api-public.odpt.org/api/v4/gbfs/docomo-cycle/station_information.json";
+  var GBFS_DOCOMO_STAT = "https://api-public.odpt.org/api/v4/gbfs/docomo-cycle/station_status.json";
+  var GBFS_HELLO_INFO = "https://api-public.odpt.org/api/v4/gbfs/hellocycling/station_information.json";
+  var GBFS_HELLO_STAT = "https://api-public.odpt.org/api/v4/gbfs/hellocycling/station_status.json";
+
+  var LM_I18N = {
+    ja: {
+      btnBus: "バス", btnBike: "自転車",
+      busTitle: "都営バス リアルタイム位置",
+      busRoute: "系統", busNumber: "車両", busFrom: "現在付近", busTerm: "行先",
+      busSrc: "出典：ODPT 公開API（都営バス）",
+      busCardTitle: "周辺路線バス（都営バス LIVE）",
+      busCardTag: "都営バス LIVE",
+      busCardNote: "※都営バスはリアルタイム取得中。西武・京王バス等は別途 api.odpt.org キーが必要です。",
+      busNearCount: "都営バス運行中：{n}台（周辺800m以内のバス停 {s}ヶ所）",
+      busNearEmpty: "現在地付近（800m以内）に都営バス停が見つかりません（23区中心部で稼働）。",
+      busShowMap: "🗺 地図で■表示", busHideMap: "🗺 地図表示中",
+      busLoading: "都営バス位置データを取得中…",
+      bikeCardTitle: "シェアサイクル（docomo / HELLO CYCLING）",
+      bikeCardTag: "GBFS LIVE",
+      bikeNearHead: "最寄りポート5件（基準：{ref}）",
+      bikeAvail: "貸出 {b}台・返却 {d}枠",
+      bikeOpenApp: "予約・詳細 ↗",
+      bikeShowMap: "🚲 地図で表示", bikeHideMap: "🚲 地図表示中",
+      bikeLoading: "GBFS リアルタイムポートを取得中…",
+      bikeErr: "シェアサイクル情報の取得に失敗しました。",
+      bikePopupBikes: "貸出可能", bikePopupDocks: "返却可能",
+      bikeSrc: "出典：ODPT GBFS（docomo / HELLO CYCLING）",
+      flexCardTitle: "デマンド交通（関東郊外 GTFS-Flex）",
+      flexCardTag: "静的データ確認済",
+      flexCardNote: "※リアルタイム運行ではなく、ODPT Challenge 掲載の関東郊外向け静的GTFS-Flexデータです。",
+      flexMizuho: "瑞穂町「チョイソコみずほまち」— 125停留所（東京都西多摩郡）",
+      flexKawagoe: "川越市「かわまる」— 374停留所（埼玉県川越市）",
+      distApprox: "約{d}", walkMin: "徒歩約{m}分",
+      busStopLabel: "都営バス停",
+      refGps: "現在地", refOrigin: "出発駅", refCenter: "地図中心"
+    },
+    en: {
+      btnBus: "Bus", btnBike: "Bikes",
+      busTitle: "Toei Bus Live Position",
+      busRoute: "Route", busNumber: "Bus", busFrom: "Near stop", busTerm: "To",
+      busSrc: "Source: ODPT Public API (Toei Bus)",
+      busCardTitle: "Local Buses (Toei Bus LIVE)",
+      busCardTag: "Toei Bus LIVE",
+      busCardNote: "* Toei Bus is live. Seibu / Keio buses require an additional api.odpt.org key.",
+      busNearCount: "Live Toei buses: {n} ({s} stops within 800m)",
+      busNearEmpty: "No Toei Bus stops within 800m (operates mainly in central Tokyo 23 wards).",
+      busShowMap: "🗺 Show ■ on Map", busHideMap: "🗺 Showing on Map",
+      busLoading: "Loading live Toei Bus positions…",
+      bikeCardTitle: "Bike Share (docomo / HELLO CYCLING)",
+      bikeCardTag: "GBFS LIVE",
+      bikeNearHead: "5 nearest ports (from {ref})",
+      bikeAvail: "{b} bikes · {d} docks",
+      bikeOpenApp: "Open port ↗",
+      bikeShowMap: "🚲 Show on Map", bikeHideMap: "🚲 Showing on Map",
+      bikeLoading: "Loading live GBFS bike ports…",
+      bikeErr: "Failed to load bike-share data.",
+      bikePopupBikes: "Bikes available", bikePopupDocks: "Docks available",
+      bikeSrc: "Source: ODPT GBFS (docomo / HELLO CYCLING)",
+      flexCardTitle: "On-Demand Transit (Suburban Kanto GTFS-Flex)",
+      flexCardTag: "Static Verified",
+      flexCardNote: "* Static suburban GTFS-Flex datasets from ODPT Challenge (not live telemetry).",
+      flexMizuho: "Mizuho Town 'Choisoko Mizuhomachi' — 125 stops (Western Tokyo)",
+      flexKawagoe: "Kawagoe City 'Kawamaru' — 374 stops (Saitama)",
+      distApprox: "~{d}", walkMin: "~{m} min walk",
+      busStopLabel: "Toei Bus Stop",
+      refGps: "your location", refOrigin: "origin station", refCenter: "map center"
+    },
+    "zh-TW": {
+      btnBus: "公車", btnBike: "單車",
+      busTitle: "都營公車即時位置",
+      busRoute: "路線", busNumber: "車號", busFrom: "目前附近", busTerm: "開往",
+      busSrc: "資料來源：ODPT 公開 API（都營公車）",
+      busCardTitle: "周邊路線公車（都營公車 LIVE）",
+      busCardTag: "都營公車 LIVE",
+      busCardNote: "※都營公車為即時連線資料；西武・京王等公車需另行申請 api.odpt.org 金鑰。",
+      busNearCount: "都營公車運行中：{n} 輛（周邊 800m 內公車站 {s} 處）",
+      busNearEmpty: "目前基準點 800m 內無都營公車站（主要行駛東京都23區）。",
+      busShowMap: "🗺 在地圖顯示■", busHideMap: "🗺 地圖顯示中",
+      busLoading: "正在取得都營公車即時位置…",
+      bikeCardTitle: "共享單車（docomo / HELLO CYCLING）",
+      bikeCardTag: "GBFS LIVE",
+      bikeNearHead: "最近 5 處租借站（基準：{ref}）",
+      bikeAvail: "可借 {b} 輛・可還 {d} 位",
+      bikeOpenApp: "預約／詳情 ↗",
+      bikeShowMap: "🚲 在地圖顯示", bikeHideMap: "🚲 地圖顯示中",
+      bikeLoading: "正在取得 GBFS 即時單車租借站…",
+      bikeErr: "無法取得共享單車資料。",
+      bikePopupBikes: "可借車輛", bikePopupDocks: "可還空位",
+      bikeSrc: "資料來源：ODPT GBFS（docomo / HELLO CYCLING）",
+      flexCardTitle: "預約制接駁交通（關東郊區 GTFS-Flex）",
+      flexCardTag: "靜態資料已驗證",
+      flexCardNote: "※此為 ODPT Challenge 收錄之關東郊區靜態 GTFS-Flex 資料，非即時動態。",
+      flexMizuho: "瑞穗町「Choisoko Mizuhomachi」— 125 站（東京都西多摩郡）",
+      flexKawagoe: "川越市「Kawamaru」— 374 站（埼玉縣川越市）",
+      distApprox: "約{d}", walkMin: "步行約{m}分",
+      busStopLabel: "都營公車站",
+      refGps: "目前位置", refOrigin: "出發站", refCenter: "地圖中心"
+    },
+    "zh-CN": {
+      btnBus: "公交", btnBike: "单车",
+      busTitle: "都营公交实时位置",
+      busRoute: "线路", busNumber: "车号", busFrom: "当前附近", busTerm: "开往",
+      busSrc: "数据来源：ODPT 公开 API（都营公交）",
+      busCardTitle: "周边线路公交（都营公交 LIVE）",
+      busCardTag: "都营公交 LIVE",
+      busCardNote: "※都营公交为实时连接数据；西武・京王等公交需另行申请 api.odpt.org 密钥。",
+      busNearCount: "都营公交运行中：{n} 辆（周边 800m 内公交站 {s} 处）",
+      busNearEmpty: "当前基准点 800m 内无都营公交站（主要行驶东京都23区）。",
+      busShowMap: "🗺 在地图显示■", busHideMap: "🗺 地图显示中",
+      busLoading: "正在获取都营公交实时位置…",
+      bikeCardTitle: "共享单车（docomo / HELLO CYCLING）",
+      bikeCardTag: "GBFS LIVE",
+      bikeNearHead: "最近 5 处租借点（基准：{ref}）",
+      bikeAvail: "可借 {b} 辆・可还 {d} 位",
+      bikeOpenApp: "预约／详情 ↗",
+      bikeShowMap: "🚲 在地图显示", bikeHideMap: "🚲 地图显示中",
+      bikeLoading: "正在获取 GBFS 实时单车站点…",
+      bikeErr: "无法获取共享单车数据。",
+      bikePopupBikes: "可借车辆", bikePopupDocks: "可还空位",
+      bikeSrc: "数据来源：ODPT GBFS（docomo / HELLO CYCLING）",
+      flexCardTitle: "预约制接驳交通（关东郊区 GTFS-Flex）",
+      flexCardTag: "静态数据已验证",
+      flexCardNote: "※此为 ODPT Challenge 收录的关东郊区静态 GTFS-Flex 数据，非实时动态。",
+      flexMizuho: "瑞穗町「Choisoko Mizuhomachi」— 125 站（东京都西多摩郡）",
+      flexKawagoe: "川越市「Kawamaru」— 374 站（埼玉县川越市）",
+      distApprox: "约{d}", walkMin: "步行约{m}分",
+      busStopLabel: "都营公交站",
+      refGps: "当前位置", refOrigin: "出发站", refCenter: "地图中心"
+    },
+    ko: {
+      btnBus: "버스", btnBike: "자전거",
+      busTitle: "도에이 버스 실시간 위치",
+      busRoute: "노선", busNumber: "차량", busFrom: "현재 부근", busTerm: "방면",
+      busSrc: "출처: ODPT 공개 API (도에이 버스)",
+      busCardTitle: "주변 시내버스 (도에이 버스 LIVE)",
+      busCardTag: "도에이 버스 LIVE",
+      busCardNote: "※ 도에이 버스는 실시간 연동 중입니다. 세이부·게이오 버스는 별도의 api.odpt.org 키가 필요합니다.",
+      busNearCount: "운행 중 도에이 버스: {n}대 (반경 800m 내 정류장 {s}곳)",
+      busNearEmpty: "기준 지점 800m 이내에 도에이 버스 정류장이 없습니다(도쿄 23구 중심 운행).",
+      busShowMap: "🗺 지도에 ■ 표시", busHideMap: "🗺 지도 표시 중",
+      busLoading: "도에이 버스 실시간 위치를 불러오는 중…",
+      bikeCardTitle: "공유 자전거 (docomo / HELLO CYCLING)",
+      bikeCardTag: "GBFS LIVE",
+      bikeNearHead: "가장 가까운 대여소 5곳 (기준: {ref})",
+      bikeAvail: "대여 {b}대 · 반납 {d}대",
+      bikeOpenApp: "예약·상세 ↗",
+      bikeShowMap: "🚲 지도에 표시", bikeHideMap: "🚲 지도 표시 중",
+      bikeLoading: "GBFS 실시간 자전거 대여소를 불러오는 중…",
+      bikeErr: "공유 자전거 정보를 불러오지 못했습니다.",
+      bikePopupBikes: "대여 가능", bikePopupDocks: "반납 가능",
+      bikeSrc: "출처: ODPT GBFS (docomo / HELLO CYCLING)",
+      flexCardTitle: "수요응답형 교통 (간토 교외 GTFS-Flex)",
+      flexCardTag: "정적 데이터 확인",
+      flexCardNote: "※ 실시간 위치가 아닌 ODPT Challenge 등록 간토 교외 정적 GTFS-Flex 데이터입니다.",
+      flexMizuho: "미즈호마치 '초이소코 미즈호마치' — 125개 정류장 (도쿄 니시타마군)",
+      flexKawagoe: "가와고에시 '가와마루' — 374개 정류장 (사이타마현 가와고에시)",
+      distApprox: "약 {d}", walkMin: "도보 약 {m}분",
+      busStopLabel: "도에이 버스 정류장",
+      refGps: "현재 위치", refOrigin: "출발역", refCenter: "지도 중심"
+    }
+  };
+
+  function getLang() {
+    return (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : "ja";
+  }
+
+  function lt(key, params) {
+    var l = getLang();
+    var dict = LM_I18N[l] || LM_I18N.ja;
+    var s = (dict && dict[key]) || LM_I18N.ja[key] || key;
+    if (params) {
+      Object.keys(params).forEach(function (k) {
+        s = s.split("{" + k + "}").join(String(params[k]));
+      });
+    }
+    return s;
+  }
+
+  function escHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  function hav(lat1, lng1, lat2, lng2) {
+    var R = 6371000, r = Math.PI / 180;
+    var dLat = (lat2 - lat1) * r, dLng = (lng2 - lng1) * r;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function fmtDist(m) {
+    var d = m >= 1000 ? (m / 1000).toFixed(1) + "km" : Math.round(m) + "m";
+    return lt("distApprox", { d: d });
+  }
+
+  var mapRef = null;
+  var refProvider = null;
+
+  var busState = {
+    on: false,
+    stops: null,
+    stopsArr: null,
+    stopsPromise: null,
+    buses: [],
+    lastFetch: 0,
+    timer: null,
+    layersReady: false,
+    popup: null
+  };
+
+  var bikeState = {
+    on: false,
+    ports: null,
+    lastFetch: 0,
+    loading: null,
+    layersReady: false,
+    popup: null
+  };
+
+  // ---------- HiDPI Canvas Icons ----------
+  // 1. Mini Station Icon (clean train/station badge for zoom >= 12.8)
+  function createMiniStationIcon() {
+    var s = 32, c = document.createElement("canvas");
+    c.width = s; c.height = s;
+    var ctx = c.getContext("2d");
+    // Rounded dark-cyan badge
+    ctx.beginPath();
+    ctx.roundRect(4, 4, 24, 24, 6);
+    ctx.fillStyle = "rgba(8, 22, 42, 0.92)";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#38bdf8";
+    ctx.stroke();
+    // Minimal train front silhouette
+    ctx.fillStyle = "#e0f2fe";
+    ctx.beginPath();
+    ctx.roundRect(10, 8, 12, 12, 3);
+    ctx.fill();
+    ctx.fillStyle = "#082f49";
+    ctx.fillRect(12, 10, 8, 4.5);
+    ctx.fillStyle = "#38bdf8";
+    ctx.beginPath();
+    ctx.arc(13, 17.5, 1.3, 0, Math.PI * 2);
+    ctx.arc(19, 17.5, 1.3, 0, Math.PI * 2);
+    ctx.fill();
+    // Rails
+    ctx.strokeStyle = "#7dd3fc";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(12, 21); ctx.lineTo(10, 24.5);
+    ctx.moveTo(20, 21); ctx.lineTo(22, 24.5);
+    ctx.stroke();
+    return ctx.getImageData(0, 0, s, s);
+  }
+
+  // 2. Live Toei Bus Square Dot (■) — crisp glowing amber/gold square per Hank's spec
+  function createBusSquareIcon() {
+    var s = 36, c = document.createElement("canvas");
+    c.width = s; c.height = s;
+    var ctx = c.getContext("2d");
+    ctx.shadowColor = "rgba(251, 191, 36, 0.85)";
+    ctx.shadowBlur = 7;
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(8, 8, 20, 20);
+    ctx.shadowBlur = 0;
+    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = "#fef3c7";
+    ctx.strokeRect(8, 8, 20, 20);
+    // Crisp inner highlight square
+    ctx.fillStyle = "#fffbeb";
+    ctx.fillRect(14, 14, 8, 8);
+    return ctx.getImageData(0, 0, s, s);
+  }
+
+  // 3. Mini Bus Stop Pole Icon (zoom >= 14.0)
+  function createMiniBusStopIcon() {
+    var s = 32, c = document.createElement("canvas");
+    c.width = s; c.height = s;
+    var ctx = c.getContext("2d");
+    // Pole
+    ctx.strokeStyle = "#fcd34d";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(16, 17); ctx.lineTo(16, 28);
+    ctx.moveTo(11, 28); ctx.lineTo(21, 28);
+    ctx.stroke();
+    // Sign head circle
+    ctx.beginPath();
+    ctx.arc(16, 11, 8, 0, Math.PI * 2);
+    ctx.fillStyle = "#1c1917";
+    ctx.fill();
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = "#f59e0b";
+    ctx.stroke();
+    // Tiny bus square inside sign
+    ctx.fillStyle = "#fef3c7";
+    ctx.fillRect(12, 8, 8, 6);
+    ctx.fillStyle = "#b45309";
+    ctx.fillRect(13.2, 9.2, 5.6, 2.5);
+    return ctx.getImageData(0, 0, s, s);
+  }
+
+  // 4. Crisp Bicycle Icon (green badge for docomo, orange badge for HELLO CYCLING)
+  function createBicycleIcon(kind) {
+    var s = 56, c = document.createElement("canvas");
+    c.width = s; c.height = s;
+    var ctx = c.getContext("2d");
+    var isHello = kind === "hello";
+    // Badge circle
+    ctx.beginPath();
+    ctx.arc(28, 28, 24, 0, Math.PI * 2);
+    ctx.fillStyle = isHello ? "#3b1d06" : "#052e16";
+    ctx.fill();
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = isHello ? "#fb923c" : "#4ade80";
+    ctx.stroke();
+    // Draw clean bicycle silhouette
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2.8;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    // Left & right wheels
+    ctx.beginPath();
+    ctx.arc(18, 34, 6.2, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(38, 34, 6.2, 0, Math.PI * 2);
+    ctx.stroke();
+    // Frame
+    ctx.beginPath();
+    ctx.moveTo(18, 34); ctx.lineTo(26, 34); ctx.lineTo(33, 23); ctx.lineTo(23, 23); ctx.closePath();
+    ctx.moveTo(26, 34); ctx.lineTo(22, 20);
+    ctx.moveTo(19, 20); ctx.lineTo(25, 20); // saddle
+    ctx.moveTo(38, 34); ctx.lineTo(33, 20); ctx.lineTo(37, 19); // fork & handlebar
+    ctx.stroke();
+    return ctx.getImageData(0, 0, s, s);
+  }
+
+  // ---------- Mini Station Icons on Existing station-bg ----------
+  function setupMiniStationIcons(map) {
+    if (!map || !map.getSource("station-bg")) return;
+    if (!map.hasImage("mini-station-icon")) {
+      map.addImage("mini-station-icon", createMiniStationIcon(), { pixelRatio: 2 });
+    }
+    if (!map.getLayer("station-mini-icons")) {
+      map.addLayer({
+        id: "station-mini-icons",
+        type: "symbol",
+        source: "station-bg",
+        minzoom: 12.8,
+        layout: {
+          "icon-image": "mini-station-icon",
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 12.8, 0.72, 15, 0.96],
+          "icon-allow-overlap": false,
+          "icon-padding": 3
+        },
+        paint: {
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 12.8, 0.72, 14, 0.95]
+        }
+      });
+    }
+  }
+
+  // ---------- Toei Bus Data + Square Dot Layer + Mini Bus Stop Layer ----------
+  function loadToeiStops() {
+    if (busState.stops) return Promise.resolve(busState.stops);
+    if (busState.stopsPromise) return busState.stopsPromise;
+    busState.stopsPromise = fetch("data/toei-bus-stops.json")
+      .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
+      .then(function (d) {
+        busState.stops = (d && d.stops) || {};
+        busState.stopsArr = Object.keys(busState.stops).map(function (k) {
+          var v = busState.stops[k];
+          return { key: k, lng: v[0], lat: v[1], ja: v[2] || "", en: v[3] || "" };
+        });
+        return busState.stops;
+      })
+      .catch(function (e) { busState.stopsPromise = null; throw e; });
+    return busState.stopsPromise;
+  }
+
+  function fetchToeiBuses(force) {
+    var now = Date.now();
+    if (!force && busState.buses.length && now - busState.lastFetch < 25000) {
+      return Promise.resolve(busState.buses);
+    }
+    return loadToeiStops().then(function (stops) {
+      return fetch(TOEI_BUS_URL, { headers: { Accept: "application/json" } })
+        .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
+        .then(function (arr) {
+          if (!Array.isArray(arr)) return [];
+          var out = [];
+          arr.forEach(function (b) {
+            var fromKey = String(b["odpt:fromBusstopPole"] || "").replace("odpt.BusstopPole:Toei.", "");
+            var termKey = String(b["odpt:terminalBusstopPole"] || "").replace("odpt.BusstopPole:Toei.", "");
+            var st = stops[fromKey];
+            if (!st) return;
+            var term = stops[termKey];
+            var routeId = String(b["odpt:busroute"] || "").replace("odpt.Busroute:Toei.", "");
+            out.push({
+              lng: st[0], lat: st[1],
+              fromJa: st[2] || "", fromEn: st[3] || "",
+              termJa: term ? term[2] : "", termEn: term ? term[3] : "",
+              route: routeId,
+              busNo: b["odpt:busNumber"] || "",
+              note: b["odpt:note"] || ""
+            });
+          });
+          busState.buses = out;
+          busState.lastFetch = Date.now();
+          updateBusSource();
+          return out;
+        });
+    });
+  }
+
+  function setupBusLayers() {
+    var map = mapRef;
+    if (!map || busState.layersReady) return;
+    if (!map.hasImage("bus-square-icon")) map.addImage("bus-square-icon", createBusSquareIcon(), { pixelRatio: 2 });
+    if (!map.hasImage("mini-busstop-icon")) map.addImage("mini-busstop-icon", createMiniBusStopIcon(), { pixelRatio: 2 });
+
+    if (!map.getSource("toei-busstops-src")) {
+      map.addSource("toei-busstops-src", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+    }
+    if (!map.getSource("toei-buses-src")) {
+      map.addSource("toei-buses-src", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+    }
+    if (!map.getLayer("toei-busstop-icons")) {
+      map.addLayer({
+        id: "toei-busstop-icons",
+        type: "symbol",
+        source: "toei-busstops-src",
+        minzoom: 14.0,
+        layout: {
+          "icon-image": "mini-busstop-icon",
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 14.0, 0.78, 16, 1.0],
+          "icon-allow-overlap": false,
+          "icon-padding": 3,
+          visibility: "none"
+        }
+      });
+    }
+    if (!map.getLayer("toei-buses-squares")) {
+      map.addLayer({
+        id: "toei-buses-squares",
+        type: "symbol",
+        source: "toei-buses-src",
+        layout: {
+          "icon-image": "bus-square-icon",
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.65, 13, 0.88, 16, 1.05],
+          "icon-allow-overlap": true,
+          visibility: "none"
+        }
+      });
+      map.on("mouseenter", "toei-buses-squares", function () { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", "toei-buses-squares", function () { map.getCanvas().style.cursor = ""; });
+      map.on("click", "toei-buses-squares", function (e) {
+        var f = e.features && e.features[0];
+        if (!f) return;
+        var p = f.properties || {};
+        var isEn = getLang() === "en";
+        var fromName = (isEn && p.fromEn) ? p.fromEn : (p.fromJa || p.fromEn || "");
+        var termName = (isEn && p.termEn) ? p.termEn : (p.termJa || p.termEn || "");
+        var html =
+          '<div class="lm-pop bus-pop">' +
+            '<div class="lmp-head"><span class="lmp-sq">■</span><strong>' + escHtml(lt("busTitle")) + '</strong></div>' +
+            '<div class="lmp-meta">' +
+              (p.route ? '<div><b>' + escHtml(lt("busRoute")) + ':</b> ' + escHtml(p.route) + (p.busNo ? ' (' + escHtml(p.busNo) + ')' : '') + '</div>' : '') +
+              (fromName ? '<div><b>' + escHtml(lt("busFrom")) + ':</b> ' + escHtml(fromName) + '</div>' : '') +
+              (termName ? '<div><b>' + escHtml(lt("busTerm")) + ':</b> ' + escHtml(termName) + '</div>' : '') +
+              (p.note && getLang() === "ja" ? '<div class="lmp-note">' + escHtml(p.note) + '</div>' : '') +
+            '</div>' +
+            '<div class="lmp-src">' + escHtml(lt("busSrc")) + '</div>' +
+          '</div>';
+        if (busState.popup) busState.popup.remove();
+        busState.popup = new maplibregl.Popup({ closeButton: true, maxWidth: "280px", className: "lm-popup" })
+          .setLngLat(f.geometry.coordinates.slice())
+          .setHTML(html)
+          .addTo(map);
+      });
+    }
+    busState.layersReady = true;
+  }
+
+  function updateBusSource() {
+    var map = mapRef;
+    if (!map) return;
+    setupBusLayers();
+    var bSrc = map.getSource("toei-buses-src");
+    if (bSrc) {
+      bSrc.setData({
+        type: "FeatureCollection",
+        features: busState.buses.map(function (b) {
+          return {
+            type: "Feature",
+            properties: {
+              route: b.route, busNo: b.busNo,
+              fromJa: b.fromJa, fromEn: b.fromEn,
+              termJa: b.termJa, termEn: b.termEn,
+              note: b.note
+            },
+            geometry: { type: "Point", coordinates: [b.lng, b.lat] }
+          };
+        })
+      });
+    }
+    var sSrc = map.getSource("toei-busstops-src");
+    if (sSrc && busState.stopsArr && !sSrc._loadedStops) {
+      sSrc._loadedStops = true;
+      sSrc.setData({
+        type: "FeatureCollection",
+        features: busState.stopsArr.map(function (st) {
+          return {
+            type: "Feature",
+            properties: { ja: st.ja, en: st.en },
+            geometry: { type: "Point", coordinates: [st.lng, st.lat] }
+          };
+        })
+      });
+    }
+  }
+
+  function setBusLayer(on) {
+    busState.on = !!on;
+    updateToggleButtons();
+    if (!mapRef) return;
+    setupBusLayers();
+    var vis = busState.on ? "visible" : "none";
+    ["toei-buses-squares", "toei-busstop-icons"].forEach(function (ly) {
+      if (mapRef.getLayer(ly)) mapRef.setLayoutProperty(ly, "visibility", vis);
+    });
+    if (busState.on) {
+      fetchToeiBuses(false).then(function () {
+        updateBusSource();
+        renderAltLastMile();
+      }).catch(function () {});
+      if (busState.timer) clearInterval(busState.timer);
+      busState.timer = setInterval(function () {
+        if (busState.on && !document.hidden) fetchToeiBuses(true).catch(function () {});
+      }, 30000);
+    } else {
+      if (busState.timer) { clearInterval(busState.timer); busState.timer = null; }
+      if (busState.popup) { busState.popup.remove(); busState.popup = null; }
+    }
+    renderAltLastMile();
+  }
+
+  // ---------- GBFS Bike Share (docomo + HELLO CYCLING) ----------
+  function inKanto(lat, lon) {
+    return lat >= 34.8 && lat <= 37.0 && lon >= 138.4 && lon <= 141.0;
+  }
+
+  function loadBikes(force) {
+    var now = Date.now();
+    if (!force && bikeState.ports && now - bikeState.lastFetch < 60000) {
+      return Promise.resolve(bikeState.ports);
+    }
+    if (bikeState.loading) return bikeState.loading;
+    function fetchPair(infoUrl, statUrl, provider) {
+      return Promise.all([
+        fetch(infoUrl).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+        fetch(statUrl).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      ]).then(function (res) {
+        var infos = (res[0] && res[0].data && res[0].data.stations) || [];
+        var stats = (res[1] && res[1].data && res[1].data.stations) || [];
+        var stMap = {};
+        stats.forEach(function (s) { stMap[s.station_id] = s; });
+        var list = [];
+        infos.forEach(function (inf) {
+          var lat = Number(inf.lat), lon = Number(inf.lon);
+          if (!isFinite(lat) || !isFinite(lon) || !inKanto(lat, lon)) return;
+          var st = stMap[inf.station_id] || {};
+          if (st.is_installed === false) return;
+          var uri = (inf.rental_uris && (inf.rental_uris.web || inf.rental_uris.ios)) || "";
+          list.push({
+            id: provider + ":" + inf.station_id,
+            provider: provider,
+            name: inf.name || "",
+            lat: lat, lng: lon,
+            bikes: typeof st.num_bikes_available === "number" ? st.num_bikes_available : 0,
+            docks: typeof st.num_docks_available === "number" ? st.num_docks_available : 0,
+            url: uri
+          });
+        });
+        return list;
+      }).catch(function () { return []; });
+    }
+    bikeState.loading = Promise.all([
+      fetchPair(GBFS_DOCOMO_INFO, GBFS_DOCOMO_STAT, "docomo"),
+      fetchPair(GBFS_HELLO_INFO, GBFS_HELLO_STAT, "hello")
+    ]).then(function (res) {
+      bikeState.ports = res[0].concat(res[1]);
+      bikeState.lastFetch = Date.now();
+      bikeState.loading = null;
+      updateBikeSource();
+      return bikeState.ports;
+    }).catch(function (e) {
+      bikeState.loading = null;
+      throw e;
+    });
+    return bikeState.loading;
+  }
+
+  function setupBikeLayers() {
+    var map = mapRef;
+    if (!map || bikeState.layersReady) return;
+    if (!map.hasImage("bike-docomo-icon")) map.addImage("bike-docomo-icon", createBicycleIcon("docomo"), { pixelRatio: 2 });
+    if (!map.hasImage("bike-hello-icon")) map.addImage("bike-hello-icon", createBicycleIcon("hello"), { pixelRatio: 2 });
+
+    if (!map.getSource("gbfs-bikes-src")) {
+      map.addSource("gbfs-bikes-src", {
+        type: "geojson",
+        data: { type: "FeatureCollection", features: [] },
+        cluster: true,
+        clusterMaxZoom: 14,
+        clusterRadius: 46
+      });
+    }
+    if (!map.getLayer("bike-clusters")) {
+      map.addLayer({
+        id: "bike-clusters",
+        type: "circle",
+        source: "gbfs-bikes-src",
+        filter: ["has", "point_count"],
+        layout: { visibility: "none" },
+        paint: {
+          "circle-color": "#16a34a",
+          "circle-radius": ["step", ["get", "point_count"], 15, 25, 19, 100, 24],
+          "circle-stroke-width": 2,
+          "circle-stroke-color": "#bbf7d0",
+          "circle-opacity": 0.9
+        }
+      });
+      map.addLayer({
+        id: "bike-cluster-count",
+        type: "symbol",
+        source: "gbfs-bikes-src",
+        filter: ["has", "point_count"],
+        layout: {
+          "text-field": ["get", "point_count_abbreviated"],
+          "text-font": ["Open Sans Bold", "Arial Unicode MS Bold"],
+          "text-size": 12,
+          visibility: "none"
+        },
+        paint: { "text-color": "#ffffff" }
+      });
+      map.addLayer({
+        id: "bike-points",
+        type: "symbol",
+        source: "gbfs-bikes-src",
+        filter: ["!", ["has", "point_count"]],
+        layout: {
+          "icon-image": ["case", ["==", ["get", "provider"], "hello"], "bike-hello-icon", "bike-docomo-icon"],
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.72, 16, 1.0],
+          "icon-allow-overlap": true,
+          visibility: "none"
+        }
+      });
+      var onCluster = function (e) {
+        var f = e.features && e.features[0];
+        if (!f) return;
+        var src = map.getSource("gbfs-bikes-src");
+        var coords = f.geometry.coordinates.slice();
+        var go = function (z) { map.easeTo({ center: coords, zoom: Math.min(Math.max(z, map.getZoom() + 1.2) + 0.3, 17), duration: 550 }); };
+        try {
+          var pr = src.getClusterExpansionZoom(f.properties.cluster_id);
+          if (pr && typeof pr.then === "function") pr.then(go).catch(function () { go(map.getZoom() + 2); });
+          else src.getClusterExpansionZoom(f.properties.cluster_id, function (err, z) { go(err ? map.getZoom() + 2 : z); });
+        } catch (err) { go(map.getZoom() + 2); }
+      };
+      map.on("click", "bike-clusters", onCluster);
+      map.on("click", "bike-cluster-count", onCluster);
+      map.on("click", "bike-points", function (e) {
+        var f = e.features && e.features[0];
+        if (!f) return;
+        var p = f.properties || {};
+        openBikePopup({
+          lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1],
+          provider: p.provider, name: p.name, bikes: p.bikes, docks: p.docks, url: p.url
+        });
+      });
+      ["bike-clusters", "bike-cluster-count", "bike-points"].forEach(function (ly) {
+        map.on("mouseenter", ly, function () { map.getCanvas().style.cursor = "pointer"; });
+        map.on("mouseleave", ly, function () { map.getCanvas().style.cursor = ""; });
+      });
+    }
+    bikeState.layersReady = true;
+  }
+
+  function openBikePopup(pt) {
+    if (!mapRef) return;
+    var ref = getRefPoint();
+    var distStr = ref ? fmtDist(hav(ref.lat, ref.lng, pt.lat, pt.lng)) : "";
+    var provName = pt.provider === "hello" ? "HELLO CYCLING" : "docomo bike share";
+    var html =
+      '<div class="lm-pop bike-pop">' +
+        '<div class="lmp-head"><span class="lmp-prov ' + escHtml(pt.provider) + '">' + escHtml(provName) + '</span></div>' +
+        '<div class="lmp-title">' + escHtml(pt.name) + '</div>' +
+        (distStr ? '<div class="lmp-dist">' + escHtml(distStr) + '</div>' : '') +
+        '<div class="lmp-stats">' +
+          '<span class="lmp-stat ok">🚲 ' + escHtml(lt("bikePopupBikes")) + ': <b>' + pt.bikes + '</b></span>' +
+          '<span class="lmp-stat">🅿 ' + escHtml(lt("bikePopupDocks")) + ': <b>' + pt.docks + '</b></span>' +
+        '</div>' +
+        (pt.url ? '<a class="lmp-link" href="' + escHtml(pt.url) + '" target="_blank" rel="noopener">' + escHtml(lt("bikeOpenApp")) + '</a>' : '') +
+        '<div class="lmp-src">' + escHtml(lt("bikeSrc")) + '</div>' +
+      '</div>';
+    if (bikeState.popup) bikeState.popup.remove();
+    bikeState.popup = new maplibregl.Popup({ closeButton: true, maxWidth: "280px", className: "lm-popup" })
+      .setLngLat([pt.lng, pt.lat])
+      .setHTML(html)
+      .addTo(mapRef);
+  }
+
+  function updateBikeSource() {
+    if (!mapRef || !bikeState.ports) return;
+    setupBikeLayers();
+    var src = mapRef.getSource("gbfs-bikes-src");
+    if (!src) return;
+    src.setData({
+      type: "FeatureCollection",
+      features: bikeState.ports.map(function (pt) {
+        return {
+          type: "Feature",
+          properties: {
+            provider: pt.provider, name: pt.name,
+            bikes: pt.bikes, docks: pt.docks, url: pt.url
+          },
+          geometry: { type: "Point", coordinates: [pt.lng, pt.lat] }
+        };
+      })
+    });
+  }
+
+  function setBikeLayer(on) {
+    bikeState.on = !!on;
+    updateToggleButtons();
+    if (!mapRef) return;
+    setupBikeLayers();
+    var vis = bikeState.on ? "visible" : "none";
+    ["bike-clusters", "bike-cluster-count", "bike-points"].forEach(function (ly) {
+      if (mapRef.getLayer(ly)) mapRef.setLayoutProperty(ly, "visibility", vis);
+    });
+    if (bikeState.on) {
+      loadBikes(false).then(function () {
+        updateBikeSource();
+        renderAltLastMile();
+      }).catch(function () {});
+    } else if (bikeState.popup) {
+      bikeState.popup.remove();
+      bikeState.popup = null;
+    }
+    renderAltLastMile();
+  }
+
+  function getRefPoint() {
+    if (refProvider) {
+      var p = refProvider();
+      if (p && typeof p.lat === "number" && typeof p.lng === "number") return p;
+    }
+    if (mapRef) {
+      var c = mapRef.getCenter();
+      return { lat: c.lat, lng: c.lng, kind: "center" };
+    }
+    return { lat: 35.6812, lng: 139.7671, kind: "center" };
+  }
+
+  // ---------- Alt Mobility Panel Cards (Bus, Bike, GTFS-Flex) ----------
+  function renderAltLastMile() {
+    var busCard = $("altBusCard"), bikeCard = $("altBikeCard"), flexCard = $("altFlexCard");
+    var ref = getRefPoint();
+    var refLabel = ref.kind === "gps" ? lt("refGps") : (ref.kind === "origin" ? lt("refOrigin") : lt("refCenter"));
+
+    // 1. Bus Card (Toei Bus LIVE)
+    if (busCard) {
+      var nearStops = [];
+      if (busState.stopsArr) {
+        nearStops = busState.stopsArr.map(function (st) {
+          return { st: st, d: hav(ref.lat, ref.lng, st.lat, st.lng) };
+        }).filter(function (x) { return x.d <= 800; }).sort(function (a, b) { return a.d - b.d; }).slice(0, 4);
+      }
+      var stopHtml = "";
+      if (!busState.stopsArr) {
+        stopHtml = '<p class="lm-muted">' + escHtml(lt("busLoading")) + '</p>';
+      } else if (nearStops.length) {
+        stopHtml = '<p class="lm-summary">' + escHtml(lt("busNearCount", { n: busState.buses.length, s: nearStops.length })) + '</p>' +
+          '<ul class="lm-list">' + nearStops.map(function (x) {
+            var nm = (getLang() === "en" && x.st.en) ? x.st.en : (x.st.ja || x.st.en);
+            return '<li><span class="lm-nm">■ ' + escHtml(nm) + '</span><span class="lm-dist">' + escHtml(fmtDist(x.d)) + '</span></li>';
+          }).join("") + '</ul>';
+      } else {
+        stopHtml = '<p class="lm-summary">' + escHtml(lt("busNearCount", { n: busState.buses.length, s: 0 })) + '</p>' +
+          '<p class="lm-muted">' + escHtml(lt("busNearEmpty")) + '</p>';
+      }
+      busCard.innerHTML =
+        '<div class="alt-card-head">' +
+          '<span class="alt-badge cyan">BUS / ODPT</span>' +
+          '<span class="alt-status-tag live">' + escHtml(lt("busCardTag")) + '</span>' +
+        '</div>' +
+        '<h4>' + escHtml(lt("busCardTitle")) + '</h4>' +
+        stopHtml +
+        '<p class="lm-note">' + escHtml(lt("busCardNote")) + '</p>' +
+        '<button type="button" id="btnAltToggleBus" class="lm-map-btn' + (busState.on ? ' on' : '') + '">' + escHtml(busState.on ? lt("busHideMap") : lt("busShowMap")) + '</button>';
+      var bb = $("btnAltToggleBus");
+      if (bb) bb.onclick = function () { setBusLayer(!busState.on); };
+    }
+
+    // 2. Bike Card (docomo + HELLO CYCLING LIVE GBFS)
+    if (bikeCard) {
+      var bikeHtml = "";
+      if (!bikeState.ports) {
+        bikeHtml = '<p class="lm-muted">' + escHtml(lt("bikeLoading")) + '</p>';
+      } else {
+        var nearest = bikeState.ports.map(function (pt) {
+          return { pt: pt, d: hav(ref.lat, ref.lng, pt.lat, pt.lng) };
+        }).sort(function (a, b) { return a.d - b.d; }).slice(0, 5);
+        bikeHtml =
+          '<p class="lm-summary">' + escHtml(lt("bikeNearHead", { ref: refLabel })) + '</p>' +
+          '<ul class="lm-list bike-list">' + nearest.map(function (x, i) {
+            var pt = x.pt;
+            var tag = pt.provider === "hello" ? "HELLO" : "docomo";
+            var walkM = Math.max(1, Math.round(x.d / 80));
+            return '<li class="lm-bike-row" data-bi="' + i + '">' +
+              '<div class="lm-bike-top"><span class="lm-prov ' + escHtml(pt.provider) + '">' + tag + '</span><span class="lm-nm">' + escHtml(pt.name) + '</span></div>' +
+              '<div class="lm-bike-sub"><span>' + escHtml(fmtDist(x.d)) + ' · ' + escHtml(lt("walkMin", { m: walkM })) + '</span>' +
+              '<span class="lm-avail">' + escHtml(lt("bikeAvail", { b: pt.bikes, d: pt.docks })) + '</span>' +
+              (pt.url ? '<a class="lm-ext" href="' + escHtml(pt.url) + '" target="_blank" rel="noopener">' + escHtml(lt("bikeOpenApp")) + '</a>' : '') +
+              '</div></li>';
+          }).join("") + '</ul>';
+      }
+      bikeCard.innerHTML =
+        '<div class="alt-card-head">' +
+          '<span class="alt-badge green">BIKE / GBFS</span>' +
+          '<span class="alt-status-tag live">' + escHtml(lt("bikeCardTag")) + '</span>' +
+        '</div>' +
+        '<h4>' + escHtml(lt("bikeCardTitle")) + '</h4>' +
+        bikeHtml +
+        '<button type="button" id="btnAltToggleBike" class="lm-map-btn' + (bikeState.on ? ' on' : '') + '">' + escHtml(bikeState.on ? lt("bikeHideMap") : lt("bikeShowMap")) + '</button>';
+      var bk = $("btnAltToggleBike");
+      if (bk) bk.onclick = function () { setBikeLayer(!bikeState.on); };
+    }
+
+    // 3. Demand / GTFS-Flex Card (Verified static suburban Kanto)
+    if (flexCard) {
+      flexCard.innerHTML =
+        '<div class="alt-card-head">' +
+          '<span class="alt-badge purple">DEMAND / GTFS-Flex</span>' +
+          '<span class="alt-status-tag static">' + escHtml(lt("flexCardTag")) + '</span>' +
+        '</div>' +
+        '<h4>' + escHtml(lt("flexCardTitle")) + '</h4>' +
+        '<ul class="lm-list">' +
+          '<li>' + escHtml(lt("flexMizuho")) + '</li>' +
+          '<li>' + escHtml(lt("flexKawagoe")) + '</li>' +
+        '</ul>' +
+        '<p class="lm-note">' + escHtml(lt("flexCardNote")) + '</p>';
+    }
+  }
+
+  function updateToggleButtons() {
+    var bBus = $("btnBus"), bBike = $("btnBikes");
+    if (bBus) {
+      bBus.classList.toggle("on", busState.on);
+      bBus.setAttribute("aria-pressed", busState.on ? "true" : "false");
+      bBus.title = lt("btnBus");
+      var lbl = bBus.querySelector(".lm-lbl");
+      if (lbl) lbl.textContent = lt("btnBus");
+    }
+    if (bBike) {
+      bBike.classList.toggle("on", bikeState.on);
+      bBike.setAttribute("aria-pressed", bikeState.on ? "true" : "false");
+      bBike.title = lt("btnBike");
+      var blbl = bBike.querySelector(".lm-lbl");
+      if (blbl) blbl.textContent = lt("btnBike");
+    }
+  }
+
+  function onAltOpened() {
+    renderAltLastMile();
+    fetchToeiBuses(false).then(renderAltLastMile).catch(renderAltLastMile);
+    loadBikes(false).then(renderAltLastMile).catch(renderAltLastMile);
+  }
+
+  function init(map, getRefFn) {
+    mapRef = map;
+    refProvider = getRefFn;
+    setupMiniStationIcons(map);
+    setupBusLayers();
+    setupBikeLayers();
+    updateToggleButtons();
+
+    var bBus = $("btnBus");
+    if (bBus && !bBus._lmBound) {
+      bBus._lmBound = true;
+      bBus.addEventListener("click", function () { setBusLayer(!busState.on); });
+    }
+    var bBike = $("btnBikes");
+    if (bBike && !bBike._lmBound) {
+      bBike._lmBound = true;
+      bBike.addEventListener("click", function () { setBikeLayer(!bikeState.on); });
+    }
+  }
+
+  window.DKT_LASTMILE = {
+    init: init,
+    setBusLayer: setBusLayer,
+    setBikeLayer: setBikeLayer,
+    onAltOpened: onAltOpened,
+    renderAltLastMile: renderAltLastMile,
+    refreshLanguage: function () {
+      updateToggleButtons();
+      renderAltLastMile();
+    },
+    getState: function () {
+      return {
+        busOn: busState.on,
+        busCount: busState.buses.length,
+        busStops: busState.stopsArr ? busState.stopsArr.length : 0,
+        bikeOn: bikeState.on,
+        bikeCount: bikeState.ports ? bikeState.ports.length : 0
+      };
+    }
+  };
+})();

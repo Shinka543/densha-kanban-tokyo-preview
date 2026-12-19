@@ -7,7 +7,7 @@
 <title>関東観光マップ</title>
 <meta name="description" content="関東の鉄道路線を3Dネオン地図で可視化し、最速・乗換少・徒歩少のルート比較、観光スポット案内、リアルタイム駅看板情報・代替移動を一体表示します。">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=20261219h">
+<link rel="stylesheet" href="style.css?v=20261219i">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%222%22 fill=%22%23040814%22/%3E%3Ctext x=%228%22 y=%2212%22 font-size=%2211%22 text-anchor=%22middle%22 fill=%22%2300f0ff%22%3E%E9%9B%BB%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -35,6 +35,8 @@
       <button type="button" id="btnSpots" class="mode-tab spot-toggle" aria-pressed="false" title="観光スポット表示切替">★ 観光</button>
       <button type="button" id="btnTics" class="mode-tab tic-toggle" aria-pressed="false" title="関東全域 JNTO認定観光案内所（TIC）表示切替">ℹ 案内所</button>
       <button type="button" id="btnToilets" class="mode-tab toilet-toggle" aria-pressed="false" title="トイレ">🚻 <span class="tt-lbl">トイレ</span></button>
+      <button type="button" id="btnBus" class="mode-tab bus-toggle" aria-pressed="false" title="バス">🚌 <span class="lm-lbl">バス</span></button>
+      <button type="button" id="btnBikes" class="mode-tab bike-toggle" aria-pressed="false" title="自転車">🚲 <span class="lm-lbl">自転車</span></button>
     </nav>
     <div class="quest-ribbon" id="questRibbon" aria-label="テーマ別・観光回遊ループ" hidden>
       <span class="qr-label">観光回遊</span>
@@ -242,6 +244,7 @@
         <div class="callout data-note">
           <b>データと注意事項</b><br>
           時刻表は <a href="https://github.com/nagix/mini-tokyo-3d" target="_blank" rel="noopener">Mini Tokyo 3D</a>（元データ：公共交通オープンデータセンター）、運行情報は Mini Tokyo 3D と <a href="https://transit.yahoo.co.jp/diainfo/area/4" target="_blank" rel="noopener">Yahoo!路線情報</a>、のりば番号は日本語版ウィキペディア（CC BY-SA 4.0）より取得しています。
+          <p class="small" id="dictAttr">Transit dictionary data © Akihiko Kusanagi (Mini Tokyo 3D, MIT License)</p>
           <p class="small" id="dataver"></p>
         </div>
       </div>
@@ -268,30 +271,9 @@
           <div id="altRailList" class="alt-rail-list"></div>
         </div>
         <div class="alt-grid-3">
-          <div class="alt-card odpt-ready">
-            <div class="alt-card-head">
-              <span class="alt-badge cyan">BUS / GTFS-RT</span>
-              <span class="alt-status-tag">ODPT連携準備中</span>
-            </div>
-            <h4>周辺路線バス（都営・西武・京王ほか）</h4>
-            <p>ODPT APIキー連携後、選択駅周辺500m以内のバス停・次発時刻・リアルタイム位置を表示します。</p>
-          </div>
-          <div class="alt-card odpt-ready">
-            <div class="alt-card-head">
-              <span class="alt-badge green">BIKE / GBFS</span>
-              <span class="alt-status-tag">ODPT連携準備中</span>
-            </div>
-            <h4>シェアサイクル（docomo / HELLO CYCLING）</h4>
-            <p>ODPT File API（GBFS）連携後、最寄りポート距離と貸出・返却可能台数をリアルタイム表示します。</p>
-          </div>
-          <div class="alt-card odpt-ready">
-            <div class="alt-card-head">
-              <span class="alt-badge purple">DEMAND / GTFS-Flex</span>
-              <span class="alt-status-tag">ODPT連携準備中</span>
-            </div>
-            <h4>デマンド交通・観光シャトル</h4>
-            <p>国土交通省COMmmmONS準拠のGTFS-Flexデータ連携後、交通空白・観光エリアのオンデマンド移動を案内します。</p>
-          </div>
+          <div id="altBusCard" class="alt-card odpt-ready"></div>
+          <div id="altBikeCard" class="alt-card odpt-ready"></div>
+          <div id="altFlexCard" class="alt-card odpt-ready"></div>
         </div>
       </div>
 
@@ -334,10 +316,15 @@
             <p id="odptFlightsDesc">羽田空港（HND）の到着・出発フライト情報を取得しています。</p>
             <div id="odptFlightsList" class="hnd-flights-grid" hidden></div>
           </div>
-          <div class="data-card ready">
-            <div class="data-card-top"><span class="data-badge ready">ODPT連携準備中</span><span class="data-std">GTFS-RT / GBFS / GTFS-Flex</span></div>
-            <h4>路線バス・シェアサイクル・デマンド交通</h4>
-            <p>遅延時や観光エリアのラストワンマイルを補完するマルチモーダル代替手段を同一ドロワー内で統合表示します。</p>
+          <div id="odptLastMileCard" class="data-card active">
+            <div class="data-card-top"><span class="data-badge ok">LIVE / 静的確認済</span><span class="data-std">odpt:Bus / GBFS / GTFS-Flex</span></div>
+            <h4>都営バス LIVE・シェアサイクル GBFS・関東郊外 GTFS-Flex</h4>
+            <p>都営バス（リアルタイム位置■）・docomo / HELLO CYCLING（GBFS ポート空き状況🚲）・瑞穂町／川越市 GTFS-Flex を統合。</p>
+          </div>
+          <div class="data-card active">
+            <div class="data-card-top"><span class="data-badge ok">MIT / ODbL</span><span class="data-std">Attribution</span></div>
+            <h4>多言語辞書・地図データ出典</h4>
+            <p>Transit dictionary data © Akihiko Kusanagi (Mini Tokyo 3D, MIT License). Public toilets © OpenStreetMap contributors (ODbL).</p>
           </div>
         </div>
       </div>
@@ -346,7 +333,9 @@
 </div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="app.js?v=20261219h"></script>
-<script src="map-hud.js?v=20261219h"></script>
+<script src="i18n-dict.js?v=20261219i"></script>
+<script src="app.js?v=20261219i"></script>
+<script src="lastmile.js?v=20261219i"></script>
+<script src="map-hud.js?v=20261219i"></script>
 </body>
 </html>

@@ -1,6 +1,17 @@
 "use strict";
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  function trSt(n, en) { return (window.DKT_TR && window.DKT_TR.trStation) ? window.DKT_TR.trStation(n, en) : (n || en || ""); }
+  function trLn(n, id, op) { return (window.DKT_TR && window.DKT_TR.trLine) ? window.DKT_TR.trLine(n, id, op) : (n || ""); }
+  function trOp(n) { return (window.DKT_TR && window.DKT_TR.trOperator) ? window.DKT_TR.trOperator(n) : (n || ""); }
+  function trTy(n) { return (window.DKT_TR && window.DKT_TR.trTrainType) ? window.DKT_TR.trTrainType(n) : (n || ""); }
+  function trDir(n, id) { return (window.DKT_TR && window.DKT_TR.trDirection) ? window.DKT_TR.trDirection(n, id) : (n || ""); }
+  function trFs(id) { return (window.DKT_TR && window.DKT_TR.trFlightStatus) ? window.DKT_TR.trFlightStatus(id) : (id || ""); }
+  function trAl(c) { return (window.DKT_TR && window.DKT_TR.trAirline) ? window.DKT_TR.trAirline(c) : (c || ""); }
+  function trAp(c) { return (window.DKT_TR && window.DKT_TR.trAirport) ? window.DKT_TR.trAirport(c) : (c || ""); }
+  function trPref(p) { return (window.DKT_TR && window.DKT_TR.trPref) ? window.DKT_TR.trPref(p) : (p || ""); }
+  function trSvc(s) { return (window.DKT_TR && window.DKT_TR.trTicService) ? window.DKT_TR.trTicService(s) : (s || ""); }
+  function trLk(ja, en) { return (window.DKT_TR && window.DKT_TR.trLockerItem) ? window.DKT_TR.trLockerItem(ja, en) : (ja || en || ""); }
 
   // ---------- 5-Language i18n (ja / en / zh-TW / zh-CN / ko) ----------
   var LANG_CODES = { ja: "JP", en: "EN", "zh-TW": "繁", "zh-CN": "简", ko: "한" };
@@ -308,9 +319,172 @@
     return str;
   }
 
+  var EXTRA_I18N = {
+    ja: {
+      odptLive: "LIVE ODPT · {live} ＋ 時刻表 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}列車", odptHybOnly: "時刻表 · {hyb}列車", odptOffline: "ODPT 再接続待機中",
+      lblOp: "鉄道会社", lblLine: "路線", lblSt: "駅", modeHint: "平日・土休日の時刻表を確認したいときは、手動で切り替えてください。",
+      pickerOriginTitle: "現在地・出発駅を選択", pickerDestTitle: "目的地を選択",
+      pqFav: "常用駅", pqHist: "入力履歴", pqHubs: "主要ターミナル",
+      roleXfer: "乗換駅", roleVia: "経由駅", roleDest: "目的地", roleOrigin: "出発駅",
+      altRef: "基準：{st}", altNormalHead: "● 現在の路線は平常運転です（実運行情報）",
+      altNormalSub: "万が一の遅延時にすぐ切り替えられる周辺1.2km以内の別路線・他社駅を表示しています。",
+      altWarnHead: "⚠ {line}：{label}（実運行情報）",
+      altWarnSub: "迂回ルート・待ち時間で寄れる周辺スポット・別路線候補を表示しています。",
+      altSecHead: "附近の別路線・他社駅（半径 1.2km）",
+      altNoRail: "半径1.2km以内に他路線の駅が見つかりませんでした。",
+      altWalk: "{d}m（徒歩約{m}分）",
+      simTag: "仮想遅延テスト（シミュレーション）", simStart: "⚡ 仮想遅延をテスト", simStop: "シミュレーション解除",
+      simRunning: "現在「{line}」の仮想遅延テスト中（※実運行は平常運転です）。",
+      simReady: "実運行には影響しません。「{line}」遅延時の迂回＆観光リカバリーを体験できます。",
+      simNoRoute: "実運行には影響しません。ルート設定後に仮想遅延リカバリーを体験できます。",
+      bypassModeSim: "仮想遅延テスト（シミュレーション）", bypassModeLive: "実運行・迂回提案",
+      bypassHead: "🛡 {line} を回避する迂回ルート", bypassSearchHead: "🛡 {line} の迂回探索",
+      bypassMeta: "所要目安 約{m}分（概算）・乗換 {t}回・徒歩 約{w}m",
+      bypassShowMap: "🗺 この迂回ルートを3Dマップに表示",
+      bypassNone: "同一出発駅からの完全回避鉄道ルートが見つからないため、下の「半径1.2kmの別路線駅」またはバス・シェアサイクルをご利用ください。",
+      waitHead: "☕ 待ち時間で寄れる周辺スポット", waitPill: "遅延時の観光リカバリー",
+      waitBody: "運転再開を待つ時間を有効活用して、現在地周辺から立ち寄れる観光スポットを提案します。",
+      waitMeta: "現在駅から約{d}（徒歩目安 約{m}分）",
+      hndHead: "✈ 羽田空港リアルタイム便（ODPT）", hndLoading: "ODPT取得中…",
+      hndCounts: "到着 {a}便 ・ 出発 {d}便", hndArr: "到着", hndDep: "出発",
+      pathwaysBadge: "♿ GTFS-Pathways 対象駅（{hubs}）",
+      stopoverBadge: "★ 寄り道中", stopoverExit: "寄り道解除",
+      approachNote: "📍 駅接近（{st}・約{d}）", nextDayPrefix: "翌", roleBoard: "駅看板情報の駅", lockerNone: "この駅の公式確認済みロッカー情報は未登録です", odptStatusHead: "📡 ODPT リアルタイム運行情報（実データ）", odptStatusWarn: "遅延・変更 {n}件 / 全{tot}路線", odptStatusOk: "全{tot}路線 平常運転", odptStatusOkSub: "ODPT公式運行情報を受信中。現在、大きな運転見合わせはありません。"
+    },
+    en: {
+      odptLive: "LIVE ODPT · {live} + Timetable · {hyb}", odptLiveOnly: "LIVE ODPT · {live} trains", odptHybOnly: "Timetable · {hyb} trains", odptOffline: "ODPT reconnecting",
+      lblOp: "Operator", lblLine: "Line", lblSt: "Station", modeHint: "Switch manually to view weekday or weekend/holiday timetables.",
+      pickerOriginTitle: "Select Origin Station", pickerDestTitle: "Select Destination",
+      pqFav: "Favorites", pqHist: "Recent", pqHubs: "Major Terminals",
+      roleXfer: "Transfer", roleVia: "Via", roleDest: "Destination", roleOrigin: "Origin",
+      altRef: "Base: {st}", altNormalHead: "● Current line is operating normally (Live)",
+      altNormalSub: "Showing alternative lines and stations within 1.2km in case of service disruptions.",
+      altWarnHead: "⚠ {line}: {label} (Live)",
+      altWarnSub: "Showing bypass routes, nearby waiting spots, and alternative lines.",
+      altSecHead: "Nearby Alternative Lines & Stations (1.2km)",
+      altNoRail: "No alternative rail stations found within 1.2km.",
+      altWalk: "{d}m (~{m} min walk)",
+      simTag: "Simulated Delay Test", simStart: "⚡ Test Delay Recovery", simStop: "Stop Simulation",
+      simRunning: "Simulating delay on {line} (actual service is normal).",
+      simReady: "Does not affect live data. Preview bypass & sightseeing recovery for {line}.",
+      simNoRoute: "Does not affect live data. Set a route to test delay recovery.",
+      bypassModeSim: "Simulated Delay", bypassModeLive: "Live Bypass",
+      bypassHead: "🛡 Bypass Route Avoiding {line}", bypassSearchHead: "🛡 Bypass Search for {line}",
+      bypassMeta: "Est. ~{m} min · {t} transfer(s) · ~{w}m walk",
+      bypassShowMap: "🗺 Show Bypass Route on 3D Map",
+      bypassNone: "No full rail bypass from the same origin. Try nearby stations below, buses, or bike share.",
+      waitHead: "☕ Nearby Spots While Waiting", waitPill: "Delay Recovery",
+      waitBody: "Make the most of your wait with sightseeing spots near your station.",
+      waitMeta: "~{d} from station (~{m} min walk)",
+      hndHead: "✈ Haneda Airport Live Flights (ODPT)", hndLoading: "Loading ODPT…",
+      hndCounts: "{a} arrivals · {d} departures", hndArr: "Arrivals", hndDep: "Departures",
+      pathwaysBadge: "♿ GTFS-Pathways Hub ({hubs})",
+      stopoverBadge: "★ Stopover", stopoverExit: "Clear Stopover",
+      approachNote: "📍 Approaching {st} (~{d})", nextDayPrefix: "+1 ", roleBoard: "Board station", lockerNone: "No verified locker info registered for this station", odptStatusHead: "📡 ODPT Live Service Status", odptStatusWarn: "{n} delays/notices / {tot} lines", odptStatusOk: "All {tot} lines normal", odptStatusOkSub: "Receiving official ODPT live service status. No major suspensions."
+    },
+    "zh-TW": {
+      odptLive: "LIVE ODPT · {live} ＋ 時刻表 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}班列車", odptHybOnly: "時刻表 · {hyb}班列車", odptOffline: "ODPT 等待重新連線",
+      lblOp: "鐵道公司", lblLine: "路線", lblSt: "車站", modeHint: "如需查詢平日或假日時刻表，請手動切換。",
+      pickerOriginTitle: "選擇出發車站", pickerDestTitle: "選擇目的地",
+      pqFav: "常用車站", pqHist: "搜尋紀錄", pqHubs: "主要轉乘樞紐",
+      roleXfer: "轉乘站", roleVia: "途經站", roleDest: "目的地", roleOrigin: "出發站",
+      altRef: "基準：{st}", altNormalHead: "● 目前路線正常行駛（即時運行資訊）",
+      altNormalSub: "以下顯示半徑 1.2km 內可立即改搭的替代路線與他社車站。",
+      altWarnHead: "⚠ {line}：{label}（即時運行資訊）",
+      altWarnSub: "以下顯示繞道建議、候車可順遊景點與周邊替代路線。",
+      altSecHead: "周邊替代路線・他社車站（半徑 1.2km）",
+      altNoRail: "半徑 1.2km 內未找到其他路線車站。",
+      altWalk: "{d}m（步行約{m}分）",
+      simTag: "模擬誤點測試", simStart: "⚡ 測試誤點應變", simStop: "結束模擬",
+      simRunning: "目前正在模擬「{line}」誤點（※實際路線正常行駛）。",
+      simReady: "不影響實際資料，可體驗「{line}」誤點時的繞道與觀光救援功能。",
+      simNoRoute: "不影響實際資料，設定路線後即可體驗誤點應變。",
+      bypassModeSim: "模擬誤點測試", bypassModeLive: "即時繞道建議",
+      bypassHead: "🛡 避開 {line} 的繞道路線", bypassSearchHead: "🛡 {line} 繞道搜尋",
+      bypassMeta: "預估約{m}分・轉乘 {t}次・步行約{w}m",
+      bypassShowMap: "🗺 在 3D 地圖顯示此繞道路線",
+      bypassNone: "從同一出發站找不到完全避開的鐵道路線，請改用下方 1.2km 內替代車站、公車或共享單車。",
+      waitHead: "☕ 候車時間可順遊的周邊景點", waitPill: "誤點觀光救援",
+      waitBody: "善用等待復駛的空檔，推薦您從目前車站周邊順道造訪的景點。",
+      waitMeta: "距目前車站約{d}（步行約{m}分）",
+      hndHead: "✈ 羽田機場即時航班（ODPT）", hndLoading: "正在取得 ODPT…",
+      hndCounts: "抵達 {a}班・出發 {d}班", hndArr: "抵達", hndDep: "出發",
+      pathwaysBadge: "♿ GTFS-Pathways 支援樞紐（{hubs}）",
+      stopoverBadge: "★ 順遊中", stopoverExit: "取消順遊",
+      approachNote: "📍 接近車站（{st}・約{d}）", nextDayPrefix: "次日 ", roleBoard: "目前看板車站", lockerNone: "此站尚無官方已驗證的置物櫃資料", odptStatusHead: "📡 ODPT 即時運行狀態（實際資料）", odptStatusWarn: "誤點・異動 {n}件／共 {tot} 條路線", odptStatusOk: "全 {tot} 條路線正常行駛", odptStatusOkSub: "正在接收 ODPT 官方即時運行狀態，目前無重大停駛。"
+    },
+    "zh-CN": {
+      odptLive: "LIVE ODPT · {live} ＋ 时刻表 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}班列车", odptHybOnly: "时刻表 · {hyb}班列车", odptOffline: "ODPT 等待重连",
+      lblOp: "铁道公司", lblLine: "线路", lblSt: "车站", modeHint: "如需查看平日或节假日时刻表，请手动切换。",
+      pickerOriginTitle: "选择出发车站", pickerDestTitle: "选择目的地",
+      pqFav: "常用车站", pqHist: "搜索记录", pqHubs: "主要换乘枢纽",
+      roleXfer: "换乘站", roleVia: "途经站", roleDest: "目的地", roleOrigin: "出发站",
+      altRef: "基准：{st}", altNormalHead: "● 当前线路正常运行（实时运行信息）",
+      altNormalSub: "以下显示半径 1.2km 内可随时改乘的替代线路与他社车站。",
+      altWarnHead: "⚠ {line}：{label}（实时运行信息）",
+      altWarnSub: "以下显示绕行方案、候车可逛景点与周边替代线路。",
+      altSecHead: "周边替代线路・他社车站（半径 1.2km）",
+      altNoRail: "半径 1.2km 内未找到其他线路车站。",
+      altWalk: "{d}m（步行约{m}分）",
+      simTag: "模拟晚点测试", simStart: "⚡ 测试晚点应对", simStop: "结束模拟",
+      simRunning: "当前正在模拟「{line}」晚点（※实际线路正常运行）。",
+      simReady: "不影响实际数据，可体验「{line}」晚点时的绕行与观光救援功能。",
+      simNoRoute: "不影响实际数据，设置路线后即可体验晚点应对。",
+      bypassModeSim: "模拟晚点测试", bypassModeLive: "实时绕行建议",
+      bypassHead: "🛡 避开 {line} 的绕行路线", bypassSearchHead: "🛡 {line} 绕行搜索",
+      bypassMeta: "预计约{m}分・换乘 {t}次・步行约{w}m",
+      bypassShowMap: "🗺 在 3D 地图显示此绕行路线",
+      bypassNone: "从同一出发站未找到完全避开的铁路路线，请改用下方 1.2km 内替代车站、公交或共享单车。",
+      waitHead: "☕ 候车时间可逛的周边景点", waitPill: "晚点观光救援",
+      waitBody: "利用等待恢复运行的空档，推荐从当前车站周边顺路前往的景点。",
+      waitMeta: "距当前车站约{d}（步行约{m}分）",
+      hndHead: "✈ 羽田机场实时航班（ODPT）", hndLoading: "正在获取 ODPT…",
+      hndCounts: "到达 {a}班・出发 {d}班", hndArr: "到达", hndDep: "出发",
+      pathwaysBadge: "♿ GTFS-Pathways 支持枢纽（{hubs}）",
+      stopoverBadge: "★ 顺游中", stopoverExit: "取消顺游",
+      approachNote: "📍 接近车站（{st}・约{d}）", nextDayPrefix: "次日 ", roleBoard: "当前看板车站", lockerNone: "此站尚无官方已验证的储物柜信息", odptStatusHead: "📡 ODPT 实时运行状态（实际数据）", odptStatusWarn: "晚点・变更 {n}条／共 {tot} 条线路", odptStatusOk: "全 {tot} 条线路正常运行", odptStatusOkSub: "正在接收 ODPT 官方实时运行状态，目前无重大停运。"
+    },
+    ko: {
+      odptLive: "LIVE ODPT · {live} + 시간표 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}편", odptHybOnly: "시간표 · {hyb}편", odptOffline: "ODPT 재연결 대기 중",
+      lblOp: "철도 회사", lblLine: "노선", lblSt: "역", modeHint: "평일·주말 시간표를 확인하려면 수동으로 전환하세요.",
+      pickerOriginTitle: "출발역 선택", pickerDestTitle: "도착역 선택",
+      pqFav: "즐겨찾는 역", pqHist: "최근 기록", pqHubs: "주요 터미널",
+      roleXfer: "환승역", roleVia: "경유역", roleDest: "도착역", roleOrigin: "출발역",
+      altRef: "기준: {st}", altNormalHead: "● 현재 노선은 정상 운행 중입니다 (실시간)",
+      altNormalSub: "지연 시 바로 갈아탈 수 있는 반경 1.2km 이내 대체 노선 및 타사 역을 표시합니다.",
+      altWarnHead: "⚠ {line}: {label} (실시간)",
+      altWarnSub: "우회 경로, 대기 중 들를 수 있는 주변 명소, 대체 노선을 표시합니다.",
+      altSecHead: "주변 대체 노선·타사 역 (반경 1.2km)",
+      altNoRail: "반경 1.2km 이내에 다른 노선의 역이 없습니다.",
+      altWalk: "{d}m (도보 약 {m}분)",
+      simTag: "가상 지연 테스트", simStart: "⚡ 지연 대응 테스트", simStop: "시뮬레이션 종료",
+      simRunning: "현재 '{line}' 가상 지연 테스트 중입니다 (실제 운행은 정상).",
+      simReady: "실제 데이터에 영향을 주지 않습니다. '{line}' 지연 시 우회 및 관광 추천을 체험해 보세요.",
+      simNoRoute: "실제 데이터에 영향을 주지 않습니다. 경로 설정 후 테스트할 수 있습니다.",
+      bypassModeSim: "가상 지연 테스트", bypassModeLive: "실시간 우회 제안",
+      bypassHead: "🛡 {line} 우회 경로", bypassSearchHead: "🛡 {line} 우회 검색",
+      bypassMeta: "예상 약 {m}분 · 환승 {t}회 · 도보 약 {w}m",
+      bypassShowMap: "🗺 이 우회 경로를 3D 지도에 표시",
+      bypassNone: "동일 출발역에서 완전 우회 철도 경로를 찾지 못했습니다. 아래 대체 역, 버스 또는 공유 자전거를 이용해 주세요.",
+      waitHead: "☕ 대기 중 들를 수 있는 주변 명소", waitPill: "지연 시 관광 추천",
+      waitBody: "운행 재개를 기다리는 동안 주변 명소에 들러 보세요.",
+      waitMeta: "현재 역에서 약 {d} (도보 약 {m}분)",
+      hndHead: "✈ 하네다 공항 실시간 항공편 (ODPT)", hndLoading: "ODPT 불러오는 중…",
+      hndCounts: "도착 {a}편 · 출발 {d}편", hndArr: "도착", hndDep: "출발",
+      pathwaysBadge: "♿ GTFS-Pathways 대상역 ({hubs})",
+      stopoverBadge: "★ 경유 중", stopoverExit: "경유 해제",
+      approachNote: "📍 역 접근 ({st} · 약 {d})", nextDayPrefix: "익일 ", roleBoard: "전광판 역", lockerNone: "이 역의 공식 확인된 보관함 정보가 등록되어 있지 않습니다", odptStatusHead: "📡 ODPT 실시간 운행 정보", odptStatusWarn: "지연·변경 {n}건 / 전체 {tot}개 노선", odptStatusOk: "전체 {tot}개 노선 정상 운행", odptStatusOkSub: "ODPT 공식 실시간 운행 정보를 수신 중입니다. 현재 큰 운행 중단은 없습니다."
+    }
+  };
+  Object.keys(EXTRA_I18N).forEach(function (lk) {
+    if (!I18N[lk]) return;
+    Object.keys(EXTRA_I18N[lk]).forEach(function (k) { I18N[lk][k] = EXTRA_I18N[lk][k]; });
+  });
+
   function applyLanguage(lang) {
     if (!I18N[lang]) lang = "ja";
     currentLang = lang;
+    if (window.DKT_TR && window.DKT_TR.setLang) window.DKT_TR.setLang(lang);
     try { localStorage.setItem("dkt_lang", lang); } catch (e) {}
     document.documentElement.lang = lang;
     var btnLang = $("btnLang");
@@ -385,8 +559,27 @@
     } else if ($("spotCard") && !$("spotCard").hidden && state.openTic) {
       openTicCard(state.openTic.tic, state.openTic.spotKey);
     }
-    if (mapBoardStation) { updateMapBoardHeader(); renderMapBoardBody(); }
+    if ($("originLabel") && state.origin) $("originLabel").textContent = trSt(state.origin.name);
+    if ($("destLabel") && state.dest) $("destLabel").textContent = trSt(state.dest.name);
+    var ctrls = document.querySelectorAll("#paneBoard .controls label");
+    if (ctrls[0] && ctrls[0].firstChild) ctrls[0].firstChild.textContent = t("lblOp");
+    if (ctrls[1] && ctrls[1].firstChild) ctrls[1].firstChild.textContent = t("lblLine");
+    if (ctrls[2] && ctrls[2].firstChild) ctrls[2].firstChild.textContent = t("lblSt");
+    var mh = document.querySelector("#paneBoard .mode-hint"); if (mh) mh.textContent = t("modeHint");
+    var pqLabels = document.querySelectorAll("#pickerQuick .pq-label");
+    if (pqLabels[0]) pqLabels[0].textContent = t("pqFav");
+    if (pqLabels[1]) pqLabels[1].textContent = t("pqHist");
+    if (pqLabels[2]) pqLabels[2].textContent = t("pqHubs");
+    var simTag = document.querySelector("#simControlBar .sim-tag"); if (simTag) simTag.textContent = t("simTag");
+    var altH3 = document.querySelector("#paneAlt .alt-sec-head h3"); if (altH3) altH3.textContent = t("altSecHead");
+    updateOdptPill();
+    if (window.DKT && window.DKT.refreshLang) window.DKT.refreshLang();
+    if (window.DKT_LASTMILE && window.DKT_LASTMILE.refreshLanguage) window.DKT_LASTMILE.refreshLanguage();
+    if ($("paneAlt") && !$("paneAlt").hidden) renderAltMobility();
+    renderDrawerLockers();
+    if (mapBoardStation) { updateMapBoardHeader(); renderMapBoardLines(); renderMapBoardBody(); }
   }
+  window.addEventListener("dkt-dict-ready", function () { applyLanguage(currentLang); });
 
 
   // Curated Tokyo tourist spots with accurate coordinates & nearest station
@@ -644,11 +837,12 @@
     var d = document.createElement("div");
     d.className = "locker-tip";
     d.dataset.lk = Object.keys(LUGGAGE_STORAGE).filter(function (k) { return LUGGAGE_STORAGE[k] === info; })[0] || info.st;
+    var roleKey = roleEn === "Transfer" ? "roleXfer" : roleEn === "Via" ? "roleVia" : roleEn === "Destination" ? "roleDest" : "roleOrigin";
+    var roleLbl = t(roleKey) || roleJa;
     d.innerHTML =
-      '<div class="lk-head"><span class="lk-title">🧳 大型ロッカー・手荷物預かり</span><span class="lk-role">' + roleJa + '・' + stationName + '</span></div>' +
-      '<div class="lk-sub">Suitcase Lockers &amp; Storage · ' + roleEn + ' ' + info.stEn + '</div>' +
-      lockerItemsHtml(info, 2) +
-      '<div class="lk-foot">' + lockerPillsHtml(info) + '<span class="lk-avail">' + LOCKER_AVAIL_JA + ' / ' + LOCKER_AVAIL_EN + '</span></div>';
+      '<div class="lk-head"><span class="lk-title">🧳 ' + escHtml(t("lockerTitle")) + '</span><span class="lk-role">' + escHtml(roleLbl) + '・' + escHtml(trSt(stationName, info.stEn)) + '</span></div>' +
+      lockerItemsHtml(info, 2, true) +
+      '<div class="lk-foot">' + lockerPillsHtml(info, true) + '<span class="lk-avail">' + escHtml(t("lockerAvail")) + '</span></div>';
     return d;
   }
 
@@ -724,16 +918,18 @@
     el.hidden = false;
   }
 
-  function drawerLockerCardHtml(label, labelEn, name) {
-    var info = lockerForStation(name);
+  function drawerLockerCardHtml(roleKey, stationName) {
+    var info = lockerForStation(stationName);
+    var roleLbl = t(roleKey);
+    var stDisp = trSt(stationName, info && info.stEn);
     if (!info) {
-      return '<div class="dlk-card none"><div class="lk-head"><span class="lk-role">' + label + '・' + name + '</span></div>' +
-        '<div class="lk-note">この駅の公式確認済みロッカー情報は未登録です<span class="lk-en">No verified locker info registered for this station</span></div></div>';
+      return '<div class="dlk-card empty"><div class="dlk-head"><span class="lk-role">' + escHtml(roleLbl) + '・' + escHtml(stDisp) + '</span></div>' +
+        '<div class="dlk-empty">' + escHtml(t("lockerNone")) + '</div></div>';
     }
-    return '<div class="dlk-card"><div class="lk-head"><span class="lk-title">🧳 ' + info.st + '</span><span class="lk-role">' + label + ' / ' + labelEn + '・' + name + '</span></div>' +
-      lockerItemsHtml(info) +
-      '<div class="lk-foot">' + lockerPillsHtml(info) + '<span class="lk-avail">' + LOCKER_AVAIL_JA + ' / ' + LOCKER_AVAIL_EN + '</span></div>' +
-      '<div class="lk-src">出典 / Source: ' + info.src + '</div></div>';
+    return '<div class="dlk-card"><div class="dlk-head"><span class="lk-role">' + escHtml(roleLbl) + '・' + escHtml(stDisp) + '</span>' +
+      lockerPillsHtml(info, true) + '</div>' +
+      lockerItemsHtml(info, 0, true) +
+      '<div class="lk-foot"><span class="lk-avail">' + escHtml(t("lockerAvail")) + '</span><span class="lk-src">' + escHtml(t("srcLabel")) + ': ' + escHtml(info.src) + '</span></div></div>';
   }
 
   function renderDrawerLockers() {
@@ -742,19 +938,19 @@
     var b = $("boardLocker");
     if (b) {
       if (boardSt) {
-        b.innerHTML = '<div class="dlk-sec-head"><span>🧳 大型コインロッカー・手荷物預かり / Suitcase Lockers &amp; Storage</span></div>' +
-          drawerLockerCardHtml("駅看板情報の駅", "Board station", boardSt);
+        b.innerHTML = '<div class="dlk-sec-head"><span>🧳 ' + escHtml(t("lockerTitle")) + '</span></div>' +
+          drawerLockerCardHtml("roleBoard", boardSt);
         b.hidden = false;
       } else b.hidden = true;
     }
     var a = $("altLocker");
     if (a) {
-      var html = '<div class="dlk-sec-head"><span>🧳 大型コインロッカー・手荷物預かり / Suitcase Lockers &amp; Storage</span></div>';
+      var html = '<div class="dlk-sec-head"><span>🧳 ' + escHtml(t("lockerTitle")) + '</span></div>';
       var seen = {};
-      [["出発駅", "Origin", state.origin && state.origin.name], ["目的駅", "Destination", state.dest && state.dest.name]].forEach(function (t) {
-        if (!t[2] || seen[t[2]]) return;
-        seen[t[2]] = true;
-        html += drawerLockerCardHtml(t[0], t[1], t[2]);
+      [["roleOrigin", state.origin && state.origin.name], ["roleDest", state.dest && state.dest.name]].forEach(function (pair) {
+        if (!pair[1] || seen[pair[1]]) return;
+        seen[pair[1]] = true;
+        html += drawerLockerCardHtml(pair[0], pair[1]);
       });
       a.innerHTML = html;
       a.hidden = false;
@@ -1468,6 +1664,17 @@
       loadKantoTics();
       recalcAndRender(true);
       setupHanedaRadarLayer(map);
+      if (window.DKT_LASTMILE && window.DKT_LASTMILE.init) {
+        window.DKT_LASTMILE.init(map, function () {
+          if (gps && gps.on && gps.pos) return { lat: gps.pos.lat, lng: gps.pos.lng, kind: "gps" };
+          if (state.graph && state.origin && state.graph.byName[state.origin.name]) {
+            var on = state.graph.nodes[state.graph.byName[state.origin.name][0]];
+            if (on) return { lat: on.lat, lng: on.lng, kind: "origin" };
+          }
+          var c = map.getCenter();
+          return { lat: c.lat, lng: c.lng, kind: "center" };
+        });
+      }
       map.on("moveend", scheduleSpotDeclutter);
       map.on("zoomend", scheduleSpotDeclutter);
       startTrainAnimation();
@@ -1652,14 +1859,12 @@
   }
   function spotNearLabel(spot) {
     if (!spot) return "";
-    if (currentLang !== "ja" && spot.nearEn) return spot.near + " (" + spot.nearEn + ")";
-    return spot.near;
+    return trSt(spot.near, spot.nearEn);
   }
 
   // Single-language rule for detail cards: show only the language selected in the switcher.
   function stationLabelFor(jaName, enName) {
-    if (currentLang === "en" && enName) return enName;
-    return jaName || enName || "";
+    return trSt(jaName, enName);
   }
   function ticName(tic) {
     if (!tic) return "";
@@ -1667,7 +1872,7 @@
   }
   function ticPref(tic) {
     if (!tic) return "";
-    return currentLang === "en" && tic.prefEn ? tic.prefEn : (tic.pref || "");
+    return trPref(tic.pref || tic.prefEn || "");
   }
   function ticCatLabel(tic) {
     var c = (tic && (tic.cat || tic.source)) || "";
@@ -1690,7 +1895,8 @@
   }
   function ticServices(tic) {
     if (!tic) return "";
-    return currentLang === "en" && tic.servicesEn ? tic.servicesEn : (tic.services || "");
+    if (currentLang === "en" && tic.servicesEn) return tic.servicesEn;
+    return trSvc(tic.services || "");
   }
   // Hours contain "（休業日 / Closed: ...）"; keep one language and localize the closed label.
   function ticHours(tic) {
@@ -1704,7 +1910,7 @@
     return h;
   }
   function lockerItemText(it) {
-    return currentLang === "en" && it.en ? it.en : it.ja;
+    return trLk(it.ja, it.en);
   }
 
   // Greedy screen-space declutter: hide labels that would overlap an already placed label.
@@ -2457,8 +2663,8 @@
   // ---------- Render Routes, Beacons, Callouts & HUD Panels ----------
   function recalcAndRender(fitView) {
     if (!state.graph) return;
-    $("originLabel").textContent = state.origin.name;
-    $("destLabel").textContent = state.dest.name;
+    $("originLabel").textContent = trSt(state.origin.name);
+    $("destLabel").textContent = trSt(state.dest.name);
     syncBoardToOrigin();
 
     state.routes = computeCandidateRoutes();
@@ -2515,15 +2721,15 @@
           addBeacon([sp.lng, sp.lat], (idx + 1) + ". " + spotName(sp), qCols[idx % qCols.length]);
         });
       } else if (state.stopover && state.routes.length >= 2) {
-        addBeacon(state.routes[0].fullCoords[0], t("beaconOrigin", { st: state.origin.name }), "#00f0ff", true);
-        addBeacon([state.stopover.lng, state.stopover.lat], t("beaconVia", { st: state.stopover.name }), "#ffd166", false);
+        addBeacon(state.routes[0].fullCoords[0], t("beaconOrigin", { st: trSt(state.origin.name) }), "#00f0ff", true);
+        addBeacon([state.stopover.lng, state.stopover.lat], t("beaconVia", { st: spotName(state.stopover) }), "#ffd166", false);
         var lastLeg = state.routes[state.routes.length - 1];
         addBeacon(lastLeg.fullCoords[lastLeg.fullCoords.length - 1], t("beaconDest", { st: state.dest.name }), "#e843ff", false);
       } else {
         var r0 = state.routes[state.activeIdx] || state.routes[0];
         var startPt = r0.fullCoords[0], endPt = r0.fullCoords[r0.fullCoords.length - 1];
-        addBeacon(startPt, t("beaconOrigin", { st: state.origin.name }), "#00f0ff", true);
-        addBeacon(endPt, t("beaconDest", { st: state.dest.name }), "#e843ff", false);
+        addBeacon(startPt, t("beaconOrigin", { st: trSt(state.origin.name) }), "#00f0ff", true);
+        addBeacon(endPt, t("beaconDest", { st: trSt(state.dest.name) }), "#e843ff", false);
       }
     }
 
@@ -2629,11 +2835,11 @@
       if (GTFS_PATHWAYS_HUBS[seg.fromName]) hubNames.push(seg.fromName);
       if (GTFS_PATHWAYS_HUBS[seg.toName] && hubNames.indexOf(seg.toName) < 0) hubNames.push(seg.toName);
       var pwRailBadge = hubNames.length
-        ? '<div style="margin-top:4px"><span class="pathways-badge">♿ GTFS-Pathways 対象駅（' + hubNames.join("・") + '）</span></div>'
+        ? '<div style="margin-top:4px"><span class="pathways-badge">' + escHtml(t("pathwaysBadge", { hubs: hubNames.map(function (h) { return trSt(h); }).join("・") })) + '</span></div>'
         : '';
       div.innerHTML =
-        '<div class="step-line"><span>' + seg.line + '</span><span class="step-op">' + seg.opName + '</span></div>' +
-        '<div class="step-path">' + escHtml(seg.fromName) + ' → ' + escHtml(seg.toName) + escHtml(t("stopsUnit", { n: seg.stops })) + '</div>' +
+        '<div class="step-line"><span>' + escHtml(trLn(seg.line, null, seg.op)) + '</span><span class="step-op">' + escHtml(trOp(seg.opName)) + '</span></div>' +
+        '<div class="step-path">' + escHtml(trSt(seg.fromName)) + ' → ' + escHtml(trSt(seg.toName)) + escHtml(t("stopsUnit", { n: seg.stops })) + '</div>' +
         '<span class="step-status ' + (dis ? "warn" : "ok") + '">' + (dis ? "⚠ " + escHtml(dis.label) : escHtml(t("statusOk"))) + '</span>' +
         pwRailBadge;
       var boardBtn = document.createElement("button");
@@ -2642,7 +2848,7 @@
       boardBtn.setAttribute("data-st", seg.fromName);
       boardBtn.setAttribute("data-op", seg.op || "");
       boardBtn.setAttribute("data-line", seg.line || "");
-      boardBtn.innerHTML = '<span>' + escHtml(t("legBoardBtn")) + '</span><span class="lbb-sub">' + escHtml(seg.fromName) + ' ' + escHtml(seg.line) + '</span>';
+      boardBtn.innerHTML = '<span>' + escHtml(t("legBoardBtn")) + '</span><span class="lbb-sub">' + escHtml(trSt(seg.fromName)) + ' ' + escHtml(trLn(seg.line, null, seg.op)) + '</span>';
       boardBtn.addEventListener("click", function (ev) {
         ev.stopPropagation();
         openBoardingBoard(seg.fromName, seg.op, seg.line);
@@ -2677,7 +2883,7 @@
         li.className = "leg-stop" + (k === 0 ? " first" : "") + (k === stations.length - 1 ? " last" : "");
         var role = k === 0 ? '<span class="ls-role">' + escHtml(t("stopBoard")) + '</span>' : (k === stations.length - 1 ? '<span class="ls-role">' + escHtml(t("stopAlight")) + '</span>' : "");
         var here = (near && near.name === nm) ? '<span class="ls-here">' + escHtml(t("gpsNearShort", { d: fmtDist(near.dist) })) + '</span>' : "";
-        li.innerHTML = '<span class="ls-dot" aria-hidden="true"></span><span class="ls-name">' + escHtml(nm) + '</span>' + role + here;
+        li.innerHTML = '<span class="ls-dot" aria-hidden="true"></span><span class="ls-name">' + escHtml(trSt(nm)) + '</span>' + role + here;
         listEl.appendChild(li);
       });
       toggle.addEventListener("click", function (ev) {
@@ -2713,7 +2919,7 @@
       var w = document.createElement("div");
       w.className = "step-walk";
       w.innerHTML =
-        '<span>' + escHtml(t("xferWalk", { d: seg.dist, a: seg.fromName, b: seg.toName })) + '</span>' +
+        '<span>' + escHtml(t("xferWalk", { d: seg.dist, a: trSt(seg.fromName), b: trSt(seg.toName) })) + '</span>' +
         '<span class="walk-normal-note">' + escHtml(t("xferNormal", { m: est.normal })) + '</span>' +
         '<span class="walk-bf-note">' + escHtml(t("xferBf", { m: est.bf })) + '</span>' +
         (isPw ? '<span class="pathways-badge">♿ 歩行空間ネットワーク / GTFS-Pathways 対象駅</span>' : '');
@@ -2732,7 +2938,7 @@
       originBoard.type = "button";
       originBoard.id = "btnBoardOrigin";
       originBoard.className = "origin-board-btn";
-      originBoard.innerHTML = '<span class="obb-main">' + escHtml(t("boardOriginMain")) + '</span><span class="obb-sub">' + escHtml(t("boardOriginSub", { st: state.origin.name })) + '</span>';
+      originBoard.innerHTML = '<span class="obb-main">' + escHtml(t("boardOriginMain")) + '</span><span class="obb-sub">' + escHtml(t("boardOriginSub", { st: trSt(state.origin.name) })) + '</span>';
       originBoard.addEventListener("click", function () { openBoardingBoard(state.origin.name, state.origin.op, state.origin.line); });
       stepsEl.appendChild(originBoard);
     }
@@ -2891,7 +3097,7 @@
       }
     }
 
-    var lineSummary = act.railLegs.map(function (l) { return l.line; }).join(" → ");
+    var lineSummary = act.railLegs.map(function (l) { return trLn(l.line, null, l.op); }).join(" → ");
     $("mobileRouteBadge").textContent = act.badge;
     $("mobileRouteBadge").style.borderColor = act.color;
     $("mobileRouteMain").textContent = t("mobileMain", { m: act.estMin, n: act.transfers, lines: lineSummary });
@@ -2962,16 +3168,15 @@
     var hCnt = state.odpt.hybrid.activeCount || 0;
     if (state.odpt.trainsOk) {
       pill.className = "odpt-live-pill";
-      var msg = "LIVE ODPT · " + state.odpt.trainsMatched;
-      if (hCnt > 0) msg += " ＋ 時刻表 · " + hCnt;
-      else msg += "列車";
-      txt.textContent = msg;
+      txt.textContent = hCnt > 0
+        ? t("odptLive", { live: state.odpt.trainsMatched, hyb: hCnt })
+        : t("odptLiveOnly", { live: state.odpt.trainsMatched });
     } else if (hCnt > 0) {
       pill.className = "odpt-live-pill";
-      txt.textContent = "時刻表 · " + hCnt + "列車";
+      txt.textContent = t("odptHybOnly", { hyb: hCnt });
     } else if (state.odpt.pollStarted) {
       pill.className = "odpt-live-pill offline";
-      txt.textContent = "ODPT 再接続待機中";
+      txt.textContent = t("odptOffline");
     }
   }
 
@@ -3288,20 +3493,22 @@
         if (!f) return;
         var p = f.properties || {};
         var isDep = p.kind === "dep";
-        var routeTxt = isDep ? ("HND → " + (p.airport || "---")) : ((p.airport || "---") + " → HND");
+        var hndLbl = trAp("HND");
+        var otherAp = p.airport ? trAp(p.airport) : "---";
+        var routeTxt = isDep ? (hndLbl + " → " + otherAp) : (otherAp + " → " + hndLbl);
         var html =
           '<div class="plane-pop">' +
             '<div class="pp-head">' +
               '<span class="pp-badge ' + (isDep ? "dep" : "arr") + '">' + escHtml(isDep ? t("planeDep") : t("planeArr")) + '</span>' +
               '<strong class="pp-fn">' + escHtml(p.flightNo) + '</strong>' +
-              (p.airline ? '<span class="pp-al">' + escHtml(p.airline) + '</span>' : '') +
+              (p.airline ? '<span class="pp-al">' + escHtml(trAl(p.airline)) + '</span>' : '') +
             '</div>' +
             '<div class="pp-route">' + escHtml(routeTxt) + (p.terminal ? ' · ' + escHtml(p.terminal) : '') + '</div>' +
             '<div class="pp-meta">' +
               '<span>' + escHtml(t("planeSched")) + ': ' + escHtml(p.scheduled) + '</span>' +
               (p.actual ? '<span>' + escHtml(t("planeAct")) + ': ' + escHtml(p.actual) + '</span>' : '') +
               (p.aircraft ? '<span>' + escHtml(t("planeAircraft")) + ': ' + escHtml(p.aircraft) + '</span>' : '') +
-              (p.status ? '<span>' + escHtml(t("planeStatus")) + ': ' + escHtml(p.status) + '</span>' : '') +
+              (p.status ? '<span>' + escHtml(t("planeStatus")) + ': ' + escHtml(trFs(p.status)) + '</span>' : '') +
             '</div>' +
             '<div class="pp-note">' + escHtml(t("planeNote")) + '</div>' +
           '</div>';
@@ -3338,26 +3545,27 @@
   function buildHanedaFlightsHtml(limit) {
     var fl = state.odpt.flights;
     if (!fl) {
-      return '<div class="hnd-flights-wrap"><div class="hnd-flights-head"><span>✈ 羽田空港 LIVE（HND）</span><span class="hnd-flights-counts">ODPT取得中…</span></div></div>';
+      return '<div class="hnd-flights-wrap"><div class="hnd-flights-head"><span>' + escHtml(t("hndHead")) + '</span><span class="hnd-flights-counts">' + escHtml(t("hndLoading")) + '</span></div></div>';
     }
     var n = limit || 3;
+    var hnd = trAp("HND");
     var arrRows = (fl.arrivals || []).slice(0, n).map(function (f) {
       var fn = (f.flights && f.flights[0]) || "---";
-      return '<div class="hnd-row"><span class="hnd-fn">' + fn + '</span><span class="hnd-ap">' + shortAirport(f.origin) + '→HND</span><span class="hnd-tm">' + (f.actual || f.scheduled || "--:--") + '</span></div>';
+      return '<div class="hnd-row"><span class="hnd-fn">' + escHtml(fn) + '</span><span class="hnd-ap">' + escHtml(trAp(shortAirport(f.origin))) + '→' + escHtml(hnd) + '</span><span class="hnd-tm">' + escHtml(f.actual || f.scheduled || "--:--") + '</span></div>';
     }).join("");
     var depRows = (fl.departures || []).slice(0, n).map(function (f) {
       var fn = (f.flights && f.flights[0]) || "---";
-      return '<div class="hnd-row"><span class="hnd-fn">' + fn + '</span><span class="hnd-ap">HND→' + shortAirport(f.destination) + '</span><span class="hnd-tm">' + (f.actual || f.scheduled || "--:--") + '</span></div>';
+      return '<div class="hnd-row"><span class="hnd-fn">' + escHtml(fn) + '</span><span class="hnd-ap">' + escHtml(hnd) + '→' + escHtml(trAp(shortAirport(f.destination))) + '</span><span class="hnd-tm">' + escHtml(f.actual || f.scheduled || "--:--") + '</span></div>';
     }).join("");
     return (
       '<div class="hnd-flights-wrap">' +
         '<div class="hnd-flights-head">' +
-          '<span>✈ 羽田空港リアルタイム便 / Haneda Live (ODPT)</span>' +
-          '<span class="hnd-flights-counts">到着 ' + fl.arrivalsCount + '便 ・ 出発 ' + fl.departuresCount + '便</span>' +
+          '<span>' + escHtml(t("hndHead")) + '</span>' +
+          '<span class="hnd-flights-counts">' + escHtml(t("hndCounts", { a: fl.arrivalsCount, d: fl.departuresCount })) + '</span>' +
         '</div>' +
         '<div class="hnd-flights-grid">' +
-          '<div class="hnd-col"><div class="hnd-col-title">ARRIVALS / 到着</div>' + (arrRows || '<div class="hnd-row">—</div>') + '</div>' +
-          '<div class="hnd-col"><div class="hnd-col-title">DEPARTURES / 出発</div>' + (depRows || '<div class="hnd-row">—</div>') + '</div>' +
+          '<div class="hnd-col"><div class="hnd-col-title">' + escHtml(t("hndArr")) + '</div>' + (arrRows || '<div class="hnd-row">—</div>') + '</div>' +
+          '<div class="hnd-col"><div class="hnd-col-title">' + escHtml(t("hndDep")) + '</div>' + (depRows || '<div class="hnd-row">—</div>') + '</div>' +
         '</div>' +
       '</div>'
     );
@@ -3372,16 +3580,17 @@
     if (abnorm.length) {
       box.className = "odpt-status-box warn";
       var lis = abnorm.slice(0, 5).map(function (a) {
-        return '<li><strong>' + a.rw + '</strong>（' + a.status + '）：' + a.text.slice(0, 90) + '</li>';
+        var rwName = trLn(a.rw, a.rw);
+        return '<li><strong>' + escHtml(rwName) + '</strong>' + (currentLang === "ja" ? '（' + escHtml(a.status) + '）：' + escHtml(a.text.slice(0, 90)) : '') + '</li>';
       }).join("");
       box.innerHTML =
-        '<div class="odpt-status-head"><span>📡 ODPT リアルタイム運行情報（実データ）</span><span>遅延・変更 ' + abnorm.length + '件 / 全' + state.odpt.statusItems.length + '路線</span></div>' +
+        '<div class="odpt-status-head"><span>' + escHtml(t("odptStatusHead")) + '</span><span>' + escHtml(t("odptStatusWarn", { n: abnorm.length, tot: state.odpt.statusItems.length })) + '</span></div>' +
         '<ul class="odpt-status-list">' + lis + '</ul>';
     } else {
       box.className = "odpt-status-box";
       box.innerHTML =
-        '<div class="odpt-status-head"><span>📡 ODPT リアルタイム運行情報（実データ）</span><span>全' + state.odpt.statusItems.length + '路線 平常運転</span></div>' +
-        '<div>JR東日本・東武・東急・京王・西武のODPT公式運行情報を受信中。現在、大きな運転見合わせはありません。</div>';
+        '<div class="odpt-status-head"><span>' + escHtml(t("odptStatusHead")) + '</span><span>' + escHtml(t("odptStatusOk", { tot: state.odpt.statusItems.length })) + '</span></div>' +
+        '<div>' + escHtml(t("odptStatusOkSub")) + '</div>';
     }
   }
 
@@ -3594,7 +3803,7 @@
     if (!g) return;
     var originNodes = g.byName[state.origin.name] || [];
     var ref = originNodes[0];
-    $("altOriginRef").textContent = "基準：" + state.origin.name;
+    $("altOriginRef").textContent = t("altRef", { st: trSt(state.origin.name) });
 
     var sel = window.DKT && window.DKT.getSel ? window.DKT.getSel() : null;
     var curAlert = sel && sel.lineObj ? lineDisruption(sel.lineObj.rws) : null;
@@ -3602,10 +3811,10 @@
     renderOdptStatusSummary();
     if (curAlert) {
       banner.className = "alt-banner warn";
-      banner.innerHTML = "<strong>⚠ " + sel.line + "：" + curAlert.label + "（実運行情報）</strong><br>迂回ルート・待ち時間で寄れる周辺スポット・別路線候補を表示しています。";
+      banner.innerHTML = "<strong>" + escHtml(t("altWarnHead", { line: trLn(sel.line, null, sel.op), label: curAlert.label })) + "</strong><br>" + escHtml(t("altWarnSub"));
     } else {
       banner.className = "alt-banner";
-      banner.innerHTML = "<strong>● 現在の路線は平常運転です（実運行情報）</strong><br>万が一の遅延時にすぐ切り替えられる周辺1.2km以内の別路線・他社駅を表示しています。";
+      banner.innerHTML = "<strong>" + escHtml(t("altNormalHead")) + "</strong><br>" + escHtml(t("altNormalSub"));
     }
 
     var actRoute = state.routes[state.activeIdx] || state.routes[0];
@@ -3616,13 +3825,13 @@
       simBar.classList.toggle("active", isSim);
       simBtn.classList.toggle("on", isSim);
       if (isSim) {
-        simBtn.textContent = "シミュレーション解除";
-        if (simNote) simNote.textContent = "現在「" + state.simDelayLine.line + "」の仮想遅延テスト中（※実運行は平常運転です）。";
+        simBtn.textContent = t("simStop");
+        if (simNote) simNote.textContent = t("simRunning", { line: trLn(state.simDelayLine.line, null, state.simDelayLine.op) });
       } else {
-        simBtn.textContent = "⚡ 仮想遅延をテスト";
+        simBtn.textContent = t("simStart");
         if (simNote) simNote.textContent = firstLeg
-          ? "実運行には影響しません。「" + firstLeg.line + "」遅延時の迂回＆観光リカバリーを体験できます。"
-          : "実運行には影響しません。ルート設定後に仮想遅延リカバリーを体験できます。";
+          ? t("simReady", { line: trLn(firstLeg.line, null, firstLeg.op) })
+          : t("simNoRoute");
       }
       simBtn.onclick = function () {
         if (state.simDelayLine) {
@@ -3647,14 +3856,15 @@
     if (activeDisrupt && bypassEl) {
       var bypass = computeBypassRoute(activeDisrupt.op, activeDisrupt.line);
       state.bypassRoute = bypass;
-      var modeTag = activeDisrupt.isSim ? "仮想遅延テスト（シミュレーション）" : "実運行・迂回提案";
+      var modeTag = activeDisrupt.isSim ? t("bypassModeSim") : t("bypassModeLive");
+      var disLineTr = trLn(activeDisrupt.line, null, activeDisrupt.op);
       if (bypass) {
-        var bLines = bypass.railLegs.map(function (l) { return l.line; }).join(" → ");
+        var bLines = bypass.railLegs.map(function (l) { return trLn(l.line, null, l.op); }).join(" → ");
         bypassEl.innerHTML =
-          '<div class="ab-head"><h4>🛡 ' + activeDisrupt.line + ' を回避する迂回ルート</h4><span class="ab-pill">' + modeTag + '</span></div>' +
-          '<div class="ab-body">' + state.origin.name + ' → ' + state.dest.name + '：<strong>' + bLines + '</strong><br>' +
-          '所要目安 約' + bypass.estMin + '分（概算）・乗換 ' + bypass.transfers + '回・徒歩 約' + bypass.walkM + 'm</div>' +
-          '<button type="button" id="btnShowBypass" class="ab-btn">🗺 この迂回ルートを3Dマップに表示</button>';
+          '<div class="ab-head"><h4>' + escHtml(t("bypassHead", { line: disLineTr })) + '</h4><span class="ab-pill">' + escHtml(modeTag) + '</span></div>' +
+          '<div class="ab-body">' + escHtml(trSt(state.origin.name)) + ' → ' + escHtml(trSt(state.dest.name)) + '：<strong>' + escHtml(bLines) + '</strong><br>' +
+          escHtml(t("bypassMeta", { m: bypass.estMin, t: bypass.transfers, w: bypass.walkM })) + '</div>' +
+          '<button type="button" id="btnShowBypass" class="ab-btn">' + escHtml(t("bypassShowMap")) + '</button>';
         bypassEl.hidden = false;
         $("btnShowBypass").onclick = function () {
           state.activeQuest = null;
@@ -3669,8 +3879,8 @@
         };
       } else {
         bypassEl.innerHTML =
-          '<div class="ab-head"><h4>🛡 ' + activeDisrupt.line + ' の迂回探索</h4><span class="ab-pill">' + modeTag + '</span></div>' +
-          '<div class="ab-body">同一出発駅からの完全回避鉄道ルートが見つからないため、下の「半径1.2kmの別路線駅」またはバス・シェアサイクルをご利用ください。</div>';
+          '<div class="ab-head"><h4>' + escHtml(t("bypassSearchHead", { line: disLineTr })) + '</h4><span class="ab-pill">' + escHtml(modeTag) + '</span></div>' +
+          '<div class="ab-body">' + escHtml(t("bypassNone")) + '</div>';
         bypassEl.hidden = false;
       }
     }
@@ -3682,8 +3892,8 @@
       }).sort(function (a, b) { return a.dist - b.dist; }).slice(0, 3);
 
       waitEl.innerHTML =
-        '<div class="ab-head"><h4>☕ 待ち時間で寄れる周辺スポット / Nearby Spots While Waiting</h4><span class="ab-pill gold">遅延時の観光リカバリー</span></div>' +
-        '<div class="ab-body">運転再開を待つ時間を有効活用して、現在地周辺から立ち寄れる観光スポットを提案します。</div>' +
+        '<div class="ab-head"><h4>' + escHtml(t("waitHead")) + '</h4><span class="ab-pill gold">' + escHtml(t("waitPill")) + '</span></div>' +
+        '<div class="ab-body">' + escHtml(t("waitBody")) + '</div>' +
         '<div class="wait-spot-grid"></div>';
       var grid = waitEl.querySelector(".wait-spot-grid");
       nearSpots.forEach(function (it) {
@@ -3693,8 +3903,7 @@
         var dStr = it.dist >= 1000 ? (it.dist / 1000).toFixed(1) + "km" : it.dist + "m";
         c.innerHTML =
           '<div class="wsc-nm">' + escHtml(spotName(it.spot)) + '</div>' +
-          (spotSubName(it.spot) ? '<div class="wsc-en">' + escHtml(spotSubName(it.spot)) + '</div>' : "") +
-          '<div class="wsc-meta">現在駅から約' + dStr + '（徒歩目安 約' + it.walkMin + '分）</div>';
+          '<div class="wsc-meta">' + escHtml(t("waitMeta", { d: dStr, m: it.walkMin })) + '</div>';
         c.addEventListener("click", function () {
           closeDrawer();
           openSpotCard(it.spot);
@@ -3725,7 +3934,8 @@
       .slice(0, 8);
 
     if (!items.length) {
-      listEl.innerHTML = '<div style="font-size:12px;color:#8aa8c8">半径1.2km以内に他路線の駅が見つかりませんでした。</div>';
+      listEl.innerHTML = '<div style="font-size:12px;color:#8aa8c8">' + escHtml(t("altNoRail")) + '</div>';
+      if (window.DKT_LASTMILE && window.DKT_LASTMILE.onAltOpened) window.DKT_LASTMILE.onAltOpened();
       return;
     }
 
@@ -3738,9 +3948,9 @@
       btn.className = "alt-rail-card";
       btn.style.setProperty("--lc", n.lineColor || "#38bdf8");
       btn.innerHTML =
-        '<div class="alt-rail-top"><strong>' + n.name + '</strong><span class="alt-rail-dist">' + it.dist + 'm（徒歩約' + walkMin + '分）</span></div>' +
-        '<div class="alt-rail-sub">' + n.opName + ' ・ ' + n.line + '</div>' +
-        '<div><span class="step-status ' + (dis ? "warn" : "ok") + '">' + (dis ? "⚠ " + dis.label : "● 平常運転") + '</span></div>';
+        '<div class="alt-rail-top"><strong>' + escHtml(trSt(n.name)) + '</strong><span class="alt-rail-dist">' + escHtml(t("altWalk", { d: it.dist, m: walkMin })) + '</span></div>' +
+        '<div class="alt-rail-sub">' + escHtml(trOp(n.opName)) + ' ・ ' + escHtml(trLn(n.line, null, n.op)) + '</div>' +
+        '<div><span class="step-status ' + (dis ? "warn" : "ok") + '">' + (dis ? "⚠ " + escHtml(dis.label) : escHtml(t("statusOk"))) + '</span></div>';
       btn.addEventListener("click", function () {
         if (window.DKT && window.DKT.pickStation) {
           window.DKT.pickStation({ op: n.op, line: n.line, st: n.name });
@@ -3756,7 +3966,7 @@
   // ---------- Station Picker Modal ----------
   function openPicker(target) {
     state.pickerTarget = target;
-    $("pickerTitle").textContent = target === "origin" ? "現在地・出発駅を選択" : "目的地を選択";
+    $("pickerTitle").textContent = target === "origin" ? t("pickerOriginTitle") : t("pickerDestTitle");
     $("pickerInput").value = "";
     $("pickerGpsStatus").hidden = true;
     $("pickerResults").innerHTML = "";
@@ -3792,7 +4002,7 @@
     $("pqFav").innerHTML = "";
     favs.forEach(function (e) {
       var b = document.createElement("button");
-      b.type = "button"; b.className = "pq-chip"; b.textContent = e.st + "（" + e.line + "）";
+      b.type = "button"; b.className = "pq-chip"; b.textContent = trSt(e.st) + "（" + trLn(e.line, null, e.op) + "）";
       b.onclick = function () { applyStationPick(e.st, e); };
       $("pqFav").appendChild(b);
     });
@@ -3801,7 +4011,7 @@
     $("pqHist").innerHTML = "";
     hists.forEach(function (e) {
       var b = document.createElement("button");
-      b.type = "button"; b.className = "pq-chip"; b.textContent = e.st;
+      b.type = "button"; b.className = "pq-chip"; b.textContent = trSt(e.st);
       b.onclick = function () { applyStationPick(e.st, e); };
       $("pqHist").appendChild(b);
     });
@@ -3809,7 +4019,7 @@
     $("pqHubs").innerHTML = "";
     HUB_STATIONS.forEach(function (name) {
       var b = document.createElement("button");
-      b.type = "button"; b.className = "pq-chip"; b.textContent = name;
+      b.type = "button"; b.className = "pq-chip"; b.textContent = trSt(name);
       b.onclick = function () {
         var hits = dkt && dkt.searchStations ? dkt.searchStations(name) : [];
         applyStationPick(name, hits[0] || null);
@@ -4054,8 +4264,8 @@
     if (!t) return;
     var d = mapBoardStation.dist;
     var hName = mapBoardStation.boardSt || mapBoardStation.name;
-    t.textContent = "📍 " + hName + (mapBoardStation.line ? "（" + mapBoardStation.line + "）" : "") +
-      (d !== undefined && d !== null ? " · 約" + Math.round(d) + "m" : "");
+    t.textContent = "📍 " + trSt(hName) + (mapBoardStation.line ? "（" + trLn(mapBoardStation.line, null, mapBoardStation.op) + "）" : "") +
+      (d !== undefined && d !== null ? " · " + fmtDist(d) : "");
   }
 
 
@@ -4132,8 +4342,8 @@
       b.setAttribute("aria-selected", i === m.lineIdx ? "true" : "false");
       b.setAttribute("data-line", o.line);
       var planned = m.plannedKey && m.plannedKey === (o.op + "|" + o.line);
-      b.innerHTML = '<span class="mlp-sw" aria-hidden="true"></span><span>' + escHtml(o.line) + '</span>' +
-        (o.st !== m.name ? '<span class="mlp-st">' + escHtml(o.st) + '</span>' : '') +
+      b.innerHTML = '<span class="mlp-sw" aria-hidden="true"></span><span>' + escHtml(trLn(o.line, null, o.op)) + '</span>' +
+        (o.st !== m.name ? '<span class="mlp-st">' + escHtml(trSt(o.st)) + '</span>' : '') +
         (planned ? '<span class="mlp-plan" title="利用路線">★</span>' : '');
       b.addEventListener("click", function (ev) {
         ev.stopPropagation();
@@ -4222,7 +4432,7 @@
 
   function fmtHM(m) {
     var x = m % 1440, h = Math.floor(x / 60), mm = x % 60;
-    return (m >= 1440 ? "翌" : "") + (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm;
+    return (m >= 1440 ? t("nextDayPrefix") : "") + (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm;
   }
 
   function renderMapBoardBody() {
@@ -4251,10 +4461,12 @@
         g.rows.forEach(function (r) { counts[r.dest] = (counts[r.dest] || 0) + 1; });
         var head = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0] || g.dir;
         var rows = g.rows.length ? g.rows.map(function (r, i) {
-          return '<div class="mlb-row"><span class="mlb-seq">' + escHtml(i === 0 ? t("mlbFirst") : t("mlbSecond")) + '</span><span class="mlb-type">' + escHtml(r.name || r.type || "") +
-            '</span><span class="mlb-dest">' + escHtml(r.dest) + '</span><span class="mlb-time">' + fmtHM(r.m) + '</span></div>';
+          return '<div class="mlb-row"><span class="mlb-seq">' + escHtml(i === 0 ? t("mlbFirst") : t("mlbSecond")) + '</span><span class="mlb-type">' + escHtml(trTy(r.name || r.type || "")) +
+            '</span><span class="mlb-dest">' + escHtml(trSt(r.dest)) + '</span><span class="mlb-time">' + fmtHM(r.m) + '</span></div>';
         }).join("") : '<div class="mlb-empty">' + escHtml(t("mlbEnded")) + '</div>';
-        return '<div class="mlb-dir"><div class="mlb-dirhead">' + escHtml(head) + (/(方面|ゆき|bound|方向|방면)$/.test(head) ? "" : escHtml(t("mlbDirSuffix"))) + '</div>' + rows + '</div>';
+        var dirTitle = trDir(head);
+        if (dirTitle === head && !/(方面|ゆき|bound|方向|방면)$/.test(head)) dirTitle = trSt(head) + t("mlbDirSuffix");
+        return '<div class="mlb-dir"><div class="mlb-dirhead">' + escHtml(dirTitle) + '</div>' + rows + '</div>';
       }).join("");
     }).catch(function () {
       if (mapBoardStation === m) body.innerHTML = '<div class="mlb-empty">' + escHtml(t("mlbLoadErr")) + '</div>';
@@ -4277,7 +4489,7 @@
       if (tb) tb.parentNode.insertBefore(el, tb);
     }
     el.hidden = !n;
-    if (n) el.textContent = "📍 駅接近（" + n.name + "・約" + fmtDist(n.dist) + "）";
+    if (n) el.textContent = t("approachNote", { st: trSt(n.name), d: fmtDist(n.dist) });
   }
 
   function maybeAutoShowApproachBoard() {
@@ -4459,7 +4671,7 @@
     $("paneBoard").hidden = !isBoard;
     $("paneAlt").hidden = !isAlt;
     if ($("paneData")) $("paneData").hidden = !isData;
-    if (isAlt) renderAltMobility();
+    if (isAlt) { renderAltMobility(); if (window.DKT_LASTMILE && window.DKT_LASTMILE.onAltOpened) window.DKT_LASTMILE.onAltOpened(); }
     renderDrawerLockers();
   }
   (function watchBoardStation() {

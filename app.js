@@ -7,6 +7,20 @@
   var LIVE_EVERY = 60000; // ブラウザから直接取りに行く間隔
   var YAHOO_MAX_AGE = 60 * 60000; // status.json の Yahoo!路線情報がこれより古いときは使わない
   var ROWS = 2; // 先発 + 次発のみ表示
+  var BOARD_UI = {
+    ja: { majorGrp: "首都圏の主要会社", otherGrp: "その他", colType: "種別", colDest: "行先", colTime: "時分", colNote: "お知らせ", ended: "本日の運転は終了しました", noData: "この駅の時刻表データがありません", loadErr: "時刻表データを読み込めませんでした", nextDay: "翌", normal: "平常運転", wd: "平日ダイヤ", sat: "土休日ダイヤ（土曜）", hol: "土休日ダイヤ", manual: "（手動切替）", late: "（前日ダイヤの深夜列車）", schedNote: "発車時刻は時刻表の予定時刻", delayMin: "約{m}分遅れ", toCut: "{s}まで" },
+    en: { majorGrp: "Major Kanto Operators", otherGrp: "Others", colType: "Type", colDest: "Destination", colTime: "Time", colNote: "Notice", ended: "Service has ended for today", noData: "No timetable data for this station", loadErr: "Failed to load timetable data", nextDay: "+1 ", normal: "Normal Service", wd: "Weekday Timetable", sat: "Weekend Timetable (Sat)", hol: "Weekend/Holiday Timetable", manual: " (Manual)", late: " (Late-night service)", schedNote: "Scheduled timetable departures", delayMin: "~{m}m delay", toCut: "To {s}" },
+    "zh-TW": { majorGrp: "首都圈主要鐵道", otherGrp: "其他", colType: "車種", colDest: "開往", colTime: "時間", colNote: "備註", ended: "本日班次已結束", noData: "此站無時刻表資料", loadErr: "無法載入時刻表資料", nextDay: "次日 ", normal: "正常行駛", wd: "平日時刻表", sat: "假日時刻表（週六）", hol: "假日時刻表", manual: "（手動切換）", late: "（前日深夜班次）", schedNote: "發車時間為時刻表預定時間", delayMin: "誤點約{m}分", toCut: "僅至{s}" },
+    "zh-CN": { majorGrp: "首都圈主要铁道", otherGrp: "其他", colType: "车种", colDest: "开往", colTime: "时间", colNote: "备注", ended: "本日班次已结束", noData: "此站无时刻表数据", loadErr: "无法加载时刻表数据", nextDay: "次日 ", normal: "正常运行", wd: "平日时刻表", sat: "节假日时刻表（周六）", hol: "节假日时刻表", manual: "（手动切换）", late: "（前日深夜班次）", schedNote: "发车时间为时刻表预定时间", delayMin: "晚点约{m}分", toCut: "仅至{s}" },
+    ko: { majorGrp: "수도권 주요 철도", otherGrp: "기타", colType: "종별", colDest: "행선지", colTime: "시각", colNote: "안내", ended: "오늘 운행이 종료되었습니다", noData: "이 역의 시간표 데이터가 없습니다", loadErr: "시간표 데이터를 불러올 수 없습니다", nextDay: "익일 ", normal: "정상 운행", wd: "평일 시간표", sat: "주말·휴일 시간표(토)", hol: "주말·휴일 시간표", manual: " (수동)", late: " (심야 열차)", schedNote: "출발 시각은 시간표 예정 시각입니다", delayMin: "약 {m}분 지연", toCut: "{s}까지" }
+  };
+  function bLang() { return (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : "ja"; }
+  function bt(k, p) { var d = BOARD_UI[bLang()] || BOARD_UI.ja; var s = d[k] || BOARD_UI.ja[k] || k; if (p) Object.keys(p).forEach(function (x) { s = s.split("{" + x + "}").join(String(p[x])); }); return s; }
+  function bTrSt(n, en) { return (window.DKT_TR && window.DKT_TR.trStation) ? window.DKT_TR.trStation(n, en) : n; }
+  function bTrLn(n, op) { return (window.DKT_TR && window.DKT_TR.trLine) ? window.DKT_TR.trLine(n, null, op) : n; }
+  function bTrOp(n) { return (window.DKT_TR && window.DKT_TR.trOperator) ? window.DKT_TR.trOperator(n) : n; }
+  function bTrTy(n) { return (window.DKT_TR && window.DKT_TR.trTrainType) ? window.DKT_TR.trTrainType(n) : n; }
+  function bTrDir(n, id) { return (window.DKT_TR && window.DKT_TR.trDirection) ? window.DKT_TR.trDirection(n, id) : n; }
   var JST = 9 * 3600000;
   var DOW = ["日", "月", "火", "水", "木", "金", "土"];
   var HOLIDAYS = {
@@ -72,13 +86,13 @@
     var majors = INDEX.operators.filter(function (o) { return o.major; }), others = INDEX.operators.filter(function (o) { return !o.major; });
     var o = opObj(); sel.op = o.id;
     fillSelect($("op"), [
-      { group: "首都圏の主要会社", items: majors.map(function (x) { return { value: x.id, label: x.name }; }) },
-      { group: "その他", items: others.map(function (x) { return { value: x.id, label: x.name }; }) }
+      { group: bt("majorGrp"), items: majors.map(function (x) { return { value: x.id, label: bTrOp(x.name) }; }) },
+      { group: bt("otherGrp"), items: others.map(function (x) { return { value: x.id, label: bTrOp(x.name) }; }) }
     ], o.id);
     var l = lineObj(); sel.line = l.name;
-    fillSelect($("line"), o.lines.map(function (x) { return { value: x.name, label: x.name }; }), l.name);
+    fillSelect($("line"), o.lines.map(function (x) { return { value: x.name, label: bTrLn(x.name, o.id) }; }), l.name);
     var s = stObj(); sel.st = s.n;
-    fillSelect($("st"), (l.rev ? l.stations.slice().reverse() : l.stations).map(function (x) { return { value: x.n, label: x.n }; }), s.n);
+    fillSelect($("st"), (l.rev ? l.stations.slice().reverse() : l.stations).map(function (x) { return { value: x.n, label: bTrSt(x.n, x.en) }; }), s.n);
     saveSel(sel);
     var k = sel.op + "/" + sel.line + "/" + sel.st;
     if (favLastSel && k !== favLastSel) favNotice = "";
@@ -220,9 +234,9 @@
     if (!force && sig === lastSig) return;
     lastSig = sig;
     var o = opObj(), l = lineObj(), s = stObj();
-    $("stname").textContent = s.n + "（" + o.name.replace(/（.*）/, "") + " " + l.name + "）";
+    $("stname").textContent = bTrSt(s.n, s.en) + "（" + bTrOp(o.name) + " " + bTrLn(l.name, o.id) + "）";
     loadStation().then(function (files) { draw(files, o, l, s, now); }).catch(function () {
-      $("boards").innerHTML = '<div class="board"><div class="led"><div class="empty">時刻表データを読み込めませんでした</div></div></div>';
+      $("boards").innerHTML = '<div class="board"><div class="led"><div class="empty">' + esc(bt("loadErr")) + '</div></div></div>';
     });
   }
 
@@ -420,10 +434,10 @@
     }
     function noteOf(r) {
       var dm = r.next && r.m - nowMin > 180 ? 0 : delayOf(r);
-      if (dm >= 1) return "約" + dm + "分遅れ";
+      if (dm >= 1) return bt("delayMin", { m: dm });
       if (severe.length && !(delays[r.t] !== undefined)) {
         var e = severeEffectFor(r);
-        return e ? (e.cut ? e.cut + "まで" : e.label) : "";
+        return e ? (e.cut ? bt("toCut", { s: bTrSt(e.cut) }) : e.label) : "";
       }
       return "";
     }
@@ -442,53 +456,58 @@
       // header: 主な行先
       var ds = Object.keys(g.dest).sort(function (a, b) { return g.dest[b] - g.dest[a]; });
       var total = ds.reduce(function (a, k) { return a + g.dest[k]; }, 0);
-      var head, en = "";
-      if (!ds.length) { head = (INDEX.dirs[dir] || dir); }
-      else if (/方面$/.test(ds[0])) { head = ds[0]; }
+      var head;
+      if (!ds.length) { head = bTrDir(INDEX.dirs[dir] || dir, dir); }
+      else if (/方面$/.test(ds[0])) { head = bTrDir(ds[0]); }
       else {
         var top = ds.filter(function (k, i) { return i === 0 || g.dest[k] >= total * 0.15; }).slice(0, 3);
         if (top.length === 3 && top.join("").length > 9) top = top.slice(0, 2);
         if (top.length === 2 && top.join("").length > 11) top = top.slice(0, 1);
-        head = top.length === 1 ? top[0] + "ゆき" : top.join("・") + "方面";
-        var ens = top.map(function (k) { return (g.en || {})[k]; });
-        if (ens.every(Boolean)) en = "for " + (ens.length === 1 ? ens[0] : ens.slice(0, -1).join(", ") + " & " + ens[ens.length - 1]);
+        var bl = bLang();
+        if (bl === "ja") {
+          head = top.length === 1 ? top[0] + "ゆき" : top.join("・") + "方面";
+        } else {
+          var trTop = top.map(function (k) { return bTrSt(k, (g.en || {})[k]); });
+          if (bl === "en") head = "For " + trTop.join(" / ");
+          else if (bl === "ko") head = trTop.join("·") + " 방면";
+          else head = "往 " + trTop.join("・");
+        }
       }
       var pl = ((PLAT[sel.op + "/" + sel.line + "/" + sel.st] || {})[dir]) || "";
       var dirJa = INDEX.dirs[dir] || "";
       if (/方面$/.test(dirJa)) dirJa = "";
+      var dirDisp = dirJa ? bTrDir(dirJa, dir) : "";
       var notes = rows.map(noteOf);
-      // 公式の運行情報がなくても、列車ごとの遅れがあればテロップにも出す
-      var bmsg = msg;
+      var bmsg = (bLang() === "ja") ? msg : (infos.length ? msg : bTrLn(l.name, o.id) + " · " + bt("normal"));
       if (!infos.length && live.at && !live.err) {
         var r0 = rows[0], d0 = r0 && !(r0.next && r0.m - nowMin > 180) ? delayOf(r0) : 0;
-        if (d0 >= 1) bmsg = l.name + "　先発の" + r0.dest + "ゆきは約" + d0 + "分遅れています";
+        if (d0 >= 1) bmsg = bLang() === "ja" ? (l.name + "　先発の" + r0.dest + "ゆきは約" + d0 + "分遅れています") : (bTrLn(l.name, o.id) + " · " + bTrSt(r0.dest) + " · " + bt("delayMin", { m: d0 }));
       }
-      // 遅れ欄は遅れの有無にかかわらず常に固定幅で表示する
       var cols = "minmax(max-content,.55fr) minmax(max-content,1.35fr) minmax(max-content,.9fr) minmax(max-content,1.15fr)";
       html += '<div class="board"><div class="bhead" style="--lc:' + esc(l.color) + '">' +
-        ((dirJa || en) ? '<div class="en">' + (dirJa ? "<b>" + esc(dirJa) + "</b>" : "") + (en ? '<span class="en-for">' + esc(en) + "</span>" : "") + "</div>" : "") +
-        '<span class="lcode" title="路線記号">' + esc(code) + '</span>' +
+        (dirDisp ? '<div class="en"><b>' + esc(dirDisp) + "</b></div>" : "") +
+        '<span class="lcode">' + esc(code) + '</span>' +
         '<div class="dest">' + dirHtml(head) + '</div>' +
-        (pl ? '<div class="plate' + (pl.length > 3 ? " plate-sm" : "") + '" title="のりば">' + esc(pl) + "</div>" : "") + "</div>" +
+        (pl ? '<div class="plate' + (pl.length > 3 ? " plate-sm" : "") + '">' + esc(pl) + "</div>" : "") + "</div>" +
         '<div class="led"><div class="grid" style="grid-template-columns:' + cols + '">' +
-        '<span class="lbl">種別</span><span class="lbl">行先</span><span class="lbl tcol">時分</span><span class="lbl">お知らせ</span>';
+        '<span class="lbl">' + esc(bt("colType")) + '</span><span class="lbl">' + esc(bt("colDest")) + '</span><span class="lbl tcol">' + esc(bt("colTime")) + '</span><span class="lbl">' + esc(bt("colNote")) + '</span>';
       rows.forEach(function (r, i) {
         var m = r.m % 1440, hh = Math.floor(m / 60), mm = m % 60;
-        html += '<span class="l">' + esc(r.name || r.type) + '</span><span class="l dest">' + esc(destOf(r)) + "</span>" +
-          '<span class="l tcol">' + (r.next ? "翌" : "") + hh + ":" + p2(mm) + "</span>" + '<span class="l sm dcol">' + esc(notes[i]) + "</span>";
+        html += '<span class="l">' + esc(bTrTy(r.name || r.type)) + '</span><span class="l dest">' + esc(bTrSt(destOf(r))) + "</span>" +
+          '<span class="l tcol">' + (r.next ? esc(bt("nextDay")) : "") + hh + ":" + p2(mm) + "</span>" + '<span class="l sm dcol">' + esc(notes[i]) + "</span>";
       });
       html += "</div>";
-      if (!rows.length) html += '<div class="empty">本日の運転は終了しました</div>';
+      if (!rows.length) html += '<div class="empty">' + esc(bt("ended")) + '</div>';
       var scroll = bmsg.length > 18;
       html += '<div class="msg' + (scroll ? " sc" : "") + '"><span class="' + (scroll ? "scroll" : "") + '" style="animation-duration:' + Math.max(12, Math.round(bmsg.length * 0.7)) + 's">' + esc(bmsg) + "</span></div></div></div>";
     });
-    if (!order.length) html = '<div class="board"><div class="led"><div class="empty">この駅の時刻表データがありません</div></div></div>';
+    if (!order.length) html = '<div class="board"><div class="led"><div class="empty">' + esc(bt("noData")) + '</div></div></div>';
     if (html !== lastHtml) { $("boards").innerHTML = html; lastHtml = html; }
 
-    var calText = { Weekday: "平日ダイヤ", Saturday: "土休日ダイヤ（土曜）", Holiday: "土休日ダイヤ" }[cToday];
+    var calText = { Weekday: bt("wd"), Saturday: bt("sat"), Holiday: bt("hol") }[cToday];
     var lateNight = new Date(local).getUTCHours() < 3;
-    var foot = [calText + (mode === "auto" && holiday ? "（" + holiday + "）" : "") + (mode !== "auto" ? "（手動切替）" : "") +
-      (mode === "auto" && lateNight ? "（前日ダイヤの深夜列車）" : "") + " ・ 発車時刻は時刻表の予定時刻"];
+    var foot = [calText + (mode === "auto" && holiday && bLang() === "ja" ? "（" + holiday + "）" : "") + (mode !== "auto" ? bt("manual") : "") +
+      (mode === "auto" && lateNight ? bt("late") : "") + " · " + bt("schedNote")];
     if (live.at) foot.push("遅延データ " + hm(live.at) + "（" + live.src + "）" + (delaysOld ? " ・ 古いため列車ごとの遅れは表示していません" : ""));
     if (live.err) foot.push(live.err + "（時刻表の予定時刻だけで表示）");
     var fh = foot.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("");
@@ -824,6 +843,7 @@
   // ---------- init ----------
   getJSON("data/index.json").then(function (idx) {
     INDEX = idx;
+    if (window.DKT_TR && window.DKT_TR.registerIndexStations) window.DKT_TR.registerIndexStations(idx);
     var saved = loadSavedSel();
     if (saved) {
       sel = saved;
@@ -842,8 +862,10 @@
       getHistory: histItems,
       hav: hav,
       fmtDist: fmtDist,
-      refreshLive: fetchLive
+      refreshLive: fetchLive,
+      refreshLang: function () { if (INDEX) { syncSelects(); lastHtml = ""; lastFoot = ""; render(true); } }
     };
+    window.addEventListener("dkt-dict-ready", function () { if (INDEX) { syncSelects(); lastHtml = ""; lastFoot = ""; render(true); } });
     syncSelects();
     try { window.dispatchEvent(new CustomEvent("dkt:ready", { detail: { index: INDEX, sel: sel } })); } catch (e) {}
     $("dataver").textContent = "時刻表データ：Mini Tokyo 3D " + (idx.upstream ? "（commit " + idx.upstream.slice(0, 7) + "）" : "") + " ・ 作成 " + idx.built;
