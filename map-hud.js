@@ -120,6 +120,227 @@
     }
   };
 
+  // ---------- Verified suitcase locker & luggage storage tips (official sources only) ----------
+  // Sources checked 2026-12-19: JREメディア (JR東日本), グランスタ公式, GO TOKYO, 佐川急便手ぶらサービス,
+  // マルチエキューブ (JR東日本スマートロジスティクス), 東急電鉄公式, 東京都交通局, 東京ソラマチ公式,
+  // りんかい線公式, 羽田空港旅客ターミナル公式. No prices, locker counts or live availability are shown.
+  var LOCKER_AVAIL_JA = "空き状況は現地・公式案内で確認";
+  var LOCKER_AVAIL_EN = "Check availability on-site";
+  var LUGGAGE_STORAGE = {
+    tokyo: { st: "東京", stEn: "Tokyo", items: [
+      { ja: "改札内 地下1階 グランスタ付近：大型（L）コインロッカーあり", en: "Inside gates, B1 near Gransta: large (L) coin lockers", big: true },
+      { ja: "有人預かり：改札内 B1 グランスタ内クロークサービス／改札外 1F JR東日本トラベルサービスセンター クローク", en: "Staffed storage: Gransta cloak (inside gates, B1) / JR East Travel Service Center cloak (outside gates, 1F)", staffed: true }
+    ], src: "JREメディア・グランスタ公式" },
+    shinjuku: { st: "新宿", stEn: "Shinjuku", items: [
+      { ja: "2F 改札内 南改札付近／1F 改札外 東口：大型（L）コインロッカーあり", en: "2F inside South Gate / 1F outside East Exit: large (L) coin lockers", big: true },
+      { ja: "2F 改札外 新南改札 Suicaペンギン広場付近（バスタ新宿直結）：大型（L）あり", en: "2F outside New South Gate, Suica Penguin Square (connected to Busta Shinjuku): large (L)", big: true },
+      { ja: "有人預かり：バスタ新宿3階 東京観光情報センター内 佐川急便サービスセンター", en: "Staffed storage: Sagawa service counter inside Tokyo Tourist Info Center, Busta Shinjuku 3F", staffed: true }
+    ], src: "JREメディア・佐川急便・GO TOKYO" },
+    shibuya: { st: "渋谷", stEn: "Shibuya", items: [
+      { ja: "JR 改札内 ハチ公口 1・2番線行きエスカレーター付近：大型（L）コインロッカー", en: "JR inside Hachiko Gate, escalators to Platforms 1–2: large (L) coin lockers", big: true },
+      { ja: "東急 B1F SHIBUYA109入口前／B2F ロッカー取扱所周辺：大型・特大型コインロッカー", en: "Tokyu B1F in front of SHIBUYA109 entrance / B2F around the locker office: large & extra-large lockers", big: true }
+    ], src: "マルチエキューブ・東急電鉄公式" },
+    ikebukuro: { st: "池袋", stEn: "Ikebukuro", items: [
+      { ja: "改札内 中央1改札・南改札内：大型（L）コインロッカー", en: "Inside Central Gate 1 / South Gate: large (L) coin lockers", big: true },
+      { ja: "改札外 東口（北）パルコ前（いけふくろう付近 階段裏ロッカールーム）：大型（L）あり", en: "Outside East Exit (north) by PARCO, locker room behind stairs near Ikefukuro owl: large (L)", big: true }
+    ], src: "JREメディア" },
+    shinagawa: { st: "品川", stEn: "Shinagawa", items: [
+      { ja: "改札内 中央 化粧室通路：大型（L）コインロッカー（マルチエキューブ）", en: "Inside gates, central restroom corridor: large (L) coin lockers (Multi-Ecube)", big: true },
+      { ja: "改札内が満杯の場合：港南口のタクシー乗り場沿いのコインロッカー", en: "If inside lockers are full: coin lockers along the Konan Exit taxi stand" }
+    ], src: "マルチエキューブ・JREメディア" },
+    takanawa: { st: "高輪ゲートウェイ", stEn: "Takanawa Gateway", items: [
+      { ja: "改札外 THE LINKPILLAR 1 NORTH／SOUTH：大型（L）コインロッカー（マルチエキューブ）", en: "Outside gates, THE LINKPILLAR 1 NORTH / SOUTH: large (L) coin lockers (Multi-Ecube)", big: true }
+    ], src: "マルチエキューブ（JR東日本スマートロジスティクス）" },
+    ueno: { st: "上野", stEn: "Ueno", items: [
+      { ja: "JR上野 改札内 公園口南北通路（公園改札を入って右）／不忍改札内通路：大型（L）あり", en: "JR Ueno inside Park Gate passage (turn right after the gate) / inside Shinobazu Gate passage: large (L)", big: true },
+      { ja: "京成上野：改札口から京成上野駐車場へ向かう途中にコインロッカー", en: "Keisei Ueno: coin lockers on the way from the gate to the Keisei Ueno parking area" }
+    ], src: "JREメディア" },
+    asakusa: { st: "浅草", stEn: "Asakusa", items: [
+      { ja: "都営浅草線 浅草駅 B1階 改札外コンコース（銀座線・雷門方面改札付近）：大型コインロッカー", en: "Toei Asakusa Line Asakusa Sta., B1 concourse outside gates (near Ginza Line / Kaminarimon gate): large lockers", big: true },
+      { ja: "同 B1階 改札外コンコース（A2出口付近・駅務室横）にもコインロッカー", en: "Also on B1 outside-gate concourse near Exit A2 and beside the station office" }
+    ], src: "東京都交通局" },
+    akihabara: { st: "秋葉原", stEn: "Akihabara", items: [
+      { ja: "改札外 電気街改札 東西通路ロッカールーム内：大型（L）コインロッカー", en: "Outside Electric Town Gate, locker room in the east-west passage: large (L) coin lockers", big: true },
+      { ja: "改札内 2F 電気街口行きエスカレーター付近：大型（L）あり", en: "Inside gates, 2F near escalators to the Electric Town exit: large (L)", big: true }
+    ], src: "マルチエキューブ" },
+    oshiage: { st: "押上", stEn: "Oshiage", items: [
+      { ja: "有人預かり：東京ソラマチ 1F 7番地 佐川急便 宅配便・手荷物一時預かり所（押上駅直結）", en: "Staffed storage: Sagawa luggage storage & delivery counter, Tokyo Solamachi 1F (direct from Oshiage Sta.)", staffed: true, big: true },
+      { ja: "東京ソラマチ館内各所にコインロッカー（特大サイズあり）", en: "Coin lockers throughout Tokyo Solamachi (extra-large size available)", big: true }
+    ], src: "東京ソラマチ公式・佐川急便" },
+    haneda: { st: "羽田空港", stEn: "Haneda Airport", items: [
+      { ja: "第3ターミナル 2F 到着ロビー／3F 出発ロビー：有人 手荷物一時預かり所（24時間）", en: "Terminal 3: staffed baggage storage on 2F arrivals & 3F departures lobbies (24h)", staffed: true, big: true },
+      { ja: "第3ターミナル コインロッカー：2F 到着ロビー、3F 出発ロビー（南は特大あり）", en: "Terminal 3 coin lockers: 2F arrivals lobby, 3F departures lobby (south side has extra-large)", big: true },
+      { ja: "第1ターミナル B1F ロビー（南）／第2ターミナル B1F ロビー（北）：手荷物一時預り所", en: "Terminal 1 B1F lobby (south) / Terminal 2 B1F lobby (north): baggage storage counters", staffed: true }
+    ], src: "羽田空港旅客ターミナル公式" },
+    harajuku: { st: "原宿・明治神宮前", stEn: "Harajuku / Meiji-jingumae", items: [
+      { ja: "JR原宿駅 改札内 表参道改札方面通路／表参道改札外 東口エスカレーター脇：大サイズあり", en: "JR Harajuku inside gates toward Omotesando Gate / outside Omotesando Gate by east escalator: large size", big: true },
+      { ja: "東京メトロ明治神宮前〈原宿〉駅 改札外 B1F 3番出口付近：大・特大サイズあり", en: "Tokyo Metro Meiji-jingumae <Harajuku> B1F outside gates near Exit 3: large & extra-large", big: true }
+    ], src: "JREメディア" },
+    kokusai: { st: "国際展示場", stEn: "Kokusai-Tenjijo", items: [
+      { ja: "りんかい線 国際展示場駅 改札外側：大サイズコインロッカー", en: "Rinkai Line Kokusai-Tenjijo Sta., outside gates: large coin lockers", big: true },
+      { ja: "りんかい線 東京テレポート駅 改札内側・改札外側：大サイズあり", en: "Rinkai Line Tokyo Teleport Sta., inside & outside gates: large size", big: true }
+    ], src: "りんかい線公式" },
+    teleport: { st: "東京テレポート", stEn: "Tokyo Teleport", items: [
+      { ja: "りんかい線 東京テレポート駅 改札内側・改札外側：大サイズコインロッカー", en: "Rinkai Line Tokyo Teleport Sta., inside & outside gates: large coin lockers", big: true }
+    ], src: "りんかい線公式" },
+    akabanebashi: { st: "赤羽橋", stEn: "Akabanebashi", items: [
+      { ja: "都営大江戸線 赤羽橋駅 B1階 改札外コンコース（赤羽橋口方）：大型コインロッカー", en: "Toei Oedo Line Akabanebashi Sta., B1 concourse outside gates (Akabanebashi exit side): large lockers", big: true }
+    ], src: "東京都交通局" }
+  };
+  var LOCKER_STATION_KEYS = {
+    "東京": "tokyo", "新宿": "shinjuku", "渋谷": "shibuya", "池袋": "ikebukuro", "品川": "shinagawa",
+    "高輪ゲートウェイ": "takanawa", "上野": "ueno", "京成上野": "ueno", "浅草": "asakusa", "秋葉原": "akihabara",
+    "押上": "oshiage", "押上〈スカイツリー前〉": "oshiage", "押上(スカイツリー前)": "oshiage",
+    "羽田空港第１・第２ターミナル": "haneda", "羽田空港第３ターミナル": "haneda",
+    "羽田空港第1ターミナル": "haneda", "羽田空港第2ターミナル": "haneda", "羽田空港第3ターミナル": "haneda",
+    "原宿": "harajuku", "明治神宮前〈原宿〉": "harajuku",
+    "国際展示場": "kokusai", "東京テレポート": "teleport", "お台場海浜公園": "teleport",
+    "赤羽橋": "akabanebashi"
+  };
+  // Spot nearest stations without their own verified entry -> nearest verified hub (labelled as such)
+  var SPOT_LOCKER_FALLBACK = {
+    gyoen: { key: "shinjuku", note: "最寄り駅 新宿御苑前の最寄り確認済み拠点：新宿駅・バスタ新宿", noteEn: "Nearest verified hub to Shinjuku-gyoemmae: Shinjuku Sta. / Busta Shinjuku" }
+  };
+
+  function lockerForStation(name) {
+    if (!name) return null;
+    var k = LOCKER_STATION_KEYS[name];
+    return k ? LUGGAGE_STORAGE[k] : null;
+  }
+
+  function lockerItemsHtml(info, limit) {
+    var items = limit ? info.items.slice(0, limit) : info.items;
+    return '<ul class="lk-list">' + items.map(function (it) {
+      return '<li><span class="lk-ja">📍 ' + it.ja + '</span><span class="lk-en">' + it.en + '</span></li>';
+    }).join("") + '</ul>';
+  }
+
+  function lockerPillsHtml(info) {
+    var big = info.items.some(function (it) { return it.big; });
+    var staffed = info.items.some(function (it) { return it.staffed; });
+    return (big ? '<span class="lk-pill">🧳 スーツケース対応 / Suitcase OK</span>' : '') +
+      (staffed ? '<span class="lk-pill staffed">👤 有人預かり / Staffed</span>' : '');
+  }
+
+  function buildLockerTip(info, stationName, roleJa, roleEn) {
+    var d = document.createElement("div");
+    d.className = "locker-tip";
+    d.dataset.lk = Object.keys(LUGGAGE_STORAGE).filter(function (k) { return LUGGAGE_STORAGE[k] === info; })[0] || info.st;
+    d.innerHTML =
+      '<div class="lk-head"><span class="lk-title">🧳 大型ロッカー・手荷物預かり</span><span class="lk-role">' + roleJa + '・' + stationName + '</span></div>' +
+      '<div class="lk-sub">Suitcase Lockers &amp; Storage · ' + roleEn + ' ' + info.stEn + '</div>' +
+      lockerItemsHtml(info, 2) +
+      '<div class="lk-foot">' + lockerPillsHtml(info) + '<span class="lk-avail">' + LOCKER_AVAIL_JA + ' / ' + LOCKER_AVAIL_EN + '</span></div>';
+    return d;
+  }
+
+  // Render segments and insert locker tips right under transfer / destination legs
+  function appendSegmentsWithLockers(stepsEl, route) {
+    var segments = route && route.segments ? route.segments : route;
+    if (!segments || !segments.length) return;
+    var shown = {};
+    // Stations passed through (incl. intermediate stops) in travel order
+    var passed = [];
+    if (route && route.path && state.graph) {
+      route.path.forEach(function (ni) {
+        var n = state.graph.nodes[ni];
+        if (n && passed[passed.length - 1] !== n.name) passed.push(n.name);
+      });
+    }
+    var cursor = 0;
+    // De-duplicate across chained legs (quest / stopover) already rendered in this panel
+    Array.prototype.forEach.call(stepsEl.querySelectorAll(".locker-tip"), function (t) {
+      if (t.dataset.lk) shown[t.dataset.lk] = true;
+    });
+    function emit(name, ja, en) {
+      var key = LOCKER_STATION_KEYS[name];
+      if (!key || shown[key]) return;
+      shown[key] = true;
+      stepsEl.appendChild(buildLockerTip(LUGGAGE_STORAGE[key], name, ja, en));
+    }
+    segments.forEach(function (seg, i) {
+      appendSegmentStep(stepsEl, seg);
+      var next = segments[i + 1];
+      var isLast = i === segments.length - 1;
+      if (seg.type === "xfer") {
+        emit(seg.fromName, "乗換駅", "Transfer");
+        if (seg.toName !== seg.fromName) emit(seg.toName, "乗換駅", "Transfer");
+        return;
+      }
+      // advance cursor to this segment's start
+      var sIdx = passed.indexOf(seg.fromName, cursor);
+      if (sIdx >= 0) cursor = sIdx;
+      var eIdx = passed.indexOf(seg.toName, cursor);
+      var within = eIdx >= 0 ? passed.slice(cursor, eIdx + 1) : [seg.fromName, seg.toName];
+      if (eIdx >= 0) cursor = eIdx;
+      // Trailing walk to the destination station (e.g. 大手町 → 東京) is trimmed from segments
+      if (isLast && eIdx >= 0 && eIdx < passed.length - 1) within = within.concat(passed.slice(eIdx + 1));
+      within.forEach(function (nm, k) {
+        var atEnd = k === within.length - 1;
+        if (atEnd && isLast) emit(nm, "到着駅", "Arrival");
+        else if (atEnd && next) emit(nm, next.type === "xfer" || next.line !== seg.line ? "乗換駅" : "経由駅", next.type === "xfer" || next.line !== seg.line ? "Transfer" : "Via");
+        else if (k === 0 && i > 0) emit(nm, "乗換駅", "Transfer");
+        else emit(nm, "経由駅", "Via");
+      });
+    });
+  }
+
+  function renderSpotLocker(spotId, nearName) {
+    var el = $("spotLocker");
+    if (!el) return;
+    var info = lockerForStation(nearName);
+    var fb = SPOT_LOCKER_FALLBACK[spotId];
+    var note = "";
+    if (!info && fb) { info = LUGGAGE_STORAGE[fb.key]; note = '<div class="lk-note">' + fb.note + '<span class="lk-en">' + fb.noteEn + '</span></div>'; }
+    if (!info) { el.hidden = true; el.innerHTML = ""; return; }
+    el.innerHTML =
+      '<div class="lk-head"><span class="lk-title">🧳 最寄り大型ロッカー・手荷物 / Suitcase Storage</span></div>' +
+      '<div class="lk-sub">' + info.st + '（' + info.stEn + '）</div>' +
+      note +
+      lockerItemsHtml(info) +
+      '<div class="lk-foot">' + lockerPillsHtml(info) + '<span class="lk-avail">' + LOCKER_AVAIL_JA + ' / ' + LOCKER_AVAIL_EN + '</span></div>' +
+      '<div class="lk-src">出典 / Source: ' + info.src + '</div>';
+    el.hidden = false;
+  }
+
+  function drawerLockerCardHtml(label, labelEn, name) {
+    var info = lockerForStation(name);
+    if (!info) {
+      return '<div class="dlk-card none"><div class="lk-head"><span class="lk-role">' + label + '・' + name + '</span></div>' +
+        '<div class="lk-note">この駅の公式確認済みロッカー情報は未登録です<span class="lk-en">No verified locker info registered for this station</span></div></div>';
+    }
+    return '<div class="dlk-card"><div class="lk-head"><span class="lk-title">🧳 ' + info.st + '</span><span class="lk-role">' + label + ' / ' + labelEn + '・' + name + '</span></div>' +
+      lockerItemsHtml(info) +
+      '<div class="lk-foot">' + lockerPillsHtml(info) + '<span class="lk-avail">' + LOCKER_AVAIL_JA + ' / ' + LOCKER_AVAIL_EN + '</span></div>' +
+      '<div class="lk-src">出典 / Source: ' + info.src + '</div></div>';
+  }
+
+  function renderDrawerLockers() {
+    var sel = window.DKT && window.DKT.getSel ? window.DKT.getSel() : null;
+    var boardSt = sel && sel.st ? sel.st : null;
+    var b = $("boardLocker");
+    if (b) {
+      if (boardSt) {
+        b.innerHTML = '<div class="dlk-sec-head"><span>🧳 大型コインロッカー・手荷物預かり / Suitcase Lockers &amp; Storage</span></div>' +
+          drawerLockerCardHtml("発車標の駅", "Board station", boardSt);
+        b.hidden = false;
+      } else b.hidden = true;
+    }
+    var a = $("altLocker");
+    if (a) {
+      var html = '<div class="dlk-sec-head"><span>🧳 大型コインロッカー・手荷物預かり / Suitcase Lockers &amp; Storage</span></div>';
+      var seen = {};
+      [["出発駅", "Origin", state.origin && state.origin.name], ["目的駅", "Destination", state.dest && state.dest.name]].forEach(function (t) {
+        if (!t[2] || seen[t[2]]) return;
+        seen[t[2]] = true;
+        html += drawerLockerCardHtml(t[0], t[1], t[2]);
+      });
+      a.innerHTML = html;
+      a.hidden = false;
+    }
+  }
+
+
   var HUB_STATIONS = ["東京", "新宿", "渋谷", "池袋", "品川", "新橋", "国際展示場", "上野", "浅草", "秋葉原", "羽田空港第１・第２ターミナル"];
 
   var ROUTE_COLORS = ["#00f0ff", "#e843ff", "#00ff9d"];
@@ -931,6 +1152,7 @@
     $("spotNear").innerHTML = "最寄り駅 / Nearest: " + tic.near + " (" + tic.nearEn + ")" + pwTag;
     if ($("spotTic")) $("spotTic").hidden = true;
     if ($("spotNearby")) $("spotNearby").hidden = true;
+    renderSpotLocker(null, tic.near);
 
     $("spotGoBtn").textContent = "ここへ行く / Set Dest";
     $("spotGoBtn").onclick = function () {
@@ -974,6 +1196,8 @@
         ticEl.hidden = true;
       }
     }
+
+    renderSpotLocker(spot.id, spot.near);
 
     // Auto-compute 3 closest walkable/roaming spots
     var nearby = TOURIST_SPOTS
@@ -1231,8 +1455,15 @@
           '<div class="qsc-en">' + sp.nameEn + ' — ' + sp.nearEn + '</div>' +
           '<div class="qsc-desc">' + sp.desc + '<br><span style="color:#93b6db">' + sp.descEn + '</span></div>';
         stepsEl.appendChild(sc);
+        var qInfo = lockerForStation(sp.near) || (SPOT_LOCKER_FALLBACK[sp.id] ? LUGGAGE_STORAGE[SPOT_LOCKER_FALLBACK[sp.id].key] : null);
+        if (qInfo) {
+          var qKey = Object.keys(LUGGAGE_STORAGE).filter(function (k) { return LUGGAGE_STORAGE[k] === qInfo; })[0];
+          if (!stepsEl.querySelector('.locker-tip[data-lk="' + qKey + '"]')) {
+            stepsEl.appendChild(buildLockerTip(qInfo, qInfo.st, "スポット最寄駅", "Nearest station"));
+          }
+        }
         if (state.routes[idx]) {
-          state.routes[idx].segments.forEach(function (seg) { appendSegmentStep(stepsEl, seg); });
+          appendSegmentsWithLockers(stepsEl, state.routes[idx]);
         }
       });
 
@@ -1263,7 +1494,7 @@
         };
       }
       state.routes.forEach(function (leg) {
-        leg.segments.forEach(function (seg) { appendSegmentStep(stepsEl, seg); });
+        appendSegmentsWithLockers(stepsEl, leg);
       });
       $("mobileRouteBadge").textContent = "★ 寄り道中";
       $("mobileRouteBadge").style.borderColor = "#ffd166";
@@ -1305,7 +1536,7 @@
     });
 
     var act = state.routes[state.activeIdx] || state.routes[0];
-    act.segments.forEach(function (seg) { appendSegmentStep(stepsEl, seg); });
+    appendSegmentsWithLockers(stepsEl, act);
 
     // En-route Stopover / Detour Radar
     if (radarEl) {
@@ -1679,7 +1910,13 @@
     $("paneAlt").hidden = !isAlt;
     if ($("paneData")) $("paneData").hidden = !isData;
     if (isAlt) renderAltMobility();
+    renderDrawerLockers();
   }
+  (function watchBoardStation() {
+    var el = $("stname");
+    if (!el || !window.MutationObserver) return;
+    new MutationObserver(function () { if ($("boardLocker")) renderDrawerLockers(); }).observe(el, { childList: true, characterData: true, subtree: true });
+  })();
 
   // ---------- Wire UI Events ----------
   function bindEvents() {
