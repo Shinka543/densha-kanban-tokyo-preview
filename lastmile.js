@@ -507,11 +507,13 @@
               termJa: term ? term[2] : "", termEn: term ? term[3] : "",
               route: routeId,
               busNo: b["odpt:busNumber"] || "",
+              vid: b["owl:sameAs"] || b["@id"] || ((b["odpt:busNumber"] || "") + "|" + routeId),
               note: b["odpt:note"] || ""
             });
           });
           busState.buses = out;
           busState.lastFetch = Date.now();
+          updateBusMotion(out);
           updateBusSource();
           return out;
         });
@@ -622,6 +624,92 @@
     busState.layersReady = true;
   }
 
+  // ---------- T-44: smooth Toei bus marker interpolation ----------
+  var busMotion = { tracks: {}, raf: 0, lastPaint: 0 };
+  function busDistM(aLng, aLat, bLng, bLat) {
+    var R = 6371000, dLat = (bLat - aLat) * Math.PI / 180, dLng = (bLng - aLng) * Math.PI / 180;
+    var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(aLat * Math.PI / 180) * Math.cos(bLat * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.sqrt(x));
+  }
+  function busTrackPos(tr, now) {
+    if (!(tr.durMs > 0)) return [tr.targetLng, tr.targetLat];
+    var u = Math.max(0, Math.min(1, (now - tr.startMs) / tr.durMs));
+    var e = 0.3 * u + 0.7 * (1 - Math.pow(1 - u, 2));
+    return [tr.startLng + (tr.targetLng - tr.startLng) * e, tr.startLat + (tr.targetLat - tr.startLat) * e];
+  }
+  function updateBusMotion(list) {
+    var now = performance.now();
+    var next = {};
+    list.forEach(function (b, i) {
+      var id = b.vid || ("i" + i);
+      var prev = busMotion.tracks[id];
+      var tr;
+      if (prev) {
+        var cur = busTrackPos(prev, now);
+        var d = busDistM(cur[0], cur[1], b.lng, b.lat);
+        if (d > 5 && d < 3000) {
+          tr = { startLng: cur[0], startLat: cur[1], targetLng: b.lng, targetLat: b.lat, startMs: now, durMs: 25000 };
+        } else if (d <= 5) {
+          tr = { startLng: cur[0], startLat: cur[1], targetLng: cur[0], targetLat: cur[1], startMs: now, durMs: 0 };
+        } else {
+          tr = { startLng: b.lng, startLat: b.lat, targetLng: b.lng, targetLat: b.lat, startMs: now, durMs: 0 };
+        }
+      } else {
+        tr = { startLng: b.lng, startLat: b.lat, targetLng: b.lng, targetLat: b.lat, startMs: now, durMs: 0 };
+      }
+      tr.b = b;
+      next[id] = tr;
+    });
+    busMotion.tracks = next;
+    startBusAnimation();
+  }
+  function busAnimating() {
+    var now = performance.now();
+    var ids = Object.keys(busMotion.tracks);
+    for (var i = 0; i < ids.length; i++) {
+      var tr = busMotion.tracks[ids[i]];
+      if (tr.durMs > 0 && now - tr.startMs < tr.durMs) return true;
+    }
+    return false;
+  }
+  function paintBuses() {
+    var map = mapRef;
+    if (!map) return;
+    var src = map.getSource("toei-buses-src");
+    if (!src) return;
+    var now = performance.now();
+    var feats = Object.keys(busMotion.tracks).map(function (id) {
+      var tr = busMotion.tracks[id], b = tr.b;
+      return {
+        type: "Feature",
+        properties: { route: b.route, busNo: b.busNo, fromJa: b.fromJa, fromEn: b.fromEn, termJa: b.termJa, termEn: b.termEn, note: b.note },
+        geometry: { type: "Point", coordinates: busTrackPos(tr, now) }
+      };
+    });
+    src.setData({ type: "FeatureCollection", features: feats });
+  }
+  function busTick(now) {
+    busMotion.raf = 0;
+    if (!busState.on || document.hidden) return;
+    if (now - busMotion.lastPaint >= 36) {
+      busMotion.lastPaint = now;
+      paintBuses();
+    }
+    if (busAnimating()) busMotion.raf = requestAnimationFrame(busTick);
+  }
+  function startBusAnimation() {
+    if (!busMotion.raf && busState.on && !document.hidden && window.requestAnimationFrame) {
+      busMotion.raf = requestAnimationFrame(busTick);
+    }
+  }
+  function refreshBusesForeground() {
+    if (!busState.on || document.hidden) return;
+    var now = Date.now();
+    if (busMotion.lastFg && now - busMotion.lastFg < 3000) return;
+    busMotion.lastFg = now;
+    fetchToeiBuses(true).catch(function () {});
+  }
+
   function updateBusSource() {
     var map = mapRef;
     if (!map) return;
@@ -630,7 +718,8 @@
     if (bSrc) {
       bSrc.setData({
         type: "FeatureCollection",
-        features: busState.buses.map(function (b) {
+        features: (Object.keys(busMotion.tracks).length ? Object.keys(busMotion.tracks).map(function (id) { var tr = busMotion.tracks[id]; var p = busTrackPos(tr, performance.now()); return { b: tr.b, lng: p[0], lat: p[1] }; }) : busState.buses).map(function (x) {
+          var b = x.b || x;
           return {
             type: "Feature",
             properties: {
@@ -639,7 +728,7 @@
               termJa: b.termJa, termEn: b.termEn,
               note: b.note
             },
-            geometry: { type: "Point", coordinates: [b.lng, b.lat] }
+            geometry: { type: "Point", coordinates: [x.b ? x.lng : b.lng, x.b ? x.lat : b.lat] }
           };
         })
       });
@@ -1019,6 +1108,13 @@
     loadBikes(false).then(renderAltLastMile).catch(renderAltLastMile);
   }
 
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) return;
+    refreshBusesForeground();
+    startBusAnimation();
+  });
+  window.addEventListener("pageshow", function () { refreshBusesForeground(); startBusAnimation(); });
+
   function init(map, getRefFn) {
     mapRef = map;
     refProvider = getRefFn;
@@ -1042,6 +1138,7 @@
 
   window.DKT_LASTMILE = {
     init: init,
+    refreshBuses: refreshBusesForeground,
     setBusLayer: setBusLayer,
     setBikeLayer: setBikeLayer,
     onAltOpened: onAltOpened,

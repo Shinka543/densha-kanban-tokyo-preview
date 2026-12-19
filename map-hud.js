@@ -3159,13 +3159,136 @@
     return c ? [c[1], c[0]] : null; // [lng, lat]
   }
 
+  // T-44: progress 0..1 with gentle ease-out; after reaching the end, keep creeping slowly
+  // (never past the target) so a late poll does not leave the dot frozen.
+  function trainProgress(rec, now) {
+    if (!(rec.durMs > 0)) return 1;
+    var raw = Math.max(0, (now - rec.startMs) / rec.durMs);
+    var u = Math.min(1, raw);
+    var e;
+    if (rec.inTransit) {
+      // quadratic ease-out blended with a little linear motion: keeps moving, slows near the end
+      e = 0.35 * u + 0.65 * (1 - Math.pow(1 - u, 2));
+    } else {
+      e = 1 - Math.pow(1 - u, 3);
+    }
+    if (raw > 1 && rec.inTransit) {
+      // creep: cover the remaining ~8% toward the next station over ~20s
+      var creep = Math.min(1, (raw - 1) * rec.durMs / 20000);
+      e = e + (1 - e) * 0.6 * creep;
+    }
+    return e;
+  }
+
   function evalTrainPos(rec, now) {
-    var u = rec.durMs > 0 ? Math.max(0, Math.min(1, (now - rec.startMs) / rec.durMs)) : 1;
-    var t = rec.inTransit ? (0.15 * u + 0.85 * (1 - Math.pow(1 - u, 1.35))) : (1 - Math.pow(1 - u, 3));
+    var t = trainProgress(rec, now);
+    if (rec.path && rec.path.length > 1) {
+      var total = rec.pathLen || 0;
+      var want = t * total;
+      var acc = 0;
+      for (var k = 1; k < rec.path.length; k++) {
+        var a = rec.path[k - 1], b = rec.path[k];
+        var seg = hav(a[1], a[0], b[1], b[0]);
+        if (acc + seg >= want || k === rec.path.length - 1) {
+          var f = seg > 0 ? Math.max(0, Math.min(1, (want - acc) / seg)) : 1;
+          return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+        }
+        acc += seg;
+      }
+    }
     return [
       rec.startLng + (rec.targetLng - rec.startLng) * t,
       rec.startLat + (rec.targetLat - rec.startLat) * t
     ];
+  }
+
+  // T-44: station sequence of the railway (for following the track when from/to are not adjacent)
+  var railSeqCache = null;
+  function railSeqFor(rw) {
+    if (!railSeqCache) {
+      railSeqCache = {};
+      try {
+        if (state.index && state.index.operators) {
+          state.index.operators.forEach(function (op) {
+            op.lines.forEach(function (ln) {
+              (ln.rws || []).forEach(function (r) {
+                var ids = ln.stations.map(function (st) { return st.ids && st.ids[0]; });
+                (railSeqCache[r] || (railSeqCache[r] = [])).push(ids);
+              });
+            });
+          });
+        }
+      } catch (e) {}
+    }
+    return railSeqCache[rw] || [];
+  }
+  function coordOfStationId(id) {
+    var c = id && state.coords ? (state.coords[id] || state.coords[ODPT_STATION_ALIASES[id]]) : null;
+    return c ? [c[1], c[0]] : null;
+  }
+  // Returns intermediate path points [lng,lat] from A to B along the railway, or null if direct/unknown.
+  function trackPathBetween(rw, fromId, toId) {
+    if (!rw || !fromId || !toId) return null;
+    var seqs = railSeqFor(rw.replace(/^odpt.Railway:/, ""));
+    var f = fromId.replace(/^odpt.Station:/, ""), tt = toId.replace(/^odpt.Station:/, "");
+    for (var s = 0; s < seqs.length; s++) {
+      var ids = seqs[s];
+      var i = ids.indexOf(f), j = ids.indexOf(tt);
+      if (i < 0 || j < 0) continue;
+      var gap = Math.abs(j - i);
+      if (gap <= 1) return null;
+      if (gap > ids.length / 2) return null; // loop wrap: keep direct
+      var pts = [];
+      var step = j > i ? 1 : -1;
+      for (var k = i; k !== j + step; k += step) {
+        var c = coordOfStationId(ids[k]);
+        if (!c) return null;
+        pts.push(c);
+      }
+      return pts;
+    }
+    return null;
+  }
+  function pathLength(pts) {
+    var L = 0;
+    for (var k = 1; k < pts.length; k++) L += hav(pts[k - 1][1], pts[k - 1][0], pts[k][1], pts[k][0]);
+    return L;
+  }
+  // point at fraction f (by distance) along polyline
+  function pointAlong(pts, f) {
+    var total = pathLength(pts);
+    if (!(total > 0)) return pts[0];
+    var want = Math.max(0, Math.min(1, f)) * total, acc = 0;
+    for (var k = 1; k < pts.length; k++) {
+      var a = pts[k - 1], b = pts[k];
+      var seg = hav(a[1], a[0], b[1], b[0]);
+      if (acc + seg >= want || k === pts.length - 1) {
+        var q = seg > 0 ? Math.max(0, Math.min(1, (want - acc) / seg)) : 1;
+        return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q];
+      }
+      acc += seg;
+    }
+    return pts[pts.length - 1];
+  }
+  // distance of the projection of p onto the polyline, as fraction of length
+  function projectFraction(pts, p) {
+    var total = pathLength(pts);
+    if (!(total > 0)) return 0;
+    var best = Infinity, bestAlong = 0, acc = 0;
+    var kx = Math.cos(p[1] * Math.PI / 180);
+    for (var k = 1; k < pts.length; k++) {
+      var a = pts[k - 1], b = pts[k];
+      var ax = a[0] * kx, ay = a[1], bx = b[0] * kx, by = b[1], px = p[0] * kx, py = p[1];
+      var dx = bx - ax, dy = by - ay;
+      var L2 = dx * dx + dy * dy;
+      var q = L2 > 0 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L2)) : 0;
+      var cx = ax + dx * q, cy = ay + dy * q;
+      var d = (px - cx) * (px - cx) + (py - cy) * (py - cy);
+      var seg = hav(a[1], a[0], b[1], b[0]);
+      if (d < best) { best = d; bestAlong = acc + seg * q; }
+      acc += seg;
+    }
+    return bestAlong / total;
   }
 
   function updateOdptPill() {
@@ -3211,8 +3334,9 @@
 
           var prev = prevMap[t.id];
           var curPt = prev ? evalTrainPos(prev, now) : null;
-          var startLng, startLat, targetLng, targetLat, durMs, inTransit;
+          var startLng, startLat, targetLng, targetLat, durMs, inTransit, pathPts = null;
 
+          var pathPts = null;
           if (toPt) {
             inTransit = true;
             targetLng = fromPt[0] + (toPt[0] - fromPt[0]) * 0.92;
@@ -3225,7 +3349,27 @@
               startLng = fromPt[0] + (toPt[0] - fromPt[0]) * 0.1;
               startLat = fromPt[1] + (toPt[1] - fromPt[1]) * 0.1;
             }
-            durMs = 30000;
+            durMs = 44000; // T-44: longer buffer than the 30s poll so late polls do not freeze the dot
+            // T-44: follow the track polyline when the railway has stations between from and to
+            var track = trackPathBetween(t.rw, t.from, t.to);
+            if (track) {
+              var full = [fromPt].concat(track.slice(1, -1)).concat([toPt]);
+              var endPt = pointAlong(full, 0.92);
+              var f0 = projectFraction(full, [startLng, startLat]);
+              var startPt = pointAlong(full, Math.min(f0, 0.92));
+              // build sub-path from startPt to endPt along the track
+              var sub = [startPt];
+              var total = pathLength(full), accL = 0;
+              for (var q = 1; q < full.length - 1; q++) {
+                accL += hav(full[q - 1][1], full[q - 1][0], full[q][1], full[q][0]);
+                var fr = accL / total;
+                if (fr > Math.min(f0, 0.92) && fr < 0.92) sub.push(full[q]);
+              }
+              sub.push(endPt);
+              pathPts = sub;
+              startLng = startPt[0]; startLat = startPt[1];
+              targetLng = endPt[0]; targetLat = endPt[1];
+            }
           } else {
             inTransit = false;
             targetLng = fromPt[0];
@@ -3246,7 +3390,8 @@
             id: t.id, op: opShort, color: color, delayed: isDelayed ? 1 : 0,
             inTransit: inTransit, startLng: startLng, startLat: startLat,
             targetLng: targetLng, targetLat: targetLat, startMs: now, durMs: durMs,
-            phase: (i * 0.73) % (Math.PI * 2)
+            phase: (i * 0.73) % (Math.PI * 2),
+            path: pathPts, pathLen: pathPts ? pathLength(pathPts) : 0
           };
         }
 
@@ -3734,6 +3879,29 @@
     setInterval(fetchOdptTrains, 30000);
     setInterval(fetchOdptStatus, 60000);
     setInterval(fetchOdptFlights, 120000);
+    installForegroundRefresh();
+  }
+
+  // T-44: when returning to the page (app switch / unlock), refresh live data right away (3s cooldown)
+  var lastForegroundRefresh = 0;
+  function refreshOnForeground() {
+    if (document.hidden) return;
+    var now = Date.now();
+    if (now - lastForegroundRefresh < 3000) return;
+    lastForegroundRefresh = now;
+    try { fetchOdptTrains(); } catch (e) {}
+    try { fetchOdptStatus(); } catch (e) {}
+    try { refreshActiveHybridRuns(performance.now()); } catch (e) {}
+    try {
+      if (window.DKT_LASTMILE && window.DKT_LASTMILE.refreshBuses) window.DKT_LASTMILE.refreshBuses();
+    } catch (e) {}
+  }
+  function installForegroundRefresh() {
+    if (installForegroundRefresh.done) return;
+    installForegroundRefresh.done = true;
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshOnForeground(); });
+    window.addEventListener("pageshow", function () { refreshOnForeground(); });
+    window.addEventListener("focus", function () { refreshOnForeground(); });
   }
 
   function startTrainAnimation() {
@@ -3741,7 +3909,7 @@
     var lastPaint = 0;
 
     function tick(now) {
-      if (state.mapReady && !document.hidden && state.map && now - lastPaint >= 80) {
+      if (state.mapReady && !document.hidden && state.map && now - lastPaint >= 33) {
         lastPaint = now;
         var feats = [];
         var tSec = now / 1000;
