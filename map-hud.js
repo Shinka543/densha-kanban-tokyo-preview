@@ -1026,7 +1026,7 @@
     map: null,
     mapReady: false,
     graph: null,
-    origin: { name: "下井草", op: "Seibu", line: "新宿線" },
+    origin: { name: "羽田空港第3ターミナル", op: "TokyoMonorail", line: "羽田空港線" },
     dest: { name: "東京", op: "JR-East", line: "山手線" },
     mode: "fastest",
     routes: [],

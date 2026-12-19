@@ -7,7 +7,7 @@
 <title>関東観光マップ</title>
 <meta name="description" content="関東の鉄道路線を3Dネオン地図で可視化し、最速・乗換少・徒歩少のルート比較、観光スポット案内、リアルタイム駅看板情報・代替移動を一体表示します。">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=20261220b">
+<link rel="stylesheet" href="style.css?v=20261220c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%222%22 fill=%22%23040814%22/%3E%3Ctext x=%228%22 y=%2212%22 font-size=%2211%22 text-anchor=%22middle%22 fill=%22%2300f0ff%22%3E%E9%9B%BB%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -132,7 +132,7 @@
         <button type="button" id="btnOriginGps" class="od-gps" title="現在地から最寄り駅を設定" aria-label="現在地から最寄り駅を設定"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
         <button type="button" id="btnOrigin" class="od-btn" aria-label="現在地・出発駅を変更">
           <span class="od-lbl">現在地</span>
-          <strong id="originLabel">下井草</strong>
+          <strong id="originLabel">羽田空港第3ターミナル</strong>
         </button>
         <button type="button" id="btnSwap" class="od-swap" title="出発地と目的地を入替" aria-label="出発地と目的地を入替">⇄</button>
         <button type="button" id="btnDest" class="od-btn dest" aria-label="目的地を変更">
@@ -264,7 +264,7 @@
         <div class="alt-section">
           <div class="alt-sec-head">
             <h3>附近の別路線・他社駅（半径 1.2km）</h3>
-            <span id="altOriginRef" class="alt-ref">基準：下井草</span>
+            <span id="altOriginRef" class="alt-ref">基準：羽田空港第3ターミナル</span>
           </div>
           <div id="altRailList" class="alt-rail-list"></div>
         </div>
@@ -331,12 +331,12 @@
 </div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="i18n-dict.js?v=20261220b"></script>
-<script src="app.js?v=20261220b"></script>
-<script src="lastmile.js?v=20261220b"></script>
-<script src="map-hud.js?v=20261220b"></script>
-<script src="photos-mh.js?v=20261220b"></script>
-<script src="legend.js?v=20261220b"></script>
-<script src="map-fallback.js?v=20261220b"></script>
+<script src="i18n-dict.js?v=20261220c"></script>
+<script src="app.js?v=20261220c"></script>
+<script src="lastmile.js?v=20261220c"></script>
+<script src="map-hud.js?v=20261220c"></script>
+<script src="photos-mh.js?v=20261220c"></script>
+<script src="legend.js?v=20261220c"></script>
+<script src="map-fallback.js?v=20261220c"></script>
 </body>
 </html>

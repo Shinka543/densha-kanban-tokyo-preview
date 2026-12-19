@@ -889,7 +889,7 @@
       sel = saved;
       if (location.hash) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
     } else if (!readHash()) {
-      sel = { op: "Seibu", line: "新宿線", st: "下井草" };
+      sel = { op: "TokyoMonorail", line: "羽田空港線", st: "羽田空港第3ターミナル" };
     }
     window.DKT = {
       getIndex: function () { return INDEX; },
