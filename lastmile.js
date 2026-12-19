@@ -346,33 +346,44 @@
     return ctx.getImageData(0, 0, s, s);
   }
 
-  // ---------- Mini Station Icons on Existing station-bg ----------
+  // ---------- Mini Station Icons + localized names on ALL drawn-line stations (T-47) ----------
+  // Root causes fixed: (1) station-bg only held major-operator stations inside a central bbox,
+  // so ~1,200 station names on drawn lines (e.g. 大宮, 立川, 千葉) had no icon/name source;
+  // (2) station-mini-labels sits above station-mini-icons and, with icon-allow-overlap:false,
+  // the label's collision box removed the icon underneath it (e.g. 赤羽 showed a name but no icon).
+  var stationLabelState = { base: null, lang: null, routeKey: "" };
+  function stationSourceId(map) {
+    return map.getSource("station-all-src") ? "station-all-src" : "station-bg";
+  }
   function setupMiniStationIcons(map) {
     if (!map || !map.getSource("station-bg")) return;
     if (!map.hasImage("mini-station-icon")) {
       map.addImage("mini-station-icon", createMiniStationIcon(), { pixelRatio: 2 });
     }
+    if (!map.getSource("station-labels-src")) {
+      map.addSource("station-labels-src", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+    }
     if (!map.getLayer("station-mini-icons")) {
       map.addLayer({
         id: "station-mini-icons",
         type: "symbol",
-        source: "station-bg",
-        minzoom: 12.8,
+        source: "station-labels-src",
+        minzoom: 11.5,
         layout: {
           "icon-image": "mini-station-icon",
-          "icon-size": ["interpolate", ["linear"], ["zoom"], 12.8, 0.72, 15, 0.96],
-          "icon-allow-overlap": false,
-          "icon-padding": 3
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 11.5, 0.6, 12.8, 0.72, 15, 0.96],
+          "icon-allow-overlap": true,
+          "icon-ignore-placement": true,
+          "icon-padding": 1,
+          "symbol-sort-key": ["-", ["+", ["get", "lines"], ["*", 1000, ["get", "route"]]]]
         },
         paint: {
-          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 12.8, 0.72, 14, 0.95]
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 11.5, 0.7, 14, 0.95]
         }
       });
     }
   }
 
-  // ---------- T-42: localized station names paired with mini station icons ----------
-  var stationLabelState = { base: null, lang: null };
   function currentStationLang() {
     return (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : (document.documentElement.lang || "ja");
   }
@@ -381,11 +392,12 @@
     var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[1] * Math.PI / 180) * Math.cos(b[1] * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
     return 2 * R * Math.asin(Math.sqrt(x));
   }
-  // One point per station name (average of its platforms), splitting far-apart namesakes (>1.5 km).
+  // One point per station name, merging platforms of the same name within ~40 m... hubs whose
+  // platforms are further apart (different operators) still merge up to 350 m so a hub gets ONE icon.
   function buildStationLabelBase(map) {
-    var src = map.getSource("station-bg");
+    var src = map.getSource(stationSourceId(map));
     var data = src && (src._data || src._options && src._options.data);
-    if (!data || typeof data === "string" || !data.features) return null;
+    if (!data || typeof data === "string" || !data.features || !data.features.length) return null;
     var groups = {};
     data.features.forEach(function (f) {
       var n = f.properties && f.properties.name;
@@ -393,7 +405,7 @@
       var c = f.geometry.coordinates;
       var list = groups[n] || (groups[n] = []);
       for (var i = 0; i < list.length; i++) {
-        if (havM([list[i].sum[0] / list[i].k, list[i].sum[1] / list[i].k], c) < 1500) {
+        if (havM([list[i].sum[0] / list[i].k, list[i].sum[1] / list[i].k], c) < 350) {
           list[i].sum[0] += c[0]; list[i].sum[1] += c[1]; list[i].k++; return;
         }
       }
@@ -402,10 +414,19 @@
     var feats = [];
     Object.keys(groups).forEach(function (n) {
       groups[n].forEach(function (g) {
-        feats.push({ type: "Feature", properties: { name: n, label: n, lines: g.k }, geometry: { type: "Point", coordinates: [g.sum[0] / g.k, g.sum[1] / g.k] } });
+        feats.push({ type: "Feature", properties: { name: n, label: n, lines: g.k, route: 0 }, geometry: { type: "Point", coordinates: [g.sum[0] / g.k, g.sum[1] / g.k] } });
       });
     });
     return { type: "FeatureCollection", features: feats };
+  }
+  function routeStationNames(map) {
+    var set = {};
+    try {
+      var rs = map.getSource("route-nodes-src");
+      var d = rs && (rs._data || rs._options && rs._options.data);
+      if (d && d.features) d.features.forEach(function (f) { if (f.properties && f.properties.name) set[f.properties.name] = 1; });
+    } catch (e) {}
+    return set;
   }
   function refreshStationLabels(map, force) {
     if (!map || !map.getSource("station-labels-src")) return;
@@ -413,40 +434,52 @@
     var base = stationLabelState.base;
     if (!base) return;
     var l = currentStationLang();
-    if (!force && stationLabelState.lang === l) return;
+    var rn = routeStationNames(map);
+    var rk = Object.keys(rn).sort().join("|");
+    if (!force && stationLabelState.lang === l && stationLabelState.routeKey === rk) return;
     stationLabelState.lang = l;
+    stationLabelState.routeKey = rk;
     var tr = window.DKT_TR && window.DKT_TR.trStation;
     var out = base.features.map(function (f) {
       var n = f.properties.name;
       var label = tr ? tr(n) : n;
-      return { type: "Feature", properties: { name: n, label: label || n, lines: f.properties.lines }, geometry: f.geometry };
+      return { type: "Feature", properties: { name: n, label: label || n, lines: f.properties.lines, route: rn[n] ? 1 : 0 }, geometry: f.geometry };
     });
     map.getSource("station-labels-src").setData({ type: "FeatureCollection", features: out });
+  }
+  function syncStationLabelOverlap(map) {
+    if (!map.getLayer("station-mini-labels")) return;
+    var hi = map.getZoom() >= 14.0;
+    if (map._dktStLblHi === hi) return;
+    map._dktStLblHi = hi;
+    map.setLayoutProperty("station-mini-labels", "text-allow-overlap", hi);
+    map.setLayoutProperty("station-mini-labels", "text-ignore-placement", hi);
   }
   function setupStationLabels(map) {
     if (!map || !map.getSource("station-bg")) return;
     stationLabelState.base = buildStationLabelBase(map);
     if (!map.getSource("station-labels-src")) {
-      map.addSource("station-labels-src", { type: "geojson", data: stationLabelState.base || { type: "FeatureCollection", features: [] } });
+      map.addSource("station-labels-src", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
     }
     if (!map.getLayer("station-mini-labels")) {
       map.addLayer({
         id: "station-mini-labels",
         type: "symbol",
         source: "station-labels-src",
-        minzoom: 12.8,
+        minzoom: 12.2,
         layout: {
           "text-field": ["get", "label"],
           "text-font": ["Noto Sans Regular"],
-          "text-size": ["interpolate", ["linear"], ["zoom"], 12.8, 11, 15, 12.5],
+          "text-size": ["interpolate", ["linear"], ["zoom"], 12.2, 10.5, 12.8, 11, 15, 12.5],
           "text-anchor": "bottom",
           "text-offset": [0, -0.9],
           "text-allow-overlap": false,
+          "text-optional": true,
           "text-padding": 2,
           "text-max-width": 9,
           "text-pitch-alignment": "viewport",
           "text-rotation-alignment": "viewport",
-          "symbol-sort-key": ["-", ["get", "lines"]]
+          "symbol-sort-key": ["-", ["+", ["get", "lines"], ["*", 1000, ["get", "route"]]]]
         },
         paint: {
           "text-color": "#e8f4ff",
@@ -457,6 +490,14 @@
       });
     }
     refreshStationLabels(map, true);
+    syncStationLabelOverlap(map);
+    if (!map._dktStLblBound) {
+      map._dktStLblBound = true;
+      map.on("zoomend", function () { syncStationLabelOverlap(map); });
+      map.on("sourcedata", function (ev) {
+        if (ev.sourceId === "route-nodes-src" && ev.isSourceLoaded) refreshStationLabels(map, false);
+      });
+    }
     var menu = document.getElementById("langMenu");
     if (menu && !menu._stLabelBound) {
       menu._stLabelBound = true;

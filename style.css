@@ -1629,3 +1629,13 @@ button{font-family:inherit;color:inherit}
   .odpt-live-pill{max-width:calc(100vw - 60px);white-space:normal;text-align:left;line-height:1.25;border-radius:14px}
   #odptLiveText{white-space:normal}
 }
+
+/* ===== T-47: right-side map tool column sits just below the top toolbar ===== */
+.map-tools{top:103px}
+.odpt-live-pill{top:103px}
+@media (max-width:899px){
+  .map-tools{top:125px}
+  .odpt-live-pill{top:125px}
+  .map-tools{top:calc(125px + env(safe-area-inset-top, 0px))}
+  .odpt-live-pill{top:calc(125px + env(safe-area-inset-top, 0px))}
+}

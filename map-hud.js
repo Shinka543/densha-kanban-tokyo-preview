@@ -1097,6 +1097,7 @@
     var byKey = {};
     var railFeatures = [];
     var stationFeatures = [];
+    var allStationFeatures = [];
     var corridors = [];
 
     index.operators.forEach(function (op) {
@@ -1122,6 +1123,11 @@
           byName[st.n].push(idx);
           byKey[op.id + "|" + ln.name + "|" + st.n] = idx;
 
+          allStationFeatures.push({
+            type: "Feature",
+            properties: { name: st.n, line: ln.name, op: op.id },
+            geometry: { type: "Point", coordinates: [c[1], c[0]] }
+          });
           if (op.major && c[0] > 35.48 && c[0] < 35.88 && c[1] > 139.42 && c[1] < 139.98) {
             stationFeatures.push({
               type: "Feature",
@@ -1203,6 +1209,7 @@
       byKey: byKey,
       railGeo: { type: "FeatureCollection", features: railFeatures },
       stationGeo: { type: "FeatureCollection", features: stationFeatures },
+      allStationGeo: { type: "FeatureCollection", features: allStationFeatures },
       corridors: corridors
     };
   }
@@ -1708,6 +1715,7 @@
 
     map.addSource("rail-bg", { type: "geojson", data: g.railGeo });
     map.addSource("station-bg", { type: "geojson", data: g.stationGeo });
+    map.addSource("station-all-src", { type: "geojson", data: g.allStationGeo || g.stationGeo });
     map.addSource("routes-src", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
     map.addSource("route-nodes-src", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
     map.addSource("trains-src", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
@@ -2763,7 +2771,7 @@
             if (isAct || isEnd) {
               nodeFeatures.push({
                 type: "Feature",
-                properties: { color: r.color, xfer: isEnd ? 1 : 0 },
+                properties: { color: r.color, xfer: isEnd ? 1 : 0, name: (seg.stations && seg.stations[pIdx]) || "" },
                 geometry: { type: "Point", coordinates: pt }
               });
             }
