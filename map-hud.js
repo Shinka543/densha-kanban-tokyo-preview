@@ -1097,6 +1097,7 @@
     var byKey = {};
     var railFeatures = [];
     var stationFeatures = [];
+    var allStationFeatures = [];
     var corridors = [];
 
     index.operators.forEach(function (op) {
@@ -1122,6 +1123,11 @@
           byName[st.n].push(idx);
           byKey[op.id + "|" + ln.name + "|" + st.n] = idx;
 
+          allStationFeatures.push({
+            type: "Feature",
+            properties: { name: st.n, line: ln.name, op: op.id },
+            geometry: { type: "Point", coordinates: [c[1], c[0]] }
+          });
           if (op.major && c[0] > 35.48 && c[0] < 35.88 && c[1] > 139.42 && c[1] < 139.98) {
             stationFeatures.push({
               type: "Feature",
@@ -1203,6 +1209,7 @@
       byKey: byKey,
       railGeo: { type: "FeatureCollection", features: railFeatures },
       stationGeo: { type: "FeatureCollection", features: stationFeatures },
+      allStationGeo: { type: "FeatureCollection", features: allStationFeatures },
       corridors: corridors
     };
   }
@@ -1708,6 +1715,7 @@
 
     map.addSource("rail-bg", { type: "geojson", data: g.railGeo });
     map.addSource("station-bg", { type: "geojson", data: g.stationGeo });
+    map.addSource("station-all-src", { type: "geojson", data: g.allStationGeo || g.stationGeo });
     map.addSource("routes-src", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
     map.addSource("route-nodes-src", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
     map.addSource("trains-src", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
@@ -2763,7 +2771,7 @@
             if (isAct || isEnd) {
               nodeFeatures.push({
                 type: "Feature",
-                properties: { color: r.color, xfer: isEnd ? 1 : 0 },
+                properties: { color: r.color, xfer: isEnd ? 1 : 0, name: (seg.stations && seg.stations[pIdx]) || "" },
                 geometry: { type: "Point", coordinates: pt }
               });
             }
@@ -3892,13 +3900,41 @@
     return opName ? trOp(opName) : "";
   }
 
+  // T-48: Kanto-only + deduplicated delay list
+  var NON_KANTO_RW = /^(JR-East\.(Senseki|SensekiTohoku|Senzan|RikuWest|RikuEast|Aterazawa|Ofunato|Yamada|Hanawa|Hachinohe|Tazawako|Oga|Uetsu|Tadami|BanetsuWest|BanetsuEast|Echigo|Hakushin|Yahiko|Iiyama|Kamaishi|Kitakami|Tsugaru|Ou|OuYamagata|Gono|Yonesaka|Kesennuma|Ishinomaki|Shinonoi|Oito|Koumi|ChuoTatsunoBranch|Shinetsu|GonoLine))$/;
+  var NON_KANTO_NAME = /(東北本線|釜石線|仙石線|奥羽本線|羽越本線|磐越西線|磐越東線|只見線|左沢線|五能線|津軽線|陸羽東線|陸羽西線|北上線|田沢湖線|花輪線|山田線|大船渡線|気仙沼線|石巻線|八戸線|大湊線|米坂線|飯山線|篠ノ井線|大糸線|信越本線|越後線|弥彦線|白新線|仙山線|男鹿線|小海線)/;
+  function isKantoStatusItem(a) {
+    var rw = a.rw || "";
+    if (NON_KANTO_RW.test(rw)) return false;
+    if (rw === "JR-East.Tohoku") return false; // 東北本線 (listed as outside-Kanto by user)
+    var inGraph = !!railwayJaName(rw);
+    if (rw && !inGraph) return false; // not part of our Kanto network
+    var label = statusLineLabel(a) || "";
+    if (NON_KANTO_NAME.test(label) || NON_KANTO_NAME.test(a.text || "")) return false;
+    if (!rw && !inGraph) return false;
+    return true;
+  }
+  function dedupeStatusItems(list) {
+    var order = { suspend: 0, delay: 1, notice: 2 };
+    var map = {}, out = [];
+    list.forEach(function (a) {
+      var key = String(statusLineLabel(a) || a.rw || "").replace(/[\s\u3000]/g, "").replace(/[（(][^）)]*[）)]$/, "");
+      if (!key) key = a.rw || a.text;
+      if (map[key] === undefined) { map[key] = out.length; out.push(a); }
+      else if (order[a.kind] < order[out[map[key]].kind]) { out[map[key]] = a; }
+    });
+    return out;
+  }
+
   function renderOdptStatusSummary() {
     var box = $("odptStatusSummary");
     if (!box) return;
     if (!state.odpt.statusOk) { box.hidden = true; return; }
     var all = odptAllStatusItems();
-    var abnorm = all.filter(function (a) { return a.kind !== "normal"; });
-    var normalCount = all.length - abnorm.length;
+    var kanto = all.filter(isKantoStatusItem);
+    var abnorm = dedupeStatusItems(kanto.filter(function (a) { return a.kind !== "normal"; }));
+    var normalCount = dedupeStatusItems(kanto).length - abnorm.length;
+    all = kanto;
     box.hidden = false;
     if (abnorm.length) {
       box.className = "odpt-status-box warn";
@@ -5305,10 +5341,43 @@
     });
   }
 
+  // T-48b: keep right-side controls and GPS banner just below the top HUD stack
+  function syncHudStackBottom() {
+    var top = document.querySelector(".hud-top");
+    if (!top) return;
+    var bottom = top.getBoundingClientRect().bottom;
+    var rib = $("questRibbon");
+    if (rib && !rib.hidden) bottom = Math.max(bottom, rib.getBoundingClientRect().bottom);
+    document.documentElement.style.setProperty("--hud-stack-bottom", Math.round(bottom) + "px");
+  }
+  window.addEventListener("resize", syncHudStackBottom);
+  document.addEventListener("click", function () { setTimeout(syncHudStackBottom, 0); setTimeout(syncHudStackBottom, 350); }, true);
+  if (window.ResizeObserver) {
+    var hudTopEl = document.querySelector(".hud-top");
+    if (hudTopEl) new ResizeObserver(syncHudStackBottom).observe(hudTopEl);
+  }
+  setTimeout(syncHudStackBottom, 0); setTimeout(syncHudStackBottom, 1200);
+
+  // T-48: single-row toolbar horizontal scroll cue
+  function setupModesScrollCue() {
+    var nav = $("hudModes"), wrap = $("hudModesWrap"), btn = $("modesScrollNext");
+    if (!nav || !wrap || !btn) return;
+    function upd() {
+      var more = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 4;
+      wrap.classList.toggle("can-scroll", more);
+    }
+    nav.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
+    btn.addEventListener("click", function () { nav.scrollBy({ left: Math.max(120, nav.clientWidth * 0.6), behavior: "smooth" }); setTimeout(upd, 400); });
+    if (window.MutationObserver) new MutationObserver(upd).observe(nav, { childList: true, subtree: true, characterData: true });
+    setTimeout(upd, 300); setTimeout(upd, 1500);
+  }
+
   // ---------- Boot ----------
   updateClock();
   setInterval(updateClock, 1000);
   bindEvents();
+  setupModesScrollCue();
 
   function bootWithIndex(idx) {
     if (state.index) return;

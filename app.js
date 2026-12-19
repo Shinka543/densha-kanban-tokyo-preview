@@ -566,6 +566,10 @@
       out.push({ e: e, score: score, major: majorOf[e.op] });
     });
     out.sort(function (a, b) { return a.score - b.score || a.major - b.major || a.e.st.length - b.e.st.length || (a.e.st < b.e.st ? -1 : a.e.st > b.e.st ? 1 : 0); });
+    // T-48: when any station NAME matches the query, drop results that matched only via
+    // line/operator names (e.g. 中山, 古淵 on 横浜線 or ブルーライン stations of 横浜市営地下鉄).
+    var nameHits = out.filter(function (x) { return x.score <= 2; });
+    if (nameHits.length) out = nameHits;
     return out.map(function (x) { return x.e; });
   }
   function pickStation(e) {
