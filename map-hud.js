@@ -427,7 +427,24 @@
     spotMarkers: [],
     ticMarkers: [],
     trainCorridors: [],
-    animFrame: null
+    animFrame: null,
+    odpt: {
+      proxy: "https://odpt-challenge-proxy.shinka543-odpt.workers.dev",
+      coordByOpSt: {},
+      trainMap: {},
+      trainsCount: 0,
+      trainsMatched: 0,
+      trainsDelayed: 0,
+      trainsUpdatedAt: null,
+      trainsOk: false,
+      statusItems: [],
+      statusUpdatedAt: null,
+      statusOk: false,
+      flights: null,
+      flightsOk: false,
+      fareCache: {},
+      pollStarted: false
+    }
   };
 
   function hav(lat1, lng1, lat2, lng2) {
@@ -651,12 +668,13 @@
         if (!curSeg || curSeg.type !== "rail" || curSeg.op !== u.op || curSeg.line !== u.line) {
           curSeg = {
             type: "rail", op: u.op, opName: u.opName, line: u.line, lineColor: u.lineColor,
-            rws: u.rws, fromName: u.name, toName: v.name, stops: 1,
+            rws: u.rws, fromName: u.name, toName: v.name, fromId: u.id, toId: v.id, stops: 1,
             coords: [[u.lng, u.lat], [v.lng, v.lat]]
           };
           segments.push(curSeg);
         } else {
           curSeg.toName = v.name;
+          curSeg.toId = v.id;
           curSeg.stops++;
           curSeg.coords.push([v.lng, v.lat]);
         }
@@ -880,19 +898,56 @@
     return found;
   }
 
-  // ---------- Live Disruption Helper (strictly real Mini Tokyo 3D + Yahoo data) ----------
+  // ---------- Live Disruption Helper (real ODPT TrainInformation + Mini Tokyo 3D + Yahoo) ----------
+  function isNormalStatusText(st, txt) {
+    var combined = (st || "") + " " + (txt || "");
+    if (!combined.trim()) return true;
+    return /平常通り|平常運転|通常運転|Normal operation|Operation normal/i.test(combined);
+  }
+
+  function odptAbnormalItems() {
+    var items = state.odpt.statusItems || [];
+    var out = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (!it) continue;
+      var stJa = (it.status && (it.status.ja || it.status.en)) || (typeof it.status === "string" ? it.status : "");
+      var txJa = (it.text && (it.text.ja || it.text.en)) || (typeof it.text === "string" ? it.text : "");
+      if (isNormalStatusText(stJa, txJa)) continue;
+      out.push({
+        op: (it.op || "").replace("odpt.Operator:", ""),
+        rw: (it.rw || "").replace("odpt.Railway:", ""),
+        status: stJa || "運行情報あり",
+        text: txJa || stJa
+      });
+    }
+    return out;
+  }
+
   function lineDisruption(rws) {
+    if (!rws || !rws.length) return null;
+    var odptItems = state.odpt.statusItems || [];
+    for (var j = 0; j < odptItems.length; j++) {
+      var o = odptItems[j];
+      if (!o || !o.rw) continue;
+      var rwKey = o.rw.replace("odpt.Railway:", "");
+      if (rws.indexOf(rwKey) >= 0) {
+        var st = (o.status && (o.status.ja || o.status.en)) || (typeof o.status === "string" ? o.status : "");
+        var txt = (o.text && (o.text.ja || o.text.en)) || (typeof o.text === "string" ? o.text : "");
+        if (isNormalStatusText(st, txt)) continue;
+        return { label: st || "遅延・運行情報", text: txt, source: "ODPT" };
+      }
+    }
     var live = window.DKT && window.DKT.getLive ? window.DKT.getLive() : null;
-    if (!live || !live.info || !live.info.length || !rws || !rws.length) return null;
+    if (!live || !live.info || !live.info.length) return null;
     for (var i = 0; i < live.info.length; i++) {
       var x = live.info[i];
       if (!x || !x.railway) continue;
       if (rws.indexOf(x.railway) >= 0) {
-        var txt = (x.text && x.text.ja) || "";
-        var st = (x.status && x.status.ja) || x.label || "";
-        if (!txt && !st) continue;
-        if (/平常通り|平常運転/.test(st + txt)) continue;
-        return { label: x.label || st || "運行情報あり", text: txt };
+        var ltxt = (x.text && x.text.ja) || "";
+        var lst = (x.status && x.status.ja) || x.label || "";
+        if (isNormalStatusText(lst, ltxt)) continue;
+        return { label: x.label || lst || "運行情報あり", text: ltxt, source: "DKT" };
       }
     }
     return null;
@@ -900,13 +955,12 @@
 
   function updateLiveStatusBadge() {
     var dkt = window.DKT;
-    if (!dkt || !dkt.getSel) return;
-    var sel = dkt.getSel();
+    var sel = dkt && dkt.getSel ? dkt.getSel() : null;
     var l = sel && sel.lineObj;
-    var live = dkt.getLive ? dkt.getLive() : null;
+    var live = dkt && dkt.getLive ? dkt.getLive() : null;
     var dot = $("liveDot"), txt = $("livePillText");
     if (!dot || !txt) return;
-    if (!live || !live.at) {
+    if ((!live || !live.at) && !state.odpt.statusOk) {
       dot.className = "live-dot ok";
       txt.textContent = "確認中";
       return;
@@ -1075,16 +1129,20 @@
       }
     });
 
-    // Animated neon trains (outer bloom + bright white-cyan core)
+    // Real-time ODPT live trains (smooth moving dots + amber delay glow + stopped station pulse)
     map.addLayer({
       id: "trains-glow",
       type: "circle",
       source: "trains-src",
       paint: {
-        "circle-radius": ["case", ["==", ["get", "route"], 1], 12, 8],
+        "circle-radius": [
+          "+",
+          ["case", ["==", ["get", "delayed"], 1], 11, ["==", ["get", "moving"], 1], 8.5, 6.5],
+          ["*", ["coalesce", ["get", "pulse"], 0], 3.2]
+        ],
         "circle-color": ["get", "color"],
         "circle-blur": 0.85,
-        "circle-opacity": ["case", ["==", ["get", "route"], 1], 0.9, 0.55]
+        "circle-opacity": ["case", ["==", ["get", "delayed"], 1], 0.9, 0.72]
       }
     });
     map.addLayer({
@@ -1092,8 +1150,10 @@
       type: "circle",
       source: "trains-src",
       paint: {
-        "circle-radius": ["case", ["==", ["get", "route"], 1], 4.2, 2.6],
-        "circle-color": "#ffffff",
+        "circle-radius": ["case", ["==", ["get", "delayed"], 1], 3.8, ["==", ["get", "moving"], 1], 3.0, 2.5],
+        "circle-color": ["case", ["==", ["get", "delayed"], 1], "#fff6cc", "#ffffff"],
+        "circle-stroke-width": 1.1,
+        "circle-stroke-color": ["get", "color"],
         "circle-opacity": 0.98
       }
     });
@@ -1431,12 +1491,14 @@
       var totalMin = state.routes.reduce(function (acc, r) { return acc + r.estMin; }, 0);
       var totalWalk = state.routes.reduce(function (acc, r) { return acc + r.walkM; }, 0);
       if (qBanner) {
+        var hndHtml = (q.id === "haneda") ? buildHanedaFlightsHtml(3) : "";
         qBanner.innerHTML =
           '<div class="qb-top">' +
             '<div class="qb-title">' + q.icon + ' ' + q.title + '<span class="qb-title-en">' + q.titleEn + '</span></div>' +
             '<button type="button" id="btnExitQuest" class="qb-clear">通常ルートへ</button>' +
           '</div>' +
           '<div class="qb-sub">' + q.sub + '<br><span style="color:#9bc0e6">' + q.subEn + '</span></div>' +
+          hndHtml +
           '<div class="qb-stats"><span>移動計 約' + totalMin + '分（概算）</span><span>乗換徒歩 約' + totalWalk + 'm</span><span>IC運賃：ODPT連携後表示</span></div>';
         qBanner.hidden = false;
         var exitBtn = $("btnExitQuest");
@@ -1511,7 +1573,12 @@
       cardsEl.appendChild(hint);
     }
 
+    ensureRouteFares(state.routes);
     state.routes.forEach(function (r, idx) {
+      var fInfo = routeFareInfo(r);
+      var fareHtml = fInfo
+        ? '<span class="odpt-fare-live">¥' + fInfo.ic + '（ODPT実データ）</span>'
+        : '<span>ODPT連携後表示</span>';
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "rcard" + (idx === state.activeIdx ? " on" : "");
@@ -1526,7 +1593,7 @@
           '<span>徒歩 約' + r.walkM + 'm</span>' +
           '<span>' + r.opCount + '社利用</span>' +
         '</div>' +
-        '<div class="rcard-fare">IC運賃 <span>ODPT連携後表示</span></div>';
+        '<div class="rcard-fare">IC運賃 ' + fareHtml + '</div>';
       btn.addEventListener("click", function () {
         state.activeIdx = idx;
         paintMapRoutes();
@@ -1568,63 +1635,354 @@
     }
 
     var lineSummary = act.railLegs.map(function (l) { return l.line; }).join(" → ");
+    var actFare = routeFareInfo(act);
     $("mobileRouteBadge").textContent = act.badge;
     $("mobileRouteBadge").style.borderColor = act.color;
     $("mobileRouteMain").textContent = "約" + act.estMin + "分（概算）・乗換" + act.transfers + "回 ｜ " + lineSummary;
-    $("mobileRouteFare").textContent = "IC運賃：ODPT連携後表示 ・ 徒歩約" + act.walkM + "m";
+    $("mobileRouteFare").textContent = (actFare ? "IC運賃：¥" + actFare.ic + "（ODPT実データ）" : "IC運賃：ODPT連携後表示") + " ・ 徒歩約" + act.walkM + "m";
   }
 
-  // ---------- Smooth Animated Glowing Trains ----------
-  function pointAlong(coords, t) {
-    if (!coords || coords.length < 2) return null;
-    var segCount = coords.length - 1;
-    var pos = t * segCount;
-    var i = Math.min(segCount - 1, Math.floor(pos));
-    var f = pos - i;
+  // ---------- Live ODPT Client & Smooth Real-Train Motion ----------
+  var ODPT_OP_COLORS = {
+    "JR-East": "#00ff9d",
+    "Tobu": "#38bdf8",
+    "Keio": "#ec4899",
+    "Keikyu": "#fb7185",
+    "Tokyu": "#e843ff",
+    "Seibu": "#22d3ee",
+    "TokyoMetro": "#00f0ff",
+    "Toei": "#c084fc"
+  };
+  var ODPT_STATION_ALIASES = {
+    "JR-East.Keiyo.KasaiRinkaiPark": "JR-East.Keiyo.KasaiRinkaikoen"
+  };
+
+  function buildCoordFallback(coords) {
+    var m = {};
+    if (!coords) return m;
+    Object.keys(coords).forEach(function (k) {
+      var parts = k.split(".");
+      if (parts.length >= 3) {
+        var key = parts[0] + "|" + parts[parts.length - 1];
+        if (!m[key]) m[key] = coords[k];
+      }
+    });
+    return m;
+  }
+
+  function resolveOdptStation(odptId) {
+    if (!odptId || !state.coords) return null;
+    var key = odptId.replace(/^odpt.Station:/, "");
+    var c = state.coords[key] || state.coords[ODPT_STATION_ALIASES[key]];
+    if (!c) {
+      var parts = key.split(".");
+      if (parts.length >= 3) {
+        c = state.odpt.coordByOpSt[parts[0] + "|" + parts[parts.length - 1]];
+      }
+    }
+    return c ? [c[1], c[0]] : null; // [lng, lat]
+  }
+
+  function evalTrainPos(rec, now) {
+    var u = rec.durMs > 0 ? Math.max(0, Math.min(1, (now - rec.startMs) / rec.durMs)) : 1;
+    var t = rec.inTransit ? (0.15 * u + 0.85 * (1 - Math.pow(1 - u, 1.35))) : (1 - Math.pow(1 - u, 3));
     return [
-      coords[i][0] + (coords[i + 1][0] - coords[i][0]) * f,
-      coords[i][1] + (coords[i + 1][1] - coords[i][1]) * f
+      rec.startLng + (rec.targetLng - rec.startLng) * t,
+      rec.startLat + (rec.targetLat - rec.startLat) * t
     ];
+  }
+
+  function updateOdptPill() {
+    var pill = $("odptLivePill"), txt = $("odptLiveText");
+    if (!pill || !txt) return;
+    if (state.odpt.trainsOk) {
+      pill.className = "odpt-live-pill";
+      var msg = "LIVE ODPT · " + state.odpt.trainsMatched + "列車";
+      if (state.odpt.trainsDelayed > 0) msg += "（遅延 " + state.odpt.trainsDelayed + "）";
+      txt.textContent = msg;
+    } else if (state.odpt.pollStarted) {
+      pill.className = "odpt-live-pill offline";
+      txt.textContent = "ODPT 再接続待機中";
+    }
+  }
+
+  function fetchOdptTrains() {
+    if (!state.coords) return;
+    fetch(state.odpt.proxy + "/api/trains", { headers: { Accept: "application/json" } })
+      .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.trains)) throw new Error("shape");
+        var now = performance.now();
+        var prevMap = state.odpt.trainMap || {};
+        var nextMap = {};
+        var matched = 0, delayed = 0;
+
+        for (var i = 0; i < data.trains.length; i++) {
+          var t = data.trains[i];
+          if (!t || !t.id) continue;
+          var fromPt = resolveOdptStation(t.from);
+          if (!fromPt) continue;
+          matched++;
+          var toPt = t.to ? resolveOdptStation(t.to) : null;
+          var isDelayed = (typeof t.delay === "number" && t.delay > 0);
+          if (isDelayed) delayed++;
+          var opShort = (t.op || "").replace(/^odpt.Operator:/, "");
+          var color = isDelayed ? "#ffb703" : (ODPT_OP_COLORS[opShort] || "#00f0ff");
+
+          var prev = prevMap[t.id];
+          var curPt = prev ? evalTrainPos(prev, now) : null;
+          var startLng, startLat, targetLng, targetLat, durMs, inTransit;
+
+          if (toPt) {
+            inTransit = true;
+            targetLng = fromPt[0] + (toPt[0] - fromPt[0]) * 0.92;
+            targetLat = fromPt[1] + (toPt[1] - fromPt[1]) * 0.92;
+            var segJump = curPt ? hav(curPt[1], curPt[0], fromPt[1], fromPt[0]) : 999999;
+            if (curPt && segJump < 12000) {
+              startLng = curPt[0];
+              startLat = curPt[1];
+            } else {
+              startLng = fromPt[0] + (toPt[0] - fromPt[0]) * 0.1;
+              startLat = fromPt[1] + (toPt[1] - fromPt[1]) * 0.1;
+            }
+            durMs = 30000;
+          } else {
+            inTransit = false;
+            targetLng = fromPt[0];
+            targetLat = fromPt[1];
+            var arrJump = curPt ? hav(curPt[1], curPt[0], fromPt[1], fromPt[0]) : 999999;
+            if (curPt && arrJump < 8000 && arrJump > 15) {
+              startLng = curPt[0];
+              startLat = curPt[1];
+              durMs = 4000;
+            } else {
+              startLng = fromPt[0];
+              startLat = fromPt[1];
+              durMs = 0;
+            }
+          }
+
+          nextMap[t.id] = {
+            id: t.id, op: opShort, color: color, delayed: isDelayed ? 1 : 0,
+            inTransit: inTransit, startLng: startLng, startLat: startLat,
+            targetLng: targetLng, targetLat: targetLat, startMs: now, durMs: durMs,
+            phase: (i * 0.73) % (Math.PI * 2)
+          };
+        }
+
+        state.odpt.trainMap = nextMap;
+        state.odpt.trainsCount = data.count || data.trains.length;
+        state.odpt.trainsMatched = matched;
+        state.odpt.trainsDelayed = delayed;
+        state.odpt.trainsUpdatedAt = data.updatedAt || null;
+        state.odpt.trainsOk = true;
+        updateOdptPill();
+        renderOdptDataCards();
+      })
+      .catch(function () {
+        if (!state.odpt.trainsOk) updateOdptPill();
+      });
+  }
+
+  function fetchOdptStatus() {
+    fetch(state.odpt.proxy + "/api/status", { headers: { Accept: "application/json" } })
+      .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.items)) throw new Error("shape");
+        state.odpt.statusItems = data.items;
+        state.odpt.statusUpdatedAt = data.updatedAt || null;
+        state.odpt.statusOk = true;
+        updateLiveStatusBadge();
+        renderOdptDataCards();
+        renderOdptStatusSummary();
+        if (!$("drawer").hidden && !$("paneAlt").hidden) renderAltMobility();
+      })
+      .catch(function () {});
+  }
+
+  function fetchOdptFlights() {
+    fetch(state.odpt.proxy + "/api/flights", { headers: { Accept: "application/json" } })
+      .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
+      .then(function (data) {
+        if (!data || typeof data.arrivalsCount !== "number") throw new Error("shape");
+        state.odpt.flights = data;
+        state.odpt.flightsOk = true;
+        renderOdptDataCards();
+        if (state.activeQuest && state.activeQuest.id === "haneda") renderRoutePanel();
+      })
+      .catch(function () {});
+  }
+
+  function ensureRouteFares(routes) {
+    if (!routes || !routes.length) return;
+    var toFetch = [];
+    routes.forEach(function (r) {
+      (r.railLegs || []).forEach(function (leg) {
+        if (!leg.fromId || !leg.toId) return;
+        var key = leg.fromId + "|" + leg.toId;
+        if (!state.odpt.fareCache[key]) {
+          state.odpt.fareCache[key] = { pending: true, ic: null };
+          toFetch.push({ key: key, from: "odpt.Station:" + leg.fromId, to: "odpt.Station:" + leg.toId });
+        }
+      });
+    });
+    if (!toFetch.length) return;
+    toFetch.forEach(function (q) {
+      var url = state.odpt.proxy + "/api/fare?from=" + encodeURIComponent(q.from) + "&to=" + encodeURIComponent(q.to);
+      fetch(url, { headers: { Accept: "application/json" } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          var f = d && Array.isArray(d.fares) && d.fares[0];
+          state.odpt.fareCache[q.key] = f && typeof f.ic === "number"
+            ? { pending: false, ic: f.ic, ticket: f.ticket, op: f.op }
+            : { pending: false, ic: null };
+          if (f && typeof f.ic === "number") renderRoutePanel();
+        })
+        .catch(function () {
+          state.odpt.fareCache[q.key] = { pending: false, ic: null };
+        });
+    });
+  }
+
+  function routeFareInfo(route) {
+    var legs = route && route.railLegs ? route.railLegs : [];
+    if (!legs.length) return null;
+    var totalIc = 0;
+    for (var i = 0; i < legs.length; i++) {
+      var leg = legs[i];
+      if (!leg.fromId || !leg.toId) return null;
+      var rec = state.odpt.fareCache[leg.fromId + "|" + leg.toId];
+      if (!rec || typeof rec.ic !== "number") return null;
+      totalIc += rec.ic;
+    }
+    return { ic: totalIc };
+  }
+
+  function shortAirport(ap) {
+    return (ap || "---").replace(/^odpt.Airport:/, "");
+  }
+
+  function buildHanedaFlightsHtml(limit) {
+    var fl = state.odpt.flights;
+    if (!fl) {
+      return '<div class="hnd-flights-wrap"><div class="hnd-flights-head"><span>✈ 羽田空港 LIVE（HND）</span><span class="hnd-flights-counts">ODPT取得中…</span></div></div>';
+    }
+    var n = limit || 3;
+    var arrRows = (fl.arrivals || []).slice(0, n).map(function (f) {
+      var fn = (f.flights && f.flights[0]) || "---";
+      return '<div class="hnd-row"><span class="hnd-fn">' + fn + '</span><span class="hnd-ap">' + shortAirport(f.origin) + '→HND</span><span class="hnd-tm">' + (f.actual || f.scheduled || "--:--") + '</span></div>';
+    }).join("");
+    var depRows = (fl.departures || []).slice(0, n).map(function (f) {
+      var fn = (f.flights && f.flights[0]) || "---";
+      return '<div class="hnd-row"><span class="hnd-fn">' + fn + '</span><span class="hnd-ap">HND→' + shortAirport(f.destination) + '</span><span class="hnd-tm">' + (f.actual || f.scheduled || "--:--") + '</span></div>';
+    }).join("");
+    return (
+      '<div class="hnd-flights-wrap">' +
+        '<div class="hnd-flights-head">' +
+          '<span>✈ 羽田空港リアルタイム便 / Haneda Live (ODPT)</span>' +
+          '<span class="hnd-flights-counts">到着 ' + fl.arrivalsCount + '便 ・ 出発 ' + fl.departuresCount + '便</span>' +
+        '</div>' +
+        '<div class="hnd-flights-grid">' +
+          '<div class="hnd-col"><div class="hnd-col-title">ARRIVALS / 到着</div>' + (arrRows || '<div class="hnd-row">—</div>') + '</div>' +
+          '<div class="hnd-col"><div class="hnd-col-title">DEPARTURES / 出発</div>' + (depRows || '<div class="hnd-row">—</div>') + '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderOdptStatusSummary() {
+    var box = $("odptStatusSummary");
+    if (!box) return;
+    if (!state.odpt.statusOk) { box.hidden = true; return; }
+    var abnorm = odptAbnormalItems();
+    box.hidden = false;
+    if (abnorm.length) {
+      box.className = "odpt-status-box warn";
+      var lis = abnorm.slice(0, 5).map(function (a) {
+        return '<li><strong>' + a.rw + '</strong>（' + a.status + '）：' + a.text.slice(0, 90) + '</li>';
+      }).join("");
+      box.innerHTML =
+        '<div class="odpt-status-head"><span>📡 ODPT リアルタイム運行情報（実データ）</span><span>遅延・変更 ' + abnorm.length + '件 / 全' + state.odpt.statusItems.length + '路線</span></div>' +
+        '<ul class="odpt-status-list">' + lis + '</ul>';
+    } else {
+      box.className = "odpt-status-box";
+      box.innerHTML =
+        '<div class="odpt-status-head"><span>📡 ODPT リアルタイム運行情報（実データ）</span><span>全' + state.odpt.statusItems.length + '路線 平常運転</span></div>' +
+        '<div>JR東日本・東武・東急・京王・西武のODPT公式運行情報を受信中。現在、大きな運転見合わせはありません。</div>';
+    }
+  }
+
+  function renderOdptDataCards() {
+    var tCard = $("odptDataTrainsCard"), tBadge = $("odptDataTrainsBadge"), tDesc = $("odptDataTrainsDesc");
+    if (tCard && state.odpt.trainsOk) {
+      tCard.className = "data-card active";
+      if (tBadge) { tBadge.className = "data-badge ok"; tBadge.textContent = "稼働中（LIVE）"; }
+      if (tDesc) {
+        tDesc.textContent = "ODPT Challenge 2026 実データ接続中：現在 " + state.odpt.trainsMatched + "列車を3D地図上でリアルタイム移動表示（全" + state.odpt.trainsCount + "件・運行情報" + state.odpt.statusItems.length + "件）。対応社局のIC運賃も自動取得。";
+      }
+    }
+    var fCard = $("odptFlightsCard"), fBadge = $("odptFlightsBadge"), fDesc = $("odptFlightsDesc"), fList = $("odptFlightsList");
+    if (fCard && state.odpt.flightsOk && state.odpt.flights) {
+      var fl = state.odpt.flights;
+      fCard.className = "data-card active";
+      if (fBadge) { fBadge.className = "data-badge ok"; fBadge.textContent = "稼働中（LIVE）"; }
+      if (fDesc) {
+        fDesc.textContent = "羽田空港（HND）リアルタイム発着情報：到着 " + fl.arrivalsCount + "便 / 出発 " + fl.departuresCount + "便（鉄道＋航空マルチモーダル連携）。";
+      }
+      if (fList) {
+        fList.hidden = false;
+        fList.innerHTML =
+          '<div class="hnd-col"><div class="hnd-col-title">NEXT ARRIVALS / 到着</div>' +
+          (fl.arrivals || []).slice(0, 3).map(function (f) {
+            return '<div class="hnd-row"><span class="hnd-fn">' + ((f.flights && f.flights[0]) || "---") + '</span><span class="hnd-ap">' + shortAirport(f.origin) + '→HND</span><span class="hnd-tm">' + (f.actual || f.scheduled || "--:--") + '</span></div>';
+          }).join("") + '</div>' +
+          '<div class="hnd-col"><div class="hnd-col-title">NEXT DEPARTURES / 出発</div>' +
+          (fl.departures || []).slice(0, 3).map(function (f) {
+            return '<div class="hnd-row"><span class="hnd-fn">' + ((f.flights && f.flights[0]) || "---") + '</span><span class="hnd-ap">HND→' + shortAirport(f.destination) + '</span><span class="hnd-tm">' + (f.actual || f.scheduled || "--:--") + '</span></div>';
+          }).join("") + '</div>';
+      }
+    }
+  }
+
+  function startOdptPolling() {
+    if (state.odpt.pollStarted) return;
+    state.odpt.pollStarted = true;
+    fetchOdptTrains();
+    fetchOdptStatus();
+    fetchOdptFlights();
+    setInterval(fetchOdptTrains, 30000);
+    setInterval(fetchOdptStatus, 60000);
+    setInterval(fetchOdptFlights, 120000);
   }
 
   function startTrainAnimation() {
     if (state.animFrame) cancelAnimationFrame(state.animFrame);
-    var t0 = performance.now();
+    var lastPaint = 0;
+
     function tick(now) {
-      if (state.mapReady && !document.hidden) {
-        var elapsed = (now - t0) * 0.001;
+      if (state.mapReady && !document.hidden && state.map && now - lastPaint >= 80) {
+        lastPaint = now;
         var feats = [];
-
-        state.routes.forEach(function (r, idx) {
-          for (var k = 0; k < 2; k++) {
-            var prog = ((elapsed * (0.055 + idx * 0.01) + k * 0.5) % 1);
-            var pt = pointAlong(r.fullCoords, prog);
-            if (pt) {
-              feats.push({
-                type: "Feature",
-                properties: { color: r.color, route: 1 },
-                geometry: { type: "Point", coordinates: pt }
-              });
-            }
-          }
-        });
-
-        var corrs = state.graph ? state.graph.corridors : [];
-        for (var c = 0; c < corrs.length; c++) {
-          var cor = corrs[c];
-          for (var m = 0; m < 2; m++) {
-            var p = ((elapsed * 0.032 + c * 0.17 + m * 0.5) % 1);
-            var cpt = pointAlong(cor.coords, m === 0 ? p : 1 - p);
-            if (cpt) {
-              feats.push({
-                type: "Feature",
-                properties: { color: cor.color, route: 0 },
-                geometry: { type: "Point", coordinates: cpt }
-              });
-            }
+        if (state.odpt.trainsOk) {
+          var mapObj = state.odpt.trainMap;
+          var ids = Object.keys(mapObj);
+          var tSec = now / 1000;
+          for (var i = 0; i < ids.length; i++) {
+            var rec = mapObj[ids[i]];
+            var pt = evalTrainPos(rec, now);
+            var pulse = rec.inTransit ? 0 : (0.5 + 0.5 * Math.sin(tSec * 2.6 + rec.phase));
+            feats.push({
+              type: "Feature",
+              properties: {
+                color: rec.color,
+                delayed: rec.delayed,
+                moving: rec.inTransit ? 1 : 0,
+                pulse: pulse
+              },
+              geometry: { type: "Point", coordinates: pt }
+            });
           }
         }
-
         var src = state.map.getSource("trains-src");
         if (src) src.setData({ type: "FeatureCollection", features: feats });
       }
@@ -1644,6 +2002,7 @@
     var sel = window.DKT && window.DKT.getSel ? window.DKT.getSel() : null;
     var curAlert = sel && sel.lineObj ? lineDisruption(sel.lineObj.rws) : null;
     var banner = $("altBanner");
+    renderOdptStatusSummary();
     if (curAlert) {
       banner.className = "alt-banner warn";
       banner.innerHTML = "<strong>⚠ " + sel.line + "：" + curAlert.label + "（実運行情報）</strong><br>迂回ルート・待ち時間で寄れる周辺スポット・別路線候補を表示しています。";
@@ -2041,8 +2400,10 @@
     var coordsP = (window.DKT && window.DKT.loadCoords) ? window.DKT.loadCoords() : fetch("data/coords.json").then(function (r) { return r.json(); });
     coordsP.then(function (coords) {
       state.coords = coords;
+      state.odpt.coordByOpSt = buildCoordFallback(coords);
       state.graph = buildGraph(idx, coords);
       initMap();
+      startOdptPolling();
     });
   }
 

@@ -891,3 +891,60 @@ button{font-family:inherit;color:inherit}
 .route-steps{min-height:250px}
 .stopover-radar{flex:none}
 .route-panel{overflow-y:auto}
+
+
+/* ===== Live ODPT Telemetry, Fares & Haneda Flights ===== */
+.odpt-live-pill{
+  position:absolute;top:134px;right:54px;z-index:18;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 10px;border-radius:999px;
+  background:rgba(6,16,38,.86);border:1px solid rgba(0,255,157,.45);
+  color:#d9fff0;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.03em;
+  box-shadow:0 0 14px rgba(0,255,157,.22),inset 0 0 8px rgba(0,255,157,.1);
+  backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100vw - 72px);overflow:hidden;text-overflow:ellipsis;
+  pointer-events:auto;
+}
+.odpt-live-pill.loading{border-color:rgba(0,240,255,.4);color:#b9ebff;box-shadow:0 0 10px rgba(0,240,255,.18)}
+.odpt-live-pill.offline{border-color:rgba(255,184,0,.45);color:#ffe4a0;box-shadow:0 0 10px rgba(255,184,0,.18)}
+.odpt-live-dot{
+  width:7px;height:7px;border-radius:50%;flex:none;
+  background:#00ff9d;box-shadow:0 0 8px #00ff9d,0 0 14px #00ff9d;
+  animation:hudPulse 1.8s ease-in-out infinite;
+}
+.odpt-live-pill.loading .odpt-live-dot{background:#00f0ff;box-shadow:0 0 8px #00f0ff}
+.odpt-live-pill.offline .odpt-live-dot{background:#ffb800;box-shadow:0 0 8px #ffb800;animation:none}
+@media (max-width:480px){
+  .odpt-live-pill{top:132px;right:46px;padding:4px 8px;font-size:10px}
+}
+
+.rcard-fare .odpt-fare-live{color:#00ff9d;font-weight:800}
+
+.odpt-status-box{
+  margin:8px 0 10px;padding:10px 12px;border-radius:10px;
+  background:rgba(7,19,42,.82);border:1px solid rgba(0,240,255,.32);
+  font-size:12px;line-height:1.5;color:#cfe7ff;
+}
+.odpt-status-box.warn{border-color:rgba(255,184,0,.55);background:rgba(46,28,7,.72)}
+.odpt-status-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font-weight:700;color:#8eeeff}
+.odpt-status-box.warn .odpt-status-head{color:#ffd166}
+.odpt-status-list{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.odpt-status-list li{font-size:11px;color:#e5f2ff;padding:4px 7px;border-radius:6px;background:rgba(255,184,0,.1);border-left:2px solid #ffb800}
+
+.hnd-flights-wrap{
+  margin-top:8px;padding:8px 10px;border-radius:9px;
+  background:rgba(5,18,40,.85);border:1px solid rgba(56,189,248,.42);
+}
+.hnd-flights-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+  font-size:11px;font-weight:800;color:#7ee8ff;margin-bottom:6px;
+}
+.hnd-flights-counts{font-family:var(--mono);font-size:10px;color:#00ff9d}
+.hnd-flights-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+@media (max-width:480px){.hnd-flights-grid{grid-template-columns:1fr}}
+.hnd-col{background:rgba(8,22,48,.78);border:1px solid rgba(90,150,255,.22);border-radius:7px;padding:6px 8px}
+.hnd-col-title{font-size:10px;font-weight:800;color:#ffd166;margin-bottom:4px;letter-spacing:.04em}
+.hnd-row{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:11px;padding:2px 0;border-bottom:1px dashed rgba(90,150,255,.16)}
+.hnd-row:last-child{border-bottom:none}
+.hnd-fn{font-family:var(--mono);font-weight:700;color:#e9f6ff}
+.hnd-ap{color:#93c5fd;font-size:10px}
+.hnd-tm{font-family:var(--mono);color:#00ff9d;font-size:10px;white-space:nowrap}

@@ -59,6 +59,12 @@
     <div class="panel-footnote">※所要時間は距離・停車駅数・乗換から算出した概算値です。IC運賃は ODPT API（odpt:RailwayFare）連携後に表示します。</div>
   </aside>
 
+  <!-- Live ODPT Status Pill -->
+  <div id="odptLivePill" class="odpt-live-pill loading" role="status" aria-live="polite" title="ODPT Challenge 2026 リアルタイム在線データ">
+    <span class="odpt-live-dot" aria-hidden="true"></span>
+    <span id="odptLiveText">ODPT 接続中…</span>
+  </div>
+
   <!-- Map Controls (top-right subtle neon controls) -->
   <div class="map-tools">
     <button type="button" id="btnRecenter" class="map-tool-btn" title="ルート全体を表示" aria-label="ルート全体を表示"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></button>
@@ -218,6 +224,7 @@
       <!-- Tab 2: Alternative Mobility & Tourist Delay Rescue -->
       <div id="paneAlt" class="dpane" hidden>
         <div id="altBanner" class="alt-banner"></div>
+        <div id="odptStatusSummary" class="odpt-status-box" hidden></div>
         <div id="simControlBar" class="sim-bar">
           <div class="sim-copy">
             <span class="sim-tag">仮想遅延テスト（シミュレーション）</span>
@@ -291,10 +298,16 @@
             <h4>歩行空間ネットワーク・バリアフリー乗換</h4>
             <p>JR東日本6大拠点（東京・新宿・池袋・渋谷・品川・高輪ゲートウェイ）を対象駅として明示。乗換徒歩距離とスーツケース概算時間を算出。</p>
           </div>
-          <div class="data-card ready">
-            <div class="data-card-top"><span class="data-badge ready">ODPT連携準備中</span><span class="data-std">odpt:Train / RailwayFare</span></div>
-            <h4>リアルタイム在線列車・実IC運賃</h4>
-            <p>ODPT Challenge 2026 APIキー接続後、3D地図上の移動光を実在列車位置へ切替し、正確なIC運賃を表示します。</p>
+          <div id="odptDataTrainsCard" class="data-card ready">
+            <div class="data-card-top"><span id="odptDataTrainsBadge" class="data-badge ready">ODPT 接続中</span><span class="data-std">odpt:Train / TrainInformation / RailwayFare</span></div>
+            <h4>リアルタイム在線列車・運行情報・実IC運賃</h4>
+            <p id="odptDataTrainsDesc">ODPT Challenge 2026 API（Cloudflare Worker プロキシ経由）から実在列車位置・運行状況・IC運賃を取得しています。</p>
+          </div>
+          <div id="odptFlightsCard" class="data-card ready">
+            <div class="data-card-top"><span id="odptFlightsBadge" class="data-badge ready">ODPT 接続中</span><span class="data-std">odpt:FlightInformation (HND)</span></div>
+            <h4>羽田空港リアルタイム発着便 / Haneda Live Flights</h4>
+            <p id="odptFlightsDesc">羽田空港（HND）の到着・出発フライト情報を取得しています。</p>
+            <div id="odptFlightsList" class="hnd-flights-grid" hidden></div>
           </div>
           <div class="data-card ready">
             <div class="data-card-top"><span class="data-badge ready">ODPT連携準備中</span><span class="data-std">GTFS-RT / GBFS / GTFS-Flex</span></div>
