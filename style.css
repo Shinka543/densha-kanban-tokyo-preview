@@ -66,7 +66,7 @@ button{font-family:inherit;color:inherit}
 .hud-title-box{
   pointer-events:auto;
   display:flex;align-items:center;gap:9px;
-  padding:7px 20px;
+  padding:7px 14px;max-width:100%;
   background:linear-gradient(180deg,rgba(8,22,52,.9),rgba(4,12,30,.92));
   border:1px solid rgba(0,240,255,.65);
   clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%);
@@ -80,7 +80,7 @@ button{font-family:inherit;color:inherit}
 }
 @keyframes hudPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
 .hud-title-box h1{
-  margin:0;font-size:clamp(14px,3.8vw,19px);font-weight:800;letter-spacing:.1em;white-space:nowrap;
+  margin:0;font-size:clamp(11px,2.9vw,18px);font-weight:800;letter-spacing:.04em;white-space:nowrap;
   background:linear-gradient(90deg,#fff 10%,#a8f8ff 55%,#74e8ff 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   text-shadow:0 0 14px rgba(0,240,255,.35);
