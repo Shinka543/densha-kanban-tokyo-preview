@@ -3014,12 +3014,14 @@
       cardsEl.innerHTML = '<div class="route-calc" style="font-size:13px;color:#8aa8c8;padding:8px">' + escHtml(t("calcRoute")) + '</div>';
       $("mobileRouteBadge").textContent = t("waiting");
       $("mobileRouteMain").textContent = t("calcRoute");
+      setMobileRouteNote("");
       return;
     }
     if (!state.routes.length) {
       cardsEl.innerHTML = '<div style="font-size:13px;color:#8aa8c8;padding:8px">' + escHtml(t("sameStWarn")) + '</div>';
       $("mobileRouteBadge").textContent = t("waiting");
       $("mobileRouteMain").textContent = t("pickOriginDest");
+      setMobileRouteNote("");
       return;
     }
 
@@ -3072,6 +3074,7 @@
       $("mobileRouteBadge").style.borderColor = "#ffd166";
       $("mobileRouteMain").textContent = q.title + " ｜ 移動計 約" + totalMin + "分（概算）";
       $("mobileRouteFare").textContent = "3スポット周遊";
+      setMobileRouteNote("");
       return;
     }
 
@@ -3101,6 +3104,7 @@
       $("mobileRouteBadge").style.borderColor = "#ffd166";
       $("mobileRouteMain").textContent = state.origin.name + "→" + spotName(spv) + "→" + state.dest.name + "（約" + sumMin + "分）";
       $("mobileRouteFare").textContent = "徒歩約" + sumWalk + "m";
+      setMobileRouteNote("");
       return;
     }
 
@@ -3120,8 +3124,9 @@
       btn.innerHTML =
         '<div class="rcard-top">' +
           '<span class="rcard-badge">' + r.badge + '</span>' +
-          '<span class="rcard-time">' + escHtml(t("estMin", { m: r.estMin })) + '<small class="route-note">' + escHtml(t("timeNote")) + '</small></span>' +
+          '<span class="rcard-time">' + escHtml(t("estMin", { m: r.estMin })) + '</span>' +
         '</div>' +
+        '<small class="route-note">' + escHtml(t("timeNote")) + '</small>' +
         '<div class="rcard-meta">' +
           '<span>' + escHtml(r.transfers ? t("xferCountMin", { n: r.transfers, m: routeTransferMinutes(r) }) : t("xferCount", { n: 0 })) + '</span>' +
           '<span>' + escHtml(t("walkDist", { m: r.walkM })) + '</span>' +
@@ -3171,7 +3176,25 @@
     $("mobileRouteBadge").textContent = act.badge;
     $("mobileRouteBadge").style.borderColor = act.color;
     $("mobileRouteMain").textContent = t("mobileMain", { m: act.estMin, n: act.transfers, lines: lineSummary });
-    $("mobileRouteFare").innerHTML = escHtml(t("walkDist", { m: act.walkM })) + '<small class="route-note">' + escHtml(t("timeNote")) + '</small>';
+    $("mobileRouteFare").textContent = t("walkDist", { m: act.walkM });
+    setMobileRouteNote(t("timeNote"));
+  }
+
+  function setMobileRouteNote(text) {
+    var bar = $("mobileRouteBar");
+    if (!bar) return;
+    var note = $("mobileRouteNote");
+    if (!text) {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("small");
+      note.id = "mobileRouteNote";
+      note.className = "route-note";
+      bar.appendChild(note);
+    }
+    note.textContent = text;
   }
 
   // ---------- Live ODPT Client & Smooth Real-Train Motion ----------
