@@ -19,7 +19,7 @@
       busCardTitle: "周辺路線バス（都営バス LIVE）",
       busCardTag: "都営バス LIVE",
       busCardNote: "※都営バスはリアルタイム取得中。西武・京王バス等は別途 api.odpt.org キーが必要です。",
-      busNearCount: "都営バス運行中：{n}台（周辺800m以内のバス停 {s}ヶ所）",
+      busNearCount: "都営バス運行中：{n}台（東京都心部全体・この駅の800m以内にバス停 {s}ヶ所）", busNearNone: "都営バス運行中：{n}台（東京都心部全体・基準駅の800m以内に都営バス停なし）",
       busNearEmpty: "現在地付近（800m以内）に都営バス停が見つかりません（23区中心部で稼働）。",
       busShowMap: "🗺 地図で■表示", busHideMap: "🗺 地図表示中",
       busLoading: "都営バス位置データを取得中…",
@@ -50,7 +50,7 @@
       busCardTitle: "Local Buses (Toei Bus LIVE)",
       busCardTag: "Toei Bus LIVE",
       busCardNote: "* Toei Bus is live. Seibu / Keio buses require an additional api.odpt.org key.",
-      busNearCount: "Live Toei buses: {n} ({s} stops within 800m)",
+      busNearCount: "Toei buses running citywide (central Tokyo): {n} ({s} Toei bus stops within 800m of this station)", busNearNone: "Toei buses running citywide (central Tokyo): {n} (no Toei bus stops within 800m of the reference station)",
       busNearEmpty: "No Toei Bus stops within 800m (operates mainly in central Tokyo 23 wards).",
       busShowMap: "🗺 Show ■ on Map", busHideMap: "🗺 Showing on Map",
       busLoading: "Loading live Toei Bus positions…",
@@ -81,7 +81,7 @@
       busCardTitle: "周邊路線公車（都營公車 LIVE）",
       busCardTag: "都營公車 LIVE",
       busCardNote: "※都營公車為即時連線資料；西武・京王等公車需另行申請 api.odpt.org 金鑰。",
-      busNearCount: "都營公車運行中：{n} 輛（周邊 800m 內公車站 {s} 處）",
+      busNearCount: "東京都心全區運行中：{n} 輛（此站 800m 內有 {s} 處都營公車站）", busNearNone: "東京都心全區運行中：{n} 輛（目前基準站 800m 內無都營公車站）",
       busNearEmpty: "目前基準點 800m 內無都營公車站（主要行駛東京都23區）。",
       busShowMap: "🗺 在地圖顯示■", busHideMap: "🗺 地圖顯示中",
       busLoading: "正在取得都營公車即時位置…",
@@ -112,7 +112,7 @@
       busCardTitle: "周边线路公交（都营公交 LIVE）",
       busCardTag: "都营公交 LIVE",
       busCardNote: "※都营公交为实时连接数据；西武・京王等公交需另行申请 api.odpt.org 密钥。",
-      busNearCount: "都营公交运行中：{n} 辆（周边 800m 内公交站 {s} 处）",
+      busNearCount: "东京都心全区运行中：{n} 辆（此站 800m 内有 {s} 处都营公交站）", busNearNone: "东京都心全区运行中：{n} 辆（当前基准站 800m 内无都营公交站）",
       busNearEmpty: "当前基准点 800m 内无都营公交站（主要行驶东京都23区）。",
       busShowMap: "🗺 在地图显示■", busHideMap: "🗺 地图显示中",
       busLoading: "正在获取都营公交实时位置…",
@@ -143,7 +143,7 @@
       busCardTitle: "주변 시내버스 (도에이 버스 LIVE)",
       busCardTag: "도에이 버스 LIVE",
       busCardNote: "※ 도에이 버스는 실시간 연동 중입니다. 세이부·게이오 버스는 별도의 api.odpt.org 키가 필요합니다.",
-      busNearCount: "운행 중 도에이 버스: {n}대 (반경 800m 내 정류장 {s}곳)",
+      busNearCount: "도쿄 도심 전역 운행 중: {n}대 (이 역 800m 이내 도에이 버스 정류장 {s}곳)", busNearNone: "도쿄 도심 전역 운행 중: {n}대 (현재 기준 역 800m 이내에 도에이 버스 정류장 없음)",
       busNearEmpty: "기준 지점 800m 이내에 도에이 버스 정류장이 없습니다(도쿄 23구 중심 운행).",
       busShowMap: "🗺 지도에 ■ 표시", busHideMap: "🗺 지도 표시 중",
       busLoading: "도에이 버스 실시간 위치를 불러오는 중…",
@@ -1058,7 +1058,7 @@
             return '<li><span class="lm-nm">■ ' + escHtml(nm) + '</span><span class="lm-dist">' + escHtml(fmtDist(x.d)) + '</span></li>';
           }).join("") + '</ul>';
       } else {
-        stopHtml = '<p class="lm-summary">' + escHtml(lt("busNearCount", { n: busState.buses.length, s: 0 })) + '</p>' +
+        stopHtml = '<p class="lm-summary">' + escHtml(lt("busNearNone", { n: busState.buses.length })) + '</p>' +
           '<p class="lm-muted">' + escHtml(lt("busNearEmpty")) + '</p>';
       }
       busCard.innerHTML =
