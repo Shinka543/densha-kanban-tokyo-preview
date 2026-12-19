@@ -8,11 +8,11 @@
   var YAHOO_MAX_AGE = 60 * 60000; // status.json の Yahoo!路線情報がこれより古いときは使わない
   var ROWS = 2; // 先発 + 次発のみ表示
   var BOARD_UI = {
-    ja: { majorGrp: "首都圏の主要会社", otherGrp: "その他", colType: "種別", colDest: "行先", colTime: "時分", colNote: "お知らせ", ended: "本日の運転は終了しました", noData: "この駅の時刻表データがありません", loadErr: "時刻表データを読み込めませんでした", nextDay: "翌", normal: "平常運転", wd: "平日ダイヤ", sat: "土休日ダイヤ（土曜）", hol: "土休日ダイヤ", manual: "（手動切替）", late: "（前日ダイヤの深夜列車）", schedNote: "発車時刻は時刻表の予定時刻", delayMin: "約{m}分遅れ", toCut: "{s}まで" },
-    en: { majorGrp: "Major Kanto Operators", otherGrp: "Others", colType: "Type", colDest: "Destination", colTime: "Time", colNote: "Notice", ended: "Service has ended for today", noData: "No timetable data for this station", loadErr: "Failed to load timetable data", nextDay: "+1 ", normal: "Normal Service", wd: "Weekday Timetable", sat: "Weekend Timetable (Sat)", hol: "Weekend/Holiday Timetable", manual: " (Manual)", late: " (Late-night service)", schedNote: "Scheduled timetable departures", delayMin: "~{m}m delay", toCut: "To {s}" },
-    "zh-TW": { majorGrp: "首都圈主要鐵道", otherGrp: "其他", colType: "車種", colDest: "開往", colTime: "時間", colNote: "備註", ended: "本日班次已結束", noData: "此站無時刻表資料", loadErr: "無法載入時刻表資料", nextDay: "次日 ", normal: "正常行駛", wd: "平日時刻表", sat: "假日時刻表（週六）", hol: "假日時刻表", manual: "（手動切換）", late: "（前日深夜班次）", schedNote: "發車時間為時刻表預定時間", delayMin: "誤點約{m}分", toCut: "僅至{s}" },
-    "zh-CN": { majorGrp: "首都圈主要铁道", otherGrp: "其他", colType: "车种", colDest: "开往", colTime: "时间", colNote: "备注", ended: "本日班次已结束", noData: "此站无时刻表数据", loadErr: "无法加载时刻表数据", nextDay: "次日 ", normal: "正常运行", wd: "平日时刻表", sat: "节假日时刻表（周六）", hol: "节假日时刻表", manual: "（手动切换）", late: "（前日深夜班次）", schedNote: "发车时间为时刻表预定时间", delayMin: "晚点约{m}分", toCut: "仅至{s}" },
-    ko: { majorGrp: "수도권 주요 철도", otherGrp: "기타", colType: "종별", colDest: "행선지", colTime: "시각", colNote: "안내", ended: "오늘 운행이 종료되었습니다", noData: "이 역의 시간표 데이터가 없습니다", loadErr: "시간표 데이터를 불러올 수 없습니다", nextDay: "익일 ", normal: "정상 운행", wd: "평일 시간표", sat: "주말·휴일 시간표(토)", hol: "주말·휴일 시간표", manual: " (수동)", late: " (심야 열차)", schedNote: "출발 시각은 시간표 예정 시각입니다", delayMin: "약 {m}분 지연", toCut: "{s}까지" }
+    ja: { searchNone: "一致する駅がありません", searchMore: "ほか {n} 件。駅名や会社名を追加して絞り込んでください。", searchLines: "路線をタップして選択", cdMin: "あと {n} 分", cdDue: "まもなく", majorGrp: "首都圏の主要会社", otherGrp: "その他", colType: "種別", colDest: "行先", colTime: "時分", colNote: "お知らせ", ended: "本日の運転は終了しました", noData: "この駅の時刻表データがありません", loadErr: "時刻表データを読み込めませんでした", nextDay: "翌", normal: "平常運転", wd: "平日ダイヤ", sat: "土休日ダイヤ（土曜）", hol: "土休日ダイヤ", manual: "（手動切替）", late: "（前日ダイヤの深夜列車）", schedNote: "発車時刻は時刻表の予定時刻", delayMin: "約{m}分遅れ", toCut: "{s}まで" },
+    en: { searchNone: "No matching stations", searchMore: "{n} more. Add a station or operator name to narrow results.", searchLines: "Tap a line to choose", cdMin: "in {n} min", cdDue: "Due", majorGrp: "Major Kanto Operators", otherGrp: "Others", colType: "Type", colDest: "Destination", colTime: "Time", colNote: "Notice", ended: "Service has ended for today", noData: "No timetable data for this station", loadErr: "Failed to load timetable data", nextDay: "+1 ", normal: "Normal Service", wd: "Weekday Timetable", sat: "Weekend Timetable (Sat)", hol: "Weekend/Holiday Timetable", manual: " (Manual)", late: " (Late-night service)", schedNote: "Scheduled timetable departures", delayMin: "~{m}m delay", toCut: "To {s}" },
+    "zh-TW": { searchNone: "找不到符合的車站", searchMore: "還有 {n} 筆，請加上站名或公司名稱縮小範圍。", searchLines: "點選路線以切換", cdMin: "還有 {n} 分", cdDue: "即將發車", majorGrp: "首都圈主要鐵道", otherGrp: "其他", colType: "車種", colDest: "開往", colTime: "時間", colNote: "備註", ended: "本日班次已結束", noData: "此站無時刻表資料", loadErr: "無法載入時刻表資料", nextDay: "次日 ", normal: "正常行駛", wd: "平日時刻表", sat: "假日時刻表（週六）", hol: "假日時刻表", manual: "（手動切換）", late: "（前日深夜班次）", schedNote: "發車時間為時刻表預定時間", delayMin: "誤點約{m}分", toCut: "僅至{s}" },
+    "zh-CN": { searchNone: "未找到匹配的车站", searchMore: "还有 {n} 条，请加上站名或公司名称缩小范围。", searchLines: "点击线路以切换", cdMin: "还有 {n} 分", cdDue: "即将发车", majorGrp: "首都圈主要铁道", otherGrp: "其他", colType: "车种", colDest: "开往", colTime: "时间", colNote: "备注", ended: "本日班次已结束", noData: "此站无时刻表数据", loadErr: "无法加载时刻表数据", nextDay: "次日 ", normal: "正常运行", wd: "平日时刻表", sat: "节假日时刻表（周六）", hol: "节假日时刻表", manual: "（手动切换）", late: "（前日深夜班次）", schedNote: "发车时间为时刻表预定时间", delayMin: "晚点约{m}分", toCut: "仅至{s}" },
+    ko: { searchNone: "일치하는 역이 없습니다", searchMore: "외 {n}건. 역명이나 회사명을 추가해 좁혀 주세요.", searchLines: "노선을 탭하여 선택", cdMin: "{n}분 후", cdDue: "곧 출발", majorGrp: "수도권 주요 철도", otherGrp: "기타", colType: "종별", colDest: "행선지", colTime: "시각", colNote: "안내", ended: "오늘 운행이 종료되었습니다", noData: "이 역의 시간표 데이터가 없습니다", loadErr: "시간표 데이터를 불러올 수 없습니다", nextDay: "익일 ", normal: "정상 운행", wd: "평일 시간표", sat: "주말·휴일 시간표(토)", hol: "주말·휴일 시간표", manual: " (수동)", late: " (심야 열차)", schedNote: "출발 시각은 시간표 예정 시각입니다", delayMin: "약 {m}분 지연", toCut: "{s}까지" }
   };
   function bLang() { return (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : "ja"; }
   function bt(k, p) { var d = BOARD_UI[bLang()] || BOARD_UI.ja; var s = d[k] || BOARD_UI.ja[k] || k; if (p) Object.keys(p).forEach(function (x) { s = s.split("{" + x + "}").join(String(p[x])); }); return s; }
@@ -251,6 +251,11 @@
     var delaysOld = live.at && now - live.at > 20 * 60000;
     var delays = delaysOld ? {} : live.delays;
 
+    function cdHtml(r) {
+      var left = Math.floor(r.m + delayOf(r) - nowMin);
+      if (left > 180) return "";
+      return '<small class="cdown' + (left <= 0 ? " due" : "") + '">' + esc(left <= 0 ? bt("cdDue") : bt("cdMin", { n: left })) + "</small>";
+    }
     // rows grouped by direction
     var groups = {}, order = [];
     function add(file, cal, offset, tag) {
@@ -494,7 +499,7 @@
       rows.forEach(function (r, i) {
         var m = r.m % 1440, hh = Math.floor(m / 60), mm = m % 60;
         html += '<span class="l">' + esc(bTrTy(r.name || r.type)) + '</span><span class="l dest">' + esc(bTrSt(destOf(r))) + "</span>" +
-          '<span class="l tcol">' + (r.next ? esc(bt("nextDay")) : "") + hh + ":" + p2(mm) + "</span>" + '<span class="l sm dcol">' + esc(notes[i]) + "</span>";
+          '<span class="l tcol">' + (r.next ? esc(bt("nextDay")) : "") + hh + ":" + p2(mm) + cdHtml(r) + "</span>" + '<span class="l sm dcol">' + esc(notes[i]) + "</span>";
       });
       html += "</div>";
       if (!rows.length) html += '<div class="empty">' + esc(bt("ended")) + '</div>';
@@ -616,6 +621,34 @@
     col.appendChild(op); col.appendChild(ln); col.appendChild(nm); li.appendChild(sw); li.appendChild(col);
     if (dist) { var d = document.createElement("span"); d.className = "dist"; d.textContent = dist; li.appendChild(d); }
     li.addEventListener("click", onPick);
+    return li;
+  }
+  function mergeByName(list) {
+    var map = {}, out = [];
+    list.forEach(function (e) {
+      if (!map[e.st]) { map[e.st] = { st: e.st, items: [] }; out.push(map[e.st]); }
+      if (!map[e.st].items.some(function (x) { return x.op === e.op && x.line === e.line; })) map[e.st].items.push(e);
+    });
+    return out;
+  }
+  function mergedItem(g, onRow, onLine) {
+    var e0 = g.items[0];
+    var li = document.createElement("li"); li.className = "cand search-merged"; li.style.setProperty("--lc", e0.color || "#888");
+    var sw = document.createElement("span"); sw.className = "sw";
+    var col = document.createElement("span"); col.className = "col";
+    var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = bTrSt(g.st, e0.en);
+    var badges = document.createElement("span"); badges.className = "search-badges";
+    g.items.forEach(function (e) {
+      var b = document.createElement("span"); b.className = "search-badge";
+      b.style.setProperty("--bc", e.color || "#446"); b.style.setProperty("--bi", lcInk(e.color));
+      b.textContent = bTrOp(e.opName) + " " + bTrLn(e.line, e.op);
+      b.addEventListener("click", function (ev) { ev.stopPropagation(); onLine(e); });
+      badges.appendChild(b);
+    });
+    col.appendChild(nm); col.appendChild(badges);
+    if (g.items.length > 1) { var h = document.createElement("span"); h.className = "search-lines-hint"; h.textContent = bt("searchLines"); col.appendChild(h); }
+    li.appendChild(sw); li.appendChild(col);
+    li.addEventListener("click", onRow);
     return li;
   }
   function noteLi(text, cls) {
@@ -801,27 +834,30 @@
       var li = ul.querySelectorAll(".cand")[act]; if (li && li.scrollIntoView) li.scrollIntoView({ block: "nearest" });
     }
     function choose(i) {
-      var e = cands[i]; if (!e) return;
+      var e = cands[i] && cands[i].items[0]; if (!e) return;
       cancelSelHist(); pickStation(e); histAdd(e); q.value = ""; close(); q.blur();
     }
     function show() {
       closeMenus();
       var all = searchStations(q.value);
-      cands = all.slice(0, MAXC);
+      var groupsAll = mergeByName(all);
+      cands = groupsAll.slice(0, MAXC);
       ul.innerHTML = "";
       if (!q.value.trim()) { close(); return; }
-      if (!cands.length) ul.appendChild(noteLi("一致する駅がありません"));
-      cands.forEach(function (e, i) {
-        var li = stItem(e, "", function () { choose(i); });
+      if (!cands.length) ul.appendChild(noteLi(bt("searchNone")));
+      cands.forEach(function (g, i) {
+        var li = mergedItem(g, function () { choose(i); }, function (e) {
+          cancelSelHist(); pickStation(e); histAdd(e); q.value = ""; close(); q.blur();
+        });
         li.setAttribute("role", "option");
         li.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
         ul.appendChild(li);
       });
-      if (all.length > MAXC) ul.appendChild(noteLi("ほか " + (all.length - MAXC) + " 件。駅名や会社名を追加して絞り込んでください。"));
+      if (groupsAll.length > MAXC) ul.appendChild(noteLi(bt("searchMore", { n: groupsAll.length - MAXC })));
       act = cands.length ? 0 : -1; paint(); ul.hidden = false;
       // 駅名が完全一致し、候補がひとつだけならそのまま切り替える
       var t1 = tokens(q.value);
-      if (!composing && all.length === 1 && t1.length === 1 && all[0].k === t1[0]) choose(0);
+      if (!composing && groupsAll.length === 1 && t1.length === 1 && all[0].k === t1[0]) choose(0);
     }
     [q].forEach(function (inp) {
       inp.addEventListener("input", function () { if (!composing) show(); });

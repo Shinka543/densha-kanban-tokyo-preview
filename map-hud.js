@@ -321,7 +321,7 @@
 
   var EXTRA_I18N = {
     ja: {
-      odptLive: "LIVE ODPT · {live} ＋ 時刻表 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}列車", odptHybOnly: "時刻表 · {hyb}列車", odptOffline: "ODPT 再接続待機中",
+      odptLive: "LIVE ODPT · {live} ＋ 時刻表 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}列車", odptHybOnly: "時刻表 · {hyb}列車", odptOffline: "ODPT 再接続待機中", liveRT: "リアルタイム {n}列車・{t}更新", liveRTHyb: "リアルタイム {n}列車＋時刻表推算 {h}列車・{t}更新", liveHyb: "時刻表推算 {h}列車・{t}更新", liveStale: "1分以上更新なし", timeNote: "乗換徒歩の目安を含み、待ち時間は含みません", calcRoute: "ルート計算中…", sampleTag: "サンプル経路・タップで変更", searchNone: "一致する駅がありません", searchLines: "タップで路線を選択", odptLoading: "ODPT 接続中…",
       lblOp: "鉄道会社", lblLine: "路線", lblSt: "駅", modeHint: "平日・土休日の時刻表を確認したいときは、手動で切り替えてください。",
       pickerOriginTitle: "現在地・出発駅を選択", pickerDestTitle: "目的地を選択",
       pqFav: "常用駅", pqHist: "入力履歴", pqHubs: "主要ターミナル",
@@ -352,7 +352,7 @@
       approachNote: "📍 駅接近（{st}・約{d}）", nextDayPrefix: "翌", roleBoard: "駅看板情報の駅", lockerNone: "この駅の公式確認済みロッカー情報は未登録です", odptStatusHead: "📡 ODPT リアルタイム運行情報（実データ）", odptStatusWarn: "遅延・変更 {n}件 / 全{tot}路線", odptStatusOk: "全{tot}路線 平常運転", odptStatusOkSub: "ODPT公式運行情報を受信中。現在、大きな運転見合わせはありません。", odptKindSuspend: "運休・見合わせ", odptKindDelay: "遅延", odptKindNotice: "お知らせ", odptStatusNormalCount: "ほか{n}路線は平常運転"
     },
     en: {
-      odptLive: "LIVE ODPT · {live} + Timetable · {hyb}", odptLiveOnly: "LIVE ODPT · {live} trains", odptHybOnly: "Timetable · {hyb} trains", odptOffline: "ODPT reconnecting",
+      odptLive: "LIVE ODPT · {live} + Timetable · {hyb}", odptLiveOnly: "LIVE ODPT · {live} trains", odptHybOnly: "Timetable · {hyb} trains", odptOffline: "ODPT reconnecting", liveRT: "Live trains: {n} · Updated {t}", liveRTHyb: "Live trains: {n} + timetable est. {h} · Updated {t}", liveHyb: "Timetable estimate: {h} trains · Updated {t}", liveStale: ">1m stale", timeNote: "Incl. est. transfer walking, excl. waiting time", calcRoute: "Calculating route…", sampleTag: "Sample route · tap to change", searchNone: "No matching stations", searchLines: "Tap a line to choose", odptLoading: "Connecting to ODPT…",
       lblOp: "Operator", lblLine: "Line", lblSt: "Station", modeHint: "Switch manually to view weekday or weekend/holiday timetables.",
       pickerOriginTitle: "Select Origin Station", pickerDestTitle: "Select Destination",
       pqFav: "Favorites", pqHist: "Recent", pqHubs: "Major Terminals",
@@ -383,7 +383,7 @@
       approachNote: "📍 Approaching {st} (~{d})", nextDayPrefix: "+1 ", roleBoard: "Board station", lockerNone: "No verified locker info registered for this station", odptStatusHead: "📡 ODPT Live Service Status", odptStatusWarn: "{n} delays/notices / {tot} lines", odptStatusOk: "All {tot} lines normal", odptStatusOkSub: "Receiving official ODPT live service status. No major suspensions.", odptKindSuspend: "Suspended", odptKindDelay: "Delay", odptKindNotice: "Notice", odptStatusNormalCount: "{n} other lines operating normally"
     },
     "zh-TW": {
-      odptLive: "LIVE ODPT · {live} ＋ 時刻表 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}班列車", odptHybOnly: "時刻表 · {hyb}班列車", odptOffline: "ODPT 等待重新連線",
+      odptLive: "LIVE ODPT · {live} ＋ 時刻表 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}班列車", odptHybOnly: "時刻表 · {hyb}班列車", odptOffline: "ODPT 等待重新連線", liveRT: "即時列車 {n} 班・更新於 {t}", liveRTHyb: "即時列車 {n} 班＋時刻表推算 {h} 班・更新於 {t}", liveHyb: "時刻表推算 {h} 班・更新於 {t}", liveStale: "超過1分未更新", timeNote: "含轉乘步行估計，不含候車時間", calcRoute: "路線計算中…", sampleTag: "範例路線，點此更改", searchNone: "找不到符合的車站", searchLines: "點選路線以切換", odptLoading: "ODPT 連線中…",
       lblOp: "鐵道公司", lblLine: "路線", lblSt: "車站", modeHint: "如需查詢平日或假日時刻表，請手動切換。",
       pickerOriginTitle: "選擇出發車站", pickerDestTitle: "選擇目的地",
       pqFav: "常用車站", pqHist: "搜尋紀錄", pqHubs: "主要轉乘樞紐",
@@ -414,7 +414,7 @@
       approachNote: "📍 接近車站（{st}・約{d}）", nextDayPrefix: "次日 ", roleBoard: "目前看板車站", lockerNone: "此站尚無官方已驗證的置物櫃資料", odptStatusHead: "📡 ODPT 即時運行狀態（實際資料）", odptStatusWarn: "誤點・異動 {n}件／共 {tot} 條路線", odptStatusOk: "全 {tot} 條路線正常行駛", odptStatusOkSub: "正在接收 ODPT 官方即時運行狀態，目前無重大停駛。", odptKindSuspend: "停駛", odptKindDelay: "誤點", odptKindNotice: "運行通知", odptStatusNormalCount: "其他 {n} 條路線正常行駛"
     },
     "zh-CN": {
-      odptLive: "LIVE ODPT · {live} ＋ 时刻表 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}班列车", odptHybOnly: "时刻表 · {hyb}班列车", odptOffline: "ODPT 等待重连",
+      odptLive: "LIVE ODPT · {live} ＋ 时刻表 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}班列车", odptHybOnly: "时刻表 · {hyb}班列车", odptOffline: "ODPT 等待重连", liveRT: "实时列车 {n} 班・更新于 {t}", liveRTHyb: "实时列车 {n} 班＋时刻表推算 {h} 班・更新于 {t}", liveHyb: "时刻表推算 {h} 班・更新于 {t}", liveStale: "超过1分钟未更新", timeNote: "含换乘步行估算，不含候车时间", calcRoute: "路线计算中…", sampleTag: "示例路线，点击更改", searchNone: "未找到匹配的车站", searchLines: "点击线路以切换", odptLoading: "ODPT 连接中…",
       lblOp: "铁道公司", lblLine: "线路", lblSt: "车站", modeHint: "如需查看平日或节假日时刻表，请手动切换。",
       pickerOriginTitle: "选择出发车站", pickerDestTitle: "选择目的地",
       pqFav: "常用车站", pqHist: "搜索记录", pqHubs: "主要换乘枢纽",
@@ -445,7 +445,7 @@
       approachNote: "📍 接近车站（{st}・约{d}）", nextDayPrefix: "次日 ", roleBoard: "当前看板车站", lockerNone: "此站尚无官方已验证的储物柜信息", odptStatusHead: "📡 ODPT 实时运行状态（实际数据）", odptStatusWarn: "晚点・变更 {n}条／共 {tot} 条线路", odptStatusOk: "全 {tot} 条线路正常运行", odptStatusOkSub: "正在接收 ODPT 官方实时运行状态，目前无重大停运。", odptKindSuspend: "停运", odptKindDelay: "晚点", odptKindNotice: "运行通知", odptStatusNormalCount: "其他 {n} 条线路正常运行"
     },
     ko: {
-      odptLive: "LIVE ODPT · {live} + 시간표 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}편", odptHybOnly: "시간표 · {hyb}편", odptOffline: "ODPT 재연결 대기 중",
+      odptLive: "LIVE ODPT · {live} + 시간표 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}편", odptHybOnly: "시간표 · {hyb}편", odptOffline: "ODPT 재연결 대기 중", liveRT: "실시간 열차 {n}편 · {t} 업데이트", liveRTHyb: "실시간 열차 {n}편 + 시간표 추정 {h}편 · {t} 업데이트", liveHyb: "시간표 추정 {h}편 · {t} 업데이트", liveStale: "1분 이상 업데이트 없음", timeNote: "환승 도보 추정치 포함, 대기 시간 제외", calcRoute: "경로 계산 중…", sampleTag: "예시 경로 · 탭하여 변경", searchNone: "일치하는 역이 없습니다", searchLines: "노선을 탭하여 선택", odptLoading: "ODPT 연결 중…",
       lblOp: "철도 회사", lblLine: "노선", lblSt: "역", modeHint: "평일·주말 시간표를 확인하려면 수동으로 전환하세요.",
       pickerOriginTitle: "출발역 선택", pickerDestTitle: "도착역 선택",
       pqFav: "즐겨찾는 역", pqHist: "최근 기록", pqHubs: "주요 터미널",
@@ -574,6 +574,7 @@
     var altH3 = document.querySelector("#paneAlt .alt-sec-head h3"); if (altH3) altH3.textContent = t("altSecHead");
     updateOdptPill();
     if (window.DKT && window.DKT.refreshLang) window.DKT.refreshLang();
+    localizeDataPane();
     if (window.DKT_LASTMILE && window.DKT_LASTMILE.refreshLanguage) window.DKT_LASTMILE.refreshLanguage();
     if ($("paneAlt") && !$("paneAlt").hidden) renderAltMobility();
     renderDrawerLockers();
@@ -2488,7 +2489,8 @@
     var btn = $("btnTics");
     if (!btn) return;
     var n = state.kantoTics && state.kantoTics.length ? state.kantoTics.length : 0;
-    btn.textContent = (state.showTics && n) ? "ℹ 案内所 (" + n + ")" : "ℹ 案内所";
+    var base = t("btnTics");
+    btn.textContent = (state.showTics && n) ? base + " (" + n + ")" : base;
   }
 
   function renderTicMarkers() {
@@ -2583,6 +2585,7 @@
       state.stopover = null;
       syncQuestChips();
       state.dest = { name: nearName, op: null, line: null };
+      markRouteCustom();
       $("spotCard").hidden = true;
       recalcAndRender(true);
     };
@@ -2665,6 +2668,7 @@
       state.stopover = null;
       syncQuestChips();
       state.dest = { name: spot.near, op: null, line: null };
+      markRouteCustom();
       $("spotCard").hidden = true;
       recalcAndRender(true);
     };
@@ -2687,10 +2691,44 @@
   }
 
   // ---------- Render Routes, Beacons, Callouts & HUD Panels ----------
+  var sampleRouteActive = true;
+  function syncHudBottomHeight() {
+    var hb = document.querySelector(".hud-bottom");
+    if (hb) document.documentElement.style.setProperty("--hud-bottom-h", Math.round(hb.getBoundingClientRect().height) + "px");
+  }
+  window.addEventListener("resize", syncHudBottomHeight);
+  setInterval(syncHudBottomHeight, 1500);
+  setTimeout(syncHudBottomHeight, 0);
+
+  function updateSampleTag() {
+    var el = $("sampleRouteTag");
+    if (!el) return;
+    el.hidden = !sampleRouteActive;
+    el.textContent = t("sampleTag");
+  }
+  function markRouteCustom() { sampleRouteActive = false; updateSampleTag(); }
+
+  function badgeInk(c) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(String(c || ""));
+    if (!m) return "#fff";
+    var n = parseInt(m[1], 16);
+    return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 160 ? "#111" : "#fff";
+  }
+  function mergeStationHits(list) {
+    var map = {}, out = [];
+    (list || []).forEach(function (e) {
+      var k = e.st;
+      if (!map[k]) { map[k] = { st: e.st, items: [] }; out.push(map[k]); }
+      if (!map[k].items.some(function (x) { return x.op === e.op && x.line === e.line; })) map[k].items.push(e);
+    });
+    return out;
+  }
+
   function recalcAndRender(fitView) {
     if (!state.graph) return;
     $("originLabel").textContent = trSt(state.origin.name);
     $("destLabel").textContent = trSt(state.dest.name);
+    updateSampleTag();
     syncBoardToOrigin();
 
     state.routes = computeCandidateRoutes();
@@ -2972,6 +3010,12 @@
     if (sBanner) sBanner.hidden = true;
     if (radarEl) { radarEl.innerHTML = ""; radarEl.hidden = true; }
 
+    if (!state.routes.length && !state.graph) {
+      cardsEl.innerHTML = '<div class="route-calc" style="font-size:13px;color:#8aa8c8;padding:8px">' + escHtml(t("calcRoute")) + '</div>';
+      $("mobileRouteBadge").textContent = t("waiting");
+      $("mobileRouteMain").textContent = t("calcRoute");
+      return;
+    }
     if (!state.routes.length) {
       cardsEl.innerHTML = '<div style="font-size:13px;color:#8aa8c8;padding:8px">' + escHtml(t("sameStWarn")) + '</div>';
       $("mobileRouteBadge").textContent = t("waiting");
@@ -3076,7 +3120,7 @@
       btn.innerHTML =
         '<div class="rcard-top">' +
           '<span class="rcard-badge">' + r.badge + '</span>' +
-          '<span class="rcard-time">' + escHtml(t("estMin", { m: r.estMin })) + '</span>' +
+          '<span class="rcard-time">' + escHtml(t("estMin", { m: r.estMin })) + '<small class="route-note">' + escHtml(t("timeNote")) + '</small></span>' +
         '</div>' +
         '<div class="rcard-meta">' +
           '<span>' + escHtml(r.transfers ? t("xferCountMin", { n: r.transfers, m: routeTransferMinutes(r) }) : t("xferCount", { n: 0 })) + '</span>' +
@@ -3127,7 +3171,7 @@
     $("mobileRouteBadge").textContent = act.badge;
     $("mobileRouteBadge").style.borderColor = act.color;
     $("mobileRouteMain").textContent = t("mobileMain", { m: act.estMin, n: act.transfers, lines: lineSummary });
-    $("mobileRouteFare").textContent = t("walkDist", { m: act.walkM });
+    $("mobileRouteFare").innerHTML = escHtml(t("walkDist", { m: act.walkM })) + '<small class="route-note">' + escHtml(t("timeNote")) + '</small>';
   }
 
   // ---------- Live ODPT Client & Smooth Real-Train Motion ----------
@@ -3311,22 +3355,39 @@
     return bestAlong / total;
   }
 
+  function odptClock(ms) {
+    var d = new Date((ms || Date.now()) + 9 * 3600 * 1000);
+    function p2(n) { return (n < 10 ? "0" : "") + n; }
+    return p2(d.getUTCHours()) + ":" + p2(d.getUTCMinutes()) + ":" + p2(d.getUTCSeconds());
+  }
+
   function updateOdptPill() {
     var pill = $("odptLivePill"), txt = $("odptLiveText");
     if (!pill || !txt) return;
     var hCnt = state.odpt.hybrid.activeCount || 0;
-    if (state.odpt.trainsOk) {
-      pill.className = "odpt-live-pill";
+    var liveOk = !!state.odpt.trainsOk;
+    var last = liveOk ? (state.odpt.lastLiveAt || 0) : (state.odpt.lastHybAt || 0);
+    var stale = last && (Date.now() - last > 60000);
+    var ts = odptClock(last || Date.now());
+    if (liveOk) {
       txt.textContent = hCnt > 0
-        ? t("odptLive", { live: state.odpt.trainsMatched, hyb: hCnt })
-        : t("odptLiveOnly", { live: state.odpt.trainsMatched });
+        ? t("liveRTHyb", { n: state.odpt.trainsMatched, h: hCnt, t: ts })
+        : t("liveRT", { n: state.odpt.trainsMatched, t: ts });
+      pill.className = "odpt-live-pill" + (stale ? " stale" : "");
     } else if (hCnt > 0) {
-      pill.className = "odpt-live-pill";
-      txt.textContent = t("odptHybOnly", { hyb: hCnt });
+      txt.textContent = t("liveHyb", { h: hCnt, t: ts });
+      pill.className = "odpt-live-pill" + (stale ? " stale" : "");
+    } else if (!state.odpt.pollStarted) {
+      txt.textContent = t("odptLoading");
+      return;
     } else if (state.odpt.pollStarted) {
       pill.className = "odpt-live-pill offline";
       txt.textContent = t("odptOffline");
+      return;
+    } else {
+      return;
     }
+    if (stale) txt.textContent += " · ⚠ " + t("liveStale");
   }
 
   function fetchOdptTrains() {
@@ -3420,6 +3481,7 @@
         state.odpt.trainsMatched = matched;
         state.odpt.trainsDelayed = delayed;
         state.odpt.trainsUpdatedAt = data.updatedAt || null;
+        state.odpt.lastLiveAt = Date.now();
         state.odpt.trainsOk = true;
         updateOdptPill();
         renderOdptDataCards();
@@ -3838,32 +3900,120 @@
     }
   }
 
+
+  // ---- T-46: data tab localization ----
+  var DATA_I18N = {
+    ja: ["データの掛け合わせ構成（マルチモーダル観光回遊）", "鉄道・歩行空間・代替モビリティ・日英観光データを3D地図上で統合し、「旅の回遊性向上」と「突発的な交通空白（遅延）の観光リカバリー」を同時に実現します。",
+      "稼働中", "関東鉄道路線網・2,567駅ルート探索", "最速・乗換少・スーツケース徒歩少の3プロファイルと、複数スポット周遊クエスト・途中下車ルートをリアルタイム計算。",
+      "リアルタイム駅看板情報・運行状況", "Mini Tokyo 3D（ODPT由来）とYahoo!路線情報から、平常運転／遅延を正確に反映。仮想遅延テストは実運行と明確に分離。",
+      "日英バイリンガル観光回遊・JNTO認定 観光案内所（関東全域 288拠点）", "11主要スポットの4テーマ回遊ループ、途中下車提案、遅延待ち時間スポットに加え、JNTO認定 観光案内所（関東全域 288拠点：東京125・千葉41・神奈川40・埼玉26・栃木24・群馬16・茨城16）を営業時間・多言語対応とともに統合。",
+      "対象駅対応 / API準備中", "歩行空間ネットワーク・バリアフリー乗換", "JR東日本6大拠点（東京・新宿・池袋・渋谷・品川・高輪ゲートウェイ）を対象駅として明示。乗換徒歩距離とスーツケース概算時間を算出。",
+      "ODPT 接続中", "odpt:Train ＋ 実時刻表ハイブリッド", "リアルタイム在線列車 ＋ 時刻表ベース推定（全関東16社局）", "ODPT Challenge 2026 API（Cloudflare Worker プロキシ経由）から実在列車位置・運行状況を取得しています。",
+      "羽田空港リアルタイム発着便", "羽田空港（HND）の到着・出発フライト情報を取得しています。",
+      "LIVE / 静的確認済", "都営バス LIVE・シェアサイクル GBFS・関東郊外 GTFS-Flex", "都営バス（リアルタイム位置）・docomo / HELLO CYCLING（GBFS ポート空き状況）・瑞穂町／川越市 GTFS-Flex を統合。",
+      "多言語辞書・地図データ出典", "稼働中（LIVE）",
+      "ハイブリッド稼働中：リアルタイム {n}列車（JR東日本・東武・京王・京急）＋ 実時刻表ベース推定 {h}列車（西武・東京メトロ・都営・東急・小田急・京成ほか12社局）・運行情報{s}件。",
+      "羽田空港（HND）リアルタイム発着情報：到着 {a}便 / 出発 {d}便（鉄道＋航空の連携）。", "次の到着便", "次の出発便"],
+    en: ["Combined data architecture (multimodal sightseeing)", "Integrates rail, pedestrian space, alternative mobility and Japanese/English tourism data on a 3D map, improving trip circulation and helping recover sightseeing during sudden disruptions (delays).",
+      "Active", "Kanto rail network · route search across 2,567 stations", "Computes routes in real time for 3 profiles (fastest, fewest transfers, least suitcase walking), multi-spot sightseeing quests and stopover routes.",
+      "Live station board & service status", "Reflects normal service / delays accurately from Mini Tokyo 3D (ODPT-based) and Yahoo! Transit. Simulated delay tests are clearly separated from real operations.",
+      "Bilingual sightseeing & JNTO-certified Tourist Information Centers (288 across Kanto)", "Besides 4 themed loops for 11 major spots, stopover suggestions and spots for delay waiting time, integrates 288 JNTO-certified TICs across Kanto (Tokyo 125, Chiba 41, Kanagawa 40, Saitama 26, Tochigi 24, Gunma 16, Ibaraki 16) with opening hours and language support.",
+      "Supported stations / API in preparation", "Pedestrian network & barrier-free transfers", "Lists 6 major JR East hubs (Tokyo, Shinjuku, Ikebukuro, Shibuya, Shinagawa, Takanawa Gateway). Estimates transfer walking distance and suitcase time.",
+      "ODPT connecting", "odpt:Train + real timetable hybrid", "Live trains + timetable-based estimates (16 Kanto operators)", "Fetching live train positions and service status from the ODPT Challenge 2026 API (via Cloudflare Worker proxy).",
+      "Haneda Airport live arrivals & departures", "Fetching arrival and departure flight information for Haneda Airport (HND).",
+      "LIVE / statically verified", "Toei Bus LIVE · shared bikes GBFS · suburban Kanto GTFS-Flex", "Integrates Toei Bus (live positions), docomo / HELLO CYCLING (GBFS port availability) and Mizuho Town / Kawagoe GTFS-Flex.",
+      "Multilingual dictionary & map data sources", "Active (LIVE)",
+      "Hybrid active: {n} live trains (JR East, Tobu, Keio, Keikyu) + {h} timetable-estimated trains (Seibu, Tokyo Metro, Toei, Tokyu, Odakyu, Keisei and 12 more operators) · {s} service notices.",
+      "Haneda (HND) live flights: {a} arrivals / {d} departures (rail + air integration).", "Next arrivals", "Next departures"],
+    "zh-TW": ["資料整合架構（多模式觀光遊覽）", "在 3D 地圖上整合鐵道、步行空間、替代移動方式與日英語觀光資料，同時提升「旅途的遊覽便利性」並在突發交通中斷（誤點）時協助觀光行程補救。",
+      "運作中", "關東鐵路路網・2,567 站路線搜尋", "即時計算最快速、最少轉乘、最少行李箱步行 3 種模式，以及多景點巡遊任務與中途下車路線。",
+      "即時車站看板資訊・營運狀況", "依據 Mini Tokyo 3D（源自 ODPT）與 Yahoo!路線資訊，準確反映正常行駛／誤點。模擬誤點測試與實際營運明確區分。",
+      "日英雙語觀光遊覽・JNTO 認證觀光案內所（關東全域 288 處）", "除了 11 個主要景點的 4 種主題巡遊路線、中途下車建議、誤點等待時間景點外，也整合 JNTO 認證觀光案內所（關東全域 288 處：東京 125・千葉 41・神奈川 40・埼玉 26・栃木 24・群馬 16・茨城 16）及其營業時間與多語言支援。",
+      "支援對象車站 / API 準備中", "步行空間網路・無障礙轉乘", "列出 JR 東日本 6 大據點（東京・新宿・池袋・澀谷・品川・高輪 Gateway）為支援車站，計算轉乘步行距離與行李箱概估時間。",
+      "ODPT 連線中", "odpt:Train ＋ 實際時刻表混合", "即時在線列車 ＋ 時刻表推算（關東全部 16 家業者）", "正從 ODPT Challenge 2026 API（經 Cloudflare Worker 代理）取得實際列車位置與營運狀況。",
+      "羽田機場即時到離站航班", "正在取得羽田機場（HND）的抵達・出發航班資訊。",
+      "LIVE / 靜態確認完成", "都營巴士 LIVE・共享單車 GBFS・關東近郊 GTFS-Flex", "整合都營巴士（即時位置）、docomo / HELLO CYCLING（GBFS 站點空位狀況）與瑞穗町／川越市 GTFS-Flex。",
+      "多語言辭典・地圖資料來源", "運作中（LIVE）",
+      "混合模式運作中：即時列車 {n} 班（JR 東日本・東武・京王・京急）＋ 實際時刻表推算 {h} 班（西武・東京 Metro・都營・東急・小田急・京成等 12 家業者）・營運資訊 {s} 件。",
+      "羽田機場（HND）即時航班資訊：抵達 {a} 班 / 出發 {d} 班（鐵道＋航空整合）。", "即將抵達", "即將出發"],
+    "zh-CN": ["数据整合架构（多模式旅游游览）", "在 3D 地图上整合铁路、步行空间、替代出行方式与日英语旅游数据，同时提升“旅途的游览便利性”并在突发交通中断（晚点）时协助旅游行程补救。",
+      "运行中", "关东铁路路网・2,567 站路线搜索", "实时计算最快速、最少换乘、最少行李箱步行 3 种模式，以及多景点巡游任务与中途下车路线。",
+      "实时车站看板信息・运营状况", "依据 Mini Tokyo 3D（源自 ODPT）与 Yahoo!路线信息，准确反映正常运行／晚点。模拟晚点测试与实际运营明确区分。",
+      "日英双语旅游游览・JNTO 认证旅游咨询处（关东全域 288 处）", "除了 11 个主要景点的 4 种主题巡游路线、中途下车建议、晚点等待时间景点外，也整合 JNTO 认证旅游咨询处（关东全域 288 处：东京 125・千叶 41・神奈川 40・埼玉 26・栃木 24・群马 16・茨城 16）及其营业时间与多语言支持。",
+      "支持对象车站 / API 准备中", "步行空间网络・无障碍换乘", "列出 JR 东日本 6 大枢纽（东京・新宿・池袋・涩谷・品川・高轮 Gateway）为支持车站，计算换乘步行距离与行李箱估算时间。",
+      "ODPT 连接中", "odpt:Train ＋ 实际时刻表混合", "实时在线列车 ＋ 时刻表推算（关东全部 16 家运营商）", "正从 ODPT Challenge 2026 API（经 Cloudflare Worker 代理）获取实际列车位置与运营状况。",
+      "羽田机场实时进出港航班", "正在获取羽田机场（HND）的到达・出发航班信息。",
+      "LIVE / 静态确认完成", "都营巴士 LIVE・共享单车 GBFS・关东近郊 GTFS-Flex", "整合都营巴士（实时位置）、docomo / HELLO CYCLING（GBFS 站点空位状况）与瑞穗町／川越市 GTFS-Flex。",
+      "多语言词典・地图数据来源", "运行中（LIVE）",
+      "混合模式运行中：实时列车 {n} 班（JR 东日本・东武・京王・京急）＋ 实际时刻表推算 {h} 班（西武・东京 Metro・都营・东急・小田急・京成等 12 家运营商）・运营信息 {s} 件。",
+      "羽田机场（HND）实时航班信息：到达 {a} 班 / 出发 {d} 班（铁路＋航空整合）。", "即将到达", "即将出发"],
+    ko: ["데이터 통합 구성(멀티모달 관광 회유)", "철도·보행 공간·대체 이동수단·일본어/영어 관광 데이터를 3D 지도에 통합하여 '여행 회유성 향상'과 갑작스러운 교통 공백(지연) 시의 관광 복구를 동시에 실현합니다.",
+      "가동 중", "간토 철도 노선망 · 2,567개 역 경로 탐색", "최단 시간·최소 환승·캐리어 도보 최소의 3가지 프로필과 여러 명소 순회 퀘스트·중간 하차 경로를 실시간 계산합니다.",
+      "실시간 역 안내판 정보 · 운행 상황", "Mini Tokyo 3D(ODPT 기반)와 Yahoo! 노선 정보로 정상 운행／지연을 정확히 반영합니다. 가상 지연 테스트는 실제 운행과 명확히 구분됩니다.",
+      "일본어·영어 관광 회유 · JNTO 인증 관광안내소(간토 전역 288곳)", "주요 명소 11곳의 4가지 테마 순회 루프, 중간 하차 제안, 지연 대기 시간용 명소에 더해 JNTO 인증 관광안내소(간토 전역 288곳: 도쿄 125·지바 41·가나가와 40·사이타마 26·도치기 24·군마 16·이바라키 16)를 영업시간과 다국어 지원과 함께 통합합니다.",
+      "대상 역 지원 / API 준비 중", "보행 공간 네트워크 · 배리어프리 환승", "JR 동일본 6대 거점(도쿄·신주쿠·이케부쿠로·시부야·시나가와·다카나와 게이트웨이)을 대상 역으로 표시합니다. 환승 도보 거리와 캐리어 예상 시간을 산출합니다.",
+      "ODPT 연결 중", "odpt:Train ＋ 실제 시간표 하이브리드", "실시간 운행 열차 ＋ 시간표 기반 추정(간토 16개 사업자)", "ODPT Challenge 2026 API(Cloudflare Worker 프록시 경유)에서 실제 열차 위치와 운행 상황을 가져오고 있습니다.",
+      "하네다 공항 실시간 도착·출발 항공편", "하네다 공항(HND)의 도착·출발 항공편 정보를 가져오고 있습니다.",
+      "LIVE / 정적 확인 완료", "도영 버스 LIVE · 공유 자전거 GBFS · 간토 교외 GTFS-Flex", "도영 버스(실시간 위치), docomo / HELLO CYCLING(GBFS 포트 여유 현황), 미즈호정／가와고에시 GTFS-Flex를 통합합니다.",
+      "다국어 사전 · 지도 데이터 출처", "가동 중(LIVE)",
+      "하이브리드 가동 중: 실시간 {n}열차(JR 동일본·도부·게이오·게이큐) ＋ 실제 시간표 기반 추정 {h}열차(세이부·도쿄메트로·도영·도큐·오다큐·게이세이 외 12개 사업자) · 운행 정보 {s}건.",
+      "하네다(HND) 실시간 항공편: 도착 {a}편 / 출발 {d}편(철도＋항공 연계).", "다음 도착편", "다음 출발편"]
+  };
+  function dt(i, params) {
+    var arr = DATA_I18N[currentLang] || DATA_I18N.ja;
+    var str = arr[i] !== undefined ? arr[i] : DATA_I18N.ja[i];
+    if (params) Object.keys(params).forEach(function (k) { str = str.split("{" + k + "}").join(String(params[k])); });
+    return str;
+  }
+  function localizeDataPane() {
+    var pane = $("paneData");
+    if (!pane) return;
+    var hero = pane.querySelector(".data-hero");
+    if (hero) { hero.querySelector("h3").textContent = dt(0); hero.querySelector("p").textContent = dt(1); }
+    var cards = pane.querySelectorAll(".data-grid > .data-card");
+    var mapIdx = [[2, 3, 4], [2, 5, 6], [2, 7, 8], [9, 10, 11], [12, 14, 15], [12, 16, 17], [18, 19, 20], [null, 21, null]];
+    var stdIdx = { 4: 13 };
+    Array.prototype.forEach.call(cards, function (c, i) {
+      var m = mapIdx[i]; if (!m) return;
+      var badge = c.querySelector(".data-badge");
+      var h4 = c.querySelector("h4"), p = c.querySelector("p");
+      var live = (i === 4 && state.odpt.trainsOk) || (i === 5 && state.odpt.flightsOk);
+      if (badge && live) badge.textContent = dt(22);
+      else if (m[0] !== null && badge) badge.textContent = dt(m[0]);
+      var std = c.querySelector(".data-std");
+      if (std && stdIdx[i] !== undefined) std.textContent = dt(stdIdx[i]);
+      if (h4) h4.textContent = dt(m[1]);
+      if (p && m[2] !== null && !live) p.textContent = dt(m[2]);
+    });
+    renderOdptDataCards();
+  }
+
   function renderOdptDataCards() {
     var tCard = $("odptDataTrainsCard"), tBadge = $("odptDataTrainsBadge"), tDesc = $("odptDataTrainsDesc");
     if (tCard && state.odpt.trainsOk) {
       tCard.className = "data-card active";
-      if (tBadge) { tBadge.className = "data-badge ok"; tBadge.textContent = "稼働中（LIVE）"; }
+      if (tBadge) { tBadge.className = "data-badge ok"; tBadge.textContent = dt(22); }
       if (tDesc) {
         var hCnt2 = state.odpt.hybrid.activeCount || 0;
-        tDesc.textContent = "Mini Tokyo 3D 方式ハイブリッド稼働中：LIVE ODPT " + state.odpt.trainsMatched + "列車（JR東日本・東武・京王・京急）＋ 実時刻表ベース推定 " + hCnt2 + "列車（西武・東京メトロ・都営・東急・小田急・京成ほか12社局）・運行情報" + state.odpt.statusItems.length + "件。";
+        tDesc.textContent = dt(23, { n: state.odpt.trainsMatched, h: hCnt2, s: state.odpt.statusItems.length });
       }
     }
     var fCard = $("odptFlightsCard"), fBadge = $("odptFlightsBadge"), fDesc = $("odptFlightsDesc"), fList = $("odptFlightsList");
     if (fCard && state.odpt.flightsOk && state.odpt.flights) {
       var fl = state.odpt.flights;
       fCard.className = "data-card active";
-      if (fBadge) { fBadge.className = "data-badge ok"; fBadge.textContent = "稼働中（LIVE）"; }
+      if (fBadge) { fBadge.className = "data-badge ok"; fBadge.textContent = dt(22); }
       if (fDesc) {
-        fDesc.textContent = "羽田空港（HND）リアルタイム発着情報：到着 " + fl.arrivalsCount + "便 / 出発 " + fl.departuresCount + "便（鉄道＋航空マルチモーダル連携）。";
+        fDesc.textContent = dt(24, { a: fl.arrivalsCount, d: fl.departuresCount });
       }
       if (fList) {
         fList.hidden = false;
         fList.innerHTML =
-          '<div class="hnd-col"><div class="hnd-col-title">NEXT ARRIVALS / 到着</div>' +
+          '<div class="hnd-col"><div class="hnd-col-title">' + escHtml(dt(25)) + '</div>' +
           (fl.arrivals || []).slice(0, 3).map(function (f) {
             return '<div class="hnd-row"><span class="hnd-fn">' + ((f.flights && f.flights[0]) || "---") + '</span><span class="hnd-ap">' + shortAirport(f.origin) + '→HND</span><span class="hnd-tm">' + (f.actual || f.scheduled || "--:--") + '</span></div>';
           }).join("") + '</div>' +
-          '<div class="hnd-col"><div class="hnd-col-title">NEXT DEPARTURES / 出発</div>' +
+          '<div class="hnd-col"><div class="hnd-col-title">' + escHtml(dt(26)) + '</div>' +
           (fl.departures || []).slice(0, 3).map(function (f) {
             return '<div class="hnd-row"><span class="hnd-fn">' + ((f.flights && f.flights[0]) || "---") + '</span><span class="hnd-ap">HND→' + shortAirport(f.destination) + '</span><span class="hnd-tm">' + (f.actual || f.scheduled || "--:--") + '</span></div>';
           }).join("") + '</div>';
@@ -3898,6 +4048,7 @@
     hb.activeRuns = active;
     hb.activeCount = active.length;
     hb.lastBuildMs = nowMs;
+    state.odpt.lastHybAt = Date.now();
     updateOdptPill();
     renderOdptDataCards();
   }
@@ -3970,6 +4121,7 @@
     fetchOdptStatus();
     fetchOdptFlights();
     setInterval(fetchOdptTrains, 30000);
+    setInterval(updateOdptPill, 10000);
     setInterval(fetchOdptStatus, 60000);
     setInterval(fetchOdptFlights, 120000);
     installForegroundRefresh();
@@ -4238,6 +4390,7 @@
           window.DKT.pickStation({ op: n.op, line: n.line, st: n.name });
         }
         state.origin = { name: n.name, op: n.op, line: n.line };
+        markRouteCustom();
         recalcAndRender(true);
         openDrawer("board");
       });
@@ -4267,9 +4420,11 @@
     syncQuestChips();
     if (state.pickerTarget === "origin") {
       state.origin = { name: name, op: entry && entry.op, line: entry && entry.line };
+      markRouteCustom();
       if (entry && window.DKT && window.DKT.pickStation) window.DKT.pickStation(entry);
     } else {
       state.dest = { name: name, op: entry && entry.op, line: entry && entry.line };
+      markRouteCustom();
     }
     closePicker();
     recalcAndRender(true);
@@ -4328,6 +4483,7 @@
           applyStationPick(best.name, { op: best.op, line: best.line, st: best.name });
         } else {
           state.origin = { name: best.name, op: best.op, line: best.line };
+          markRouteCustom();
           if (window.DKT && window.DKT.pickStation) window.DKT.pickStation({ op: best.op, line: best.line, st: best.name });
           recalcAndRender(true);
         }
@@ -4402,6 +4558,7 @@
       if (!gps.nearest) return;
       var n = gps.nearest;
       state.origin = { name: n.name, op: n.op, line: n.line };
+      markRouteCustom();
       suppressOriginFromBoard = true;
       try { if (window.DKT && window.DKT.pickStation) window.DKT.pickStation({ op: n.op, line: n.line, st: n.name }); }
       finally { suppressOriginFromBoard = false; }
@@ -5030,14 +5187,31 @@
       if (state.map) state.map.easeTo({ pitch: state.tilt3d ? 56 : 0, bearing: state.tilt3d ? -16 : 0, duration: 500 });
     });
 
+    if ($("sampleRouteTag")) $("sampleRouteTag").addEventListener("click", function () { openPicker("origin"); });
+    updateSampleTag();
     $("mobileRouteBar").addEventListener("click", function () { $("routePanel").classList.toggle("open"); });
     $("routePanelClose").addEventListener("click", function () { $("routePanel").classList.remove("open"); });
+    (function () {
+      var grip = $("routePanelGrip"), panel = $("routePanel");
+      if (!grip || !panel) return;
+      var y0 = null, moved = false;
+      grip.addEventListener("pointerdown", function (ev) { y0 = ev.clientY; moved = false; try { grip.setPointerCapture(ev.pointerId); } catch (e) {} });
+      grip.addEventListener("pointermove", function (ev) {
+        if (y0 === null) return;
+        var dy = ev.clientY - y0;
+        if (dy < -24) { panel.classList.add("expanded"); moved = true; y0 = null; }
+        else if (dy > 24) { moved = true; y0 = null; if (panel.classList.contains("expanded")) panel.classList.remove("expanded"); else panel.classList.remove("open"); }
+      });
+      grip.addEventListener("pointerup", function () { if (y0 !== null && !moved) panel.classList.toggle("expanded"); y0 = null; });
+      grip.addEventListener("pointercancel", function () { y0 = null; });
+    })();
 
     $("btnOrigin").addEventListener("click", function () { openPicker("origin"); });
     $("btnDest").addEventListener("click", function () { openPicker("dest"); });
     $("btnOriginGps").addEventListener("click", function () { onLocateButton(); });
     $("btnSwap").addEventListener("click", function () {
       var tmp = state.origin; state.origin = state.dest; state.dest = tmp;
+      markRouteCustom();
       recalcAndRender(true);
     });
 
@@ -5050,16 +5224,22 @@
       ul.innerHTML = "";
       $("pickerQuick").hidden = !!q;
       if (!q || !window.DKT || !window.DKT.searchStations) return;
-      var hits = window.DKT.searchStations(q).slice(0, 35);
+      var hits = mergeStationHits(window.DKT.searchStations(q)).slice(0, 35);
       if (!hits.length) {
-        ul.innerHTML = '<li style="padding:10px;font-size:12px;color:#8aa8c8">一致する駅がありません</li>';
+        ul.innerHTML = '<li style="padding:10px;font-size:12px;color:#8aa8c8">' + escHtml(t("searchNone")) + '</li>';
         return;
       }
-      hits.forEach(function (e) {
+      hits.forEach(function (g) {
+        var e = g.items[0];
         var li = document.createElement("li");
-        li.className = "picker-item";
+        li.className = "picker-item search-merged";
         li.style.setProperty("--lc", e.color || "#00f0ff");
-        li.innerHTML = '<span class="picker-sw"></span><div class="picker-col"><div class="picker-nm">' + e.st + '</div><div class="picker-sub">' + e.opName + ' ・ ' + e.line + '</div></div>';
+        var nm = trSt(g.st);
+        li.innerHTML = '<span class="picker-sw"></span><div class="picker-col"><div class="picker-nm">' + escHtml(nm) + '</div><div class="search-badges">' +
+          g.items.map(function (x) {
+            var ink = badgeInk(x.color);
+            return '<span class="search-badge" style="--bc:' + escHtml(x.color || "#446") + ';--bi:' + ink + '">' + escHtml(trOp(x.opName) + " " + trLn(x.line, null, x.op)) + '</span>';
+          }).join("") + '</div></div>';
         li.onclick = function () { applyStationPick(e.st, e); };
         ul.appendChild(li);
       });
@@ -5090,6 +5270,7 @@
       var s = ev.detail && ev.detail.sel;
       if (s && s.st && s.st !== state.origin.name && !suppressOriginFromBoard) {
         state.origin = { name: s.st, op: s.op, line: s.line };
+        markRouteCustom();
         if (state.graph) recalcAndRender(true);
       }
       updateLiveStatusBadge();
@@ -5119,6 +5300,7 @@
       state.coords = coords;
       state.odpt.coordByOpSt = buildCoordFallback(coords);
       state.graph = buildGraph(idx, coords);
+      try { recalcAndRender(false); } catch (e) {}
       initMap();
       startOdptPolling();
     });
