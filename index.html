@@ -3,63 +3,234 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>關東鐵路看板</title>
-<meta name="description" content="鉄道会社・路線・駅を選ぶと、日本時間の現在の発車案内を表示します（首都圏各社）。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>關東極限交通乗り換え</title>
+<meta name="description" content="関東の鉄道路線を3Dネオン地図で可視化し、最速・最安・乗換少・徒歩少のルート比較、観光スポット案内、リアルタイム発車標・代替移動を一体表示します。">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%222%22 fill=%22%23000%22/%3E%3Ctext x=%228%22 y=%2212%22 font-size=%2211%22 text-anchor=%22middle%22 fill=%22%23ff8c1a%22%3E%E9%9B%BB%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%222%22 fill=%22%23040814%22/%3E%3Ctext x=%228%22 y=%2212%22 font-size=%2211%22 text-anchor=%22middle%22 fill=%22%2300f0ff%22%3E%E9%9B%BB%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-<main>
-  <h1>關東鐵路看板</h1>
-  <p class="lead">鉄道会社・路線・駅の順に選ぶと、日本時間（JST）でホームの発車標に表示される次の電車を表示します。時刻は時刻表の予定時刻、「お知らせ」は列車ごとのリアルタイム遅延情報です。</p>
+<div id="appShell" class="app-shell">
+  <!-- Full-bleed 3D Neon Map -->
+  <div id="map" class="map-canvas" aria-label="関東鉄道路線3Dマップ"></div>
+  <div class="cyber-grid-overlay" aria-hidden="true"></div>
+  <div class="cyber-vignette" aria-hidden="true"></div>
 
-  <section>
-    <div class="sechead">
-      <h2>発車標</h2>
-      <div class="tools" id="tools">
-        <button type="button" id="histbtn" class="ddbtn" aria-haspopup="true" aria-expanded="false" aria-controls="histmenu">履歴 <i>▾</i></button>
-        <button type="button" id="nearbtn" class="ddbtn" aria-haspopup="true" aria-expanded="false" aria-controls="nearmenu">📍 附近の駅 <i>▾</i></button>
-        <ul id="histmenu" class="ddmenu" hidden></ul>
-        <ul id="nearmenu" class="ddmenu" hidden></ul>
+  <!-- Top Neon HUD Header -->
+  <header class="hud-top">
+    <div class="hud-title-row">
+      <span class="hud-wing left" aria-hidden="true"></span>
+      <div class="hud-title-box">
+        <span class="hud-pulse-dot" aria-hidden="true"></span>
+        <h1>關東極限交通乗り換え</h1>
+        <span id="hudClock" class="hud-clock">--:--</span>
       </div>
-      <div class="sfields" id="search">
-        <input id="q" class="qi" type="search" placeholder="会社・路線・駅" aria-label="鉄道会社・路線・駅名で検索" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
-        <ul id="qlist" role="listbox" hidden></ul>
+      <span class="hud-wing right" aria-hidden="true"></span>
+    </div>
+    <nav class="hud-modes" id="hudModes" aria-label="ルート優先モード">
+      <button type="button" class="mode-tab on" data-mode="fastest">最速</button>
+      <button type="button" class="mode-tab" data-mode="cheapest">最安</button>
+      <button type="button" class="mode-tab" data-mode="fewest">乗換少</button>
+      <button type="button" class="mode-tab" data-mode="lesswalk">徒歩少</button>
+      <button type="button" id="btnSpots" class="mode-tab spot-toggle on" aria-pressed="true" title="観光スポット表示切替">★ 観光</button>
+    </nav>
+  </header>
+
+  <!-- Desktop Left Route HUD Panel (also expandable on mobile) -->
+  <aside id="routePanel" class="route-panel" aria-label="候補ルート詳細">
+    <div class="panel-head">
+      <span class="panel-tag">ROUTE TELEMETRY</span>
+      <button type="button" id="routePanelClose" class="icon-btn mobile-only" aria-label="ルート詳細を閉じる">✕</button>
+    </div>
+    <div id="routeCards" class="route-cards"></div>
+    <div id="routeSteps" class="route-steps"></div>
+    <div class="panel-footnote">※所要時間は距離・停車駅数・乗換から算出した概算値です。IC運賃は ODPT API（odpt:RailwayFare）連携後に表示します。</div>
+  </aside>
+
+  <!-- Map Controls (top-right subtle neon controls) -->
+  <div class="map-tools">
+    <button type="button" id="btnRecenter" class="map-tool-btn" title="ルート全体を表示" aria-label="ルート全体を表示"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></button>
+    <button type="button" id="btnTilt" class="map-tool-btn on" title="3D視点切替" aria-label="3D視点切替">3D</button>
+  </div>
+
+  <!-- Tourist Spot Floating Info Card -->
+  <div id="spotCard" class="spot-card" role="dialog" aria-label="観光スポット情報" hidden>
+    <div class="spot-card-head">
+      <span id="spotCat" class="spot-cat">ランドマーク</span>
+      <button type="button" id="spotClose" class="icon-btn" aria-label="閉じる">✕</button>
+    </div>
+    <h3 id="spotName" class="spot-name">東京スカイツリー</h3>
+    <p id="spotDesc" class="spot-desc"></p>
+    <div id="spotNear" class="spot-near"></div>
+    <button type="button" id="spotGoBtn" class="spot-go-btn">ここへ行く（目的地に設定）</button>
+  </div>
+
+  <!-- Bottom Neon HUD -->
+  <section class="hud-bottom" aria-label="出発地・目的地と操作">
+    <!-- Compact active route summary strip (mobile) -->
+    <button type="button" id="mobileRouteBar" class="mobile-route-bar">
+      <span id="mobileRouteBadge" class="mrb-badge">おすすめ</span>
+      <span class="mrb-copy">
+        <span id="mobileRouteMain" class="mrb-main">ルート計算中…</span>
+        <span id="mobileRouteFare" class="mrb-fare">IC運賃：ODPT連携後表示</span>
+      </span>
+      <span class="mrb-chevron">詳細 ▴</span>
+    </button>
+
+    <div class="hud-bottom-row">
+      <!-- Origin -> Destination Chamfered Selector -->
+      <div class="od-bar">
+        <button type="button" id="btnOriginGps" class="od-gps" title="現在地から最寄り駅を設定" aria-label="現在地から最寄り駅を設定"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+        <button type="button" id="btnOrigin" class="od-btn" aria-label="現在地・出発駅を変更">
+          <span class="od-lbl">現在地</span>
+          <strong id="originLabel">下井草</strong>
+        </button>
+        <button type="button" id="btnSwap" class="od-swap" title="出発地と目的地を入替" aria-label="出発地と目的地を入替">⇄</button>
+        <button type="button" id="btnDest" class="od-btn dest" aria-label="目的地を変更">
+          <span class="od-lbl">目的地</span>
+          <strong id="destLabel">東京</strong>
+        </button>
+      </div>
+
+      <!-- Drawer Trigger Buttons -->
+      <div class="hud-actions">
+        <button type="button" id="btnBoard" class="action-pill board">
+          <span id="liveDot" class="live-dot ok"></span>
+          <span class="ap-text">発車標</span>
+          <span id="livePillText" class="ap-sub">確認中</span>
+        </button>
+        <button type="button" id="btnAlt" class="action-pill alt">
+          <span class="ap-icon">⚡</span>
+          <span class="ap-text">代替移動</span>
+        </button>
       </div>
     </div>
-    <div class="histbar" id="histbar" aria-label="履歴">
-      <span class="hist-t">履歴</span>
-      <ul id="histchips"></ul>
-    </div>
-    <div class="controls">
-      <label>鉄道会社<select id="op"></select></label>
-      <label>路線<select id="line"></select></label>
-      <label>駅<select id="st"></select></label>
-      <div class="seg" id="mode" role="group" aria-label="ダイヤ">
-        <button data-v="auto" class="on">自動</button><button data-v="wd">平日</button><button data-v="we">土休日</button>
-      </div>
-      <button id="refresh" class="quiet">更新</button>
-    </div>
-    <div class="titlebar">
-      <span id="stname"></span>
-      <span id="clock"></span>
-    </div>
-    <div id="boards" lang="ja"></div>
-    <div id="foot" class="foot"></div>
   </section>
 
-  <section>
-    <h2>データと注意事項</h2>
-    <div class="callout">
-      <b>発車時刻は時刻表の予定時刻です</b><br>
-      時刻表は <a href="https://github.com/nagix/mini-tokyo-3d">Mini Tokyo 3D</a> が公開しているデータです（元データは<a href="https://www.odpt.org/">公共交通オープンデータセンター</a>が提供する各社の時刻表）。平日／土休日は日本の祝日（2026〜2027年分を内蔵）と年末年始（12/30〜1/3 は休日ダイヤ）に合わせて自動で切り替わり、午前3時より前は前日のダイヤとして扱います。
-      列車ごとの遅れは Mini Tokyo 3D のリアルタイム列車データから取得しています。現在対応しているのは JR東日本、東京メトロ、西武、京王、小田急、京成、北総、相鉄、横浜市営地下鉄、つくばエクスプレスなどです。都営、東武、東急、京急などは列車ごとの遅れがないため、テロップに路線の運行情報のみを表示します。
-      路線記号は各路線のラインカラーで表示し、右側の青い四角はのりば（番線）番号です。のりば番号は <a href="https://ja.wikipedia.org/">日本語版ウィキペディア</a>の各駅記事より取得しています（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a>、情報がない駅・方面は非表示）。実際の運行状況や番線変更は各鉄道会社の公式案内をご確認ください。
+  <!-- Station Picker Modal (for Origin / Destination) -->
+  <div id="pickerModal" class="modal-backdrop" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <div class="modal-head">
+        <h2 id="pickerTitle">駅を選択</h2>
+        <button type="button" id="pickerClose" class="icon-btn" aria-label="閉じる">✕</button>
+      </div>
+      <div class="picker-search-wrap">
+        <input id="pickerInput" type="search" class="cyber-input" placeholder="駅名・路線名・鉄道会社で検索（例：新宿、山手線）" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="button" id="pickerGpsBtn" class="cyber-mini-btn">📍 現在地</button>
+      </div>
+      <div id="pickerGpsStatus" class="picker-gps-status" hidden></div>
+      <div id="pickerQuick" class="picker-quick">
+        <div class="pq-group" id="pqFavWrap" hidden>
+          <div class="pq-label">常用駅</div>
+          <div id="pqFav" class="pq-chips"></div>
+        </div>
+        <div class="pq-group" id="pqHistWrap" hidden>
+          <div class="pq-label">入力履歴</div>
+          <div id="pqHist" class="pq-chips"></div>
+        </div>
+        <div class="pq-group">
+          <div class="pq-label">主要ターミナル</div>
+          <div id="pqHubs" class="pq-chips"></div>
+        </div>
+      </div>
+      <ul id="pickerResults" class="picker-results"></ul>
     </div>
-    <p class="small" id="dataver"></p>
+  </div>
+
+  <!-- Slide-up Drawer: Live Departure Board & Alternative Mobility -->
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <section id="drawer" class="drawer" aria-label="発車標・代替移動" hidden>
+    <div class="drawer-handle-row">
+      <span class="drawer-handle" aria-hidden="true"></span>
+      <div class="drawer-tabs" role="tablist">
+        <button type="button" id="tabBoard" class="dtab on" role="tab" aria-selected="true">発車標</button>
+        <button type="button" id="tabAlt" class="dtab" role="tab" aria-selected="false">代替移動（別路線・バス・単車）</button>
+      </div>
+      <button type="button" id="drawerClose" class="icon-btn" aria-label="閉じる">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Tab 1: Real Departure Board (powered by app.js) -->
+      <div id="paneBoard" class="dpane on">
+        <div class="sechead">
+          <h2>リアルタイム発車標</h2>
+          <div class="tools" id="tools">
+            <button type="button" id="nearbtn" class="ddbtn" aria-haspopup="true" aria-expanded="false" aria-controls="nearmenu">📍 附近の駅 <i>▾</i></button>
+            <ul id="nearmenu" class="ddmenu" hidden></ul>
+          </div>
+          <div class="sfields" id="search">
+            <input id="q" class="qi" type="search" placeholder="会社・路線・駅" aria-label="鉄道会社・路線・駅名で検索" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <ul id="qlist" role="listbox" hidden></ul>
+          </div>
+        </div>
+        <div class="histbar" id="histbar" aria-label="履歴">
+          <span class="hist-t">入力履歴</span>
+          <ul id="histchips"></ul>
+        </div>
+        <div class="histbar favbar" id="favbar" aria-label="常用駅">
+          <span class="hist-t">常用駅</span>
+          <ul id="favchips"></ul>
+        </div>
+        <div class="controls">
+          <label>鉄道会社<select id="op"></select></label>
+          <label>路線<select id="line"></select></label>
+          <label>駅<select id="st"></select></label>
+          <div class="seg" id="mode" role="group" aria-label="ダイヤ">
+            <button data-v="auto" class="on">自動</button><button data-v="wd">平日</button><button data-v="we">土休日</button>
+          </div>
+          <button id="refresh" class="quiet">更新</button>
+          <button id="favadd" class="quiet" type="button">よく使う登録</button>
+        </div>
+        <p class="mode-hint">平日・土休日の時刻表を確認したいときは、手動で切り替えてください。</p>
+        <div class="titlebar">
+          <span id="stname"></span>
+          <span id="clock"></span>
+        </div>
+        <div id="boards" lang="ja"></div>
+        <div id="foot" class="foot"></div>
+        <div class="callout data-note">
+          <b>データと注意事項</b><br>
+          時刻表は <a href="https://github.com/nagix/mini-tokyo-3d" target="_blank" rel="noopener">Mini Tokyo 3D</a>（元データ：公共交通オープンデータセンター）、運行情報は Mini Tokyo 3D と <a href="https://transit.yahoo.co.jp/diainfo/area/4" target="_blank" rel="noopener">Yahoo!路線情報</a>、のりば番号は日本語版ウィキペディア（CC BY-SA 4.0）より取得しています。
+          <p class="small" id="dataver"></p>
+        </div>
+      </div>
+
+      <!-- Tab 2: Alternative Mobility (Nearby Rail + Bus/Bikeshare ODPT Ready) -->
+      <div id="paneAlt" class="dpane" hidden>
+        <div id="altBanner" class="alt-banner"></div>
+        <div class="alt-section">
+          <div class="alt-sec-head">
+            <h3>附近の別路線・他社駅（半径 1.2km）</h3>
+            <span id="altOriginRef" class="alt-ref">基準：下井草</span>
+          </div>
+          <div id="altRailList" class="alt-rail-list"></div>
+        </div>
+        <div class="alt-grid-2">
+          <div class="alt-card odpt-ready">
+            <div class="alt-card-head">
+              <span class="alt-badge cyan">BUS / GTFS-RT</span>
+              <span class="alt-status-tag">ODPT連携準備中</span>
+            </div>
+            <h4>周辺路線バス（都営・西武・京王ほか）</h4>
+            <p>ODPT APIキー連携後、選択中の駅周辺500m以内のバス停・次発時刻・リアルタイム位置・混雑度を自動表示します。</p>
+          </div>
+          <div class="alt-card odpt-ready">
+            <div class="alt-card-head">
+              <span class="alt-badge green">BIKE / GBFS</span>
+              <span class="alt-status-tag">ODPT連携準備中</span>
+            </div>
+            <h4>シェアサイクル（docomo / HELLO CYCLING）</h4>
+            <p>ODPT File API（GBFS）連携後、最寄りポートまでの距離とリアルタイム貸出可能台数・返却可能台数を表示します。</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
-</main>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="app.js"></script>
+<script src="map-hud.js"></script>
 </body>
 </html>

@@ -5,6 +5,7 @@
   var INFO_URL = "https://mini-tokyo.appspot.com/traininfo";
   var FALLBACK_URL = "https://raw.githubusercontent.com/" + REPO + "/status/status.json";
   var LIVE_EVERY = 60000; // ブラウザから直接取りに行く間隔
+  var YAHOO_MAX_AGE = 60 * 60000; // status.json の Yahoo!路線情報がこれより古いときは使わない
   var ROWS = 4;
   var JST = 9 * 3600000;
   var DOW = ["日", "月", "火", "水", "木", "金", "土"];
@@ -66,6 +67,7 @@
     function opt(x) { var o = document.createElement("option"); o.value = x.value; o.textContent = x.label; return o; }
   }
 
+  var favLastSel = "";
   function syncSelects() {
     var majors = INDEX.operators.filter(function (o) { return o.major; }), others = INDEX.operators.filter(function (o) { return !o.major; });
     var o = opObj(); sel.op = o.id;
@@ -76,8 +78,13 @@
     var l = lineObj(); sel.line = l.name;
     fillSelect($("line"), o.lines.map(function (x) { return { value: x.name, label: x.name }; }), l.name);
     var s = stObj(); sel.st = s.n;
-    fillSelect($("st"), l.stations.map(function (x) { return { value: x.n, label: x.n }; }), s.n);
+    fillSelect($("st"), (l.rev ? l.stations.slice().reverse() : l.stations).map(function (x) { return { value: x.n, label: x.n }; }), s.n);
     saveSel(sel);
+    var k = sel.op + "/" + sel.line + "/" + sel.st;
+    if (favLastSel && k !== favLastSel) favNotice = "";
+    favLastSel = k;
+    if ($("favchips")) favRender();
+    try { window.dispatchEvent(new CustomEvent("dkt:select", { detail: { sel: sel, op: o, line: l, st: s } })); } catch (e) {}
   }
 
   function saveSel(v) {
@@ -130,24 +137,75 @@
   function fetchFallback() {
     return getJSON(FALLBACK_URL + "?t=" + Math.floor(Date.now() / 60000));
   }
-  // Mini Tokyo 3D はときどき 503 を返す（CORS ヘッダなし）ので、1回リトライしてから GitHub Actions 版に切り替える
+  // Yahoo!路線情報（GitHub Actions が status.json に保存したもの）を、看板が使う運行情報の形にそろえる。
+  // 1路線が複数の railway にまたがるときは railway ごとに1件ずつ作る。
+  function yahooItems(y, now) {
+    var out = [];
+    if (!y || !y.items) return out;
+    var at = Date.parse(y.fetchedAt) || 0;
+    if (!at || now - at > YAHOO_MAX_AGE) return out;
+    y.items.forEach(function (it) {
+      var sev = it.label === "運転見合わせ" || it.label === "運休";
+      (it.railways || []).forEach(function (rw) {
+        out.push({
+          operator: rw.split(".")[0], railway: rw, src: "yahoo", label: it.label, partial: !!it.partial,
+          status: { ja: it.status || "" }, text: { ja: it.text || "" }, suspended: false, postedAt: it.postedAt || "", resumeAt: it.resumeAt || "",
+          ranges: (it.sections || []).map(function (q) { return { fromName: q.fromName, toName: q.toName, kind: sev ? "suspended" : "delay" }; })
+        });
+      });
+    });
+    return out;
+  }
+  function normText(s) { return String(s || "").replace(/[\s　。、，,.]/g, ""); }
+  // Mini Tokyo 3D と Yahoo!路線情報の運行情報を路線ごとにあわせる（どちらか一方にしかない情報も落とさない）。
+  // 同じ路線に同じ内容（本文が同じ）があれば1件にまとめ、内容が違えば両方残す（原因が別のことがある）。
+  function mergeInfo(mt, yh) {
+    var out = (mt || []).slice();
+    (yh || []).forEach(function (y) {
+      var yt = normText(y.text && y.text.ja);
+      var dup = out.some(function (m) {
+        if (m.railway !== y.railway) return false;
+        var mx = normText(m.text && m.text.ja);
+        return !!(mx && yt && (mx === yt || mx.indexOf(yt) >= 0 || yt.indexOf(mx) >= 0));
+      });
+      if (!dup) out.push(y);
+    });
+    return out;
+  }
+  function withYahoo(v, fb) {
+    var y = fb && fb.yahoo, now = Date.now(), yi = yahooItems(y, now);
+    v.info = mergeInfo(v.info, yi);
+    if (y && y.items && Date.parse(y.fetchedAt) && now - Date.parse(y.fetchedAt) <= YAHOO_MAX_AGE) {
+      v.src += "＋Yahoo!路線情報 " + hm(Date.parse(y.fetchedAt));
+    }
+    return v;
+  }
+  // Mini Tokyo 3D はときどき 503 を返す（CORS ヘッダなし）ので、1回リトライしてから GitHub Actions 版に切り替える。
+  // status.json（Mini Tokyo 3D の控え＋Yahoo!路線情報）は毎回読み、運行情報をあわせる。
+  var liveFetching = false;
   function fetchLive() {
+    if (liveFetching) return; // 前回の取得が終わるまでは重ねて取りに行かない（古い応答が新しい表示を上書きしないため）
+    liveFetching = true;
     $("refresh").disabled = true;
     var infoP = retry(INFO_URL, 1).catch(function () { return null; });
+    var fbP = fetchFallback().catch(function () { return null; });
     return retry(TID_URL, 1)
       .then(function (tid) {
-        return infoP.then(function (info) {
-          if (info) return { delays: compactTid(tid), info: info, at: Date.now(), src: "Mini Tokyo 3D（直接取得）", err: "" };
-          return fetchFallback().then(function (s) { return { delays: compactTid(tid), info: s.info || [], at: Date.now(), src: "Mini Tokyo 3D（直接取得）", err: "" }; },
-            function () { return { delays: compactTid(tid), info: [], at: Date.now(), src: "Mini Tokyo 3D（直接取得・運行情報なし）", err: "" }; });
+        return Promise.all([infoP, fbP]).then(function (a) {
+          var info = a[0], fb = a[1], v = { delays: compactTid(tid), at: Date.now(), err: "" };
+          if (info) { v.info = info; v.src = "Mini Tokyo 3D（直接取得）"; }
+          else if (fb) { v.info = fb.info || []; v.src = "Mini Tokyo 3D（直接取得）"; }
+          else { v.info = []; v.src = "Mini Tokyo 3D（直接取得・運行情報なし）"; }
+          return withYahoo(v, fb);
         });
       }, function () {
-        return fetchFallback().then(function (s) {
-          return { delays: s.delays || {}, info: s.info || [], at: Date.parse(s.fetchedAt) || 0, src: "GitHub Actions 経由（5分ごと）", err: "" };
+        return fbP.then(function (s) {
+          if (!s) throw new Error("no data");
+          return withYahoo({ delays: s.delays || {}, info: s.info || [], at: Date.parse(s.fetchedAt) || 0, src: "GitHub Actions 経由（5分ごと）", err: "" }, s);
         });
       })
       .then(function (v) { live = v; }, function () { live.err = "リアルタイムデータを一時的に取得できません"; })
-      .then(function () { $("refresh").disabled = false; render(true); });
+      .then(function () { liveFetching = false; $("refresh").disabled = false; render(true); try { window.dispatchEvent(new CustomEvent("dkt:live", { detail: { live: live } })); } catch (e) {} });
   }
 
   // ---------- board ----------
@@ -204,7 +262,21 @@
     // line status
     var rws = l.rws;
     var infos = (live.info || []).filter(function (x) { return rws.indexOf(x.railway) >= 0; });
-    var severe = infos.filter(function (x) { var lb = infoLabel(x); return lb === "運転見合わせ" || lb === "運休" || x.suspended || /見合わせ|運休/.test((x.status && x.status.ja) || "") || (x.ranges || []).some(function (r) { return r.kind === "suspended"; }); });
+    // Yahoo!路線情報の件が複数の railway に展開されて同じ内容が並ぶのを1件にする
+    var seenY = {};
+    infos = infos.filter(function (x) {
+      if (x.src !== "yahoo") return true;
+      var k = infoLabel(x) + "|" + ((x.text && x.text.ja) || "");
+      if (seenY[k]) return false;
+      seenY[k] = 1;
+      return true;
+    });
+    var severe = infos.filter(function (x) {
+      // Yahoo!路線情報の件は、整理済みの表示名だけで判断する（運転再開・遅延・一部列車だけの運休は行に反映しない）
+      if (x.src === "yahoo") return !x.partial && (x.label === "運転見合わせ" || x.label === "運休");
+      var lb = infoLabel(x);
+      return lb === "運転見合わせ" || lb === "運休" || x.suspended || /見合わせ|運休/.test((x.status && x.status.ja) || "") || (x.ranges || []).some(function (r) { return r.kind === "suspended"; });
+    });
     var msg;
     if (infos.length) {
       msg = infos.map(function (x) { return l.name + " " + infoLabel(x) + (x.text && x.text.ja ? "：" + x.text.ja : ""); }).join("　　");
@@ -226,6 +298,7 @@
     }
     // 公式の分類名（その他 など）を JR東日本アプリ風の表示名にそろえる
     function infoLabel(x) {
+      if (x.label) return x.label; // Yahoo!路線情報の件（サーバー側で分類済み）
       var st = (x.status && x.status.ja) || "", tx = (x.text && x.text.ja) || "", all = st + " " + tx;
       if (x.suspended || /見合わせ/.test(all) || (x.ranges || []).some(function (q) { return q.kind === "suspended"; })) return "運転見合わせ";
       if (/運休/.test(tx) && !/遅れ|遅延/.test(tx)) return "運休";
@@ -286,13 +359,21 @@
     var curIdx = stOrder.indexOf(s);
     // 区間指定のある運行情報：その列車が運休区間とどう関わるか
     //   null=影響なし / {inside:true}=区間内（または端の駅から区間内へ） / {cut:端の駅名}=区間外から区間に入る / {unknown:true}=位置不明
+    // 駅名での区間指定（Yahoo!路線情報）は、駅を特定できなければ「影響なし」にする（走っている列車に運休を付けない）
+    function looseIdx(n, fromEnd) {
+      n = String(n || "").replace(/駅$/, "");
+      var i = idxOfName(n);
+      for (var k = 1; i < 0 && k <= n.length - 2; k++) i = idxOfName(fromEnd ? n.slice(k) : n.slice(0, n.length - k));
+      return i;
+    }
     function rangeEffect(rg, r) {
-      if (!rg.from || !rg.to) return { unknown: true };
-      var a = idxOfId(rg.from, rg.to), b = idxOfId(rg.to, rg.from), c = curIdx, d = idxOfName(r.dest);
-      if (a < 0 || b < 0 || c < 0) return { unknown: true };
+      var byName = !!rg.fromName, U = byName ? null : { unknown: true };
+      if (!byName && (!rg.from || !rg.to)) return U;
+      var a = byName ? looseIdx(rg.fromName, true) : idxOfId(rg.from, rg.to), b = byName ? looseIdx(rg.toName, false) : idxOfId(rg.to, rg.from), c = curIdx, d = idxOfName(r.dest);
+      if (a < 0 || b < 0 || c < 0) return U;
       var lo = Math.min(a, b), hi = Math.max(a, b);
       if (c > lo && c < hi) return { inside: true }; // 区間内
-      if (d < 0 || d === c) return { unknown: true }; // 行先の位置が分からなければ安全側
+      if (d < 0 || d === c) return U; // 行先の位置が分からなければ安全側（駅名指定のときは影響なし）
       var dir = d > c ? 1 : -1;
       if ((c === lo && dir > 0) || (c === hi && dir < 0)) return { inside: true }; // 端の駅から区間内へ向かう
       if (dir > 0 && c < lo && d > lo) return { cut: stOrder[lo].n }; // 行先が手前の端より先＝区間に入る
@@ -323,7 +404,7 @@
       for (var i = 0; i < severe.length; i++) {
         var x = severe[i];
         if (!inWindows(x, r)) continue;
-        var lb = infoLabel(x), rgs = (x.ranges || []).filter(function (q) { return q.from && q.to; });
+        var lb = infoLabel(x), rgs = (x.ranges || []).filter(function (q) { return (q.from && q.to) || (q.fromName && q.toName); });
         if (!rgs.length) return { label: lb };
         var cut = null, hit = false;
         for (var j = 0; j < rgs.length; j++) {
@@ -470,7 +551,7 @@
   }
 
   // ---------- 履歴 ----------
-  var HKEY = "dkt-hist", HMAX = 8;
+  var HKEY = "dkt-hist", HMAX = 6;
   function histLoad() {
     try { var v = JSON.parse(localStorage.getItem(HKEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
   }
@@ -491,6 +572,7 @@
       if (k === except) return;
       MENUS[k].menu.hidden = true; MENUS[k].btn.setAttribute("aria-expanded", "false");
     });
+    if (except !== "near") stopNearWatch();
   }
   function regMenu(key, btn, menu, onOpen) {
     MENUS[key] = { btn: btn, menu: menu };
@@ -521,7 +603,18 @@
     var li = document.createElement("li"); li.className = "note " + (cls || ""); li.textContent = text; return li;
   }
   function histItems() { return histLoad().map(histFind).filter(Boolean).slice(0, HMAX); }
-  function histPick(e) { pickStation(e); histAdd(e); closeMenus(); $("q").value = e.st; }
+  // 下の3つのプルダウン：最後の変更から10秒たったら、そのときの駅を入力履歴に入れる
+  var SEL_HIST_WAIT = 10000, selHistTimer = null;
+  function cancelSelHist() { if (selHistTimer) { clearTimeout(selHistTimer); selHistTimer = null; } }
+  function scheduleSelHist() {
+    cancelSelHist();
+    selHistTimer = setTimeout(function () {
+      selHistTimer = null;
+      var e = histFind({ op: sel.op, line: sel.line, st: sel.st });
+      if (e) histAdd(e);
+    }, SEL_HIST_WAIT);
+  }
+  function histPick(e) { cancelSelHist(); pickStation(e); histAdd(e); closeMenus(); $("q").value = ""; }
   // 履歴バー（常時表示）。ドロップダウンと同じ localStorage データを使う
   function histBarRender() {
     var ul = $("histchips"); ul.innerHTML = "";
@@ -529,11 +622,19 @@
     if (!items.length) { var m = document.createElement("li"); m.className = "empty-h"; m.textContent = "まだ履歴がありません"; ul.appendChild(m); return; }
     items.forEach(function (e) {
       var li = document.createElement("li"), b = document.createElement("button"), n = document.createElement("b"), s = document.createElement("span");
-      b.type = "button"; b.style.setProperty("--lc", e.color || "#888"); b.title = e.opName + " " + e.line + " " + e.st;
+      var w = document.createElement("div"), x = document.createElement("button");
+      w.className = "favchip" + ((e.op === sel.op && e.line === sel.line && e.st === sel.st) ? " on" : ""); w.style.setProperty("--lc", e.color || "#888");
+      b.type = "button"; b.className = "favpick"; b.title = e.opName + " " + e.line + " " + e.st;
       n.textContent = e.st; s.textContent = e.line;
-      if (e.op === sel.op && e.line === sel.line && e.st === sel.st) b.className = "on";
-      b.appendChild(n); b.appendChild(s); li.appendChild(b);
+      b.appendChild(n); b.appendChild(s);
       b.addEventListener("click", function () { histPick(e); });
+      x.type = "button"; x.className = "favdel"; x.textContent = "×"; x.setAttribute("aria-label", e.st + "を履歴から削除"); x.title = "削除";
+      x.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        try { localStorage.setItem(HKEY, JSON.stringify(histLoad().filter(function (h) { return !(h.op === e.op && h.line === e.line && h.st === e.st); }))); } catch (err) {}
+        histBarRender(); if ($("histmenu") && !$("histmenu").hidden) histRender();
+      });
+      w.appendChild(b); w.appendChild(x); li.appendChild(w);
       ul.appendChild(li);
     });
   }
@@ -546,8 +647,69 @@
     });
   }
 
+
+  // ---------- 常用駅（最大4件・登録順） ----------
+  var FKEY = "dkt-fav", FMAX = 4, favNotice = "";
+  function favLoad() {
+    try { var v = JSON.parse(localStorage.getItem(FKEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function favSave(list) {
+    try { localStorage.setItem(FKEY, JSON.stringify(list.slice(0, FMAX).map(function (f) { return { op: f.op, line: f.line, st: f.st }; }))); } catch (x) {}
+  }
+  function favItems() { return favLoad().map(histFind).filter(Boolean).slice(0, FMAX); }
+  function sameStation(e) { return e.op === sel.op && e.line === sel.line && e.st === sel.st; }
+  function favRender() {
+    var ul = $("favchips"); if (!ul) return;
+    ul.innerHTML = "";
+    var items = favItems();
+    if (!items.length) { var m = document.createElement("li"); m.className = "empty-h"; m.textContent = "よく使う駅を登録すると、ここに表示されます（最大4件）"; ul.appendChild(m); }
+    items.forEach(function (e) {
+      var li = document.createElement("li"), w = document.createElement("div");
+      var b = document.createElement("button"), n = document.createElement("b"), s = document.createElement("span"), x = document.createElement("button");
+      w.className = "favchip" + (sameStation(e) ? " on" : ""); w.style.setProperty("--lc", e.color || "#888");
+      b.type = "button"; b.className = "favpick"; b.title = e.opName + " " + e.line + " " + e.st;
+      n.textContent = e.st; s.textContent = e.line; b.appendChild(n); b.appendChild(s);
+      b.addEventListener("click", function () { favNotice = ""; histPick(e); favRender(); }); // 履歴バーと同じ切り替え方
+      x.type = "button"; x.className = "favdel"; x.textContent = "×"; x.setAttribute("aria-label", e.st + "を常用駅から削除"); x.title = "削除";
+      x.addEventListener("click", function () {
+        favNotice = "";
+        favSave(favLoad().filter(function (f) { return !(f.op === e.op && f.line === e.line && f.st === e.st); }));
+        favRender();
+      });
+      w.appendChild(b); w.appendChild(x); li.appendChild(w); ul.appendChild(li);
+    });
+    if (favNotice) { var t = document.createElement("li"); t.className = "fav-note"; t.setAttribute("role", "status"); t.textContent = favNotice; ul.appendChild(t); }
+    favBtnUpdate();
+  }
+  function favBtnUpdate() {
+    var btn = $("favadd"); if (!btn) return;
+    var has = favItems().some(sameStation);
+    btn.textContent = has ? "登録済み" : "よく使う登録";
+    btn.disabled = has;
+  }
+  function favAddCurrent() {
+    var e = histFind({ op: sel.op, line: sel.line, st: sel.st });
+    if (!e) return;
+    var items = favItems();
+    favNotice = "";
+    if (items.some(sameStation)) { favRender(); return; }
+    if (items.length >= FMAX) { favNotice = "常用駅は最大4件です。×で削除してから登録してください。"; favRender(); return; }
+    items.push({ op: e.op, line: e.line, st: e.st });
+    favSave(items);
+    favRender();
+  }
+  function setupFav() {
+    if ($("favadd")) $("favadd").onclick = favAddCurrent;
+    favRender();
+  }
+
   // ---------- 附近の駅 ----------
   var COORDS = null, nearSeq = 0, NEAR_MAX = 1000; // 直線距離 1km 以内のみ
+  var nearWatch = null, nearLast = null;
+  function stopNearWatch() {
+    if (nearWatch != null && navigator.geolocation) navigator.geolocation.clearWatch(nearWatch);
+    nearWatch = null; nearLast = null; nearSeq++;
+  }
   function loadCoords() {
     if (COORDS) return Promise.resolve(COORDS);
     return getJSON("data/coords.json").then(function (c) { COORDS = c; return c; });
@@ -560,12 +722,12 @@
   function fmtDist(m) { return m < 1000 ? "約" + (Math.round(m / 10) * 10 || 10) + "m" : "約" + (m / 1000).toFixed(1) + "km"; }
   function nearest(lat, lng) {
     if (!SIDX) buildSearchIndex();
-    var best = {}; // 駅名ごとにまとめる（同じ駅の複数路線・会社は1件）
+    var best = {}; // 会社と駅名ごとにまとめる（同じ会社・同じ駅の複数路線は1件、同じ駅名でも会社が違えば別々）
     SIDX.forEach(function (e) {
       var d = Infinity;
       (e.ids || []).forEach(function (id) { var c = COORDS[id]; if (c) d = Math.min(d, hav(lat, lng, c[0], c[1])); });
       if (d === Infinity) return;
-      var key = e.st, b = best[key];
+      var key = e.op + "\t" + e.st, b = best[key];
       if (!b) b = best[key] = { e: e, d: d, lines: {} };
       else if (d < b.d - 1) { b.d = d; b.e = e; }
       b.lines[e.op + "/" + e.line] = 1;
@@ -590,17 +752,24 @@
     function fail(msg) { if (my !== nearSeq) return; ul.innerHTML = ""; ul.appendChild(noteLi(msg, "err")); }
     if (!navigator.geolocation) { fail("この端末・ブラウザでは位置情報を利用できません。"); return; }
     loadCoords().then(function () {
-      navigator.geolocation.getCurrentPosition(function (pos) {
+      if (my !== nearSeq) return;
+      // メニューが開いている間は位置を追い続け、移動したら最寄り駅を更新する。
+      // maximumAge: 0 でキャッシュ済みの古い位置は使わない。閉じたら closeMenus が clearWatch する。
+      nearWatch = navigator.geolocation.watchPosition(function (pos) {
         if (my !== nearSeq) return;
-        renderNear(nearest(pos.coords.latitude, pos.coords.longitude), pos.coords.accuracy);
+        var lat = pos.coords.latitude, lng = pos.coords.longitude;
+        if (nearLast && hav(lat, lng, nearLast[0], nearLast[1]) < 10) return; // 10m 未満の揺れでは描き直さない
+        nearLast = [lat, lng];
+        renderNear(nearest(lat, lng), pos.coords.accuracy);
       }, function (err) {
+        if (nearLast) return; // 一度取れていれば、一時的な失敗では表示を消さない
         fail(err && err.code === 1 ? "位置情報の利用が許可されていません。ブラウザ／端末の設定で許可してください。" :
           err && err.code === 3 ? "位置情報の取得がタイムアウトしました。もう一度お試しください。" : "現在地を取得できませんでした。電波の良い場所でもう一度お試しください。");
-      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
+      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
     }, function () { fail("駅の位置データを読み込めませんでした。"); });
   }
   function setupMenus() {
-    regMenu("hist", $("histbtn"), $("histmenu"), histRender);
+    if ($("histbtn")) regMenu("hist", $("histbtn"), $("histmenu"), histRender);
     regMenu("near", $("nearbtn"), $("nearmenu"), openNear);
     document.addEventListener("click", function () { closeMenus(); });
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeMenus(); });
@@ -614,7 +783,7 @@
     }
     function choose(i) {
       var e = cands[i]; if (!e) return;
-      pickStation(e); histAdd(e); q.value = e.st; close(); q.blur();
+      cancelSelHist(); pickStation(e); histAdd(e); q.value = ""; close(); q.blur();
     }
     function show() {
       closeMenus();
@@ -662,15 +831,29 @@
     } else if (!readHash()) {
       sel = { op: "Seibu", line: "新宿線", st: "下井草" };
     }
+    window.DKT = {
+      getIndex: function () { return INDEX; },
+      getSel: function () { return { op: sel.op, line: sel.line, st: sel.st, opObj: opObj(), lineObj: lineObj(), stObj: stObj() }; },
+      getLive: function () { return live; },
+      loadCoords: loadCoords,
+      searchStations: searchStations,
+      pickStation: function (e) { cancelSelHist(); pickStation(e); histAdd(e); },
+      getFavorites: favItems,
+      getHistory: histItems,
+      hav: hav,
+      fmtDist: fmtDist,
+      refreshLive: fetchLive
+    };
     syncSelects();
+    try { window.dispatchEvent(new CustomEvent("dkt:ready", { detail: { index: INDEX, sel: sel } })); } catch (e) {}
     $("dataver").textContent = "時刻表データ：Mini Tokyo 3D " + (idx.upstream ? "（commit " + idx.upstream.slice(0, 7) + "）" : "") + " ・ 作成 " + idx.built;
-    $("op").onchange = function () { sel.op = this.value; sel.line = null; sel.st = null; syncSelects(); render(true); };
+    $("op").onchange = function () { sel.op = this.value; sel.line = null; sel.st = null; syncSelects(); render(true); scheduleSelHist(); };
     $("line").onchange = function () {
       var prev = sel.st; sel.line = this.value; syncSelects();
       if (lineObj().stations.some(function (x) { return x.n === prev; })) { sel.st = prev; syncSelects(); }
-      render(true);
+      render(true); scheduleSelHist();
     };
-    $("st").onchange = function () { sel.st = this.value; syncSelects(); render(true); };
+    $("st").onchange = function () { sel.st = this.value; syncSelects(); render(true); scheduleSelHist(); };
     window.addEventListener("hashchange", function () { readHash(); syncSelects(); render(true); });
     Array.prototype.forEach.call(document.querySelectorAll("#mode button"), function (b) {
       b.onclick = function () {
@@ -682,11 +865,16 @@
     $("refresh").onclick = function () { fetchLive(); };
     setupSearch();
     setupMenus();
+    setupFav();
     getJSON("data/platforms.json").then(function (p) { PLAT = p || {}; lastHtml = ""; render(true); }).catch(function () {});
     render(true);
     fetchLive();
     setInterval(function () { render(false); }, 1000);
-    setInterval(fetchLive, LIVE_EVERY);
+    setInterval(function () { if (!document.hidden) fetchLive(); }, LIVE_EVERY); // 背景では取りに行かない
+    // タブを背景に置いた／画面ロックしたあと戻ってきたら、60秒周期を待たずにすぐ取り直す
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) { render(true); fetchLive(); }
+    });
   }).catch(function () {
     $("boards").textContent = "データを読み込めませんでした。ページを再読み込みしてください。";
   });
