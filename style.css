@@ -1127,3 +1127,143 @@ button{font-family:inherit;color:inherit}
 .mlb-line-pill .mlp-plan{color:#ffd166;font-size:10px}
 .mlb-line-pill.on{border-color:var(--lc,#38bdf8);background:color-mix(in srgb,var(--lc,#38bdf8) 22%,rgba(8,16,36,.9));color:#fff;box-shadow:0 0 8px color-mix(in srgb,var(--lc,#38bdf8) 45%,transparent)}
 .mlb-body{min-height:86px}
+
+/* ===== T-34: 5-Language Switcher below 3D + Radar Plane Popup + Enlarged Legible UI Fonts ===== */
+.lang-tool-wrap{position:relative}
+.lang-btn{font-size:13px;font-weight:900;letter-spacing:.02em;color:#d6f5ff}
+.lang-menu{
+  position:absolute;top:0;right:calc(100% + 8px);z-index:40;
+  display:flex;flex-direction:column;gap:4px;min-width:148px;padding:6px;
+  border-radius:11px;background:rgba(6,16,38,.96);
+  border:1px solid rgba(0,240,255,.55);
+  box-shadow:0 10px 28px rgba(0,0,0,.7),0 0 18px rgba(0,240,255,.22);
+  backdrop-filter:blur(12px);
+}
+.lang-menu[hidden]{display:none}
+.lang-opt{
+  display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;border-radius:8px;
+  border:1px solid transparent;background:transparent;color:#dff2ff;
+  font-size:14px;font-weight:700;text-align:left;cursor:pointer;white-space:nowrap;
+}
+.lang-opt:hover{background:rgba(0,240,255,.12);border-color:rgba(0,240,255,.35)}
+.lang-opt.on{background:rgba(0,240,255,.2);border-color:var(--cyan);color:#fff}
+.lang-opt .lo-code{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:26px;height:22px;padding:0 5px;border-radius:5px;
+  font-family:var(--mono);font-size:11px;font-weight:900;
+  background:rgba(0,240,255,.16);border:1px solid rgba(0,240,255,.45);color:#8eeeff;
+}
+
+/* Radar airplane MapLibre popup */
+.plane-popup .maplibregl-popup-content{
+  background:rgba(6,16,38,.96);border:1px solid rgba(92,225,230,.6);border-radius:11px;
+  padding:10px 12px;color:#e9f6ff;box-shadow:0 10px 28px rgba(0,0,0,.72),0 0 16px rgba(92,225,230,.2);
+}
+.plane-popup .maplibregl-popup-tip{border-top-color:rgba(6,16,38,.96)!important;border-bottom-color:rgba(6,16,38,.96)!important}
+.plane-popup .maplibregl-popup-close-button{color:#a8d5f5;font-size:18px;padding:4px 8px}
+.plane-pop{display:flex;flex-direction:column;gap:5px;min-width:205px}
+.pp-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pp-badge{font-size:11px;font-weight:900;padding:2px 7px;border-radius:5px;letter-spacing:.04em}
+.pp-badge.dep{background:rgba(255,209,102,.2);border:1px solid #ffd166;color:#ffe9a8}
+.pp-badge.arr{background:rgba(92,225,230,.2);border:1px solid #5ce1e6;color:#b8f7ff}
+.pp-fn{font-family:var(--mono);font-size:15px;color:#fff}
+.pp-al{font-size:12px;color:#9fc2e6;font-weight:700}
+.pp-route{font-size:14px;font-weight:800;color:#fff}
+.pp-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:#cde4f8;font-family:var(--mono)}
+.pp-note{margin-top:3px;padding-top:5px;border-top:1px dashed rgba(138,168,200,.3);font-size:11.5px;color:#ffd98a;line-height:1.4}
+
+/* ===== Enlarged UI Fonts across desktop & 390px mobile (zero overflow) ===== */
+.hud-title-box h1{font-size:clamp(13.5px,3.6vw,19px)}
+.hud-clock{font-size:13px}
+.mode-tab{padding:6px 13px;font-size:13.5px}
+.qr-label{font-size:11.5px}
+.quest-chip{padding:5px 12px;font-size:13px}
+.odpt-live-pill{font-size:12px;padding:6px 12px}
+.map-tool-btn{width:38px;height:38px;font-size:13.5px}
+
+/* Beacons & callouts */
+.beacon-label{font-size:13px;padding:3px 10px}
+.mc-badge{font-size:13px}
+.mc-meta{font-size:11.5px}
+
+/* Route Telemetry panel */
+.panel-tag{font-size:12px}
+.rcard{padding:11px 12px}
+.rcard-badge{font-size:13px;padding:2px 8px}
+.rcard-time{font-size:15.5px}
+.rcard-meta{font-size:13px;gap:6px 12px;line-height:1.4}
+.origin-board-btn{padding:10px 12px}
+.origin-board-btn .obb-main{font-size:14.5px}
+.origin-board-btn .obb-sub{font-size:12px}
+.step-leg{padding:11px 12px}
+.step-line{font-size:15px}
+.step-op{font-size:12.5px}
+.step-path{font-size:14.5px;margin-top:4px;line-height:1.35}
+.step-status{font-size:12px;padding:2px 8px;margin-top:6px}
+.leg-board-btn{font-size:13px;padding:6px 11px;margin-top:8px}
+.leg-board-btn .lbb-sub{font-size:12px}
+.leg-stops-toggle{font-size:12.5px;padding:5px 11px;margin-top:8px}
+.leg-stop{font-size:13.5px;padding:4px 0 4px 16px;line-height:1.35}
+.leg-stop .ls-role{font-size:11px;padding:1px 6px}
+.leg-stop .ls-here{font-size:12px}
+.gps-near-badge{font-size:12px;padding:3px 9px}
+.step-walk{font-size:13px;line-height:1.45;padding:4px 8px}
+.walk-normal-note{font-size:12.5px}
+.walk-bf-note{font-size:12px}
+.pathways-badge{font-size:11.5px;padding:3px 8px}
+.panel-footnote{font-size:11.5px;line-height:1.5}
+.sr-title{font-size:13px}
+.sr-sub{font-size:11.5px}
+.sr-name{font-size:14px}
+.sr-name span{font-size:12px}
+.sr-meta{font-size:12px}
+.sr-add-btn{font-size:12.5px;padding:6px 11px}
+
+/* Bottom HUD */
+.od-lbl{font-size:11.5px}
+.od-btn strong{font-size:16px}
+.action-pill{font-size:14.5px;padding:10px 14px}
+.ap-sub{font-size:12px}
+
+/* GPS pill & Floating 80m LED board */
+.gps-live-pill{font-size:13px;padding:6px 10px 6px 12px}
+.glp-btn{font-size:12px;padding:4px 10px}
+.mlb-title{font-size:14px}
+.mlb-btn{font-size:12.5px;padding:3px 10px}
+.mlb-line-pill{font-size:12.5px;padding:4px 10px}
+.mlb-dirhead{font-size:12.5px}
+.mlb-row{font-size:14.5px;gap:5px}
+.mlb-seq{font-size:10.5px}
+.mlb-type{font-size:12.5px}
+
+/* Full board drawer */
+.dtab{font-size:13.5px;padding:8px 12px}
+#paneBoard .titlebar #stname{font-size:19px}
+#paneBoard .l{font-size:18px}
+#paneBoard .l.sm{font-size:13.5px}
+
+@media (max-width:899px){
+  .hud-title-box{padding:6px 12px;gap:6px;max-width:calc(100vw - 16px)}
+  .hud-title-box h1{font-size:14.5px;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis}
+  .hud-clock{font-size:12px;padding-left:6px;flex:none}
+  .hud-modes{gap:4px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  .hud-modes::-webkit-scrollbar{display:none}
+  .mode-tab{padding:5px 10px;font-size:12.5px;flex:none}
+  .quest-chip{padding:5px 11px;font-size:12.5px}
+  .odpt-live-pill{top:138px;right:52px;font-size:11.5px;padding:5px 9px}
+  .map-tools{top:138px;right:8px;gap:7px}
+  .map-tool-btn{width:36px;height:36px;font-size:13px}
+  .mobile-route-bar{padding:9px 12px;gap:8px}
+  .mrb-badge{font-size:12px;padding:3px 8px}
+  .mrb-main{font-size:13.5px}
+  .mrb-fare{font-size:12px}
+  .mrb-chevron{font-size:12.5px}
+  .od-btn strong{font-size:15px}
+  .action-pill{padding:10px 10px;font-size:13.5px}
+  .ap-sub{font-size:11.5px}
+  .gps-live-pill{top:184px;font-size:12.5px}
+  .map-led-board{bottom:188px}
+  .dtab{padding:7px 10px;font-size:13px}
+  #paneBoard .l{font-size:17px}
+  #paneBoard .l.sm{font-size:13px}
+}

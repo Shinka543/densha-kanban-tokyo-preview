@@ -2,6 +2,370 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
 
+  // ---------- 5-Language i18n (ja / en / zh-TW / zh-CN / ko) ----------
+  var LANG_CODES = { ja: "JP", en: "EN", "zh-TW": "繁", "zh-CN": "简", ko: "한" };
+  var I18N = {
+    ja: {
+      appTitle: "関東観光マップ",
+      modeFastest: "最速", modeFewest: "乗換少", modeLesswalk: "徒歩少",
+      btnSpots: "★ 観光", btnTics: "ℹ 案内所",
+      questLabel: "観光回遊", questClassic: "🗼 王道ハイライト", questShrine: "🌿 神社・公園",
+      questNeon: "⚡ サブカル＆夜景", questHaneda: "✈️ 羽田極限観光",
+      originLbl: "現在地", destLbl: "目的地", btnBoard: "駅看板情報", btnAlt: "代替移動",
+      details: "詳細 ▴", statusNormal: "平常運転", statusChecking: "確認中", statusDelay: "遅延あり",
+      panelTag: "ROUTE TELEMETRY",
+      panelFootnote: "※所要時間は距離・停車駅数・乗換から算出した概算値です。",
+      badgeFastest: "最短・おすすめ", badgeFewest: "最少乗換", badgeMinWalk: "徒歩最小",
+      badgeSameXfer: "乗換同数", badgeAlt: "別ルート",
+      estMin: "約{m}分（概算）", estMinShort: "約{m}分",
+      xferCount: "乗換 {n}回", xferCountMin: "乗換 {n}回（目安 約{m}分）",
+      walkDist: "徒歩 約{m}m", opsCount: "{n}社利用",
+      boardOriginMain: "🚉 乗車準備（発車看板）",
+      boardOriginSub: "{st} の駅看板情報をすぐ表示",
+      legBoardBtn: "🚉 乗車準備・駅看板",
+      stopsUnit: "（{n}駅）", statusOk: "● 平常運転",
+      showStops: "▼ タップで経由駅（{n}駅）", hideStops: "▲ 経由駅を閉じる",
+      stopBoard: "乗車", stopAlight: "下車",
+      xferWalk: "⇣ 乗換徒歩 約{d}m（{a} → {b}）",
+      xferNormal: "🚶 通常乗換 目安 約{m}分",
+      xferBf: "🧳 スーツケース・バリアフリー目安 約{m}分（概算）",
+      stopoverTitle: "✨ 途中下車・寄り道チャンス", stopoverAdd: "+ 寄り道",
+      stopoverNear: "最寄：{st} ・ 経路から約{d}",
+      beaconOrigin: "現在地：{st}", beaconDest: "目的地：{st}", beaconVia: "★ 寄り道：{st}",
+      calloutMeta: "約{m}分・乗換{n}回",
+      mobileMain: "約{m}分（概算）・乗換{n}回 ｜ {lines}",
+      waiting: "待機中", pickOriginDest: "出発地と目的地を選択",
+      sameStWarn: "出発地と目的地を別の駅に設定してください。",
+      lesswalkHint: "🧳 スーツケース・ベビーカー優先：乗換徒歩距離が短い経路を優先表示しています（JR6大拠点はGTFS-Pathways対象駅）。",
+      gpsTracking: "GPS追跡中", gpsPaused: "GPS追跡中（追従停止）", gpsLocating: "GPS測位中…",
+      gpsNearest: "最寄り: {st}（約{d}）",
+      gpsSetOrigin: "出発に設定", gpsShowBoard: "看板", gpsResume: "追従に戻る", gpsStop: "GPS終了",
+      gpsOriginSet: "出発駅を {st} に設定しました",
+      gpsNearHere: "📍 現在地付近：{st}（約{d}）", gpsNearShort: "📍 現在地付近（約{d}）",
+      gpsDenied: "位置情報の利用が許可されていません。ブラウザの設定で許可してください。",
+      gpsTimeout: "位置情報の取得がタイムアウトしました。電波状況の良い場所で再度お試しください。",
+      gpsErr: "位置情報を取得できませんでした。",
+      gpsUnsupported: "このブラウザでは位置情報（GPS）を利用できません。",
+      mlbDetail: "詳細", mlbFirst: "先発", mlbSecond: "次発",
+      mlbNoData: "この駅の時刻表データがありません", mlbEnded: "本日の運転は終了しました",
+      mlbLoadErr: "時刻表データを読み込めませんでした", mlbDirSuffix: "方面",
+      tabBoard: "駅看板情報", tabAlt: "代替・遅延観光", tabData: "データ連携",
+      boardHeading: "リアルタイム駅看板情報", nearStations: "📍 附近の駅",
+      searchPlaceholder: "会社・路線・駅", histLabel: "入力履歴", favLabel: "常用駅",
+      modeAuto: "自動", modeWd: "平日", modeWe: "土休日", btnRefresh: "更新", btnFavAdd: "よく使う登録",
+      pickerTitleOrigin: "出発駅（現在地）を選択", pickerTitleDest: "目的地を選択",
+      pickerPlaceholder: "駅名・路線名・鉄道会社で検索（例：新宿、山手線）", pickerGps: "📍 現在地",
+      planeArr: "ARR 到着", planeDep: "DEP 出発", planeSched: "定刻", planeAct: "実績/見込",
+      planeAircraft: "機材", planeStatus: "状況",
+      planeNote: "※ 羽田 ODPT 時刻表に基づく推定航跡"
+    },
+    en: {
+      appTitle: "Kanto Sightseeing Map",
+      modeFastest: "Fastest", modeFewest: "Few Xfers", modeLesswalk: "Less Walk",
+      btnSpots: "★ Spots", btnTics: "ℹ Info",
+      questLabel: "Loops", questClassic: "🗼 Highlights", questShrine: "🌿 Shrines",
+      questNeon: "⚡ Neon & Subculture", questHaneda: "✈️ Haneda Sprint",
+      originLbl: "Origin", destLbl: "Destination", btnBoard: "Station Board", btnAlt: "Alt Transit",
+      details: "Details ▴", statusNormal: "On Time", statusChecking: "Checking", statusDelay: "Delays",
+      panelTag: "ROUTE TELEMETRY",
+      panelFootnote: "* Est. times are calculated from distance, stops & transfers.",
+      badgeFastest: "Fastest · Best", badgeFewest: "Fewest Xfers", badgeMinWalk: "Least Walk",
+      badgeSameXfer: "Same Xfers", badgeAlt: "Alt Route",
+      estMin: "~{m} min (est.)", estMinShort: "~{m}m",
+      xferCount: "{n} xfer", xferCountMin: "{n} xfer (~{m} min)",
+      walkDist: "Walk ~{m}m", opsCount: "{n} ops",
+      boardOriginMain: "🚉 Boarding Prep (LED Board)",
+      boardOriginSub: "Open {st} departure board now",
+      legBoardBtn: "🚉 Boarding · LED Board",
+      stopsUnit: " ({n} stops)", statusOk: "● Normal",
+      showStops: "▼ Tap for stops ({n})", hideStops: "▲ Hide stops",
+      stopBoard: "Board", stopAlight: "Exit",
+      xferWalk: "⇣ Transfer walk ~{d}m ({a} → {b})",
+      xferNormal: "🚶 Normal transfer ~{m} min",
+      xferBf: "🧳 Suitcase / Barrier-free ~{m} min (est.)",
+      stopoverTitle: "✨ En-Route Stopover Ideas", stopoverAdd: "+ Stopover",
+      stopoverNear: "Near {st} · ~{d} off route",
+      beaconOrigin: "Origin: {st}", beaconDest: "Dest: {st}", beaconVia: "★ Via: {st}",
+      calloutMeta: "~{m}m · {n} xfer",
+      mobileMain: "~{m} min · {n} xfer | {lines}",
+      waiting: "Ready", pickOriginDest: "Select origin & destination",
+      sameStWarn: "Please choose different origin and destination stations.",
+      lesswalkHint: "🧳 Suitcase & Stroller mode: prioritizing shorter transfer walks.",
+      gpsTracking: "GPS Live", gpsPaused: "GPS Live (Paused)", gpsLocating: "Locating GPS…",
+      gpsNearest: "Nearest: {st} (~{d})",
+      gpsSetOrigin: "Set Origin", gpsShowBoard: "Board", gpsResume: "Recenter", gpsStop: "Stop GPS",
+      gpsOriginSet: "Origin set to {st}",
+      gpsNearHere: "📍 Near you: {st} (~{d})", gpsNearShort: "📍 Near (~{d})",
+      gpsDenied: "Location permission denied. Enable it in browser settings.",
+      gpsTimeout: "GPS timed out. Try again in an open area.",
+      gpsErr: "Unable to get GPS location.",
+      gpsUnsupported: "Geolocation is not supported in this browser.",
+      mlbDetail: "Full", mlbFirst: "1st", mlbSecond: "2nd",
+      mlbNoData: "No timetable data for this station", mlbEnded: "Service ended for today",
+      mlbLoadErr: "Failed to load timetable", mlbDirSuffix: " bound",
+      tabBoard: "Station Board", tabAlt: "Alt & Rescue", tabData: "Live Data",
+      boardHeading: "Live Station Departure Board", nearStations: "📍 Nearby",
+      searchPlaceholder: "Operator / Line / Station", histLabel: "History", favLabel: "Favorites",
+      modeAuto: "Auto", modeWd: "Weekday", modeWe: "Weekend", btnRefresh: "Refresh", btnFavAdd: "Save Fav",
+      pickerTitleOrigin: "Select Origin Station", pickerTitleDest: "Select Destination",
+      pickerPlaceholder: "Search station, line, or operator", pickerGps: "📍 My Location",
+      planeArr: "ARRIVAL", planeDep: "DEPARTURE", planeSched: "Sched", planeAct: "Actual/Est",
+      planeAircraft: "Aircraft", planeStatus: "Status",
+      planeNote: "* Estimated trajectory from Haneda ODPT timetable"
+    },
+    "zh-TW": {
+      appTitle: "關東觀光地圖",
+      modeFastest: "最速", modeFewest: "少轉乘", modeLesswalk: "少步行",
+      btnSpots: "★ 觀光", btnTics: "ℹ 案內所",
+      questLabel: "觀光回遊", questClassic: "🗼 經典必去", questShrine: "🌿 神社・公園",
+      questNeon: "⚡ 次文化＆夜景", questHaneda: "✈️ 羽田極限觀光",
+      originLbl: "現在地", destLbl: "目的地", btnBoard: "車站看板", btnAlt: "替代移動",
+      details: "詳情 ▴", statusNormal: "正常行駛", statusChecking: "確認中", statusDelay: "有延誤",
+      panelTag: "路線詳情 TELEMETRY",
+      panelFootnote: "※預估時間係依距離、停靠站數與轉乘推算之概算值。",
+      badgeFastest: "最短・推薦", badgeFewest: "最少轉乘", badgeMinWalk: "步行最少",
+      badgeSameXfer: "同轉乘數", badgeAlt: "替代路線",
+      estMin: "約{m}分（概算）", estMinShort: "約{m}分",
+      xferCount: "轉乘 {n}次", xferCountMin: "轉乘 {n}次（預估約{m}分）",
+      walkDist: "步行 約{m}m", opsCount: "{n}家鐵路",
+      boardOriginMain: "🚉 準備搭車（發車看板）",
+      boardOriginSub: "立即顯示 {st} 的車站發車看板",
+      legBoardBtn: "🚉 準備搭車・車站看板",
+      stopsUnit: "（{n}站）", statusOk: "● 正常行駛",
+      showStops: "▼ 點擊查看經過車站（{n}站）", hideStops: "▲ 收合經過車站",
+      stopBoard: "上車", stopAlight: "下車",
+      xferWalk: "⇣ 轉乘步行 約{d}m（{a} → {b}）",
+      xferNormal: "🚶 一般轉乘 預估約{m}分",
+      xferBf: "🧳 行李箱・無障礙 預估約{m}分（概算）",
+      stopoverTitle: "✨ 沿途順遊・下車推薦", stopoverAdd: "+ 順遊",
+      stopoverNear: "最近：{st} ・ 距路線約{d}",
+      beaconOrigin: "現在地：{st}", beaconDest: "目的地：{st}", beaconVia: "★ 順遊：{st}",
+      calloutMeta: "約{m}分・轉乘{n}次",
+      mobileMain: "約{m}分（概算）・轉乘{n}次 ｜ {lines}",
+      waiting: "待機中", pickOriginDest: "請選擇出發站與目的地",
+      sameStWarn: "請將出發站與目的地設為不同車站。",
+      lesswalkHint: "🧳 行李箱・嬰兒車優先：優先顯示轉乘步行距離較短的路線。",
+      gpsTracking: "GPS 追蹤中", gpsPaused: "GPS 追蹤中（暫停跟隨）", gpsLocating: "GPS 定位中…",
+      gpsNearest: "最近車站: {st}（約{d}）",
+      gpsSetOrigin: "設為出發", gpsShowBoard: "看板", gpsResume: "恢復跟隨", gpsStop: "停止GPS",
+      gpsOriginSet: "已將出發站設為 {st}",
+      gpsNearHere: "📍 現在地附近：{st}（約{d}）", gpsNearShort: "📍 附近（約{d}）",
+      gpsDenied: "未允許位置權限，請在瀏覽器設定中開啟。",
+      gpsTimeout: "GPS 定位逾時，請在訊號良好處重試。",
+      gpsErr: "無法取得 GPS 位置。",
+      gpsUnsupported: "此瀏覽器不支援 GPS 定位。",
+      mlbDetail: "詳情", mlbFirst: "先發", mlbSecond: "次發",
+      mlbNoData: "此車站暫無時刻表資料", mlbEnded: "今日班次已結束",
+      mlbLoadErr: "無法載入時刻表資料", mlbDirSuffix: "方向",
+      tabBoard: "車站看板", tabAlt: "替代・延誤觀光", tabData: "資料串接",
+      boardHeading: "即時車站發車看板", nearStations: "📍 附近車站",
+      searchPlaceholder: "鐵路公司・路線・車站", histLabel: "搜尋紀錄", favLabel: "常用車站",
+      modeAuto: "自動", modeWd: "平日", modeWe: "假日", btnRefresh: "更新", btnFavAdd: "加入常用",
+      pickerTitleOrigin: "選擇出發站（現在地）", pickerTitleDest: "選擇目的地",
+      pickerPlaceholder: "輸入站名・路線・公司（例：新宿、山手線）", pickerGps: "📍 現在地",
+      planeArr: "ARR 抵達", planeDep: "DEP 起飛", planeSched: "表定", planeAct: "實際/預估",
+      planeAircraft: "機型", planeStatus: "狀態",
+      planeNote: "※ 依羽田 ODPT 時刻表推估之航跡"
+    },
+    "zh-CN": {
+      appTitle: "关东观光地图",
+      modeFastest: "最快", modeFewest: "少换乘", modeLesswalk: "少步行",
+      btnSpots: "★ 观光", btnTics: "ℹ 咨询处",
+      questLabel: "观光环游", questClassic: "🗼 经典必去", questShrine: "🌿 神社・公园",
+      questNeon: "⚡ 次文化＆夜景", questHaneda: "✈️ 羽田极限观光",
+      originLbl: "当前位置", destLbl: "目的地", btnBoard: "车站看板", btnAlt: "替代出行",
+      details: "详情 ▴", statusNormal: "正常运行", statusChecking: "确认中", statusDelay: "有延误",
+      panelTag: "路线详情 TELEMETRY",
+      panelFootnote: "※预估时间按距离、停靠站数与换乘推算，仅供参考。",
+      badgeFastest: "最短・推荐", badgeFewest: "最少换乘", badgeMinWalk: "步行最少",
+      badgeSameXfer: "同换乘数", badgeAlt: "备选路线",
+      estMin: "约{m}分（估算）", estMinShort: "约{m}分",
+      xferCount: "换乘 {n}次", xferCountMin: "换乘 {n}次（约{m}分）",
+      walkDist: "步行 约{m}m", opsCount: "{n}家铁路",
+      boardOriginMain: "🚉 准备乘车（发车看板）",
+      boardOriginSub: "立即显示 {st} 的车站发车看板",
+      legBoardBtn: "🚉 准备乘车・车站看板",
+      stopsUnit: "（{n}站）", statusOk: "● 正常运行",
+      showStops: "▼ 点击查看经过车站（{n}站）", hideStops: "▲ 收起经过车站",
+      stopBoard: "上车", stopAlight: "下车",
+      xferWalk: "⇣ 换乘步行 约{d}m（{a} → {b}）",
+      xferNormal: "🚶 普通换乘 预估约{m}分",
+      xferBf: "🧳 行李箱・无障碍 预估约{m}分（估算）",
+      stopoverTitle: "✨ 沿途顺游・下车推荐", stopoverAdd: "+ 顺游",
+      stopoverNear: "最近：{st} ・ 距路线约{d}",
+      beaconOrigin: "当前：{st}", beaconDest: "目的地：{st}", beaconVia: "★ 顺游：{st}",
+      calloutMeta: "约{m}分・换乘{n}次",
+      mobileMain: "约{m}分（估算）・换乘{n}次 ｜ {lines}",
+      waiting: "待机中", pickOriginDest: "请选择出发站与目的地",
+      sameStWarn: "请将出发站与目的地设为不同车站。",
+      lesswalkHint: "🧳 行李箱・婴儿车优先：优先显示换乘步行距离较短的路线。",
+      gpsTracking: "GPS 追踪中", gpsPaused: "GPS 追踪中（暂停跟随）", gpsLocating: "GPS 定位中…",
+      gpsNearest: "最近车站: {st}（约{d}）",
+      gpsSetOrigin: "设为出发", gpsShowBoard: "看板", gpsResume: "恢复跟随", gpsStop: "停止GPS",
+      gpsOriginSet: "已将出发站设为 {st}",
+      gpsNearHere: "📍 当前位置附近：{st}（约{d}）", gpsNearShort: "📍 附近（约{d}）",
+      gpsDenied: "未允许位置权限，请在浏览器设置中开启。",
+      gpsTimeout: "GPS 定位超时，请在信号良好处重试。",
+      gpsErr: "无法获取 GPS 位置。",
+      gpsUnsupported: "当前浏览器不支持 GPS 定位。",
+      mlbDetail: "详情", mlbFirst: "先发", mlbSecond: "次发",
+      mlbNoData: "该车站暂无时刻表数据", mlbEnded: "今日班次已结束",
+      mlbLoadErr: "无法加载时刻表数据", mlbDirSuffix: "方向",
+      tabBoard: "车站看板", tabAlt: "替代・延误观光", tabData: "数据联动",
+      boardHeading: "实时车站发车看板", nearStations: "📍 附近车站",
+      searchPlaceholder: "铁路公司・路线・车站", histLabel: "搜索记录", favLabel: "常用车站",
+      modeAuto: "自动", modeWd: "工作日", modeWe: "节假日", btnRefresh: "刷新", btnFavAdd: "加入常用",
+      pickerTitleOrigin: "选择出发站（当前位置）", pickerTitleDest: "选择目的地",
+      pickerPlaceholder: "输入站名・路线・公司（例：新宿、山手线）", pickerGps: "📍 当前位置",
+      planeArr: "ARR 到达", planeDep: "DEP 起飞", planeSched: "计划", planeAct: "实际/预计",
+      planeAircraft: "机型", planeStatus: "状态",
+      planeNote: "※ 依据羽田 ODPT 时刻表推算的航迹"
+    },
+    ko: {
+      appTitle: "간토 관광 지도",
+      modeFastest: "최단", modeFewest: "최소환승", modeLesswalk: "최소도보",
+      btnSpots: "★ 관광", btnTics: "ℹ 안내소",
+      questLabel: "관광 코스", questClassic: "🗼 대표 명소", questShrine: "🌿 신사·공원",
+      questNeon: "⚡ 서브컬처·야경", questHaneda: "✈️ 하네다 레이오버",
+      originLbl: "현재 위치", destLbl: "목적지", btnBoard: "역 전광판", btnAlt: "대체 이동",
+      details: "상세 ▴", statusNormal: "정상 운행", statusChecking: "확인 중", statusDelay: "지연 있음",
+      panelTag: "경로 상세 TELEMETRY",
+      panelFootnote: "※ 소요 시간은 거리·정차역·환승 기준 추정치입니다.",
+      badgeFastest: "최단·추천", badgeFewest: "최소 환승", badgeMinWalk: "최소 도보",
+      badgeSameXfer: "동일 환승", badgeAlt: "대체 경로",
+      estMin: "약 {m}분 (추정)", estMinShort: "약 {m}분",
+      xferCount: "환승 {n}회", xferCountMin: "환승 {n}회 (약 {m}분)",
+      walkDist: "도보 약 {m}m", opsCount: "{n}개 노선사",
+      boardOriginMain: "🚉 승차 준비 (출발 전광판)",
+      boardOriginSub: "{st} 역 출발 전광판 바로 보기",
+      legBoardBtn: "🚉 승차 준비·전광판",
+      stopsUnit: " ({n}역)", statusOk: "● 정상 운행",
+      showStops: "▼ 탭하여 경유역 보기 ({n}역)", hideStops: "▲ 경유역 닫기",
+      stopBoard: "승차", stopAlight: "하차",
+      xferWalk: "⇣ 환승 도보 약 {d}m ({a} → {b})",
+      xferNormal: "🚶 일반 환승 약 {m}분",
+      xferBf: "🧳 캐리어·배리어프리 약 {m}분 (추정)",
+      stopoverTitle: "✨ 경유지·중간 하차 추천", stopoverAdd: "+ 경유",
+      stopoverNear: "인근: {st} · 경로에서 약 {d}",
+      beaconOrigin: "출발: {st}", beaconDest: "목적지: {st}", beaconVia: "★ 경유: {st}",
+      calloutMeta: "약 {m}분·환승 {n}회",
+      mobileMain: "약 {m}분 (추정)·환승 {n}회 ｜ {lines}",
+      waiting: "대기 중", pickOriginDest: "출발역과 목적지를 선택하세요",
+      sameStWarn: "출발역과 목적지를 다른 역으로 선택해 주세요.",
+      lesswalkHint: "🧳 캐리어·유모차 우선: 환승 도보가 짧은 경로를 우선 표시합니다.",
+      gpsTracking: "GPS 추적 중", gpsPaused: "GPS 추적 중 (따라가기 일시정지)", gpsLocating: "GPS 위치 확인 중…",
+      gpsNearest: "가장 가까운 역: {st} (약 {d})",
+      gpsSetOrigin: "출발역 설정", gpsShowBoard: "전광판", gpsResume: "위치 복귀", gpsStop: "GPS 종료",
+      gpsOriginSet: "출발역을 {st}(으)로 설정했습니다",
+      gpsNearHere: "📍 현재 위치 부근: {st} (약 {d})", gpsNearShort: "📍 부근 (약 {d})",
+      gpsDenied: "위치 권한이 거부되었습니다. 브라우저 설정에서 허용해 주세요.",
+      gpsTimeout: "GPS 위치 확인 시간이 초과되었습니다.",
+      gpsErr: "GPS 위치를 가져올 수 없습니다.",
+      gpsUnsupported: "이 브라우저에서는 GPS 위치를 지원하지 않습니다.",
+      mlbDetail: "상세", mlbFirst: "선발", mlbSecond: "차발",
+      mlbNoData: "이 역의 시간표 데이터가 없습니다", mlbEnded: "오늘 운행이 종료되었습니다",
+      mlbLoadErr: "시간표 데이터를 불러올 수 없습니다", mlbDirSuffix: " 방면",
+      tabBoard: "역 전광판", tabAlt: "대체·지연 관광", tabData: "데이터 연동",
+      boardHeading: "실시간 역 출발 전광판", nearStations: "📍 주변 역",
+      searchPlaceholder: "철도사·노선·역 검색", histLabel: "검색 기록", favLabel: "자주 가는 역",
+      modeAuto: "자동", modeWd: "평일", modeWe: "주말/휴일", btnRefresh: "새로고침", btnFavAdd: "즐겨찾기",
+      pickerTitleOrigin: "출발역 (현재 위치) 선택", pickerTitleDest: "목적지 선택",
+      pickerPlaceholder: "역명·노선명·철도사 검색", pickerGps: "📍 현재 위치",
+      planeArr: "ARR 도착", planeDep: "DEP 출발", planeSched: "정시", planeAct: "실제/예상",
+      planeAircraft: "기종", planeStatus: "상태",
+      planeNote: "※ 하네다 ODPT 시간표 기반 추정 항적"
+    }
+  };
+  var currentLang = "ja";
+  try {
+    var savedLang = localStorage.getItem("dkt_lang");
+    if (savedLang && I18N[savedLang]) currentLang = savedLang;
+  } catch (e) {}
+
+  function t(key, params) {
+    var dict = I18N[currentLang] || I18N.ja;
+    var str = (dict && dict[key] !== undefined) ? dict[key] : (I18N.ja[key] !== undefined ? I18N.ja[key] : key);
+    if (params) {
+      Object.keys(params).forEach(function (k) {
+        str = str.split("{" + k + "}").join(String(params[k]));
+      });
+    }
+    return str;
+  }
+
+  function applyLanguage(lang) {
+    if (!I18N[lang]) lang = "ja";
+    currentLang = lang;
+    try { localStorage.setItem("dkt_lang", lang); } catch (e) {}
+    document.documentElement.lang = lang;
+    var btnLang = $("btnLang");
+    if (btnLang) btnLang.textContent = LANG_CODES[lang] || "JP";
+    var menu = $("langMenu");
+    if (menu) {
+      Array.prototype.forEach.call(menu.querySelectorAll(".lang-opt"), function (b) {
+        var on = b.getAttribute("data-lang") === lang;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-checked", on ? "true" : "false");
+      });
+    }
+    var h1 = document.querySelector(".hud-title-box h1");
+    if (h1) h1.textContent = t("appTitle");
+    document.title = t("appTitle");
+    var mMap = { fastest: "modeFastest", fewest: "modeFewest", lesswalk: "modeLesswalk" };
+    Object.keys(mMap).forEach(function (k) {
+      var el = document.querySelector('.mode-tab[data-mode="' + k + '"]');
+      if (el) el.textContent = t(mMap[k]);
+    });
+    if ($("btnSpots")) $("btnSpots").textContent = t("btnSpots");
+    if ($("btnTics")) $("btnTics").textContent = t("btnTics");
+    var ql = document.querySelector(".qr-label"); if (ql) ql.textContent = t("questLabel");
+    var qMap = { classic: "questClassic", shrine: "questShrine", neon: "questNeon", haneda: "questHaneda" };
+    Object.keys(qMap).forEach(function (k) {
+      var el = document.querySelector('.quest-chip[data-quest="' + k + '"]');
+      if (el) el.textContent = t(qMap[k]);
+    });
+    var pt = document.querySelector(".panel-tag"); if (pt) pt.textContent = t("panelTag");
+    var pf = document.querySelector(".panel-footnote"); if (pf) pf.textContent = t("panelFootnote");
+    var oLbl = document.querySelector("#btnOrigin .od-lbl"); if (oLbl) oLbl.textContent = t("originLbl");
+    var dLbl = document.querySelector("#btnDest .od-lbl"); if (dLbl) dLbl.textContent = t("destLbl");
+    var bTxt = document.querySelector("#btnBoard .ap-text"); if (bTxt) bTxt.textContent = t("btnBoard");
+    var aTxt = document.querySelector("#btnAlt .ap-text"); if (aTxt) aTxt.textContent = t("btnAlt");
+    var chev = document.querySelector(".mrb-chevron"); if (chev) chev.textContent = t("details");
+    if ($("tabBoard")) $("tabBoard").textContent = t("tabBoard");
+    if ($("tabAlt")) $("tabAlt").textContent = t("tabAlt");
+    if ($("tabData")) $("tabData").textContent = t("tabData");
+    var bh = document.querySelector("#paneBoard .sechead h2"); if (bh) bh.textContent = t("boardHeading");
+    if ($("nearbtn")) $("nearbtn").innerHTML = escHtml(t("nearStations")) + " <i>▾</i>";
+    if ($("q")) $("q").setAttribute("placeholder", t("searchPlaceholder"));
+    var ht = document.querySelector("#histbar .hist-t"); if (ht) ht.textContent = t("histLabel");
+    var ft = document.querySelector("#favbar .hist-t"); if (ft) ft.textContent = t("favLabel");
+    var mdMap = { auto: "modeAuto", wd: "modeWd", we: "modeWe" };
+    Object.keys(mdMap).forEach(function (k) {
+      var el = document.querySelector('#mode button[data-v="' + k + '"]');
+      if (el) el.textContent = t(mdMap[k]);
+    });
+    if ($("refresh")) $("refresh").textContent = t("btnRefresh");
+    if ($("favadd")) $("favadd").textContent = t("btnFavAdd");
+    if ($("pickerInput")) $("pickerInput").setAttribute("placeholder", t("pickerPlaceholder"));
+    if ($("pickerGpsBtn")) $("pickerGpsBtn").textContent = t("pickerGps");
+    if ($("gpsSetOrigin")) $("gpsSetOrigin").textContent = t("gpsSetOrigin");
+    if ($("gpsShowBoard")) $("gpsShowBoard").textContent = t("gpsShowBoard");
+    if ($("gpsFollowBtn")) $("gpsFollowBtn").textContent = t("gpsResume");
+    if ($("gpsStopBtn")) $("gpsStopBtn").textContent = t("gpsStop");
+    if ($("mlbDetail")) $("mlbDetail").textContent = t("mlbDetail");
+
+    // Recompute route badges in active language & re-render visible views
+    if (state.routes && state.routes.length && !state.activeQuest && !state.stopover) {
+      assignRouteBadges(state.routes);
+    }
+    if (state.mapReady) paintMapRoutes();
+    renderRoutePanel();
+    updateLiveStatusBadge();
+    if (gps.on || gps.msg) updateGpsUi();
+    if (mapBoardStation) { updateMapBoardHeader(); renderMapBoardBody(); }
+  }
+
+
   // Curated Tokyo tourist spots with accurate coordinates & nearest station
   var TOURIST_SPOTS = [
     { id: "skytree", name: "東京スカイツリー", nameEn: "Tokyo Skytree", cat: "ランドマーク / Landmark", lat: 35.71006, lng: 139.81070, near: "押上", nearEn: "Oshiage", desc: "高さ634mの電波塔。展望デッキから関東一円を一望できる東京東部のシンボル。", descEn: "634m broadcasting tower with panoramic decks overlooking Tokyo and Kanto.", showMobile: true },
@@ -829,6 +1193,21 @@
     return r;
   }
 
+  function assignRouteBadges(found) {
+    if (!found || !found.length) return;
+    var minTransfers = Math.min.apply(null, found.map(function (r) { return r.transfers; }));
+    var minWalk = Math.min.apply(null, found.map(function (r) { return r.walkM; }));
+    found.forEach(function (r, idx) {
+      r.color = ROUTE_COLORS[idx % ROUTE_COLORS.length];
+      if (idx === 0) { r.badge = t("badgeFastest"); return; }
+      var tags = [];
+      if (r.transfers === minTransfers && r.transfers < found[0].transfers) tags.push(t("badgeFewest"));
+      if (r.walkM === minWalk && r.walkM < found[0].walkM) tags.push(t("badgeMinWalk"));
+      if (!tags.length && r.transfers === minTransfers) tags.push(t("badgeSameXfer"));
+      r.badge = tags.length ? tags.join("・") : t("badgeAlt");
+    });
+  }
+
   function computeCandidateRoutes() {
     if (state.activeQuest) {
       return computeQuestRoutes(state.activeQuest);
@@ -883,17 +1262,7 @@
     found.sort(function (a, b) {
       return (a.estMin - b.estMin) || (a.transfers - b.transfers) || (a.walkM - b.walkM);
     });
-    var minTransfers = Math.min.apply(null, found.map(function (r) { return r.transfers; }));
-    var minWalk = Math.min.apply(null, found.map(function (r) { return r.walkM; }));
-    found.forEach(function (r, idx) {
-      r.color = ROUTE_COLORS[idx % ROUTE_COLORS.length];
-      if (idx === 0) { r.badge = "最短・おすすめ"; return; }
-      var tags = [];
-      if (r.transfers === minTransfers && r.transfers < found[0].transfers) tags.push("最少乗換");
-      if (r.walkM === minWalk && r.walkM < found[0].walkM) tags.push("徒歩最小");
-      if (!tags.length && r.transfers === minTransfers) tags.push("乗換同数");
-      r.badge = tags.length ? tags.join("・") : "別ルート";
-    });
+    assignRouteBadges(found);
 
     // Pick well-separated callout points on each route so floating HUD cards never collide
     var pickedPts = [];
@@ -994,7 +1363,7 @@
       txt.textContent = alert.label.slice(0, 6);
     } else {
       dot.className = "live-dot ok";
-      txt.textContent = "平常運転";
+      txt.textContent = t("statusNormal");
     }
   }
 
@@ -1012,6 +1381,7 @@
     });
 
     state.map = map;
+    window._dktMap = map;
 
     map.on("load", function () {
       state.mapReady = true;
@@ -1043,6 +1413,7 @@
       renderTicMarkers();
       loadKantoTics();
       recalcAndRender(true);
+      setupHanedaRadarLayer(map);
       startTrainAnimation();
     });
   }
@@ -1605,15 +1976,15 @@
           addBeacon([sp.lng, sp.lat], (idx + 1) + ". " + sp.name, qCols[idx % qCols.length]);
         });
       } else if (state.stopover && state.routes.length >= 2) {
-        addBeacon(state.routes[0].fullCoords[0], "現在地：" + state.origin.name, "#00f0ff");
-        addBeacon([state.stopover.lng, state.stopover.lat], "★ 寄り道：" + state.stopover.name, "#ffd166");
+        addBeacon(state.routes[0].fullCoords[0], t("beaconOrigin", { st: state.origin.name }), "#00f0ff", true);
+        addBeacon([state.stopover.lng, state.stopover.lat], t("beaconVia", { st: state.stopover.name }), "#ffd166", false);
         var lastLeg = state.routes[state.routes.length - 1];
-        addBeacon(lastLeg.fullCoords[lastLeg.fullCoords.length - 1], "目的地：" + state.dest.name, "#e843ff");
+        addBeacon(lastLeg.fullCoords[lastLeg.fullCoords.length - 1], t("beaconDest", { st: state.dest.name }), "#e843ff", false);
       } else {
         var r0 = state.routes[state.activeIdx] || state.routes[0];
         var startPt = r0.fullCoords[0], endPt = r0.fullCoords[r0.fullCoords.length - 1];
-        addBeacon(startPt, "現在地：" + state.origin.name, "#00f0ff");
-        addBeacon(endPt, "目的地：" + state.dest.name, "#e843ff");
+        addBeacon(startPt, t("beaconOrigin", { st: state.origin.name }), "#00f0ff", true);
+        addBeacon(endPt, t("beaconDest", { st: state.dest.name }), "#e843ff", false);
       }
     }
 
@@ -1626,7 +1997,7 @@
       el.innerHTML =
         '<div class="mc-box">' +
           '<span class="mc-badge">' + r.badge + '</span>' +
-          '<span class="mc-meta">約' + r.estMin + '分・乗換' + r.transfers + '回</span>' +
+          '<span class="mc-meta">' + escHtml(t("calloutMeta", { m: r.estMin, n: r.transfers })) + '</span>' +
         '</div>' +
         '<div class="mc-stem"></div>' +
         '<div class="mc-dot"></div>';
@@ -1643,12 +2014,12 @@
     });
   }
 
-  function addBeacon(lngLat, label, color) {
+  function addBeacon(lngLat, label, color, isOrigin) {
     var el = document.createElement("div");
     el.className = "beacon-marker";
     el.style.setProperty("--bc", color);
     el.innerHTML = '<span class="beacon-label">' + label + '</span><span class="beacon-pad"><span class="beacon-core"></span></span>';
-    if (label.indexOf("現在地：") === 0) {
+    if (isOrigin || label.indexOf("現在地：") === 0) {
       el.classList.add("beacon-origin");
       el.setAttribute("role", "button");
       el.setAttribute("title", "🚉 乗車準備・駅看板 / Boarding departure board");
@@ -1721,8 +2092,8 @@
         : '';
       div.innerHTML =
         '<div class="step-line"><span>' + seg.line + '</span><span class="step-op">' + seg.opName + '</span></div>' +
-        '<div class="step-path">' + seg.fromName + ' → ' + seg.toName + '（' + seg.stops + '駅）</div>' +
-        '<span class="step-status ' + (dis ? "warn" : "ok") + '">' + (dis ? "⚠ " + dis.label : "● 平常運転") + '</span>' +
+        '<div class="step-path">' + escHtml(seg.fromName) + ' → ' + escHtml(seg.toName) + escHtml(t("stopsUnit", { n: seg.stops })) + '</div>' +
+        '<span class="step-status ' + (dis ? "warn" : "ok") + '">' + (dis ? "⚠ " + escHtml(dis.label) : escHtml(t("statusOk"))) + '</span>' +
         pwRailBadge;
       var boardBtn = document.createElement("button");
       boardBtn.type = "button";
@@ -1730,7 +2101,7 @@
       boardBtn.setAttribute("data-st", seg.fromName);
       boardBtn.setAttribute("data-op", seg.op || "");
       boardBtn.setAttribute("data-line", seg.line || "");
-      boardBtn.innerHTML = '<span>🚉 乗車準備・駅看板</span><span class="lbb-sub">' + escHtml(seg.fromName) + ' ' + escHtml(seg.line) + '</span>';
+      boardBtn.innerHTML = '<span>' + escHtml(t("legBoardBtn")) + '</span><span class="lbb-sub">' + escHtml(seg.fromName) + ' ' + escHtml(seg.line) + '</span>';
       boardBtn.addEventListener("click", function (ev) {
         ev.stopPropagation();
         openBoardingBoard(seg.fromName, seg.op, seg.line);
@@ -1742,7 +2113,7 @@
       if (near && near.legKey === legKeyOf(seg)) {
         var nb = document.createElement("div");
         nb.className = "gps-near-badge";
-        nb.textContent = "📍 現在地付近：" + near.name + "（約" + fmtDist(near.dist) + "）";
+        nb.textContent = t("gpsNearHere", { st: near.name, d: fmtDist(near.dist) });
         div.appendChild(nb);
       }
 
@@ -1755,7 +2126,7 @@
       function paintStops() {
         var open = !!expandedLegs[key];
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
-        toggle.textContent = open ? "▲ 経由駅を閉じる" : "▼ タップで経由駅（" + stations.length + "駅）";
+        toggle.textContent = open ? t("hideStops") : t("showStops", { n: stations.length });
         listEl.hidden = !open;
         div.classList.toggle("expanded", open);
         div.setAttribute("aria-expanded", open ? "true" : "false");
@@ -1763,8 +2134,8 @@
       stations.forEach(function (nm, k) {
         var li = document.createElement("li");
         li.className = "leg-stop" + (k === 0 ? " first" : "") + (k === stations.length - 1 ? " last" : "");
-        var role = k === 0 ? '<span class="ls-role">乗車</span>' : (k === stations.length - 1 ? '<span class="ls-role">下車</span>' : "");
-        var here = (near && near.name === nm) ? '<span class="ls-here">📍 現在地付近（約' + fmtDist(near.dist) + '）</span>' : "";
+        var role = k === 0 ? '<span class="ls-role">' + escHtml(t("stopBoard")) + '</span>' : (k === stations.length - 1 ? '<span class="ls-role">' + escHtml(t("stopAlight")) + '</span>' : "");
+        var here = (near && near.name === nm) ? '<span class="ls-here">' + escHtml(t("gpsNearShort", { d: fmtDist(near.dist) })) + '</span>' : "";
         li.innerHTML = '<span class="ls-dot" aria-hidden="true"></span><span class="ls-name">' + escHtml(nm) + '</span>' + role + here;
         listEl.appendChild(li);
       });
@@ -1801,9 +2172,9 @@
       var w = document.createElement("div");
       w.className = "step-walk";
       w.innerHTML =
-        '<span>⇣ 乗換徒歩 約' + seg.dist + 'm（' + escHtml(seg.fromName) + ' → ' + escHtml(seg.toName) + '）</span>' +
-        '<span class="walk-normal-note">🚶 通常乗換 目安 約' + est.normal + '分</span>' +
-        '<span class="walk-bf-note">🧳 スーツケース・バリアフリー目安 約' + est.bf + '分（概算）</span>' +
+        '<span>' + escHtml(t("xferWalk", { d: seg.dist, a: seg.fromName, b: seg.toName })) + '</span>' +
+        '<span class="walk-normal-note">' + escHtml(t("xferNormal", { m: est.normal })) + '</span>' +
+        '<span class="walk-bf-note">' + escHtml(t("xferBf", { m: est.bf })) + '</span>' +
         (isPw ? '<span class="pathways-badge">♿ 歩行空間ネットワーク / GTFS-Pathways 対象駅</span>' : '');
       stepsEl.appendChild(w);
     }
@@ -1820,7 +2191,7 @@
       originBoard.type = "button";
       originBoard.id = "btnBoardOrigin";
       originBoard.className = "origin-board-btn";
-      originBoard.innerHTML = '<span class="obb-main">🚉 乗車準備（発車看板）</span><span class="obb-sub">' + escHtml(state.origin.name) + ' の駅看板情報をすぐ表示 / Show departure board</span>';
+      originBoard.innerHTML = '<span class="obb-main">' + escHtml(t("boardOriginMain")) + '</span><span class="obb-sub">' + escHtml(t("boardOriginSub", { st: state.origin.name })) + '</span>';
       originBoard.addEventListener("click", function () { openBoardingBoard(state.origin.name, state.origin.op, state.origin.line); });
       stepsEl.appendChild(originBoard);
     }
@@ -1829,9 +2200,9 @@
     if (radarEl) { radarEl.innerHTML = ""; radarEl.hidden = true; }
 
     if (!state.routes.length) {
-      cardsEl.innerHTML = '<div style="font-size:12px;color:#8aa8c8;padding:8px">出発地と目的地を別の駅に設定してください。</div>';
-      $("mobileRouteBadge").textContent = "待機中";
-      $("mobileRouteMain").textContent = "出発地と目的地を選択";
+      cardsEl.innerHTML = '<div style="font-size:13px;color:#8aa8c8;padding:8px">' + escHtml(t("sameStWarn")) + '</div>';
+      $("mobileRouteBadge").textContent = t("waiting");
+      $("mobileRouteMain").textContent = t("pickOriginDest");
       return;
     }
 
@@ -1920,7 +2291,7 @@
     if (state.mode === "lesswalk") {
       var hint = document.createElement("div");
       hint.className = "bf-hint-bar";
-      hint.textContent = "🧳 スーツケース・ベビーカー優先：乗換徒歩距離が短い経路を優先表示しています（JR6大拠点はGTFS-Pathways対象駅）。";
+      hint.textContent = t("lesswalkHint");
       cardsEl.appendChild(hint);
     }
 
@@ -1932,12 +2303,12 @@
       btn.innerHTML =
         '<div class="rcard-top">' +
           '<span class="rcard-badge">' + r.badge + '</span>' +
-          '<span class="rcard-time">約' + r.estMin + '分（概算）</span>' +
+          '<span class="rcard-time">' + escHtml(t("estMin", { m: r.estMin })) + '</span>' +
         '</div>' +
         '<div class="rcard-meta">' +
-          '<span>乗換 ' + r.transfers + '回' + (r.transfers ? '（目安 約' + routeTransferMinutes(r) + '分）' : '') + '</span>' +
-          '<span>徒歩 約' + r.walkM + 'm</span>' +
-          '<span>' + r.opCount + '社利用</span>' +
+          '<span>' + escHtml(r.transfers ? t("xferCountMin", { n: r.transfers, m: routeTransferMinutes(r) }) : t("xferCount", { n: 0 })) + '</span>' +
+          '<span>' + escHtml(t("walkDist", { m: r.walkM })) + '</span>' +
+          '<span>' + escHtml(t("opsCount", { n: r.opCount })) + '</span>' +
         '</div>';
       btn.addEventListener("click", function () {
         state.activeIdx = idx;
@@ -1956,7 +2327,7 @@
       if (detours.length) {
         radarEl.innerHTML =
           '<div class="sr-head">' +
-            '<span class="sr-title">✨ 途中下車・寄り道チャンス</span>' +
+            '<span class="sr-title">' + escHtml(t("stopoverTitle")) + '</span>' +
             '<span class="sr-sub">En-Route Stopover</span>' +
           '</div>';
         detours.forEach(function (it) {
@@ -1966,9 +2337,9 @@
           row.innerHTML =
             '<div class="sr-info">' +
               '<div class="sr-name">' + it.spot.name + '<span>' + it.spot.nameEn + '</span></div>' +
-              '<div class="sr-meta">最寄：' + it.spot.near + ' ・ 経路から約' + dTxt + '</div>' +
+              '<div class="sr-meta">' + escHtml(t("stopoverNear", { st: it.spot.near, d: dTxt })) + '</div>' +
             '</div>' +
-            '<button type="button" class="sr-add-btn">+ 寄り道</button>';
+            '<button type="button" class="sr-add-btn">' + escHtml(t("stopoverAdd")) + '</button>';
           row.querySelector(".sr-add-btn").addEventListener("click", function () {
             state.stopover = it.spot;
             recalcAndRender(true);
@@ -1982,8 +2353,8 @@
     var lineSummary = act.railLegs.map(function (l) { return l.line; }).join(" → ");
     $("mobileRouteBadge").textContent = act.badge;
     $("mobileRouteBadge").style.borderColor = act.color;
-    $("mobileRouteMain").textContent = "約" + act.estMin + "分（概算）・乗換" + act.transfers + "回 ｜ " + lineSummary;
-    $("mobileRouteFare").textContent = "徒歩約" + act.walkM + "m";
+    $("mobileRouteMain").textContent = t("mobileMain", { m: act.estMin, n: act.transfers, lines: lineSummary });
+    $("mobileRouteFare").textContent = t("walkDist", { m: act.walkM });
   }
 
   // ---------- Live ODPT Client & Smooth Real-Train Motion ----------
@@ -2157,6 +2528,254 @@
       .catch(function () {});
   }
 
+
+  // ---------- Haneda Radar Airplane Icons (ODPT timetable-estimated trajectories) ----------
+  var HANEDA_CORRIDORS = {
+    arr: [
+      // Runway 34L approach from SE Tokyo Bay
+      [[139.965, 35.335], [139.855, 35.448], [139.796, 35.518], [139.781, 35.545]],
+      // Runway 34R approach from E Tokyo Bay / Kisarazu
+      [[140.025, 35.415], [139.905, 35.475], [139.825, 35.522], [139.794, 35.551]],
+      // Runway 22 approach from NE / Chiba bayshore
+      [[140.020, 35.695], [139.910, 35.625], [139.830, 35.580], [139.792, 35.558]],
+      // Runway 23 approach from ENE Tokyo Bay
+      [[140.055, 35.615], [139.940, 35.585], [139.845, 35.560], [139.798, 35.546]]
+    ],
+    dep: [
+      // Runway 05 departure ENE over Tokyo Bay
+      [[139.794, 35.541], [139.855, 35.560], [139.935, 35.595], [140.045, 35.645]],
+      // Runway 34R departure NNE turning E over bay
+      [[139.792, 35.554], [139.818, 35.605], [139.875, 35.650], [139.970, 35.685]],
+      // Runway 16L departure SSE over Tokyo Bay
+      [[139.793, 35.548], [139.832, 35.485], [139.895, 35.405], [139.985, 35.320]],
+      // Runway 16R departure S over Tokyo Bay
+      [[139.776, 35.544], [139.805, 35.475], [139.848, 35.395], [139.905, 35.305]]
+    ]
+  };
+  var planePopup = null;
+  var planeTimer = null;
+
+  function createRadarPlaneIcon(kind) {
+    var sz = 64;
+    var c = document.createElement("canvas");
+    c.width = sz; c.height = sz;
+    var ctx = c.getContext("2d");
+    var fill = kind === "dep" ? "#ffd166" : "#5ce1e6";
+    var glow = kind === "dep" ? "rgba(255,209,102,0.85)" : "rgba(92,225,230,0.85)";
+    ctx.save();
+    ctx.translate(sz / 2, sz / 2);
+    // Crisp Flightradar24 / ATC top-down commercial jet silhouette pointing UP (0 deg = North)
+    ctx.shadowColor = glow;
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.moveTo(0, -24);      // nose
+    ctx.lineTo(3.2, -16);
+    ctx.lineTo(3.6, -6);
+    ctx.lineTo(23, 5);       // right wingtip
+    ctx.lineTo(23, 9.5);
+    ctx.lineTo(3.6, 3.8);
+    ctx.lineTo(3.0, 14.5);
+    ctx.lineTo(10.5, 20.5);  // right tailplane
+    ctx.lineTo(10.5, 23.5);
+    ctx.lineTo(2.4, 20.8);
+    ctx.lineTo(0, 23.5);     // tailcone
+    ctx.lineTo(-2.4, 20.8);
+    ctx.lineTo(-10.5, 23.5); // left tailplane
+    ctx.lineTo(-10.5, 20.5);
+    ctx.lineTo(-3.0, 14.5);
+    ctx.lineTo(-3.6, 3.8);
+    ctx.lineTo(-23, 9.5);    // left wingtip
+    ctx.lineTo(-23, 5);
+    ctx.lineTo(-3.6, -6);
+    ctx.lineTo(-3.2, -16);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.lineWidth = 2.0;
+    ctx.strokeStyle = "#06101f";
+    ctx.stroke();
+    // Subtle fuselage highlight
+    ctx.beginPath();
+    ctx.moveTo(0, -20);
+    ctx.lineTo(0, 18);
+    ctx.strokeStyle = "rgba(255,255,255,0.45)";
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+    ctx.restore();
+    return ctx.getImageData(0, 0, sz, sz);
+  }
+
+  function parseHHMM(str) {
+    if (!str) return null;
+    var m = /^(\d{1,2}):(\d{2})/.exec(String(str).trim());
+    if (!m) return null;
+    return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+  }
+
+  function hashStr(s) {
+    var h = 0;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+    return Math.abs(h);
+  }
+
+  function samplePolyline(pts, u) {
+    u = Math.max(0, Math.min(1, u));
+    var lens = [], total = 0;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var d = hav(pts[i][1], pts[i][0], pts[i + 1][1], pts[i + 1][0]);
+      lens.push(d); total += d;
+    }
+    if (total <= 0) return { lng: pts[0][0], lat: pts[0][1], bearing: 0 };
+    var target = u * total, acc = 0;
+    for (var j = 0; j < lens.length; j++) {
+      if (acc + lens[j] >= target || j === lens.length - 1) {
+        var frac = lens[j] > 0 ? Math.max(0, Math.min(1, (target - acc) / lens[j])) : 0;
+        var a = pts[j], b = pts[j + 1];
+        var lng = a[0] + (b[0] - a[0]) * frac;
+        var lat = a[1] + (b[1] - a[1]) * frac;
+        var dx = (b[0] - a[0]) * Math.cos(lat * Math.PI / 180);
+        var dy = b[1] - a[1];
+        var bearing = (Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360;
+        return { lng: lng, lat: lat, bearing: bearing };
+      }
+      acc += lens[j];
+    }
+    return { lng: pts[0][0], lat: pts[0][1], bearing: 0 };
+  }
+
+  function buildHanedaPlaneFeatures() {
+    var fl = state.odpt.flights;
+    if (!fl) return [];
+    var nowJst = new Date(Date.now() + 9 * 3600000);
+    var nowMin = nowJst.getUTCHours() * 60 + nowJst.getUTCMinutes() + nowJst.getUTCSeconds() / 60;
+
+    function collect(minBefore, minAfter) {
+      var feats = [];
+      function addList(list, kind) {
+        (list || []).forEach(function (f) {
+          var tm = parseHHMM(f.actual || f.scheduled);
+          if (tm === null) return;
+          var diff = kind === "arr" ? (tm - nowMin) : (nowMin - tm);
+          if (diff > 720) diff -= 1440;
+          if (diff < -720) diff += 1440;
+          if (diff < -minBefore || diff > minAfter) return;
+          var fn = (f.flights && f.flights[0]) || "HND";
+          var corridors = HANEDA_CORRIDORS[kind];
+          var corr = corridors[hashStr(fn) % corridors.length];
+          // Progress along corridor: arrivals approach from 0 -> 1 as diff goes +minAfter -> 0;
+          // departures climb from 0 -> 1 as diff goes 0 -> +minAfter
+          var u;
+          if (kind === "arr") {
+            u = diff >= 0 ? (1 - diff / minAfter) * 0.94 + 0.04 : Math.min(0.99, 0.96 + (-diff / Math.max(1, minBefore)) * 0.03);
+          } else {
+            u = diff >= 0 ? 0.04 + (diff / minAfter) * 0.94 : Math.max(0.01, 0.04 - (-diff / Math.max(1, minBefore)) * 0.03);
+          }
+          var pt = samplePolyline(corr, u);
+          feats.push({
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [pt.lng, pt.lat] },
+            properties: {
+              kind: kind,
+              flightNo: fn,
+              airline: String(f.airline || "").replace(/^odpt\.Operator:/, ""),
+              airport: shortAirport(kind === "arr" ? f.origin : f.destination),
+              scheduled: f.scheduled || "--:--",
+              actual: f.actual || "",
+              aircraft: f.aircraft || "",
+              status: String(f.status || "").replace(/^odpt\.FlightStatus:/, ""),
+              terminal: String(f.terminal || "").replace(/^odpt\.AirportTerminal:HND\./, ""),
+              bearing: Math.round(pt.bearing)
+            }
+          });
+        });
+      }
+      addList(fl.arrivals, "arr");
+      addList(fl.departures, "dep");
+      return feats;
+    }
+
+    var feats = collect(12, 25);
+    if (feats.length < 6) feats = collect(45, 45);
+    return feats;
+  }
+
+  function updateHanedaRadarPlanes() {
+    if (!state.map || !state.mapReady) return;
+    var src = state.map.getSource("haneda-planes-src");
+    if (!src) return;
+    src.setData({ type: "FeatureCollection", features: buildHanedaPlaneFeatures() });
+  }
+
+  function setupHanedaRadarLayer(map) {
+    if (!map.hasImage("radar-plane-dep")) map.addImage("radar-plane-dep", createRadarPlaneIcon("dep"), { pixelRatio: 2 });
+    if (!map.hasImage("radar-plane-arr")) map.addImage("radar-plane-arr", createRadarPlaneIcon("arr"), { pixelRatio: 2 });
+    if (!map.getSource("haneda-planes-src")) {
+      map.addSource("haneda-planes-src", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+    }
+    if (!map.getLayer("haneda-planes-layer")) {
+      map.addLayer({
+        id: "haneda-planes-layer",
+        type: "symbol",
+        source: "haneda-planes-src",
+        layout: {
+          "icon-image": ["case", ["==", ["get", "kind"], "dep"], "radar-plane-dep", "radar-plane-arr"],
+          "icon-rotate": ["get", "bearing"],
+          "icon-rotation-alignment": "map",
+          "icon-pitch-alignment": "map",
+          "icon-allow-overlap": true,
+          "icon-ignore-placement": true,
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 8, 0.58, 10, 0.82, 12, 1.05, 14, 1.28],
+          "text-field": ["step", ["zoom"], "", 11, ["get", "flightNo"]],
+          "text-font": ["Noto Sans Regular"],
+          "text-size": 11,
+          "text-offset": [0, 1.55],
+          "text-anchor": "top",
+          "text-allow-overlap": true,
+          "text-ignore-placement": true
+        },
+        paint: {
+          "text-color": ["case", ["==", ["get", "kind"], "dep"], "#ffe9a8", "#b8f7ff"],
+          "text-halo-color": "#040814",
+          "text-halo-width": 1.6
+        }
+      });
+      map.on("mouseenter", "haneda-planes-layer", function () { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", "haneda-planes-layer", function () { map.getCanvas().style.cursor = ""; });
+      map.on("click", "haneda-planes-layer", function (e) {
+        var f = e.features && e.features[0];
+        if (!f) return;
+        var p = f.properties || {};
+        var isDep = p.kind === "dep";
+        var routeTxt = isDep ? ("HND → " + (p.airport || "---")) : ((p.airport || "---") + " → HND");
+        var html =
+          '<div class="plane-pop">' +
+            '<div class="pp-head">' +
+              '<span class="pp-badge ' + (isDep ? "dep" : "arr") + '">' + escHtml(isDep ? t("planeDep") : t("planeArr")) + '</span>' +
+              '<strong class="pp-fn">' + escHtml(p.flightNo) + '</strong>' +
+              (p.airline ? '<span class="pp-al">' + escHtml(p.airline) + '</span>' : '') +
+            '</div>' +
+            '<div class="pp-route">' + escHtml(routeTxt) + (p.terminal ? ' · ' + escHtml(p.terminal) : '') + '</div>' +
+            '<div class="pp-meta">' +
+              '<span>' + escHtml(t("planeSched")) + ': ' + escHtml(p.scheduled) + '</span>' +
+              (p.actual ? '<span>' + escHtml(t("planeAct")) + ': ' + escHtml(p.actual) + '</span>' : '') +
+              (p.aircraft ? '<span>' + escHtml(t("planeAircraft")) + ': ' + escHtml(p.aircraft) + '</span>' : '') +
+              (p.status ? '<span>' + escHtml(t("planeStatus")) + ': ' + escHtml(p.status) + '</span>' : '') +
+            '</div>' +
+            '<div class="pp-note">' + escHtml(t("planeNote")) + '</div>' +
+          '</div>';
+        if (planePopup) planePopup.remove();
+        planePopup = new maplibregl.Popup({ closeButton: true, maxWidth: "280px", className: "plane-popup" })
+          .setLngLat(f.geometry.coordinates.slice())
+          .setHTML(html)
+          .addTo(map);
+      });
+    }
+    updateHanedaRadarPlanes();
+    if (planeTimer) clearInterval(planeTimer);
+    planeTimer = setInterval(updateHanedaRadarPlanes, 1000);
+  }
+
   function fetchOdptFlights() {
     fetch(state.odpt.proxy + "/api/flights", { headers: { Accept: "application/json" } })
       .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
@@ -2165,6 +2784,7 @@
         state.odpt.flights = data;
         state.odpt.flightsOk = true;
         renderOdptDataCards();
+        updateHanedaRadarPlanes();
         if (state.activeQuest && state.activeQuest.id === "haneda") renderRoutePanel();
       })
       .catch(function () {});
@@ -2739,10 +3359,10 @@
     pill.setAttribute("role", "status");
     pill.setAttribute("aria-live", "polite");
     pill.innerHTML = '<span id="gpsLiveText" class="glp-text"></span>' +
-      '<button type="button" id="gpsSetOrigin" class="glp-btn">出発に設定</button>' +
-      '<button type="button" id="gpsShowBoard" class="glp-btn glp-board">看板</button>' +
-      '<button type="button" id="gpsFollowBtn" class="glp-btn" hidden>追従に戻る</button>' +
-      '<button type="button" id="gpsStopBtn" class="glp-btn glp-stop">GPS終了</button>';
+      '<button type="button" id="gpsSetOrigin" class="glp-btn">' + escHtml(t("gpsSetOrigin")) + '</button>' +
+      '<button type="button" id="gpsShowBoard" class="glp-btn glp-board">' + escHtml(t("gpsShowBoard")) + '</button>' +
+      '<button type="button" id="gpsFollowBtn" class="glp-btn" hidden>' + escHtml(t("gpsResume")) + '</button>' +
+      '<button type="button" id="gpsStopBtn" class="glp-btn glp-stop">' + escHtml(t("gpsStop")) + '</button>';
     var host = document.querySelector(".hud-top") || document.body;
     host.parentNode.insertBefore(pill, host.nextSibling);
     $("gpsSetOrigin").addEventListener("click", function () {
@@ -2753,7 +3373,7 @@
       try { if (window.DKT && window.DKT.pickStation) window.DKT.pickStation({ op: n.op, line: n.line, st: n.name }); }
       finally { suppressOriginFromBoard = false; }
       recalcAndRender(true);
-      gps.msg = "出発駅を " + n.name + " に設定しました";
+      gps.msg = t("gpsOriginSet", { st: n.name });
       updateGpsUi();
     });
     $("gpsShowBoard").addEventListener("click", function () {
@@ -2786,10 +3406,10 @@
     pill.classList.toggle("error", !gps.on && !!gps.msg);
     var txt;
     if (!gps.on) txt = "📍 " + gps.msg;
-    else if (!gps.pos) txt = "📍 GPS測位中…";
+    else if (!gps.pos) txt = "📍 " + t("gpsLocating");
     else {
-      var st = gps.follow ? "GPS追跡中" : "GPS追跡中（追従停止）";
-      txt = "📍 " + st + (gps.nearest ? " · 最寄り: " + gps.nearest.name + "（約" + fmtDist(gps.nearest.dist) + "）" : "");
+      var st = gps.follow ? t("gpsTracking") : t("gpsPaused");
+      txt = "📍 " + st + (gps.nearest ? " · " + t("gpsNearest", { st: gps.nearest.name, d: fmtDist(gps.nearest.dist) }) : "");
       if (gps.msg) txt += " · " + gps.msg;
     }
     $("gpsLiveText").textContent = txt;
@@ -2860,7 +3480,7 @@
     el.hidden = true;
     el.setAttribute("aria-label", "駅接近 LED発車案内");
     el.innerHTML = '<div class="mlb-head"><span id="mlbTitle" class="mlb-title"></span>' +
-      '<button type="button" id="mlbDetail" class="mlb-btn">詳細</button>' +
+      '<button type="button" id="mlbDetail" class="mlb-btn">' + escHtml(t("mlbDetail")) + '</button>' +
       '<button type="button" id="mlbClose" class="mlb-btn mlb-close" aria-label="閉じる">×</button></div>' +
       '<div id="mlbLines" class="mlb-lines" role="tablist" aria-label="路線切替" hidden></div>' +
       '<div id="mlbBody" class="mlb-body"></div>';
@@ -3076,26 +3696,26 @@
       });
     });
     var body = $("mlbBody");
-    if (!ids.length) { body.innerHTML = '<div class="mlb-empty">この駅の時刻表データがありません</div>'; return; }
+    if (!ids.length) { body.innerHTML = '<div class="mlb-empty">' + escHtml(t("mlbNoData")) + '</div>'; return; }
     Promise.all(ids.map(function (id) {
       if (!stFileCache[id]) stFileCache[id] = fetch("data/st/" + id + ".json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function (e) { delete stFileCache[id]; throw e; });
       return stFileCache[id];
     })).then(function (files) {
       if (mapBoardStation !== m) return;
       var dirs = upcomingFromFiles(files);
-      if (!dirs.length) { body.innerHTML = '<div class="mlb-empty">この駅の時刻表データがありません</div>'; return; }
+      if (!dirs.length) { body.innerHTML = '<div class="mlb-empty">' + escHtml(t("mlbNoData")) + '</div>'; return; }
       body.innerHTML = dirs.map(function (g) {
         var counts = {};
         g.rows.forEach(function (r) { counts[r.dest] = (counts[r.dest] || 0) + 1; });
         var head = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0] || g.dir;
         var rows = g.rows.length ? g.rows.map(function (r, i) {
-          return '<div class="mlb-row"><span class="mlb-seq">' + (i === 0 ? "先発" : "次発") + '</span><span class="mlb-type">' + escHtml(r.name || r.type || "") +
+          return '<div class="mlb-row"><span class="mlb-seq">' + escHtml(i === 0 ? t("mlbFirst") : t("mlbSecond")) + '</span><span class="mlb-type">' + escHtml(r.name || r.type || "") +
             '</span><span class="mlb-dest">' + escHtml(r.dest) + '</span><span class="mlb-time">' + fmtHM(r.m) + '</span></div>';
-        }).join("") : '<div class="mlb-empty">本日の運転は終了しました</div>';
-        return '<div class="mlb-dir"><div class="mlb-dirhead">' + escHtml(head) + (/(方面|ゆき)$/.test(head) ? "" : "方面") + '</div>' + rows + '</div>';
+        }).join("") : '<div class="mlb-empty">' + escHtml(t("mlbEnded")) + '</div>';
+        return '<div class="mlb-dir"><div class="mlb-dirhead">' + escHtml(head) + (/(方面|ゆき|bound|方向|방면)$/.test(head) ? "" : escHtml(t("mlbDirSuffix"))) + '</div>' + rows + '</div>';
       }).join("");
     }).catch(function () {
-      if (mapBoardStation === m) body.innerHTML = '<div class="mlb-empty">時刻表データを読み込めませんでした</div>';
+      if (mapBoardStation === m) body.innerHTML = '<div class="mlb-empty">' + escHtml(t("mlbLoadErr")) + '</div>';
     });
   }
 
@@ -3154,9 +3774,7 @@
 
   function onGpsError(err) {
     var code = err && err.code;
-    var msg = code === 1 ? "位置情報の利用が許可されていません。ブラウザの設定で許可してください。"
-      : code === 3 ? "位置情報の取得がタイムアウトしました。電波状況の良い場所で再度お試しください。"
-      : "位置情報を取得できませんでした。";
+    var msg = code === 1 ? t("gpsDenied") : code === 3 ? t("gpsTimeout") : t("gpsErr");
     if (code === 1 || !gps.pos) {
       stopGpsTracking(true);
       gps.msg = msg;
@@ -3168,7 +3786,7 @@
 
   function startGpsTracking() {
     if (!navigator.geolocation) {
-      gps.msg = "このブラウザでは位置情報（GPS）を利用できません。";
+      gps.msg = t("gpsUnsupported");
       updateGpsUi();
       return;
     }
@@ -3341,6 +3959,33 @@
     $("btnRecenter").addEventListener("click", function () { onLocateButton(); });
     $("btnRecenter").setAttribute("title", "GPS時時定位 / 現在地を追跡");
     $("btnRecenter").setAttribute("aria-label", "GPS時時定位");
+
+    // 5-Language Switcher below 3D button
+    var btnLang = $("btnLang"), langMenu = $("langMenu");
+    if (btnLang && langMenu) {
+      btnLang.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var open = langMenu.hidden;
+        langMenu.hidden = !open;
+        btnLang.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      Array.prototype.forEach.call(langMenu.querySelectorAll(".lang-opt"), function (opt) {
+        opt.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          langMenu.hidden = true;
+          btnLang.setAttribute("aria-expanded", "false");
+          applyLanguage(opt.getAttribute("data-lang"));
+        });
+      });
+      document.addEventListener("click", function (ev) {
+        if (!langMenu.hidden && !langMenu.contains(ev.target) && ev.target !== btnLang) {
+          langMenu.hidden = true;
+          btnLang.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+    applyLanguage(currentLang);
+
     $("btnTilt").addEventListener("click", function () {
       state.tilt3d = !state.tilt3d;
       $("btnTilt").classList.toggle("on", state.tilt3d);

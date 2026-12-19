@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>遅延観光レスキュー＆スーツケース乗換</title>
+<title>関東観光マップ</title>
 <meta name="description" content="関東の鉄道路線を3Dネオン地図で可視化し、最速・乗換少・徒歩少のルート比較、観光スポット案内、リアルタイム駅看板情報・代替移動を一体表示します。">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=20261219e">
+<link rel="stylesheet" href="style.css?v=20261219f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%222%22 fill=%22%23040814%22/%3E%3Ctext x=%228%22 y=%2212%22 font-size=%2211%22 text-anchor=%22middle%22 fill=%22%2300f0ff%22%3E%E9%9B%BB%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -23,7 +23,7 @@
       <span class="hud-wing left" aria-hidden="true"></span>
       <div class="hud-title-box">
         <span class="hud-pulse-dot" aria-hidden="true"></span>
-        <h1>遅延観光レスキュー＆スーツケース乗換</h1>
+        <h1>関東観光マップ</h1>
         <span id="hudClock" class="hud-clock">--:--:--</span>
       </div>
       <span class="hud-wing right" aria-hidden="true"></span>
@@ -68,6 +68,16 @@
   <div class="map-tools">
     <button type="button" id="btnRecenter" class="map-tool-btn" title="ルート全体を表示" aria-label="ルート全体を表示"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></button>
     <button type="button" id="btnTilt" class="map-tool-btn on" title="3D視点切替" aria-label="3D視点切替">3D</button>
+    <div class="lang-tool-wrap">
+      <button type="button" id="btnLang" class="map-tool-btn lang-btn" title="言語切替 / Language" aria-label="言語切替 / Language" aria-haspopup="true" aria-expanded="false">JP</button>
+      <div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden>
+        <button type="button" class="lang-opt on" role="menuitemradio" aria-checked="true" data-lang="ja"><span class="lo-code">JP</span><span>日本語</span></button>
+        <button type="button" class="lang-opt" role="menuitemradio" aria-checked="false" data-lang="en"><span class="lo-code">EN</span><span>English</span></button>
+        <button type="button" class="lang-opt" role="menuitemradio" aria-checked="false" data-lang="zh-TW"><span class="lo-code">繁</span><span>繁體中文</span></button>
+        <button type="button" class="lang-opt" role="menuitemradio" aria-checked="false" data-lang="zh-CN"><span class="lo-code">简</span><span>简体中文</span></button>
+        <button type="button" class="lang-opt" role="menuitemradio" aria-checked="false" data-lang="ko"><span class="lo-code">한</span><span>한국어</span></button>
+      </div>
+    </div>
   </div>
 
   <!-- Tourist Spot Floating Info Card -->
@@ -320,7 +330,7 @@
 </div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="app.js?v=20261219e"></script>
-<script src="map-hud.js?v=20261219e"></script>
+<script src="app.js?v=20261219f"></script>
+<script src="map-hud.js?v=20261219f"></script>
 </body>
 </html>
