@@ -2532,6 +2532,9 @@
   }
 
   function openTicCard(tic, spotKey) {
+    $("spotCard").dataset.kind = "tic";
+    $("spotCard").dataset.ticId = tic.id || "";
+    delete $("spotCard").dataset.spotId;
     state.openSpotId = null;
     var catLabel = tic.cat || tic.source || "JNTO";
     state.openTic = { tic: tic, spotKey: spotKey };
@@ -2577,6 +2580,9 @@
   }
 
   function openSpotCard(spot) {
+    $("spotCard").dataset.kind = "spot";
+    $("spotCard").dataset.spotId = spot.id || "";
+    delete $("spotCard").dataset.ticId;
     state.openTic = null;
     $("spotCat").textContent = spotCat(spot);
     $("spotName").textContent = spotName(spot);

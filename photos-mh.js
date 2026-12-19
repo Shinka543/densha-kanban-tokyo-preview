@@ -1,0 +1,478 @@
+"use strict";
+// T-41: tourist spot photos (Wikimedia Commons) + Kanto manhole cards (GKP) inside TIC cards + browser.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function lang() {
+    var l = (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : (document.documentElement.lang || "ja");
+    return L[l] ? l : "ja";
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  var L = {
+    ja: {
+      viewPhoto: "写真を見る", photo: "写真", close: "閉じる",
+      commons: "写真：Wikimedia Commons",
+      sekkoku: "※ポケパーク カントーの外観写真はまだ Wikimedia にないため、ポケモンフォレスト入口にある「セッコク研究所」の内観写真を表示しています。",
+      mhTitle: "マンホールカード", mhShort: "マンホールカード",
+      stActive: "配布中", stSuspended: "配布休止中", stEnded: "配布終了", stUpcoming: "配布予定",
+      pickup: "配布場所", hours: "配布時間", closed: "休業",
+      official: "公式情報 ↗", gkp: "GKP公式ページ ↗",
+      credit: "出典：下水道広報プラットホーム (GKP) マンホールカード",
+      nearbyNote: "配布場所：{p}（この案内所の近く）",
+      browserOpen: "🕳️ マンホールカード一覧 ({n})",
+      browserTitle: "関東マンホールカード ({n})",
+      prefAll: "すべて", fActive: "配布中のみ", fAll: "すべて", fTic: "案内所で配布",
+      results: "{n}件", noResults: "条件に合うカードがありません。", loading: "読み込み中…",
+      prefs: { "東京都": "東京都", "神奈川県": "神奈川県", "千葉県": "千葉県", "埼玉県": "埼玉県", "茨城県": "茨城県", "栃木県": "栃木県", "群馬県": "群馬県" }
+    },
+    en: {
+      viewPhoto: "View photo", photo: "Photo", close: "Close",
+      commons: "Photo: Wikimedia Commons",
+      sekkoku: "* Wikimedia has no exterior photo of PokéPark KANTO yet, so this shows the interior of Prof. Sekkoku Lab at the Pokémon Forest entrance.",
+      mhTitle: "Manhole Cards", mhShort: "Manhole Cards",
+      stActive: "Distributing", stSuspended: "Suspended", stEnded: "Ended", stUpcoming: "Upcoming",
+      pickup: "Pickup place", hours: "Hours", closed: "Closed",
+      official: "Official info ↗", gkp: "GKP page ↗",
+      credit: "Source: GKP (Japan Sewage Works Public Relations Platform) Manhole Cards",
+      nearbyNote: "Pickup place: {p} (near this info center)",
+      browserOpen: "🕳️ Manhole Cards ({n})",
+      browserTitle: "Kanto Manhole Cards ({n})",
+      prefAll: "All", fActive: "Distributing only", fAll: "All", fTic: "At info centers",
+      results: "{n} cards", noResults: "No cards match these filters.", loading: "Loading…",
+      prefs: { "東京都": "Tokyo", "神奈川県": "Kanagawa", "千葉県": "Chiba", "埼玉県": "Saitama", "茨城県": "Ibaraki", "栃木県": "Tochigi", "群馬県": "Gunma" }
+    },
+    "zh-TW": {
+      viewPhoto: "查看照片", photo: "照片", close: "關閉",
+      commons: "照片：維基共享資源",
+      sekkoku: "※維基共享資源目前尚無寶可夢樂園關都的外觀照片，因此顯示寶可夢森林入口處「石斛博士研究所」的內部照片。",
+      mhTitle: "人孔蓋卡", mhShort: "人孔蓋卡",
+      stActive: "發送中", stSuspended: "暫停發送", stEnded: "已結束發送", stUpcoming: "即將發送",
+      pickup: "領取地點", hours: "領取時間", closed: "休息",
+      official: "官方資訊 ↗", gkp: "GKP 官方頁面 ↗",
+      credit: "資料來源：下水道広報平台 (GKP) 人孔蓋卡",
+      nearbyNote: "領取地點：{p}（位於此服務處附近）",
+      browserOpen: "🕳️ 人孔蓋卡一覽 ({n})",
+      browserTitle: "關東人孔蓋卡 ({n})",
+      prefAll: "全部", fActive: "僅發送中", fAll: "全部", fTic: "服務處可領取",
+      results: "{n} 張", noResults: "沒有符合條件的卡片。", loading: "載入中…",
+      prefs: { "東京都": "東京都", "神奈川県": "神奈川縣", "千葉県": "千葉縣", "埼玉県": "埼玉縣", "茨城県": "茨城縣", "栃木県": "櫪木縣", "群馬県": "群馬縣" }
+    },
+    "zh-CN": {
+      viewPhoto: "查看照片", photo: "照片", close: "关闭",
+      commons: "照片：维基共享资源",
+      sekkoku: "※维基共享资源目前尚无宝可梦乐园关都的外观照片，因此显示宝可梦森林入口处“石斛博士研究所”的内部照片。",
+      mhTitle: "井盖卡", mhShort: "井盖卡",
+      stActive: "发放中", stSuspended: "暂停发放", stEnded: "已结束发放", stUpcoming: "即将发放",
+      pickup: "领取地点", hours: "领取时间", closed: "休息",
+      official: "官方信息 ↗", gkp: "GKP 官方页面 ↗",
+      credit: "数据来源：下水道宣传平台 (GKP) 井盖卡",
+      nearbyNote: "领取地点：{p}（位于此咨询处附近）",
+      browserOpen: "🕳️ 井盖卡一览 ({n})",
+      browserTitle: "关东井盖卡 ({n})",
+      prefAll: "全部", fActive: "仅发放中", fAll: "全部", fTic: "咨询处可领取",
+      results: "{n} 张", noResults: "没有符合条件的卡片。", loading: "加载中…",
+      prefs: { "東京都": "东京都", "神奈川県": "神奈川县", "千葉県": "千叶县", "埼玉県": "埼玉县", "茨城県": "茨城县", "栃木県": "栃木县", "群馬県": "群马县" }
+    },
+    ko: {
+      viewPhoto: "사진 보기", photo: "사진", close: "닫기",
+      commons: "사진: 위키미디어 공용",
+      sekkoku: "※ 위키미디어 공용에 포켓파크 간토 외관 사진이 아직 없어, 포켓몬 숲 입구에 있는 '세키코쿠 박사 연구소' 내부 사진을 표시합니다.",
+      mhTitle: "맨홀 카드", mhShort: "맨홀 카드",
+      stActive: "배포 중", stSuspended: "배포 일시 중지", stEnded: "배포 종료", stUpcoming: "배포 예정",
+      pickup: "배포 장소", hours: "배포 시간", closed: "휴무",
+      official: "공식 정보 ↗", gkp: "GKP 공식 페이지 ↗",
+      credit: "출처: 하수도 홍보 플랫폼 (GKP) 맨홀 카드",
+      nearbyNote: "배포 장소: {p} (이 안내소 근처)",
+      browserOpen: "🕳️ 맨홀 카드 목록 ({n})",
+      browserTitle: "간토 맨홀 카드 ({n})",
+      prefAll: "전체", fActive: "배포 중만", fAll: "전체", fTic: "안내소 배포",
+      results: "{n}장", noResults: "조건에 맞는 카드가 없습니다.", loading: "불러오는 중…",
+      prefs: { "東京都": "도쿄도", "神奈川県": "가나가와현", "千葉県": "지바현", "埼玉県": "사이타마현", "茨城県": "이바라키현", "栃木県": "도치기현", "群馬県": "군마현" }
+    }
+  };
+  function t(k, p) {
+    var d = L[lang()] || L.ja;
+    var s = d[k] != null ? d[k] : L.ja[k];
+    if (p && typeof s === "string") Object.keys(p).forEach(function (x) { s = s.split("{" + x + "}").join(String(p[x])); });
+    return s;
+  }
+  function prefLabel(p) { return (L[lang()].prefs && L[lang()].prefs[p]) || p; }
+  function seriesLabel(s) {
+    var m = /第\s*(\d+)\s*弾/.exec(s || "");
+    if (!m) return s || "";
+    var n = parseInt(m[1], 10);
+    var l = lang();
+    if (l === "en") return "Series " + n;
+    if (l === "zh-TW") return "第" + n + "彈";
+    if (l === "zh-CN") return "第" + n + "弹";
+    if (l === "ko") return "제" + n + "탄";
+    return "第" + n + "弾";
+  }
+  function statusLabel(st) {
+    return { active: t("stActive"), suspended: t("stSuspended"), ended: t("stEnded"), upcoming: t("stUpcoming") }[st] || st;
+  }
+
+  // ---------- Data ----------
+  var photos = null, photosP = null;
+  function loadPhotos() {
+    if (photos) return Promise.resolve(photos);
+    if (!photosP) photosP = fetch("data/spot-photos.json").then(function (r) { return r.json(); }).then(function (d) { photos = d; return d; }).catch(function () { photosP = null; return null; });
+    return photosP;
+  }
+  var mh = null, mhP = null, cardById = {};
+  function loadMh() {
+    if (mh) return Promise.resolve(mh);
+    if (!mhP) mhP = fetch("data/kanto-manhole-cards.json").then(function (r) { return r.json(); }).then(function (d) {
+      mh = d; cardById = {};
+      d.cards.forEach(function (c) { cardById[c.id] = c; });
+      mhTicCardIds = {};
+      Object.keys(d.tic).forEach(function (k) { d.tic[k].forEach(function (x) { mhTicCardIds[x.id] = true; }); });
+      return d;
+    }).catch(function (e) { mhP = null; throw e; });
+    return mhP;
+  }
+  var mhTicCardIds = {};
+
+  // ---------- Lightbox ----------
+  var lb = null;
+  function ensureLightbox() {
+    if (lb) return lb;
+    lb = document.createElement("div");
+    lb.id = "photoLightbox";
+    lb.className = "photo-lightbox";
+    lb.hidden = true;
+    lb.innerHTML =
+      '<div class="plb-backdrop" data-plb-close="1"></div>' +
+      '<div class="plb-box" role="dialog" aria-modal="true">' +
+        '<button type="button" class="plb-close" data-plb-close="1">✕</button>' +
+        '<div class="plb-imgwrap"><img class="plb-img" alt="" loading="lazy" referrerpolicy="no-referrer"></div>' +
+        '<div class="plb-cap"><div class="plb-title"></div><div class="plb-note" hidden></div><div class="plb-credit"></div><div class="plb-extra" hidden></div></div>' +
+      '</div>';
+    document.body.appendChild(lb);
+    lb.addEventListener("click", function (ev) {
+      if (ev.target && ev.target.getAttribute && ev.target.getAttribute("data-plb-close")) closeLightbox();
+    });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && lb && !lb.hidden) closeLightbox(); });
+    return lb;
+  }
+  // opts: {src, title, creditText, creditUrl, note, extraHtml}
+  var lbState = null;
+  function openLightbox(opts) {
+    ensureLightbox();
+    lbState = opts;
+    var img = lb.querySelector(".plb-img");
+    img.removeAttribute("src");
+    img.src = opts.src;
+    img.alt = opts.title || "";
+    lb.querySelector(".plb-title").textContent = opts.title || "";
+    var note = lb.querySelector(".plb-note");
+    note.hidden = !opts.note; note.textContent = opts.note || "";
+    var cr = lb.querySelector(".plb-credit");
+    cr.innerHTML = opts.creditUrl
+      ? '<a href="' + esc(opts.creditUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(opts.creditText || "") + ' ↗</a>'
+      : esc(opts.creditText || "");
+    var ex = lb.querySelector(".plb-extra");
+    ex.hidden = !opts.extraHtml; ex.innerHTML = opts.extraHtml || "";
+    lb.querySelector(".plb-close").setAttribute("aria-label", t("close"));
+    lb.hidden = false;
+    document.body.classList.add("plb-open");
+  }
+  function closeLightbox() {
+    if (!lb) return;
+    lb.hidden = true;
+    document.body.classList.remove("plb-open");
+  }
+
+  // ---------- Spot photo ----------
+  function currentTitle() { var n = $("spotName"); return n ? n.textContent.trim() : ""; }
+  function decorateSpot(spotId) {
+    loadPhotos().then(function (p) {
+      var card = $("spotCard");
+      if (!p || !card || card.hidden || card.dataset.kind !== "spot" || card.dataset.spotId !== spotId) return;
+      var ph = p[spotId];
+      var nameEl = $("spotName");
+      var old = card.querySelector(".spot-photo");
+      if (old) old.remove();
+      if (!ph) { nameEl.classList.remove("has-photo"); nameEl.onclick = null; return; }
+      nameEl.classList.add("has-photo");
+      nameEl.setAttribute("role", "button");
+      nameEl.setAttribute("tabindex", "0");
+      nameEl.setAttribute("title", t("viewPhoto"));
+      var open = function () {
+        openLightbox({
+          src: ph.u, title: currentTitle(),
+          creditText: t("commons") + " · " + ph.c.replace(/^Wikimedia Commons\s*\/\s*/, ""),
+          creditUrl: ph.w,
+          note: ph.note === "sekkoku" ? t("sekkoku") : ""
+        });
+      };
+      nameEl.onclick = open;
+      nameEl.onkeydown = function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); } };
+      var fig = document.createElement("figure");
+      fig.className = "spot-photo";
+      fig.innerHTML =
+        '<button type="button" class="spot-photo-btn" aria-label="' + esc(t("viewPhoto")) + '">' +
+          '<img loading="lazy" referrerpolicy="no-referrer" src="' + esc(ph.u) + '" alt="' + esc(currentTitle()) + '">' +
+          '<span class="spot-photo-badge">📷 ' + esc(t("viewPhoto")) + '</span>' +
+        '</button>' +
+        (ph.note === "sekkoku" ? '<figcaption class="spot-photo-note">' + esc(t("sekkoku")) + '</figcaption>' : "");
+      fig.querySelector(".spot-photo-btn").onclick = open;
+      nameEl.parentNode.insertBefore(fig, nameEl.nextSibling);
+    });
+  }
+
+  // ---------- Manhole cards in TIC card ----------
+  function muniLabel(c) {
+    var l = lang();
+    if (c.ml && c.ml[l]) return c.ml[l];
+    return c.m || "";
+  }
+  function cardTitle(c) {
+    var mu = muniLabel(c);
+    var se = seriesLabel(c.s);
+    return [prefLabel(c.p), mu && mu !== c.p ? mu : "", se].filter(Boolean).join(" ・ ");
+  }
+  function cardDetailHtml(c, match) {
+    var nearby = match && match.mt && match.mt !== "same_facility";
+    var links = [];
+    if (c.su) links.push('<a href="' + esc(c.su) + '" target="_blank" rel="noopener noreferrer">' + esc(t("official")) + '</a>');
+    if (c.gp) links.push('<a href="' + esc(c.gp) + '" target="_blank" rel="noopener noreferrer">' + esc(t("gkp")) + '</a>');
+    return (
+      '<div class="mh-meta">' +
+        (c.pl ? '<div>📍 <b>' + esc(t("pickup")) + ':</b> ' + esc(c.pl) + '</div>' : '') +
+        (c.ad ? '<div class="mh-addr">' + esc(c.ad) + '</div>' : '') +
+        (nearby && match.pn && match.pn !== c.pl ? '<div class="mh-near">' + esc(t("nearbyNote", { p: match.pn })) + '</div>' : '') +
+        (c.h ? '<div>🕒 <b>' + esc(t("hours")) + ':</b> ' + esc(c.h) + '</div>' : '') +
+        (links.length ? '<div class="mh-links">' + links.join(" · ") + '</div>' : '') +
+      '</div>'
+    );
+  }
+  function openCardLightbox(c, match) {
+    openLightbox({
+      src: c.img,
+      title: cardTitle(c),
+      creditText: t("credit"),
+      creditUrl: c.gp || "https://www.gk-p.jp/mhcard/",
+      extraHtml: '<div class="mh-lb"><span class="mh-status st-' + esc(c.st) + '">' + esc(statusLabel(c.st)) + '</span>' + cardDetailHtml(c, match) + '</div>'
+    });
+  }
+  function decorateTic(ticId) {
+    loadMh().then(function (d) {
+      var card = $("spotCard");
+      if (!card || card.hidden || card.dataset.kind !== "tic" || card.dataset.ticId !== ticId) return;
+      var old = card.querySelector(".tic-mh");
+      if (old) old.remove();
+      var stale = card.querySelector(".spot-photo");
+      if (stale) stale.remove();
+      var nameEl = $("spotName");
+      nameEl.classList.remove("has-photo"); nameEl.onclick = null;
+      var matches = d.tic[ticId];
+      var tag = $("spotCat");
+      var oldTag = card.querySelector(".mh-tic-badge");
+      if (oldTag) oldTag.remove();
+      if (!matches || !matches.length) return;
+      var badge = document.createElement("span");
+      badge.className = "mh-tic-badge";
+      badge.textContent = "🕳️ " + t("mhShort");
+      tag.parentNode.insertBefore(badge, tag.nextSibling);
+      var sec = document.createElement("div");
+      sec.className = "tic-mh";
+      sec.innerHTML = '<div class="mh-head">🕳️ ' + esc(t("mhTitle")) + ' <span class="mh-count">' + matches.length + '</span></div><div class="mh-items"></div><div class="mh-credit">' + esc(t("credit")) + '</div>';
+      var items = sec.querySelector(".mh-items");
+      matches.forEach(function (m) {
+        var c = cardById[m.id];
+        if (!c) return;
+        var it = document.createElement("div");
+        it.className = "mh-item";
+        it.innerHTML =
+          '<button type="button" class="mh-thumb" aria-label="' + esc(t("viewPhoto")) + '"><img loading="lazy" referrerpolicy="no-referrer" src="' + esc(c.img) + '" alt="' + esc(cardTitle(c)) + '"></button>' +
+          '<div class="mh-body"><div class="mh-name">' + esc(cardTitle(c)) + '</div>' +
+          '<span class="mh-status st-' + esc(c.st) + '">' + esc(statusLabel(c.st)) + '</span>' +
+          cardDetailHtml(c, m) + '</div>';
+        it.querySelector(".mh-thumb").onclick = function () { openCardLightbox(c, m); };
+        items.appendChild(it);
+      });
+      var anchor = $("spotLocker") || $("spotNear");
+      anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+    }).catch(function () {});
+  }
+
+  // ---------- TIC map highlight + browser entry (only while TIC layer is on) ----------
+  var ticBar = null;
+  function ticsOn() { var b = $("btnTics"); return !!(b && b.classList.contains("on")); }
+  function ensureTicBar() {
+    if (ticBar) return ticBar;
+    ticBar = document.createElement("div");
+    ticBar.id = "mhTicBar";
+    ticBar.className = "mh-tic-bar";
+    ticBar.hidden = true;
+    ticBar.innerHTML = '<button type="button" id="mhBrowserBtn" class="mh-browser-btn"></button>';
+    var host = document.querySelector(".hud-modes") || document.body;
+    host.parentNode.insertBefore(ticBar, host.nextSibling);
+    ticBar.querySelector("#mhBrowserBtn").onclick = openBrowser;
+    return ticBar;
+  }
+  function refreshTicBar() {
+    ensureTicBar();
+    var on = ticsOn();
+    ticBar.hidden = !on;
+    if (!on) { if (browser && !browser.hidden) closeBrowser(); return; }
+    loadMh().then(function (d) {
+      ticBar.querySelector("#mhBrowserBtn").textContent = t("browserOpen", { n: d.cards.length });
+      highlightTics();
+    }).catch(function () {});
+  }
+  var ticCoords = null;
+  function highlightTics() {
+    var map = window._dktMap;
+    if (!map || !mh || !ticsOn()) return;
+    var run = function () {
+      var src = map.getSource("kanto-tics-src");
+      var data = src && src._data;
+      if (!data || !data.features) return;
+      var feats = data.features.filter(function (f) {
+        return false;
+      });
+      if (!ticCoords) return;
+      if (!map.getSource("tic-mh-src")) {
+        map.addSource("tic-mh-src", { type: "geojson", data: { type: "FeatureCollection", features: ticCoords } });
+        map.addLayer({
+          id: "tic-mh-ring", type: "circle", source: "tic-mh-src",
+          paint: { "circle-radius": 13, "circle-color": "rgba(0,0,0,0)", "circle-stroke-width": 2.4, "circle-stroke-color": "#fbbf24", "circle-opacity": 0.95 }
+        }, map.getLayer("tic-points") ? "tic-points" : undefined);
+      }
+      if (map.getLayer("tic-mh-ring")) map.setLayoutProperty("tic-mh-ring", "visibility", ticsOn() ? "visible" : "none");
+    };
+    if (!ticCoords) {
+      fetch("data/kanto-tics.json").then(function (r) { return r.json(); }).then(function (d) {
+        ticCoords = (d.centers || []).filter(function (x) { return !!mh.tic[x.id]; }).map(function (x) {
+          return { type: "Feature", properties: { id: x.id }, geometry: { type: "Point", coordinates: [x.lng, x.lat] } };
+        });
+        run();
+      }).catch(function () {});
+    } else run();
+  }
+  function syncRingVisibility() {
+    var map = window._dktMap;
+    if (map && map.getLayer && map.getLayer("tic-mh-ring")) map.setLayoutProperty("tic-mh-ring", "visibility", ticsOn() ? "visible" : "none");
+  }
+
+  // ---------- Browser ----------
+  var browser = null;
+  var bState = { pref: "", status: "active", ticOnly: false };
+  var PREFS = ["東京都", "神奈川県", "千葉県", "埼玉県", "茨城県", "栃木県", "群馬県"];
+  function ensureBrowser() {
+    if (browser) return browser;
+    browser = document.createElement("div");
+    browser.id = "mhBrowser";
+    browser.className = "mh-browser";
+    browser.hidden = true;
+    browser.innerHTML =
+      '<div class="mhb-panel" role="dialog" aria-modal="true">' +
+        '<div class="mhb-head"><h2 class="mhb-title"></h2><button type="button" class="icon-btn mhb-close">✕</button></div>' +
+        '<div class="mhb-prefs"></div>' +
+        '<div class="mhb-status"></div>' +
+        '<div class="mhb-count"></div>' +
+        '<div class="mhb-grid"></div>' +
+        '<div class="mhb-credit"></div>' +
+      '</div>';
+    document.body.appendChild(browser);
+    browser.querySelector(".mhb-close").onclick = closeBrowser;
+    browser.addEventListener("click", function (ev) { if (ev.target === browser) closeBrowser(); });
+    return browser;
+  }
+  function renderBrowser() {
+    if (!browser || !mh) return;
+    browser.querySelector(".mhb-title").textContent = t("browserTitle", { n: mh.cards.length });
+    browser.querySelector(".mhb-close").setAttribute("aria-label", t("close"));
+    var pc = browser.querySelector(".mhb-prefs");
+    pc.innerHTML = "";
+    [["", t("prefAll")]].concat(PREFS.map(function (p) { return [p, prefLabel(p)]; })).forEach(function (pair) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "mhb-chip" + (bState.pref === pair[0] ? " on" : "");
+      b.textContent = pair[1]; b.setAttribute("data-pref", pair[0]);
+      b.onclick = function () { bState.pref = pair[0]; renderBrowser(); };
+      pc.appendChild(b);
+    });
+    var sc = browser.querySelector(".mhb-status");
+    sc.innerHTML = "";
+    [["active", t("fActive")], ["all", t("fAll")], ["tic", t("fTic")]].forEach(function (pair) {
+      var key = pair[0] === "tic" ? (bState.ticOnly ? "tic" : "") : (!bState.ticOnly ? bState.status : "");
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "mhb-chip" + (key === pair[0] ? " on" : "");
+      b.textContent = pair[1]; b.setAttribute("data-st", pair[0]);
+      b.onclick = function () {
+        if (pair[0] === "tic") bState.ticOnly = true;
+        else { bState.ticOnly = false; bState.status = pair[0]; }
+        renderBrowser();
+      };
+      sc.appendChild(b);
+    });
+    var list = mh.cards.filter(function (c) {
+      if (bState.pref && c.p !== bState.pref) return false;
+      if (bState.ticOnly) return !!mhTicCardIds[c.id];
+      if (bState.status === "active") return c.st === "active";
+      return true;
+    });
+    browser.querySelector(".mhb-count").textContent = t("results", { n: list.length });
+    var grid = browser.querySelector(".mhb-grid");
+    grid.innerHTML = "";
+    if (!list.length) grid.innerHTML = '<div class="mhb-empty">' + esc(t("noResults")) + '</div>';
+    list.forEach(function (c) {
+      var el = document.createElement("button");
+      el.type = "button";
+      el.className = "mhb-card";
+      el.setAttribute("data-card", c.id);
+      el.innerHTML =
+        '<span class="mhb-img"><img loading="lazy" referrerpolicy="no-referrer" src="' + esc(c.img) + '" alt="' + esc(cardTitle(c)) + '"></span>' +
+        '<span class="mhb-name">' + esc(cardTitle(c)) + '</span>' +
+        '<span class="mh-status st-' + esc(c.st) + '">' + esc(statusLabel(c.st)) + '</span>' +
+        (c.pl ? '<span class="mhb-place">📍 ' + esc(c.pl) + '</span>' : '');
+      el.onclick = function () { openCardLightbox(c, null); };
+      grid.appendChild(el);
+    });
+    grid.scrollTop = 0;
+    browser.querySelector(".mhb-credit").textContent = t("credit");
+  }
+  function openBrowser() {
+    ensureBrowser();
+    browser.hidden = false;
+    browser.querySelector(".mhb-grid").innerHTML = '<div class="mhb-empty">' + esc(t("loading")) + '</div>';
+    loadMh().then(renderBrowser).catch(function () {});
+  }
+  function closeBrowser() { if (browser) browser.hidden = true; }
+
+  // ---------- Wiring ----------
+  function refreshCardDecoration() {
+    var card = $("spotCard");
+    if (!card || card.hidden) return;
+    if (card.dataset.kind === "spot" && card.dataset.spotId) decorateSpot(card.dataset.spotId);
+    else if (card.dataset.kind === "tic" && card.dataset.ticId) decorateTic(card.dataset.ticId);
+  }
+  function onLangChange() {
+    setTimeout(function () {
+      refreshCardDecoration();
+      refreshTicBar();
+      if (browser && !browser.hidden) renderBrowser();
+      if (lb && !lb.hidden && lbState && lbState.rerender) lbState.rerender();
+    }, 30);
+  }
+  function boot() {
+    var card = $("spotCard");
+    if (card && window.MutationObserver) {
+      new MutationObserver(function () { refreshCardDecoration(); }).observe(card, { attributes: true, attributeFilter: ["hidden", "data-spot-id", "data-tic-id", "data-kind"] });
+    }
+    var bt = $("btnTics");
+    if (bt) bt.addEventListener("click", function () { setTimeout(function () { refreshTicBar(); syncRingVisibility(); }, 50); });
+    var menu = $("langMenu");
+    if (menu) menu.addEventListener("click", onLangChange, true);
+    ensureTicBar();
+    refreshTicBar();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+
+  window.DKT_PHOTOS = { openLightbox: openLightbox, openBrowser: openBrowser };
+})();
