@@ -1062,3 +1062,18 @@ button{font-family:inherit;color:inherit}
 }
 .gps-approach-note[hidden]{display:none}
 .maplibregl-marker:has(.gps-user-dot){z-index:6}
+
+/* ===== T-32: tappable leg cards + iPhone layout polish ===== */
+.step-leg.leg-tappable{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,box-shadow .15s,background .15s}
+.step-leg.leg-tappable:hover{border-color:rgba(0,240,255,.55);box-shadow:0 0 10px rgba(0,240,255,.18)}
+.step-leg.leg-tappable:active{background:rgba(10,26,56,.9);border-color:rgba(0,240,255,.7)}
+.step-leg.leg-tappable.expanded{border-color:rgba(0,240,255,.45)}
+.step-leg.leg-tappable:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.step-leg .leg-board-btn{cursor:pointer}
+@media (max-width:899px){
+  .route-panel{
+    left:10px;right:10px;width:auto;max-width:calc(100vw - 20px);box-sizing:border-box;
+    margin:0;
+  }
+  .hud-top{padding-top:max(8px,env(safe-area-inset-top))}
+}

@@ -1753,8 +1753,10 @@
       function paintStops() {
         var open = !!expandedLegs[key];
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
-        toggle.textContent = open ? "▲ 経由駅を閉じる" : "▼ 経由駅を表示（" + stations.length + "駅）";
+        toggle.textContent = open ? "▲ 経由駅を閉じる" : "▼ タップで経由駅（" + stations.length + "駅）";
         listEl.hidden = !open;
+        div.classList.toggle("expanded", open);
+        div.setAttribute("aria-expanded", open ? "true" : "false");
       }
       stations.forEach(function (nm, k) {
         var li = document.createElement("li");
@@ -1772,6 +1774,24 @@
       paintStops();
       div.appendChild(toggle);
       div.appendChild(listEl);
+      // Whole leg card is tappable to expand / collapse the passed-stations list
+      div.classList.add("leg-tappable");
+      div.setAttribute("role", "button");
+      div.setAttribute("tabindex", "0");
+      div.setAttribute("aria-label", seg.line + " " + seg.fromName + " → " + seg.toName + " の経由駅を表示");
+      div.addEventListener("click", function (ev) {
+        if (ev.target.closest && ev.target.closest(".leg-board-btn")) return;
+        expandedLegs[key] = !expandedLegs[key];
+        paintStops();
+      });
+      div.addEventListener("keydown", function (ev) {
+        if (ev.target !== div) return;
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          expandedLegs[key] = !expandedLegs[key];
+          paintStops();
+        }
+      });
       stepsEl.appendChild(div);
     } else {
       var est = transferEstimates(seg, ctx.prevRail, ctx.nextRail);
