@@ -1,0 +1,139 @@
+"use strict";
+// T-45: map failure fallback (WebGL / base map tiles) + always-visible OSM attribution.
+(function () {
+  var L = {
+    ja: { webglT: "地図を表示できません", webglD: "このブラウザでは WebGL（地図の描画機能）が使えないか、無効になっています。", tilesT: "地図の読み込みに失敗しました", tilesD: "ベースマップのタイルを読み込めませんでした。通信環境をご確認ください。", retry: "再試行", note: "駅看板情報とルート検索は引き続き利用できます。", osm: "© OpenStreetMap contributors" },
+    en: { webglT: "Map cannot be displayed", webglD: "WebGL (map rendering) is unavailable or disabled in this browser.", tilesT: "Map failed to load", tilesD: "The base map tiles could not be loaded. Please check your connection.", retry: "Retry", note: "Station Board and route search still work.", osm: "© OpenStreetMap contributors" },
+    "zh-TW": { webglT: "無法顯示地圖", webglD: "此瀏覽器無法使用或已停用 WebGL（地圖繪製功能）。", tilesT: "地圖載入失敗", tilesD: "無法載入底圖圖磚，請確認網路連線。", retry: "重試", note: "車站看板與路線搜尋仍可正常使用。", osm: "© OpenStreetMap contributors" },
+    "zh-CN": { webglT: "无法显示地图", webglD: "此浏览器无法使用或已禁用 WebGL（地图绘制功能）。", tilesT: "地图加载失败", tilesD: "无法加载底图瓦片，请检查网络连接。", retry: "重试", note: "车站看板与路线搜索仍可正常使用。", osm: "© OpenStreetMap contributors" },
+    ko: { webglT: "지도를 표시할 수 없습니다", webglD: "이 브라우저에서는 WebGL(지도 렌더링 기능)을 사용할 수 없거나 비활성화되어 있습니다.", tilesT: "지도를 불러오지 못했습니다", tilesD: "배경 지도 타일을 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.", retry: "다시 시도", note: "역 전광판과 경로 검색은 계속 사용할 수 있습니다.", osm: "© OpenStreetMap contributors" }
+  };
+  function lang() {
+    var l = (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : (document.documentElement.lang || "ja");
+    return L[l] ? l : "ja";
+  }
+  function t(k) { return L[lang()][k] || L.ja[k]; }
+
+  var overlay = null, reason = null;
+  function ensureOverlay() {
+    if (overlay) return overlay;
+    overlay = document.createElement("div");
+    overlay.id = "mapErrorOverlay";
+    overlay.className = "map-error-overlay";
+    overlay.hidden = true;
+    overlay.setAttribute("role", "alert");
+    overlay.innerHTML = '<div class="meo-card"><div class="meo-icon" aria-hidden="true">🗺️</div><h2 class="meo-title"></h2><p class="meo-desc"></p><button type="button" class="meo-retry"></button><p class="meo-note"></p></div>';
+    var host = document.getElementById("appShell") || document.body;
+    host.appendChild(overlay);
+    overlay.querySelector(".meo-retry").addEventListener("click", function () {
+      try { sessionStorage.setItem("dkt_map_retry", "1"); } catch (e) {}
+      location.reload();
+    });
+    return overlay;
+  }
+  function renderOverlay() {
+    if (!overlay || !reason) return;
+    var webgl = reason === "webgl";
+    overlay.querySelector(".meo-title").textContent = t(webgl ? "webglT" : "tilesT");
+    overlay.querySelector(".meo-desc").textContent = t(webgl ? "webglD" : "tilesD");
+    overlay.querySelector(".meo-retry").textContent = t("retry");
+    overlay.querySelector(".meo-note").textContent = t("note");
+  }
+  function showOverlay(r) {
+    if (reason && reason === "webgl" && r !== "webgl") return;
+    reason = r;
+    ensureOverlay();
+    renderOverlay();
+    overlay.hidden = false;
+    overlay.dataset.reason = r;
+  }
+  function hideOverlay() {
+    if (overlay && reason !== "webgl") { overlay.hidden = true; reason = null; }
+  }
+
+  // ---------- Attribution chip ----------
+  var chip = null;
+  function placeChip() {
+    if (!chip) return;
+    var hb = document.querySelector(".hud-bottom");
+    var bottom = 12;
+    if (hb) {
+      var top = Infinity;
+      Array.prototype.forEach.call(hb.children, function (ch) {
+        if (getComputedStyle(ch).display === "none") return;
+        var r = ch.getBoundingClientRect();
+        if (r.height > 0 && r.top < top) top = r.top;
+      });
+      if (isFinite(top)) bottom = Math.max(8, window.innerHeight - top + 6);
+    }
+    chip.style.bottom = bottom + "px";
+  }
+  function buildChip() {
+    if (chip) return;
+    chip = document.createElement("div");
+    chip.id = "osmAttrib";
+    chip.className = "osm-attrib";
+    chip.innerHTML = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a>';
+    (document.getElementById("appShell") || document.body).appendChild(chip);
+    placeChip();
+    window.addEventListener("resize", placeChip);
+    if (window.ResizeObserver) {
+      var hb = document.querySelector(".hud-bottom");
+      if (hb) { var ro = new ResizeObserver(placeChip); ro.observe(hb); Array.prototype.forEach.call(hb.children, function (c) { ro.observe(c); }); }
+    }
+    setInterval(placeChip, 1500);
+  }
+
+  // ---------- Map health ----------
+  var loaded = false, tileErrors = 0, styleFailed = false, attached = null;
+  function isBaseTileError(e) {
+    if (!e) return false;
+    var src = e.sourceId || (e.source && e.source.id) || "";
+    if (src && src !== "openmaptiles" && src !== "ne2_shaded") return false;
+    if (e.tile || src) return true;
+    var msg = (e.error && e.error.message) || "";
+    return /style|Failed to fetch|AJAXError|40\d|50\d/i.test(msg) && !src;
+  }
+  function attach(map) {
+    if (!map || attached === map) return;
+    attached = map;
+    map.on("load", function () { loaded = true; hideOverlay(); });
+    map.on("error", function (e) {
+      if (isBaseTileError(e)) {
+        tileErrors++;
+        if (!loaded && (styleFailed || tileErrors >= 4)) showOverlay("tiles");
+      }
+      if (!loaded && e && !e.sourceId && !e.tile && e.error && /style/i.test(String(e.error.message || e.error.url || ""))) styleFailed = true;
+    });
+    setTimeout(function () {
+      if (!loaded && !map.loaded()) showOverlay("tiles");
+    }, 12000);
+  }
+  function watch() {
+    if (window.DKT_MAP_FAIL === "webgl") { showOverlay("webgl"); return; }
+    if (window._dktMap) { attach(window._dktMap); return; }
+    if (!window.maplibregl) { showOverlay("tiles"); return; }
+  }
+
+  function boot() {
+    buildChip();
+    window.addEventListener("dkt-map-fail", function (ev) { showOverlay((ev.detail && ev.detail.reason) || "webgl"); });
+    var tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      watch();
+      if (attached || reason === "webgl" || tries > 60) {
+        clearInterval(iv);
+        if (!attached && !reason) {
+          // map never created (e.g. init error) -> check after grace period
+          setTimeout(function () { if (!window._dktMap && !reason) showOverlay(window.maplibregl ? "tiles" : "tiles"); }, 12000);
+        }
+      }
+    }, 250);
+    var menu = document.getElementById("langMenu");
+    if (menu) menu.addEventListener("click", function () { setTimeout(renderOverlay, 0); }, true);
+    window.addEventListener("dkt-dict-ready", function () { setTimeout(renderOverlay, 0); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+  window.DKT_MAP_FALLBACK = { show: showOverlay, place: placeChip };
+})();

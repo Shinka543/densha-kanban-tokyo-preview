@@ -327,12 +327,12 @@
       pqFav: "常用駅", pqHist: "入力履歴", pqHubs: "主要ターミナル",
       roleXfer: "乗換駅", roleVia: "経由駅", roleDest: "目的地", roleOrigin: "出発駅",
       altRef: "基準：{st}", altNormalHead: "● 現在の路線は平常運転です（実運行情報）",
-      altNormalSub: "万が一の遅延時にすぐ切り替えられる周辺1.2km以内の別路線・他社駅を表示しています。",
+      altNormalSub: "万が一の遅延時にすぐ切り替えられる周辺1.5km以内の別路線・他社駅を表示しています。",
       altWarnHead: "⚠ {line}：{label}（実運行情報）",
       altWarnSub: "迂回ルート・待ち時間で寄れる周辺スポット・別路線候補を表示しています。",
       altSecHead: "附近の別路線・他社駅（半径 1.2km）",
-      altNoRail: "半径1.2km以内に他路線の駅が見つかりませんでした。",
-      altWalk: "{d}m（徒歩約{m}分）",
+      altNearHead: "付近の別路線・他社駅（半径 {r}）", altNoRail: "半径{r}以内に他路線の駅が見つかりませんでした。",
+      altWalk: "{d}（徒歩約{m}分）",
       simTag: "仮想遅延テスト（シミュレーション）", simStart: "⚡ 仮想遅延をテスト", simStop: "シミュレーション解除",
       simRunning: "現在「{line}」の仮想遅延テスト中（※実運行は平常運転です）。",
       simReady: "実運行には影響しません。「{line}」遅延時の迂回＆観光リカバリーを体験できます。",
@@ -349,7 +349,7 @@
       hndCounts: "到着 {a}便 ・ 出発 {d}便", hndArr: "到着", hndDep: "出発",
       pathwaysBadge: "♿ GTFS-Pathways 対象駅（{hubs}）",
       stopoverBadge: "★ 寄り道中", stopoverExit: "寄り道解除",
-      approachNote: "📍 駅接近（{st}・約{d}）", nextDayPrefix: "翌", roleBoard: "駅看板情報の駅", lockerNone: "この駅の公式確認済みロッカー情報は未登録です", odptStatusHead: "📡 ODPT リアルタイム運行情報（実データ）", odptStatusWarn: "遅延・変更 {n}件 / 全{tot}路線", odptStatusOk: "全{tot}路線 平常運転", odptStatusOkSub: "ODPT公式運行情報を受信中。現在、大きな運転見合わせはありません。"
+      approachNote: "📍 駅接近（{st}・約{d}）", nextDayPrefix: "翌", roleBoard: "駅看板情報の駅", lockerNone: "この駅の公式確認済みロッカー情報は未登録です", odptStatusHead: "📡 ODPT リアルタイム運行情報（実データ）", odptStatusWarn: "遅延・変更 {n}件 / 全{tot}路線", odptStatusOk: "全{tot}路線 平常運転", odptStatusOkSub: "ODPT公式運行情報を受信中。現在、大きな運転見合わせはありません。", odptKindSuspend: "運休・見合わせ", odptKindDelay: "遅延", odptKindNotice: "お知らせ", odptStatusNormalCount: "ほか{n}路線は平常運転"
     },
     en: {
       odptLive: "LIVE ODPT · {live} + Timetable · {hyb}", odptLiveOnly: "LIVE ODPT · {live} trains", odptHybOnly: "Timetable · {hyb} trains", odptOffline: "ODPT reconnecting",
@@ -358,12 +358,12 @@
       pqFav: "Favorites", pqHist: "Recent", pqHubs: "Major Terminals",
       roleXfer: "Transfer", roleVia: "Via", roleDest: "Destination", roleOrigin: "Origin",
       altRef: "Base: {st}", altNormalHead: "● Current line is operating normally (Live)",
-      altNormalSub: "Showing alternative lines and stations within 1.2km in case of service disruptions.",
+      altNormalSub: "Showing alternative lines and stations within 1.5km in case of service disruptions.",
       altWarnHead: "⚠ {line}: {label} (Live)",
       altWarnSub: "Showing bypass routes, nearby waiting spots, and alternative lines.",
       altSecHead: "Nearby Alternative Lines & Stations (1.2km)",
-      altNoRail: "No alternative rail stations found within 1.2km.",
-      altWalk: "{d}m (~{m} min walk)",
+      altNearHead: "Nearby stations on other lines (within {r})", altNoRail: "No alternative rail stations found within {r}.",
+      altWalk: "{d} (~{m} min walk)",
       simTag: "Simulated Delay Test", simStart: "⚡ Test Delay Recovery", simStop: "Stop Simulation",
       simRunning: "Simulating delay on {line} (actual service is normal).",
       simReady: "Does not affect live data. Preview bypass & sightseeing recovery for {line}.",
@@ -380,7 +380,7 @@
       hndCounts: "{a} arrivals · {d} departures", hndArr: "Arrivals", hndDep: "Departures",
       pathwaysBadge: "♿ GTFS-Pathways Hub ({hubs})",
       stopoverBadge: "★ Stopover", stopoverExit: "Clear Stopover",
-      approachNote: "📍 Approaching {st} (~{d})", nextDayPrefix: "+1 ", roleBoard: "Board station", lockerNone: "No verified locker info registered for this station", odptStatusHead: "📡 ODPT Live Service Status", odptStatusWarn: "{n} delays/notices / {tot} lines", odptStatusOk: "All {tot} lines normal", odptStatusOkSub: "Receiving official ODPT live service status. No major suspensions."
+      approachNote: "📍 Approaching {st} (~{d})", nextDayPrefix: "+1 ", roleBoard: "Board station", lockerNone: "No verified locker info registered for this station", odptStatusHead: "📡 ODPT Live Service Status", odptStatusWarn: "{n} delays/notices / {tot} lines", odptStatusOk: "All {tot} lines normal", odptStatusOkSub: "Receiving official ODPT live service status. No major suspensions.", odptKindSuspend: "Suspended", odptKindDelay: "Delay", odptKindNotice: "Notice", odptStatusNormalCount: "{n} other lines operating normally"
     },
     "zh-TW": {
       odptLive: "LIVE ODPT · {live} ＋ 時刻表 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}班列車", odptHybOnly: "時刻表 · {hyb}班列車", odptOffline: "ODPT 等待重新連線",
@@ -389,12 +389,12 @@
       pqFav: "常用車站", pqHist: "搜尋紀錄", pqHubs: "主要轉乘樞紐",
       roleXfer: "轉乘站", roleVia: "途經站", roleDest: "目的地", roleOrigin: "出發站",
       altRef: "基準：{st}", altNormalHead: "● 目前路線正常行駛（即時運行資訊）",
-      altNormalSub: "以下顯示半徑 1.2km 內可立即改搭的替代路線與他社車站。",
+      altNormalSub: "以下顯示半徑 1.5km 內可立即改搭的替代路線與他社車站。",
       altWarnHead: "⚠ {line}：{label}（即時運行資訊）",
       altWarnSub: "以下顯示繞道建議、候車可順遊景點與周邊替代路線。",
       altSecHead: "周邊替代路線・他社車站（半徑 1.2km）",
-      altNoRail: "半徑 1.2km 內未找到其他路線車站。",
-      altWalk: "{d}m（步行約{m}分）",
+      altNearHead: "周邊替代路線・他社車站（半徑 {r}）", altNoRail: "半徑 {r} 內未找到其他路線車站。",
+      altWalk: "{d}（步行約{m}分）",
       simTag: "模擬誤點測試", simStart: "⚡ 測試誤點應變", simStop: "結束模擬",
       simRunning: "目前正在模擬「{line}」誤點（※實際路線正常行駛）。",
       simReady: "不影響實際資料，可體驗「{line}」誤點時的繞道與觀光救援功能。",
@@ -411,7 +411,7 @@
       hndCounts: "抵達 {a}班・出發 {d}班", hndArr: "抵達", hndDep: "出發",
       pathwaysBadge: "♿ GTFS-Pathways 支援樞紐（{hubs}）",
       stopoverBadge: "★ 順遊中", stopoverExit: "取消順遊",
-      approachNote: "📍 接近車站（{st}・約{d}）", nextDayPrefix: "次日 ", roleBoard: "目前看板車站", lockerNone: "此站尚無官方已驗證的置物櫃資料", odptStatusHead: "📡 ODPT 即時運行狀態（實際資料）", odptStatusWarn: "誤點・異動 {n}件／共 {tot} 條路線", odptStatusOk: "全 {tot} 條路線正常行駛", odptStatusOkSub: "正在接收 ODPT 官方即時運行狀態，目前無重大停駛。"
+      approachNote: "📍 接近車站（{st}・約{d}）", nextDayPrefix: "次日 ", roleBoard: "目前看板車站", lockerNone: "此站尚無官方已驗證的置物櫃資料", odptStatusHead: "📡 ODPT 即時運行狀態（實際資料）", odptStatusWarn: "誤點・異動 {n}件／共 {tot} 條路線", odptStatusOk: "全 {tot} 條路線正常行駛", odptStatusOkSub: "正在接收 ODPT 官方即時運行狀態，目前無重大停駛。", odptKindSuspend: "停駛", odptKindDelay: "誤點", odptKindNotice: "運行通知", odptStatusNormalCount: "其他 {n} 條路線正常行駛"
     },
     "zh-CN": {
       odptLive: "LIVE ODPT · {live} ＋ 时刻表 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}班列车", odptHybOnly: "时刻表 · {hyb}班列车", odptOffline: "ODPT 等待重连",
@@ -420,12 +420,12 @@
       pqFav: "常用车站", pqHist: "搜索记录", pqHubs: "主要换乘枢纽",
       roleXfer: "换乘站", roleVia: "途经站", roleDest: "目的地", roleOrigin: "出发站",
       altRef: "基准：{st}", altNormalHead: "● 当前线路正常运行（实时运行信息）",
-      altNormalSub: "以下显示半径 1.2km 内可随时改乘的替代线路与他社车站。",
+      altNormalSub: "以下显示半径 1.5km 内可随时改乘的替代线路与他社车站。",
       altWarnHead: "⚠ {line}：{label}（实时运行信息）",
       altWarnSub: "以下显示绕行方案、候车可逛景点与周边替代线路。",
       altSecHead: "周边替代线路・他社车站（半径 1.2km）",
-      altNoRail: "半径 1.2km 内未找到其他线路车站。",
-      altWalk: "{d}m（步行约{m}分）",
+      altNearHead: "周边替代线路・其他公司车站（半径 {r}）", altNoRail: "半径 {r} 内未找到其他线路车站。",
+      altWalk: "{d}（步行约{m}分）",
       simTag: "模拟晚点测试", simStart: "⚡ 测试晚点应对", simStop: "结束模拟",
       simRunning: "当前正在模拟「{line}」晚点（※实际线路正常运行）。",
       simReady: "不影响实际数据，可体验「{line}」晚点时的绕行与观光救援功能。",
@@ -442,7 +442,7 @@
       hndCounts: "到达 {a}班・出发 {d}班", hndArr: "到达", hndDep: "出发",
       pathwaysBadge: "♿ GTFS-Pathways 支持枢纽（{hubs}）",
       stopoverBadge: "★ 顺游中", stopoverExit: "取消顺游",
-      approachNote: "📍 接近车站（{st}・约{d}）", nextDayPrefix: "次日 ", roleBoard: "当前看板车站", lockerNone: "此站尚无官方已验证的储物柜信息", odptStatusHead: "📡 ODPT 实时运行状态（实际数据）", odptStatusWarn: "晚点・变更 {n}条／共 {tot} 条线路", odptStatusOk: "全 {tot} 条线路正常运行", odptStatusOkSub: "正在接收 ODPT 官方实时运行状态，目前无重大停运。"
+      approachNote: "📍 接近车站（{st}・约{d}）", nextDayPrefix: "次日 ", roleBoard: "当前看板车站", lockerNone: "此站尚无官方已验证的储物柜信息", odptStatusHead: "📡 ODPT 实时运行状态（实际数据）", odptStatusWarn: "晚点・变更 {n}条／共 {tot} 条线路", odptStatusOk: "全 {tot} 条线路正常运行", odptStatusOkSub: "正在接收 ODPT 官方实时运行状态，目前无重大停运。", odptKindSuspend: "停运", odptKindDelay: "晚点", odptKindNotice: "运行通知", odptStatusNormalCount: "其他 {n} 条线路正常运行"
     },
     ko: {
       odptLive: "LIVE ODPT · {live} + 시간표 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}편", odptHybOnly: "시간표 · {hyb}편", odptOffline: "ODPT 재연결 대기 중",
@@ -451,12 +451,12 @@
       pqFav: "즐겨찾는 역", pqHist: "최근 기록", pqHubs: "주요 터미널",
       roleXfer: "환승역", roleVia: "경유역", roleDest: "도착역", roleOrigin: "출발역",
       altRef: "기준: {st}", altNormalHead: "● 현재 노선은 정상 운행 중입니다 (실시간)",
-      altNormalSub: "지연 시 바로 갈아탈 수 있는 반경 1.2km 이내 대체 노선 및 타사 역을 표시합니다.",
+      altNormalSub: "지연 시 바로 갈아탈 수 있는 반경 1.5km 이내 대체 노선 및 타사 역을 표시합니다.",
       altWarnHead: "⚠ {line}: {label} (실시간)",
       altWarnSub: "우회 경로, 대기 중 들를 수 있는 주변 명소, 대체 노선을 표시합니다.",
       altSecHead: "주변 대체 노선·타사 역 (반경 1.2km)",
-      altNoRail: "반경 1.2km 이내에 다른 노선의 역이 없습니다.",
-      altWalk: "{d}m (도보 약 {m}분)",
+      altNearHead: "주변 다른 노선・타사 역 (반경 {r})", altNoRail: "반경 {r} 이내에 다른 노선의 역이 없습니다.",
+      altWalk: "{d} (도보 약 {m}분)",
       simTag: "가상 지연 테스트", simStart: "⚡ 지연 대응 테스트", simStop: "시뮬레이션 종료",
       simRunning: "현재 '{line}' 가상 지연 테스트 중입니다 (실제 운행은 정상).",
       simReady: "실제 데이터에 영향을 주지 않습니다. '{line}' 지연 시 우회 및 관광 추천을 체험해 보세요.",
@@ -473,7 +473,7 @@
       hndCounts: "도착 {a}편 · 출발 {d}편", hndArr: "도착", hndDep: "출발",
       pathwaysBadge: "♿ GTFS-Pathways 대상역 ({hubs})",
       stopoverBadge: "★ 경유 중", stopoverExit: "경유 해제",
-      approachNote: "📍 역 접근 ({st} · 약 {d})", nextDayPrefix: "익일 ", roleBoard: "전광판 역", lockerNone: "이 역의 공식 확인된 보관함 정보가 등록되어 있지 않습니다", odptStatusHead: "📡 ODPT 실시간 운행 정보", odptStatusWarn: "지연·변경 {n}건 / 전체 {tot}개 노선", odptStatusOk: "전체 {tot}개 노선 정상 운행", odptStatusOkSub: "ODPT 공식 실시간 운행 정보를 수신 중입니다. 현재 큰 운행 중단은 없습니다."
+      approachNote: "📍 역 접근 ({st} · 약 {d})", nextDayPrefix: "익일 ", roleBoard: "전광판 역", lockerNone: "이 역의 공식 확인된 보관함 정보가 등록되어 있지 않습니다", odptStatusHead: "📡 ODPT 실시간 운행 정보", odptStatusWarn: "지연·변경 {n}건 / 전체 {tot}개 노선", odptStatusOk: "전체 {tot}개 노선 정상 운행", odptStatusOkSub: "ODPT 공식 실시간 운행 정보를 수신 중입니다. 현재 큰 운행 중단은 없습니다.", odptKindSuspend: "운행 중지", odptKindDelay: "지연", odptKindNotice: "운행 안내", odptStatusNormalCount: "다른 {n}개 노선 정상 운행"
     }
   };
   Object.keys(EXTRA_I18N).forEach(function (lk) {
@@ -1618,8 +1618,23 @@
   }
 
   // ---------- MapLibre 3D Neon Map Setup ----------
+  function webglAvailable() {
+    try {
+      if (!window.WebGLRenderingContext) return false;
+      var c = document.createElement("canvas");
+      return !!(c.getContext("webgl2") || c.getContext("webgl") || c.getContext("experimental-webgl"));
+    } catch (e) { return false; }
+  }
+
   function initMap() {
-    var map = new maplibregl.Map({
+    if (!window.maplibregl || !webglAvailable()) {
+      window.DKT_MAP_FAIL = "webgl";
+      window.dispatchEvent(new CustomEvent("dkt-map-fail", { detail: { reason: "webgl" } }));
+      return;
+    }
+    var map;
+    try {
+      map = new maplibregl.Map({
       container: "map",
       style: "https://tiles.openfreemap.org/styles/dark",
       center: [139.705, 35.698],
@@ -1628,7 +1643,12 @@
       bearing: -16,
       antialias: true,
       maxPitch: 68
-    });
+      });
+    } catch (e) {
+      window.DKT_MAP_FAIL = "webgl";
+      window.dispatchEvent(new CustomEvent("dkt-map-fail", { detail: { reason: "webgl" } }));
+      return;
+    }
 
     state.map = map;
     window._dktMap = map;
@@ -3722,25 +3742,98 @@
     );
   }
 
+  // T-45: classify ODPT train information: normal vs delay / suspension / notice
+  function odptStatusKind(st, txt) {
+    if (isNormalStatusText(st, txt)) return "normal";
+    var c = (st || "") + " " + (txt || "");
+    if (/見合わせ|運休|運転取りやめ|取りやめ/.test(st || "")) return "suspend";
+    if (/遅延|遅れ/.test(st || "")) return "delay";
+    if (/運転を見合わせ|運休/.test(txt || "") && !/場合|可能性|恐れ|おそれ/.test(txt || "")) return "suspend";
+    return "notice";
+  }
+  var rwNameCache = null;
+  function railwayJaName(rw) {
+    if (!rwNameCache) {
+      rwNameCache = {};
+      try {
+        if (state.index && state.index.operators) {
+          state.index.operators.forEach(function (op) {
+            op.lines.forEach(function (ln) { (ln.rws || []).forEach(function (r) { if (!rwNameCache[r]) rwNameCache[r] = ln.name; }); });
+          });
+        }
+      } catch (e) {}
+    }
+    return rwNameCache[rw] || "";
+  }
+  function odptAllStatusItems() {
+    var items = state.odpt.statusItems || [];
+    var out = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (!it) continue;
+      var stJa = (it.status && (it.status.ja || it.status.en)) || (typeof it.status === "string" ? it.status : "");
+      var txJa = (it.text && (it.text.ja || it.text.en)) || (typeof it.text === "string" ? it.text : "");
+      var txEn = (it.text && it.text.en) || "";
+      var rw = (it.rw || "").replace("odpt.Railway:", "");
+      out.push({ op: (it.op || "").replace("odpt.Operator:", ""), rw: rw, status: stJa, text: txJa, textEn: txEn, kind: odptStatusKind(stJa, txJa) });
+    }
+    return out;
+  }
+  var RW_JA_FALLBACK = { "JR-East.Tohoku": "東北本線" };
+  function statusLineLabel(a) {
+    var ja = railwayJaName(a.rw);
+    if (!ja && a.rw && window.DKT_TR) {
+      try {
+        var dict = window.DKT_TR;
+        var byId = dict.railwayNameById ? dict.railwayNameById(a.rw) : "";
+        if (byId) ja = byId;
+      } catch (e) {}
+    }
+    if (!ja && a.rw) {
+      var DICT = window.__dktDict || null;
+      if (DICT && DICT.railwaysById && DICT.railwaysById[a.rw]) ja = DICT.railwaysById[a.rw];
+    }
+    if (!ja && a.rw && RW_JA_FALLBACK[a.rw]) ja = RW_JA_FALLBACK[a.rw];
+    if (!ja && a.text) {
+      // lines outside our graph: JR notices start with the line name, e.g. 「釜石線は、…」 「１２月２０日の大湊線は、…」
+      var m = String(a.text).match(/^(?:[０-９0-9]+月[０-９0-9]+日の)?([^、。は（(\s]{1,14}?線(?:（[^）]{1,10}）)?)/);
+      if (m) ja = m[1];
+    }
+    if (ja) {
+      var label = trLn(ja, a.rw, a.op);
+      if (label) return label;
+    }
+    var opName = { "jre-is": "JR東日本", "JR-East": "JR東日本" }[a.op] || a.op;
+    return opName ? trOp(opName) : "";
+  }
+
   function renderOdptStatusSummary() {
     var box = $("odptStatusSummary");
     if (!box) return;
     if (!state.odpt.statusOk) { box.hidden = true; return; }
-    var abnorm = odptAbnormalItems();
+    var all = odptAllStatusItems();
+    var abnorm = all.filter(function (a) { return a.kind !== "normal"; });
+    var normalCount = all.length - abnorm.length;
     box.hidden = false;
     if (abnorm.length) {
       box.className = "odpt-status-box warn";
-      var lis = abnorm.slice(0, 5).map(function (a) {
-        var rwName = trLn(a.rw, a.rw);
-        return '<li><strong>' + escHtml(rwName) + '</strong>' + (currentLang === "ja" ? '（' + escHtml(a.status) + '）：' + escHtml(a.text.slice(0, 90)) : '') + '</li>';
+      var order = { suspend: 0, delay: 1, notice: 2 };
+      abnorm.sort(function (a, b) { return order[a.kind] - order[b.kind]; });
+      var lis = abnorm.map(function (a) {
+        var badge = a.kind === "suspend" ? t("odptKindSuspend") : a.kind === "delay" ? t("odptKindDelay") : t("odptKindNotice");
+        var detail = "";
+        if (currentLang === "ja" && a.text) detail = '<span class="odpt-status-text">' + escHtml(a.text.slice(0, 90)) + '</span>';
+        else if (currentLang === "en" && a.textEn) detail = '<span class="odpt-status-text">' + escHtml(a.textEn.slice(0, 140)) + '</span>';
+        return '<li><span class="odpt-kind k-' + a.kind + '">' + escHtml(badge) + '</span> <strong>' + escHtml(statusLineLabel(a)) + '</strong>' + detail + '</li>';
       }).join("");
       box.innerHTML =
-        '<div class="odpt-status-head"><span>' + escHtml(t("odptStatusHead")) + '</span><span>' + escHtml(t("odptStatusWarn", { n: abnorm.length, tot: state.odpt.statusItems.length })) + '</span></div>' +
+        '<div class="odpt-status-head"><span>' + escHtml(t("odptStatusHead")) + '</span><span>' + escHtml(t("odptStatusWarn", { n: abnorm.length, tot: all.length })) + '</span></div>' +
+        '<div class="odpt-status-sub">' + escHtml(t("odptStatusNormalCount", { n: normalCount })) + '</div>' +
         '<ul class="odpt-status-list">' + lis + '</ul>';
     } else {
       box.className = "odpt-status-box";
       box.innerHTML =
-        '<div class="odpt-status-head"><span>' + escHtml(t("odptStatusHead")) + '</span><span>' + escHtml(t("odptStatusOk", { tot: state.odpt.statusItems.length })) + '</span></div>' +
+        '<div class="odpt-status-head"><span>' + escHtml(t("odptStatusHead")) + '</span><span>' + escHtml(t("odptStatusOk", { tot: all.length })) + '</span></div>' +
         '<div>' + escHtml(t("odptStatusOkSub")) + '</div>';
     }
   }
@@ -3972,11 +4065,18 @@
   }
 
   // ---------- Alternative Mobility Tab ----------
+  function fmtAltDist(m) {
+    if (!isFinite(m)) return "";
+    return m >= 1000 ? (m / 1000).toFixed(1) + " km" : Math.round(m) + " m";
+  }
+
   function renderAltMobility() {
     var g = state.graph;
     if (!g) return;
     var originNodes = g.byName[state.origin.name] || [];
-    var ref = originNodes[0];
+    // T-45: byName stores node indexes, not node objects (root cause of NaN distances)
+    var ref = originNodes.length ? g.nodes[originNodes[0]] : null;
+    if (ref && !(isFinite(ref.lat) && isFinite(ref.lng))) ref = null;
     $("altOriginRef").textContent = t("altRef", { st: trSt(state.origin.name) });
 
     var sel = window.DKT && window.DKT.getSel ? window.DKT.getSel() : null;
@@ -4092,23 +4192,31 @@
     listEl.innerHTML = "";
     if (!ref) return;
 
-    var bestByOpLine = {};
-    g.nodes.forEach(function (n) {
-      if (n.op === ref.op && n.line === ref.line) return;
-      var d = hav(ref.lat, ref.lng, n.lat, n.lng);
-      if (d > 1200) return;
-      var key = n.op + "|" + n.name;
-      if (!bestByOpLine[key] || d < bestByOpLine[key].dist) {
-        bestByOpLine[key] = { node: n, dist: Math.round(d) };
-      }
-    });
-
-    var items = Object.keys(bestByOpLine).map(function (k) { return bestByOpLine[k]; })
-      .sort(function (a, b) { return a.dist - b.dist; })
-      .slice(0, 8);
+    // T-45: real haversine distances from the reference station; other lines only;
+    // same-name stations (the reference itself on another line) excluded.
+    function collectNear(radius) {
+      var best = {};
+      g.nodes.forEach(function (n) {
+        if (!n || !isFinite(n.lat) || !isFinite(n.lng)) return;
+        if (n.op === ref.op && n.line === ref.line) return;
+        if (n.name === ref.name) return;
+        var d = hav(ref.lat, ref.lng, n.lat, n.lng);
+        if (!isFinite(d) || d > radius) return;
+        var key = n.name; // merge same station across lines
+        if (!best[key] || d < best[key].dist) best[key] = { node: n, dist: Math.round(d), lines: best[key] ? best[key].lines : [] };
+        var tag = n.op + "|" + n.line;
+        if (best[key].lines.indexOf(tag) < 0) best[key].lines.push(tag);
+      });
+      return Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return a.dist - b.dist; }).slice(0, 8);
+    }
+    var radiusUsed = 1500;
+    var items = collectNear(1500);
+    if (!items.length) { radiusUsed = 3000; items = collectNear(3000); }
+    var headEl = document.querySelector(".alt-section .alt-sec-head h3");
+    if (headEl) headEl.textContent = t("altNearHead", { r: radiusUsed >= 1000 ? (radiusUsed / 1000).toFixed(1) + "km" : radiusUsed + "m" });
 
     if (!items.length) {
-      listEl.innerHTML = '<div style="font-size:12px;color:#8aa8c8">' + escHtml(t("altNoRail")) + '</div>';
+      listEl.innerHTML = '<div style="font-size:12px;color:#8aa8c8">' + escHtml(t("altNoRail", { r: (typeof radiusUsed !== "undefined" && radiusUsed >= 1000) ? (radiusUsed / 1000).toFixed(1) + "km" : "3.0km" })) + '</div>';
       if (window.DKT_LASTMILE && window.DKT_LASTMILE.onAltOpened) window.DKT_LASTMILE.onAltOpened();
       return;
     }
@@ -4122,7 +4230,7 @@
       btn.className = "alt-rail-card";
       btn.style.setProperty("--lc", n.lineColor || "#38bdf8");
       btn.innerHTML =
-        '<div class="alt-rail-top"><strong>' + escHtml(trSt(n.name)) + '</strong><span class="alt-rail-dist">' + escHtml(t("altWalk", { d: it.dist, m: walkMin })) + '</span></div>' +
+        '<div class="alt-rail-top"><strong>' + escHtml(trSt(n.name)) + '</strong><span class="alt-rail-dist">' + escHtml(t("altWalk", { d: fmtAltDist(it.dist), m: walkMin })) + '</span></div>' +
         '<div class="alt-rail-sub">' + escHtml(trOp(n.opName)) + ' ・ ' + escHtml(trLn(n.line, null, n.op)) + '</div>' +
         '<div><span class="step-status ' + (dis ? "warn" : "ok") + '">' + (dis ? "⚠ " + escHtml(dis.label) : escHtml(t("statusOk"))) + '</span></div>';
       btn.addEventListener("click", function () {

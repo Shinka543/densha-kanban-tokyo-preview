@@ -1562,3 +1562,23 @@ button{font-family:inherit;color:inherit}
 .lg-tic b{font-size:11px;color:#9ef6ff;font-weight:800}
 .lg-gold{width:22px;height:22px;border-radius:50%;border:2.2px solid #fbbf24;box-sizing:border-box}
 .lg-name,.lg-desc{word-break:normal;overflow-wrap:anywhere;line-break:strict}
+
+/* ===== T-45: map error fallback + always-visible OSM attribution ===== */
+.map-error-overlay{position:absolute;inset:0;z-index:17;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 50% 45%,rgba(11,23,54,.96) 0%,rgba(4,8,20,.98) 75%)}
+.map-error-overlay[hidden]{display:none}
+.meo-card{width:min(360px,100%);box-sizing:border-box;text-align:center;padding:20px 18px;border-radius:16px;border:1px solid rgba(56,217,255,.4);background:rgba(7,16,38,.96);box-shadow:0 14px 40px rgba(0,0,0,.6);color:#e2e8f0}
+.meo-icon{font-size:30px;margin-bottom:6px;filter:grayscale(.3)}
+.meo-title{margin:0 0 8px;font-size:17px;font-weight:800;color:#bff4ff}
+.meo-desc{margin:0 0 14px;font-size:13.5px;line-height:1.55;color:#cbd5e1}
+.meo-retry{min-width:120px;padding:9px 18px;border-radius:999px;border:1px solid rgba(0,240,255,.6);background:rgba(0,160,200,.28);color:#fff;font:800 14px/1.2 inherit;cursor:pointer}
+.meo-note{margin:12px 0 0;font-size:11.5px;color:#8fb0d3}
+.osm-attrib{position:absolute;right:8px;bottom:200px;z-index:21;max-width:calc(100vw - 16px);padding:2px 7px;border-radius:6px;background:rgba(4,8,20,.78);color:#b9cce0;font-size:10px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(4px);pointer-events:auto}
+.osm-attrib a{color:#cfe6fb;text-decoration:none}
+.osm-attrib a:hover{text-decoration:underline}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib{display:none!important}
+.odpt-status-list li{margin:3px 0;line-height:1.45}
+.odpt-status-text{display:block;font-size:11.5px;color:#cbd5e1;margin-top:1px}
+.odpt-status-sub{font-size:11.5px;color:#9fb8d4;margin:2px 0 4px}
+.odpt-kind{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:0 7px;margin-right:3px;border:1px solid rgba(251,191,36,.5);color:#fde68a;background:rgba(245,158,11,.16)}
+.odpt-kind.k-suspend{border-color:rgba(248,113,113,.55);color:#fecaca;background:rgba(239,68,68,.18)}
+.odpt-kind.k-delay{border-color:rgba(251,146,60,.55);color:#fed7aa;background:rgba(249,115,22,.18)}
