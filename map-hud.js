@@ -322,7 +322,7 @@
     if (b) {
       if (boardSt) {
         b.innerHTML = '<div class="dlk-sec-head"><span>🧳 大型コインロッカー・手荷物預かり / Suitcase Lockers &amp; Storage</span></div>' +
-          drawerLockerCardHtml("発車標の駅", "Board station", boardSt);
+          drawerLockerCardHtml("駅看板情報の駅", "Board station", boardSt);
         b.hidden = false;
       } else b.hidden = true;
     }
@@ -398,7 +398,6 @@
 
   var MODE_META = {
     fastest: { label: "最速", badge: "おすすめ・時短" },
-    cheapest: { label: "最安", badge: "最安候補" },
     fewest: { label: "乗換少", badge: "最少乗換" },
     lesswalk: { label: "徒歩少", badge: "スーツケース・徒歩少" }
   };
@@ -442,7 +441,6 @@
       statusOk: false,
       flights: null,
       flightsOk: false,
-      fareCache: {},
       pollStarted: false
     }
   };
@@ -830,7 +828,7 @@
     dNodes.forEach(function (idx) { goalSet[idx] = true; });
 
     // Always try the active mode first, then the remaining modes
-    var order = [state.mode, "fastest", "fewest", "lesswalk", "cheapest"].filter(function (v, i, a) { return a.indexOf(v) === i; });
+    var order = [state.mode, "fastest", "fewest", "lesswalk"].filter(function (v, i, a) { return a.indexOf(v) === i; });
     var found = [];
     var seenSig = {};
 
@@ -868,7 +866,6 @@
       if (idx === 0) r.badge = (state.mode === "fastest") ? "おすすめ・時短" : MODE_META[state.mode].badge;
       else if (r.profile === "fewest") r.badge = "最少乗換";
       else if (r.profile === "lesswalk") r.badge = "徒歩少";
-      else if (r.profile === "cheapest") r.badge = "最安候補";
       else r.badge = badgePool[idx] || "別ルート";
     });
 
@@ -1499,7 +1496,7 @@
           '</div>' +
           '<div class="qb-sub">' + q.sub + '<br><span style="color:#9bc0e6">' + q.subEn + '</span></div>' +
           hndHtml +
-          '<div class="qb-stats"><span>移動計 約' + totalMin + '分（概算）</span><span>乗換徒歩 約' + totalWalk + 'm</span><span>IC運賃：ODPT連携後表示</span></div>';
+          '<div class="qb-stats"><span>移動計 約' + totalMin + '分（概算）</span><span>乗換徒歩 約' + totalWalk + 'm</span></div>';
         qBanner.hidden = false;
         var exitBtn = $("btnExitQuest");
         if (exitBtn) exitBtn.onclick = function () {
@@ -1532,7 +1529,7 @@
       $("mobileRouteBadge").textContent = q.icon + " 観光回遊";
       $("mobileRouteBadge").style.borderColor = "#ffd166";
       $("mobileRouteMain").textContent = q.title + " ｜ 移動計 約" + totalMin + "分（概算）";
-      $("mobileRouteFare").textContent = "IC運賃：ODPT連携後表示 ・ 3スポット周遊";
+      $("mobileRouteFare").textContent = "3スポット周遊";
       return;
     }
 
@@ -1561,7 +1558,7 @@
       $("mobileRouteBadge").textContent = "★ 寄り道中";
       $("mobileRouteBadge").style.borderColor = "#ffd166";
       $("mobileRouteMain").textContent = state.origin.name + "→" + spv.name + "→" + state.dest.name + "（約" + sumMin + "分）";
-      $("mobileRouteFare").textContent = "IC運賃：ODPT連携後表示 ・ 徒歩約" + sumWalk + "m";
+      $("mobileRouteFare").textContent = "徒歩約" + sumWalk + "m";
       return;
     }
 
@@ -1573,12 +1570,7 @@
       cardsEl.appendChild(hint);
     }
 
-    ensureRouteFares(state.routes);
     state.routes.forEach(function (r, idx) {
-      var fInfo = routeFareInfo(r);
-      var fareHtml = fInfo
-        ? '<span class="odpt-fare-live">¥' + fInfo.ic + '（ODPT実データ）</span>'
-        : '<span>ODPT連携後表示</span>';
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "rcard" + (idx === state.activeIdx ? " on" : "");
@@ -1592,8 +1584,7 @@
           '<span>乗換 ' + r.transfers + '回</span>' +
           '<span>徒歩 約' + r.walkM + 'm</span>' +
           '<span>' + r.opCount + '社利用</span>' +
-        '</div>' +
-        '<div class="rcard-fare">IC運賃 ' + fareHtml + '</div>';
+        '</div>';
       btn.addEventListener("click", function () {
         state.activeIdx = idx;
         paintMapRoutes();
@@ -1635,11 +1626,10 @@
     }
 
     var lineSummary = act.railLegs.map(function (l) { return l.line; }).join(" → ");
-    var actFare = routeFareInfo(act);
     $("mobileRouteBadge").textContent = act.badge;
     $("mobileRouteBadge").style.borderColor = act.color;
     $("mobileRouteMain").textContent = "約" + act.estMin + "分（概算）・乗換" + act.transfers + "回 ｜ " + lineSummary;
-    $("mobileRouteFare").textContent = (actFare ? "IC運賃：¥" + actFare.ic + "（ODPT実データ）" : "IC運賃：ODPT連携後表示") + " ・ 徒歩約" + act.walkM + "m";
+    $("mobileRouteFare").textContent = "徒歩約" + act.walkM + "m";
   }
 
   // ---------- Live ODPT Client & Smooth Real-Train Motion ----------
@@ -1813,51 +1803,6 @@
       .catch(function () {});
   }
 
-  function ensureRouteFares(routes) {
-    if (!routes || !routes.length) return;
-    var toFetch = [];
-    routes.forEach(function (r) {
-      (r.railLegs || []).forEach(function (leg) {
-        if (!leg.fromId || !leg.toId) return;
-        var key = leg.fromId + "|" + leg.toId;
-        if (!state.odpt.fareCache[key]) {
-          state.odpt.fareCache[key] = { pending: true, ic: null };
-          toFetch.push({ key: key, from: "odpt.Station:" + leg.fromId, to: "odpt.Station:" + leg.toId });
-        }
-      });
-    });
-    if (!toFetch.length) return;
-    toFetch.forEach(function (q) {
-      var url = state.odpt.proxy + "/api/fare?from=" + encodeURIComponent(q.from) + "&to=" + encodeURIComponent(q.to);
-      fetch(url, { headers: { Accept: "application/json" } })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) {
-          var f = d && Array.isArray(d.fares) && d.fares[0];
-          state.odpt.fareCache[q.key] = f && typeof f.ic === "number"
-            ? { pending: false, ic: f.ic, ticket: f.ticket, op: f.op }
-            : { pending: false, ic: null };
-          if (f && typeof f.ic === "number") renderRoutePanel();
-        })
-        .catch(function () {
-          state.odpt.fareCache[q.key] = { pending: false, ic: null };
-        });
-    });
-  }
-
-  function routeFareInfo(route) {
-    var legs = route && route.railLegs ? route.railLegs : [];
-    if (!legs.length) return null;
-    var totalIc = 0;
-    for (var i = 0; i < legs.length; i++) {
-      var leg = legs[i];
-      if (!leg.fromId || !leg.toId) return null;
-      var rec = state.odpt.fareCache[leg.fromId + "|" + leg.toId];
-      if (!rec || typeof rec.ic !== "number") return null;
-      totalIc += rec.ic;
-    }
-    return { ic: totalIc };
-  }
-
   function shortAirport(ap) {
     return (ap || "---").replace(/^odpt.Airport:/, "");
   }
@@ -1918,7 +1863,7 @@
       tCard.className = "data-card active";
       if (tBadge) { tBadge.className = "data-badge ok"; tBadge.textContent = "稼働中（LIVE）"; }
       if (tDesc) {
-        tDesc.textContent = "ODPT Challenge 2026 実データ接続中：現在 " + state.odpt.trainsMatched + "列車を3D地図上でリアルタイム移動表示（全" + state.odpt.trainsCount + "件・運行情報" + state.odpt.statusItems.length + "件）。対応社局のIC運賃も自動取得。";
+        tDesc.textContent = "ODPT Challenge 2026 実データ接続中：現在 " + state.odpt.trainsMatched + "列車を3D地図上でリアルタイム移動表示（全" + state.odpt.trainsCount + "件・運行情報" + state.odpt.statusItems.length + "件）。";
       }
     }
     var fCard = $("odptFlightsCard"), fBadge = $("odptFlightsBadge"), fDesc = $("odptFlightsDesc"), fList = $("odptFlightsList");
@@ -2056,7 +2001,7 @@
         bypassEl.innerHTML =
           '<div class="ab-head"><h4>🛡 ' + activeDisrupt.line + ' を回避する迂回ルート</h4><span class="ab-pill">' + modeTag + '</span></div>' +
           '<div class="ab-body">' + state.origin.name + ' → ' + state.dest.name + '：<strong>' + bLines + '</strong><br>' +
-          '所要目安 約' + bypass.estMin + '分（概算）・乗換 ' + bypass.transfers + '回・徒歩 約' + bypass.walkM + 'm ・ IC運賃：ODPT連携後表示</div>' +
+          '所要目安 約' + bypass.estMin + '分（概算）・乗換 ' + bypass.transfers + '回・徒歩 約' + bypass.walkM + 'm</div>' +
           '<button type="button" id="btnShowBypass" class="ab-btn">🗺 この迂回ルートを3Dマップに表示</button>';
         bypassEl.hidden = false;
         $("btnShowBypass").onclick = function () {
