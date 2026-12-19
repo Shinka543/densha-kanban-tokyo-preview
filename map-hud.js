@@ -57,7 +57,9 @@
       pickerPlaceholder: "駅名・路線名・鉄道会社で検索（例：新宿、山手線）", pickerGps: "📍 現在地",
       planeArr: "ARR 到着", planeDep: "DEP 出発", planeSched: "定刻", planeAct: "実績/見込",
       planeAircraft: "機材", planeStatus: "状況",
-      planeNote: "※ 羽田 ODPT 時刻表に基づく推定航跡"
+      planeNote: "※ 羽田 ODPT 時刻表に基づく推定航跡",
+      spotNearest: "最寄り駅",
+      ticNearest: "最寄り観光案内所", ticHours: "営業時間", ticAccess: "アクセス", ticAddr: "住所", ticStraight: "スポットから直線 約{d}", ticClosed: "休業日", srcLabel: "出典", lockerTitle: "最寄り大型ロッカー・手荷物", lockerSuitcase: "スーツケース対応", lockerStaffed: "有人預かり", lockerAvail: "空き状況は現地・公式案内で確認", lockerFallback: "最寄り駅 新宿御苑前の最寄り確認済み拠点：新宿駅・バスタ新宿", pathwaysHub: "GTFS-Pathways 対象駅", ticCat1: "JNTO認定 カテゴリー1", ticCat2: "JNTO認定 カテゴリー2", ticCat3: "JNTO認定 カテゴリー3", ticCatP: "JNTO認定パートナー施設", spotGo: "ここへ行く", spotVia: "+ 寄り道", spotNearby: "周辺回遊スポット", spotWalk: "徒歩約{n}分", questNear: "最寄：{st}",
     },
     en: {
       appTitle: "Kanto Sightseeing Map",
@@ -111,7 +113,9 @@
       pickerPlaceholder: "Search station, line, or operator", pickerGps: "📍 My Location",
       planeArr: "ARRIVAL", planeDep: "DEPARTURE", planeSched: "Sched", planeAct: "Actual/Est",
       planeAircraft: "Aircraft", planeStatus: "Status",
-      planeNote: "* Estimated trajectory from Haneda ODPT timetable"
+      planeNote: "* Estimated trajectory from Haneda ODPT timetable",
+      spotNearest: "Nearest station",
+      ticNearest: "Nearest Tourist Info", ticHours: "Hours", ticAccess: "Access", ticAddr: "Address", ticStraight: "Approx. {d} straight-line from spot", ticClosed: "Closed", srcLabel: "Source", lockerTitle: "Nearest Suitcase Lockers & Storage", lockerSuitcase: "Suitcase OK", lockerStaffed: "Staffed", lockerAvail: "Check availability on-site or via official info", lockerFallback: "Nearest verified storage hub to Shinjuku-gyoemmae: Shinjuku Sta. / Busta Shinjuku", pathwaysHub: "GTFS-Pathways station", ticCat1: "JNTO Certified Category 1", ticCat2: "JNTO Certified Category 2", ticCat3: "JNTO Certified Category 3", ticCatP: "JNTO Certified Partner Facility", spotGo: "Go here", spotVia: "+ Stopover", spotNearby: "Nearby spots", spotWalk: "about {n} min walk", questNear: "Nearest: {st}",
     },
     "zh-TW": {
       appTitle: "關東觀光地圖",
@@ -165,7 +169,9 @@
       pickerPlaceholder: "輸入站名・路線・公司（例：新宿、山手線）", pickerGps: "📍 現在地",
       planeArr: "ARR 抵達", planeDep: "DEP 起飛", planeSched: "表定", planeAct: "實際/預估",
       planeAircraft: "機型", planeStatus: "狀態",
-      planeNote: "※ 依羽田 ODPT 時刻表推估之航跡"
+      planeNote: "※ 依羽田 ODPT 時刻表推估之航跡",
+      spotNearest: "最近車站",
+      ticNearest: "最近觀光服務處", ticHours: "營業時間", ticAccess: "交通方式", ticAddr: "地址", ticStraight: "距景點直線約{d}", ticClosed: "休息日", srcLabel: "資料來源", lockerTitle: "最近大型置物櫃・行李寄放", lockerSuitcase: "可放行李箱", lockerStaffed: "人工寄放", lockerAvail: "空位狀況請於現場或官方資訊確認", lockerFallback: "距最近車站新宿御苑前最近的已確認寄放據點：新宿站・Busta新宿", pathwaysHub: "GTFS-Pathways 對象車站", ticCat1: "JNTO認證 第1類", ticCat2: "JNTO認證 第2類", ticCat3: "JNTO認證 第3類", ticCatP: "JNTO認證合作設施", spotGo: "前往這裡", spotVia: "+ 順遊", spotNearby: "周邊順遊景點", spotWalk: "步行約{n}分", questNear: "最近：{st}",
     },
     "zh-CN": {
       appTitle: "关东观光地图",
@@ -219,7 +225,9 @@
       pickerPlaceholder: "输入站名・路线・公司（例：新宿、山手线）", pickerGps: "📍 当前位置",
       planeArr: "ARR 到达", planeDep: "DEP 起飞", planeSched: "计划", planeAct: "实际/预计",
       planeAircraft: "机型", planeStatus: "状态",
-      planeNote: "※ 依据羽田 ODPT 时刻表推算的航迹"
+      planeNote: "※ 依据羽田 ODPT 时刻表推算的航迹",
+      spotNearest: "最近车站",
+      ticNearest: "最近旅游咨询处", ticHours: "营业时间", ticAccess: "交通方式", ticAddr: "地址", ticStraight: "距景点直线约{d}", ticClosed: "休息日", srcLabel: "资料来源", lockerTitle: "最近大型储物柜・行李寄存", lockerSuitcase: "可放行李箱", lockerStaffed: "人工寄存", lockerAvail: "空位情况请在现场或官方信息确认", lockerFallback: "距最近车站新宿御苑前最近的已确认寄存点：新宿站・Busta新宿", pathwaysHub: "GTFS-Pathways 对象车站", ticCat1: "JNTO认证 第1类", ticCat2: "JNTO认证 第2类", ticCat3: "JNTO认证 第3类", ticCatP: "JNTO认证合作设施", spotGo: "前往这里", spotVia: "+ 顺游", spotNearby: "周边顺游景点", spotWalk: "步行约{n}分钟", questNear: "最近：{st}",
     },
     ko: {
       appTitle: "간토 관광 지도",
@@ -273,7 +281,9 @@
       pickerPlaceholder: "역명·노선명·철도사 검색", pickerGps: "📍 현재 위치",
       planeArr: "ARR 도착", planeDep: "DEP 출발", planeSched: "정시", planeAct: "실제/예상",
       planeAircraft: "기종", planeStatus: "상태",
-      planeNote: "※ 하네다 ODPT 시간표 기반 추정 항적"
+      planeNote: "※ 하네다 ODPT 시간표 기반 추정 항적",
+      spotNearest: "가장 가까운 역",
+      ticNearest: "가장 가까운 관광안내소", ticHours: "영업시간", ticAccess: "교통편", ticAddr: "주소", ticStraight: "명소에서 직선 약 {d}", ticClosed: "휴무일", srcLabel: "출처", lockerTitle: "가장 가까운 대형 물품보관함·수하물", lockerSuitcase: "캐리어 보관 가능", lockerStaffed: "유인 보관", lockerAvail: "빈 공간은 현장·공식 안내에서 확인", lockerFallback: "가장 가까운 역 신주쿠교엔마에에서 가장 가까운 확인된 보관 거점: 신주쿠역·버스타 신주쿠", pathwaysHub: "GTFS-Pathways 대상 역", ticCat1: "JNTO 인정 카테고리 1", ticCat2: "JNTO 인정 카테고리 2", ticCat3: "JNTO 인정 카테고리 3", ticCatP: "JNTO 인정 파트너 시설", spotGo: "여기로 가기", spotVia: "+ 경유", spotNearby: "주변 관광 명소", spotWalk: "도보 약 {n}분", questNear: "가까운 역: {st}",
     }
   };
   var currentLang = "ja";
@@ -362,23 +372,56 @@
     renderRoutePanel();
     updateLiveStatusBadge();
     if (gps.on || gps.msg) updateGpsUi();
+    if (state.mapReady) renderTouristSpots();
+    if ($("spotCard") && !$("spotCard").hidden && state.openSpotId) {
+      var openSp = spotById(state.openSpotId);
+      if (openSp) openSpotCard(openSp);
+    } else if ($("spotCard") && !$("spotCard").hidden && state.openTic) {
+      openTicCard(state.openTic.tic, state.openTic.spotKey);
+    }
     if (mapBoardStation) { updateMapBoardHeader(); renderMapBoardBody(); }
   }
 
 
   // Curated Tokyo tourist spots with accurate coordinates & nearest station
   var TOURIST_SPOTS = [
-    { id: "skytree", name: "東京スカイツリー", nameEn: "Tokyo Skytree", cat: "ランドマーク / Landmark", lat: 35.71006, lng: 139.81070, near: "押上", nearEn: "Oshiage", desc: "高さ634mの電波塔。展望デッキから関東一円を一望できる東京東部のシンボル。", descEn: "634m broadcasting tower with panoramic decks overlooking Tokyo and Kanto.", showMobile: true },
-    { id: "sensoji", name: "浅草寺", nameEn: "Senso-ji Temple", cat: "歴史・文化 / Heritage", lat: 35.71476, lng: 139.79665, near: "浅草", nearEn: "Asakusa", desc: "雷門と仲見世通りで知られる都内最古の寺院。下町散策と水上バスの拠点。", descEn: "Tokyo's oldest Buddhist temple, famous for Kaminarimon Gate and Nakamise Street.", showMobile: false },
-    { id: "tokyotower", name: "東京タワー", nameEn: "Tokyo Tower", cat: "ランドマーク / Landmark", lat: 35.65858, lng: 139.74543, near: "赤羽橋", nearEn: "Akabanebashi", desc: "港区芝公園にそびえる紅白の総合電波塔。夜景スポットとして人気。", descEn: "Iconic red-and-white 333m tower in Shiba Park, popular for night views.", showMobile: true },
-    { id: "shibuya", name: "渋谷スクランブル交差点", nameEn: "Shibuya Scramble Crossing", cat: "シティ / City Hub", lat: 35.65948, lng: 139.70056, near: "渋谷", nearEn: "Shibuya", desc: "世界最大級のスクランブル交差点と展望施設SHIBUYA SKYが集まる繁華街。", descEn: "World-famous multi-way pedestrian crossing next to Shibuya Sky and shopping hubs.", showMobile: true },
-    { id: "gyoen", name: "新宿御苑", nameEn: "Shinjuku Gyoen", cat: "自然・公園 / Park", lat: 35.68518, lng: 139.71005, near: "新宿御苑前", nearEn: "Shinjuku-gyoemmae", desc: "日本庭園・イギリス風景式庭園が広がる都会のオアシス。桜と紅葉の名所。", descEn: "Spacious national garden blending Japanese, English, and French landscapes.", showMobile: false },
-    { id: "imperial", name: "皇居・東京駅", nameEn: "Imperial Palace & Tokyo Sta.", cat: "歴史・拠点 / Historic Hub", lat: 35.68124, lng: 139.76712, near: "東京", nearEn: "Tokyo", desc: "赤レンガ駅舎の丸の内駅舎と皇居外苑・東御苑を結ぶ東京の玄関口。", descEn: "Historic red-brick Marunouchi station facade gateway to the Imperial Palace grounds.", showMobile: false },
-    { id: "odaiba", name: "お台場・東京ビッグサイト", nameEn: "Odaiba & Tokyo Big Sight", cat: "ベイエリア / Bay Area", lat: 35.62980, lng: 139.79425, near: "国際展示場", nearEn: "Kokusai-Tenjijo", desc: "りんかい線・ゆりかもめでアクセスできる臨海副都心。展示会や海辺の夜景スポット。", descEn: "Waterfront district for major exhibitions, seaside parks, and Tokyo Bay views.", showMobile: true },
-    { id: "ueno", name: "上野公園", nameEn: "Ueno Park", cat: "文化・美術館 / Culture", lat: 35.71406, lng: 139.77409, near: "上野", nearEn: "Ueno", desc: "東京国立博物館・国立西洋美術館・上野動物園が集まる文化エリア。", descEn: "Cultural park home to Tokyo National Museum, art museums, and Ueno Zoo.", showMobile: false },
-    { id: "meiji", name: "明治神宮", nameEn: "Meiji Jingu Shrine", cat: "歴史・自然 / Shrine", lat: 35.67640, lng: 139.69933, near: "原宿", nearEn: "Harajuku", desc: "約70万平方メートルの杜に囲まれた神社。原宿・表参道エリアに隣接。", descEn: "Tranquil Shinto shrine set inside a forested park right beside Harajuku.", showMobile: false },
-    { id: "akiba", name: "秋葉原電気街", nameEn: "Akihabara Electric Town", cat: "カルチャー / Tech & Culture", lat: 35.69838, lng: 139.77307, near: "秋葉原", nearEn: "Akihabara", desc: "家電・電子パーツ・サブカルチャーの聖地。JR・メトロ・TXが交差する乗換拠点。", descEn: "Hub for electronics, retro gaming, and anime culture at a major rail junction.", showMobile: false },
-    { id: "haneda", name: "羽田空港", nameEn: "Haneda Airport", cat: "空港・ハブ / Airport", lat: 35.54939, lng: 139.77984, near: "羽田空港第１・第２ターミナル", nearEn: "Haneda Airport T1 & T2", desc: "東京の空の玄関口。京急線・東京モノレールで都心へ直結（ODPT航空API連携予定）。", descEn: "Tokyo's closest international airport, linked by Keikyu & Monorail (ODPT Flight API ready).", showMobile: true }
+    { id: "skytree", name: "東京スカイツリー", nameEn: "Tokyo Skytree", cat: "ランドマーク / Landmark", lat: 35.71006, lng: 139.81070, near: "押上", nearEn: "Oshiage", desc: "高さ634mの電波塔。展望デッキから関東一円を一望できる東京東部のシンボル。", descEn: "634m broadcasting tower with panoramic decks overlooking Tokyo and Kanto.", showMobile: true , names: {"ja": "東京スカイツリー（東京ソラマチ）", "en": "TOKYO SKYTREE & TOKYO Solamachi", "zh-TW": "東京晴空塔（東京晴空街道）", "zh-CN": "东京晴空塔（东京晴空街道）", "ko": "도쿄 스카이트리(도쿄 소라마치)"}, descs: {"ja": "高さ634m、自立式電波塔として世界一。天望デッキ350m・天望回廊450mから富士山まで望める。", "en": "World's tallest freestanding broadcasting tower (634m) with decks at 350m and 450m; Mt. Fuji visible on clear days.", "zh-TW": "高634m，世界最高的自立式電波塔，可從350m展望台與450m迴廊遠眺富士山。", "zh-CN": "高634米，世界最高的自立式电视塔，可从350米展望台与450米回廊远眺富士山。", "ko": "높이 634m, 자립식 전파탑으로는 세계 최고. 350m·450m 전망대에서 후지산까지 보인다."} },
+    { id: "sensoji", name: "浅草寺", nameEn: "Senso-ji Temple", cat: "歴史・文化 / Heritage", lat: 35.71476, lng: 139.79665, near: "浅草", nearEn: "Asakusa", desc: "雷門と仲見世通りで知られる都内最古の寺院。下町散策と水上バスの拠点。", descEn: "Tokyo's oldest Buddhist temple, famous for Kaminarimon Gate and Nakamise Street.", showMobile: false , names: {"ja": "浅草寺・仲見世通り", "en": "Senso-ji Temple & Nakamise", "zh-TW": "淺草寺、仲見世商店街", "zh-CN": "浅草寺、仲见世商店街", "ko": "센소지 · 나카미세도리"}, descs: {"ja": "雷門と約250mの仲見世通りが続く、628年創建と伝わる東京最古の寺院。", "en": "Tokyo's oldest temple (founded 628), fronted by the Kaminarimon gate and 250m Nakamise shopping street.", "zh-TW": "東京最古老的寺院（相傳建於628年），雷門與約250m的仲見世商店街相連。", "zh-CN": "东京最古老的寺院（相传建于628年），雷门与约250米的仲见世商店街相连。", "ko": "가미나리몬과 약 250m의 나카미세 거리가 이어지는, 628년 창건으로 전해지는 도쿄에서 가장 오래된 절."} },
+    { id: "tokyotower", name: "東京タワー", nameEn: "Tokyo Tower", cat: "ランドマーク / Landmark", lat: 35.65858, lng: 139.74543, near: "赤羽橋", nearEn: "Akabanebashi", desc: "港区芝公園にそびえる紅白の総合電波塔。夜景スポットとして人気。", descEn: "Iconic red-and-white 333m tower in Shiba Park, popular for night views.", showMobile: true , names: {"ja": "東京タワー", "en": "Tokyo Tower", "zh-TW": "東京鐵塔", "zh-CN": "东京铁塔", "ko": "도쿄 타워"}, descs: {"ja": "港区芝公園にそびえる紅白の総合電波塔。夜景スポットとして人気。", "en": "Iconic red-and-white 333m tower in Shiba Park, popular for night views.", "zh-TW": "聳立於港區芝公園的紅白電波塔，是熱門夜景景點。", "zh-CN": "耸立于港区芝公园的红白电视塔，是热门夜景景点。", "ko": "미나토구 시바 공원에 솟은 빨강·흰색 전파탑. 야경 명소로 인기."} },
+    { id: "shibuya", name: "渋谷スクランブル交差点", nameEn: "Shibuya Scramble Crossing", cat: "シティ / City Hub", lat: 35.65948, lng: 139.70056, near: "渋谷", nearEn: "Shibuya", desc: "世界最大級のスクランブル交差点と展望施設SHIBUYA SKYが集まる繁華街。", descEn: "World-famous multi-way pedestrian crossing next to Shibuya Sky and shopping hubs.", showMobile: true , names: {"ja": "渋谷スクランブル交差点", "en": "Shibuya Scramble Crossing", "zh-TW": "澀谷十字路口", "zh-CN": "涩谷十字路口", "ko": "시부야 스크램블 교차로"}, descs: {"ja": "世界最大級のスクランブル交差点と展望施設SHIBUYA SKYが集まる繁華街。", "en": "World-famous multi-way pedestrian crossing next to Shibuya Sky and shopping hubs.", "zh-TW": "世界數一數二的十字路口，與展望設施SHIBUYA SKY所在的繁華街區。", "zh-CN": "世界数一数二的十字路口，与观景设施SHIBUYA SKY所在的繁华街区。", "ko": "세계 최대급 스크램블 교차로와 전망 시설 SHIBUYA SKY가 모인 번화가."} },
+    { id: "gyoen", name: "新宿御苑", nameEn: "Shinjuku Gyoen", cat: "自然・公園 / Park", lat: 35.68518, lng: 139.71005, near: "新宿御苑前", nearEn: "Shinjuku-gyoemmae", desc: "日本庭園・イギリス風景式庭園が広がる都会のオアシス。桜と紅葉の名所。", descEn: "Spacious national garden blending Japanese, English, and French landscapes.", showMobile: false , names: {"ja": "新宿御苑", "en": "Shinjuku Gyoen National Garden", "zh-TW": "新宿御苑", "zh-CN": "新宿御苑", "ko": "신주쿠교엔"}, descs: {"ja": "日本庭園・イギリス風景式庭園が広がる都会のオアシス。桜と紅葉の名所。", "en": "Spacious national garden blending Japanese, English, and French landscapes.", "zh-TW": "融合日式庭園與英式風景庭園的都市綠洲，是賞櫻與賞楓名所。", "zh-CN": "融合日式庭园与英式风景庭园的都市绿洲，是赏樱与赏枫名所。", "ko": "일본 정원과 영국식 풍경 정원이 펼쳐진 도심 속 오아시스. 벚꽃과 단풍 명소."} },
+    { id: "imperial", name: "皇居・東京駅", nameEn: "Imperial Palace & Tokyo Sta.", cat: "歴史・拠点 / Historic Hub", lat: 35.68124, lng: 139.76712, near: "東京", nearEn: "Tokyo", desc: "赤レンガ駅舎の丸の内駅舎と皇居外苑・東御苑を結ぶ東京の玄関口。", descEn: "Historic red-brick Marunouchi station facade gateway to the Imperial Palace grounds.", showMobile: false , names: {"ja": "皇居・東京駅丸の内駅舎", "en": "Imperial Palace & Tokyo Station Marunouchi", "zh-TW": "皇居・東京車站丸之內站舍", "zh-CN": "皇居・东京站丸之内站舍", "ko": "고쿄 · 도쿄역 마루노우치 역사"}, descs: {"ja": "赤レンガの東京駅丸の内駅舎と、江戸城跡に広がる皇居・皇居外苑を結ぶ東京の玄関口。", "en": "Gateway linking the red-brick Tokyo Station Marunouchi Building with the Imperial Palace and its outer gardens on the former Edo Castle site.", "zh-TW": "連結紅磚東京車站丸之內站舍與江戶城舊址上的皇居、皇居外苑的東京門戶。", "zh-CN": "连接红砖东京站丸之内站舍与江户城旧址上的皇居、皇居外苑的东京门户。", "ko": "붉은 벽돌의 도쿄역 마루노우치 역사와 에도성 터의 고쿄·고쿄 가이엔을 잇는 도쿄의 관문."} },
+    { id: "odaiba", name: "お台場・東京ビッグサイト", nameEn: "Odaiba & Tokyo Big Sight", cat: "ベイエリア / Bay Area", lat: 35.62980, lng: 139.79425, near: "国際展示場", nearEn: "Kokusai-Tenjijo", desc: "りんかい線・ゆりかもめでアクセスできる臨海副都心。展示会や海辺の夜景スポット。", descEn: "Waterfront district for major exhibitions, seaside parks, and Tokyo Bay views.", showMobile: true , names: {"ja": "お台場・東京ビッグサイト", "en": "Odaiba & Tokyo Big Sight", "zh-TW": "台場・東京國際展示場", "zh-CN": "台场・东京国际展示场", "ko": "오다이바 · 도쿄 빅사이트"}, descs: {"ja": "りんかい線・ゆりかもめでアクセスできる臨海副都心。展示会や海辺の夜景スポット。", "en": "Waterfront district for major exhibitions, seaside parks, and Tokyo Bay views.", "zh-TW": "可搭乘臨海線、百合鷗號前往的臨海副都心，是展覽會與海濱夜景景點。", "zh-CN": "可乘坐临海线、百合海鸥号前往的临海副都心，是展览会与海滨夜景景点。", "ko": "린카이선·유리카모메로 갈 수 있는 임해 부도심. 전시회와 바닷가 야경 명소."} },
+    { id: "ueno", name: "上野公園", nameEn: "Ueno Park", cat: "文化・美術館 / Culture", lat: 35.71406, lng: 139.77409, near: "上野", nearEn: "Ueno", desc: "東京国立博物館・国立西洋美術館・上野動物園が集まる文化エリア。", descEn: "Cultural park home to Tokyo National Museum, art museums, and Ueno Zoo.", showMobile: false , names: {"ja": "上野公園", "en": "Ueno Park", "zh-TW": "上野公園", "zh-CN": "上野公园", "ko": "우에노 공원"}, descs: {"ja": "東京国立博物館・国立西洋美術館・上野動物園が集まる文化エリア。", "en": "Cultural park home to Tokyo National Museum, art museums, and Ueno Zoo.", "zh-TW": "匯集東京國立博物館、國立西洋美術館與上野動物園的文化園區。", "zh-CN": "汇集东京国立博物馆、国立西洋美术馆与上野动物园的文化园区。", "ko": "도쿄국립박물관, 국립서양미술관, 우에노 동물원이 모인 문화 공원."} },
+    { id: "meiji", name: "明治神宮", nameEn: "Meiji Jingu Shrine", cat: "歴史・自然 / Shrine", lat: 35.67640, lng: 139.69933, near: "原宿", nearEn: "Harajuku", desc: "約70万平方メートルの杜に囲まれた神社。原宿・表参道エリアに隣接。", descEn: "Tranquil Shinto shrine set inside a forested park right beside Harajuku.", showMobile: false , names: {"ja": "明治神宮", "en": "Meiji Jingu Shrine", "zh-TW": "明治神宮", "zh-CN": "明治神宫", "ko": "메이지 신궁"}, descs: {"ja": "約70万平方メートルの杜に囲まれた神社。原宿・表参道エリアに隣接。", "en": "Tranquil Shinto shrine set inside a forested park right beside Harajuku.", "zh-TW": "被約70萬平方公尺森林環繞的神社，鄰近原宿、表參道。", "zh-CN": "被约70万平方米森林环绕的神社，邻近原宿、表参道。", "ko": "약 70만 제곱미터의 숲에 둘러싸인 신사. 하라주쿠·오모테산도와 인접."} },
+    { id: "akiba", name: "秋葉原電気街", nameEn: "Akihabara Electric Town", cat: "カルチャー / Tech & Culture", lat: 35.69838, lng: 139.77307, near: "秋葉原", nearEn: "Akihabara", desc: "家電・電子パーツ・サブカルチャーの聖地。JR・メトロ・TXが交差する乗換拠点。", descEn: "Hub for electronics, retro gaming, and anime culture at a major rail junction.", showMobile: false , names: {"ja": "秋葉原電気街", "en": "Akihabara Electric Town", "zh-TW": "秋葉原電器街", "zh-CN": "秋叶原电器街", "ko": "아키하바라 전자상가"}, descs: {"ja": "家電・電子パーツ・サブカルチャーの聖地。JR・メトロ・TXが交差する乗換拠点。", "en": "Hub for electronics, retro gaming, and anime culture at a major rail junction.", "zh-TW": "家電、電子零件與次文化聖地，JR、地鐵、筑波快線交會的轉乘樞紐。", "zh-CN": "家电、电子零件与二次元文化圣地，JR、地铁、筑波快线交会的换乘枢纽。", "ko": "가전·전자부품·서브컬처의 성지. JR·지하철·TX가 교차하는 환승 거점."} },
+    { id: "haneda", name: "羽田空港", nameEn: "Haneda Airport", cat: "空港・ハブ / Airport", lat: 35.54939, lng: 139.77984, near: "羽田空港第１・第２ターミナル", nearEn: "Haneda Airport T1 & T2", desc: "東京の空の玄関口。京急線・東京モノレールで都心へ直結（ODPT航空API連携予定）。", descEn: "Tokyo's closest international airport, linked by Keikyu & Monorail (ODPT Flight API ready).", showMobile: true , names: {"ja": "羽田空港", "en": "Haneda Airport", "zh-TW": "羽田機場", "zh-CN": "羽田机场", "ko": "하네다 공항"}, descs: {"ja": "東京の空の玄関口。京急線・東京モノレールで都心へ直結。", "en": "Tokyo's closest international airport, linked directly to the city center by Keikyu and the Tokyo Monorail.", "zh-TW": "東京的空中門戶，可搭京急線、東京單軌電車直達市中心。", "zh-CN": "东京的空中门户，可乘京急线、东京单轨电车直达市中心。", "ko": "도쿄의 하늘 관문. 게이큐선·도쿄 모노레일로 도심과 직결."} },
+    { id: "kappabashi", name: "かっぱ橋道具街", nameEn: "Kappabashi Dougu Street", cat: "シティ / City Hub", lat: 35.71675, lng: 139.78915, near: "田原町", nearEn: "Tawaramachi", desc: "包丁・鍋・食器・食品サンプルなど料理道具の専門店が約800m続く問屋街。日曜・祝日は休みの店が多い。", descEn: "About 800m of shops selling kitchen tools: knives, pots, tableware and realistic food samples. Many shops close Sundays and holidays.", showMobile: false, names: {"ja": "かっぱ橋道具街", "en": "Kappabashi Dougu Street", "zh-TW": "合羽橋道具街", "zh-CN": "合羽桥道具街", "ko": "갓파바시 도구 거리"}, descs: {"ja": "包丁・鍋・食器・食品サンプルなど料理道具の専門店が約800m続く問屋街。日曜・祝日は休みの店が多い。", "en": "About 800m of shops selling kitchen tools: knives, pots, tableware and realistic food samples. Many shops close Sundays and holidays.", "zh-TW": "販售菜刀、鍋具、餐具與食品模型等料理道具的專門店綿延約800m。週日與國定假日許多店家休息。", "zh-CN": "销售菜刀、锅具、餐具与食品模型等料理道具的专门店绵延约800米。周日与法定节假日许多店铺休息。", "ko": "칼·냄비·식기·식품 샘플 등 요리 도구 전문점이 약 800m 이어지는 거리. 일요일·공휴일에는 쉬는 가게가 많다."} },
+    { id: "edotokyo_museum", name: "東京都江戸東京博物館", nameEn: "Edo-Tokyo Museum", cat: "文化・美術館 / Culture", lat: 35.69639, lng: 139.79608, near: "両国", nearEn: "Ryogoku", desc: "両国にある、江戸から東京への歴史と暮らしを実物大の復元で紹介する博物館。", descEn: "Museum in Ryogoku presenting Edo-to-Tokyo history and daily life through life-size reconstructions.", showMobile: false, names: {"ja": "東京都江戸東京博物館", "en": "Edo-Tokyo Museum", "zh-TW": "東京都江戶東京博物館", "zh-CN": "东京都江户东京博物馆", "ko": "도쿄도 에도도쿄박물관"}, descs: {"ja": "両国にある、江戸から東京への歴史と暮らしを実物大の復元で紹介する博物館。", "en": "Museum in Ryogoku presenting Edo-to-Tokyo history and daily life through life-size reconstructions.", "zh-TW": "位於兩國，以實物大小的復原展示介紹江戶到東京的歷史與生活的博物館。", "zh-CN": "位于两国，以实物大小的复原展示介绍江户到东京的历史与生活的博物馆。", "ko": "료고쿠에 있는, 에도에서 도쿄로의 역사와 생활을 실물 크기 복원으로 소개하는 박물관."} },
+    { id: "ueno_zoo", name: "上野動物園", nameEn: "Ueno Zoological Gardens", cat: "自然・公園 / Park", lat: 35.7175, lng: 139.77139, near: "上野", nearEn: "Ueno", desc: "1882年開園の日本最古の動物園。ジャイアントパンダで知られる。", descEn: "Japan's oldest zoo, opened in 1882 and famous for its giant pandas.", showMobile: false, names: {"ja": "上野動物園", "en": "Ueno Zoological Gardens", "zh-TW": "上野動物園", "zh-CN": "上野动物园", "ko": "우에노 동물원"}, descs: {"ja": "1882年開園の日本最古の動物園。ジャイアントパンダで知られる。", "en": "Japan's oldest zoo, opened in 1882 and famous for its giant pandas.", "zh-TW": "1882年開園，日本最古老的動物園，以大貓熊聞名。", "zh-CN": "1882年开园，日本最古老的动物园，以大熊猫闻名。", "ko": "1882년 개원한 일본 최고(最古)의 동물원. 자이언트판다로 유명하다."} },
+    { id: "ameyoko", name: "アメ横商店街", nameEn: "Ameyoko Shopping Street", cat: "シティ / City Hub", lat: 35.71006, lng: 139.77454, near: "上野", nearEn: "Ueno", desc: "上野〜御徒町の高架下に飲食・衣料・乾物の店がひしめく活気ある市場通り。", descEn: "Lively market street under the tracks between Ueno and Okachimachi, packed with food, clothing and dry-goods stalls.", showMobile: false, names: {"ja": "アメ横商店街", "en": "Ameyoko Shopping Street", "zh-TW": "阿美橫丁商店街", "zh-CN": "阿美横丁商店街", "ko": "아메요코 상점가"}, descs: {"ja": "上野〜御徒町の高架下に飲食・衣料・乾物の店がひしめく活気ある市場通り。", "en": "Lively market street under the tracks between Ueno and Okachimachi, packed with food, clothing and dry-goods stalls.", "zh-TW": "位於上野至御徒町高架橋下，餐飲、服飾、乾貨店林立的熱鬧市場街。", "zh-CN": "位于上野至御徒町高架桥下，餐饮、服饰、干货店林立的热闹市场街。", "ko": "우에노~오카치마치 고가 아래에 음식·의류·건어물 가게가 빽빽한 활기찬 시장 거리."} },
+    { id: "yanaka_ginza", name: "谷中銀座商店街", nameEn: "Yanaka Ginza Shopping Street", cat: "歴史・文化 / Heritage", lat: 35.72766, lng: 139.76531, near: "千駄木", nearEn: "Sendagi", desc: "夕やけだんだんの階段から見下ろす、昔ながらの下町情緒が残る商店街。谷根千散策の中心。", descEn: "Retro downtown shopping street seen from the Yuyake Dandan steps; heart of the Yanaka-Nezu-Sendagi area.", showMobile: false, names: {"ja": "谷中銀座商店街", "en": "Yanaka Ginza Shopping Street", "zh-TW": "谷中銀座商店街", "zh-CN": "谷中银座商店街", "ko": "야나카 긴자 상점가"}, descs: {"ja": "夕やけだんだんの階段から見下ろす、昔ながらの下町情緒が残る商店街。谷根千散策の中心。", "en": "Retro downtown shopping street seen from the Yuyake Dandan steps; heart of the Yanaka-Nezu-Sendagi area.", "zh-TW": "從夕陽階梯俯瞰，保留昔日下町風情的商店街，是谷根千散步的核心。", "zh-CN": "从夕阳阶梯俯瞰，保留昔日下町风情的商店街，是谷根千散步的核心。", "ko": "유야케단단 계단에서 내려다보는, 옛 서민 정취가 남은 상점가. 야네센 산책의 중심."} },
+    { id: "ginza", name: "銀座", nameEn: "Ginza", cat: "シティ / City Hub", lat: 35.67136, lng: 139.76562, near: "銀座", nearEn: "Ginza", desc: "老舗百貨店とブランド旗艦店が並ぶ日本を代表するショッピング街。週末は中央通りが歩行者天国に。", descEn: "Japan's signature shopping district of department stores and brand flagships; Chuo-dori becomes a pedestrian zone on weekends.", showMobile: false, names: {"ja": "銀座", "en": "Ginza", "zh-TW": "銀座", "zh-CN": "银座", "ko": "긴자"}, descs: {"ja": "老舗百貨店とブランド旗艦店が並ぶ日本を代表するショッピング街。週末は中央通りが歩行者天国に。", "en": "Japan's signature shopping district of department stores and brand flagships; Chuo-dori becomes a pedestrian zone on weekends.", "zh-TW": "老字號百貨與品牌旗艦店林立的日本代表性購物區，週末中央通為行人徒步區。", "zh-CN": "老字号百货与品牌旗舰店林立的日本代表性购物区，周末中央通为步行街。", "ko": "전통 백화점과 브랜드 플래그십이 늘어선 일본 대표 쇼핑가. 주말에는 주오도리가 보행자 천국이 된다."} },
+    { id: "kabukiza", name: "歌舞伎座", nameEn: "Kabukiza Theatre", cat: "歴史・文化 / Heritage", lat: 35.66953, lng: 139.768, near: "東銀座", nearEn: "Higashi-ginza", desc: "銀座にある歌舞伎の殿堂。通し観劇のほか、一幕だけ観られる「一幕見」席もある。", descEn: "Kabuki's premier theatre in Ginza, with full programs and single-act 'hitomaku-mi' seats.", showMobile: false, names: {"ja": "歌舞伎座", "en": "Kabukiza Theatre", "zh-TW": "歌舞伎座", "zh-CN": "歌舞伎座", "ko": "가부키자"}, descs: {"ja": "銀座にある歌舞伎の殿堂。通し観劇のほか、一幕だけ観られる「一幕見」席もある。", "en": "Kabuki's premier theatre in Ginza, with full programs and single-act 'hitomaku-mi' seats.", "zh-TW": "位於銀座的歌舞伎殿堂，除全本觀賞外，也有只看一幕的「一幕見」座位。", "zh-CN": "位于银座的歌舞伎殿堂，除全本观赏外，也有只看一幕的“一幕见”座位。", "ko": "긴자에 있는 가부키의 전당. 전체 관람 외에 한 막만 보는 '히토마쿠미' 좌석도 있다."} },
+    { id: "tsukiji_outer", name: "築地場外市場", nameEn: "Tsukiji Outer Market", cat: "シティ / City Hub", lat: 35.66538, lng: 139.77047, near: "築地市場", nearEn: "Tsukijishijo", desc: "海鮮丼や卵焼き、包丁などの店が約400軒並ぶ、食べ歩きに人気の市場。", descEn: "Popular food-walk market with about 400 shops selling seafood bowls, tamagoyaki and kitchen knives.", showMobile: false, names: {"ja": "築地場外市場", "en": "Tsukiji Outer Market", "zh-TW": "築地場外市場", "zh-CN": "筑地场外市场", "ko": "쓰키지 장외시장"}, descs: {"ja": "海鮮丼や卵焼き、包丁などの店が約400軒並ぶ、食べ歩きに人気の市場。", "en": "Popular food-walk market with about 400 shops selling seafood bowls, tamagoyaki and kitchen knives.", "zh-TW": "約400家海鮮丼、玉子燒、菜刀等店家林立，是邊走邊吃的人氣市場。", "zh-CN": "约400家海鲜盖饭、玉子烧、菜刀等店铺林立，是边走边吃的人气市场。", "ko": "해산물 덮밥, 달걀말이, 식칼 등 약 400개 가게가 늘어선 먹거리 명소 시장."} },
+    { id: "senkyaku_banrai", name: "豊洲 千客万来", nameEn: "Toyosu Senkyaku Banrai", cat: "ベイエリア / Bay Area", lat: 35.64561, lng: 139.78367, near: "市場前", nearEn: "Shijō-mae", desc: "豊洲市場に隣接する、江戸の街並みを再現した飲食・物販と温浴の複合施設。", descEn: "Edo-style dining, shopping and hot-spring complex next to Toyosu Market.", showMobile: false, names: {"ja": "豊洲 千客万来", "en": "Toyosu Senkyaku Banrai", "zh-TW": "豐洲 千客萬來", "zh-CN": "丰洲 千客万来", "ko": "도요스 센캬쿠반라이"}, descs: {"ja": "豊洲市場に隣接する、江戸の街並みを再現した飲食・物販と温浴の複合施設。", "en": "Edo-style dining, shopping and hot-spring complex next to Toyosu Market.", "zh-TW": "毗鄰豐洲市場，重現江戶街景的餐飲、購物與溫浴複合設施。", "zh-CN": "毗邻丰洲市场，重现江户街景的餐饮、购物与温泉复合设施。", "ko": "도요스 시장에 인접한, 에도 거리 풍경을 재현한 음식·쇼핑·온욕 복합시설."} },
+    { id: "teamlab_planets", name: "チームラボ プラネッツ TOKYO DMM", nameEn: "teamLab Planets TOKYO DMM", cat: "ベイエリア / Bay Area", lat: 35.6492, lng: 139.7897, near: "新豊洲", nearEn: "Shin-Toyosu", desc: "水に浸かりながら歩く、身体ごと没入するチームラボのアート空間（新豊洲）。", descEn: "Immersive teamLab art space in Shin-Toyosu where visitors wade barefoot through water.", showMobile: false, names: {"ja": "チームラボ プラネッツ TOKYO DMM", "en": "teamLab Planets TOKYO DMM", "zh-TW": "teamLab Planets TOKYO DMM", "zh-CN": "teamLab Planets TOKYO DMM", "ko": "팀랩 플래닛 도쿄 DMM"}, descs: {"ja": "水に浸かりながら歩く、身体ごと没入するチームラボのアート空間（新豊洲）。", "en": "Immersive teamLab art space in Shin-Toyosu where visitors wade barefoot through water.", "zh-TW": "在新豐洲，可赤腳涉水行走、全身沉浸其中的teamLab藝術空間。", "zh-CN": "在新丰洲，可赤脚涉水行走、全身沉浸其中的teamLab艺术空间。", "ko": "맨발로 물속을 걸으며 온몸으로 몰입하는 신토요스의 팀랩 아트 공간."} },
+    { id: "odaiba_marine_park", name: "お台場海浜公園", nameEn: "Odaiba Marine Park", cat: "ベイエリア / Bay Area", lat: 35.63081, lng: 139.77661, near: "お台場海浜公園", nearEn: "Odaiba-kaihinkōen", desc: "レインボーブリッジと自由の女神像を望む人工ビーチ。夜景スポットとしても人気。", descEn: "Artificial beach facing Rainbow Bridge and the Statue of Liberty replica; popular at night.", showMobile: false, names: {"ja": "お台場海浜公園", "en": "Odaiba Marine Park", "zh-TW": "台場海濱公園", "zh-CN": "台场海滨公园", "ko": "오다이바 해변공원"}, descs: {"ja": "レインボーブリッジと自由の女神像を望む人工ビーチ。夜景スポットとしても人気。", "en": "Artificial beach facing Rainbow Bridge and the Statue of Liberty replica; popular at night.", "zh-TW": "可眺望彩虹大橋與自由女神像的人工海灘，也是熱門夜景景點。", "zh-CN": "可眺望彩虹大桥与自由女神像的人工海滩，也是热门夜景景点。", "ko": "레인보우 브리지와 자유의 여신상을 바라보는 인공 해변. 야경 명소로도 인기."} },
+    { id: "shibuya_sky", name: "SHIBUYA SKY", nameEn: "SHIBUYA SKY", cat: "ランドマーク / Landmark", lat: 35.65828, lng: 139.70161, near: "渋谷", nearEn: "Shibuya", desc: "渋谷スクランブルスクエア屋上・地上約229mの屋外展望施設。渋谷の夜景と夕焼けを一望。", descEn: "Open-air rooftop observatory about 229m up atop Shibuya Scramble Square, with sunset and night views.", showMobile: false, names: {"ja": "SHIBUYA SKY", "en": "SHIBUYA SKY", "zh-TW": "SHIBUYA SKY", "zh-CN": "SHIBUYA SKY", "ko": "SHIBUYA SKY"}, descs: {"ja": "渋谷スクランブルスクエア屋上・地上約229mの屋外展望施設。渋谷の夜景と夕焼けを一望。", "en": "Open-air rooftop observatory about 229m up atop Shibuya Scramble Square, with sunset and night views.", "zh-TW": "位於澀谷Scramble Square屋頂、地上約229m的露天展望台，可一覽澀谷夕陽與夜景。", "zh-CN": "位于涩谷Scramble Square屋顶、地上约229米的露天观景台，可一览涩谷夕阳与夜景。", "ko": "시부야 스크램블 스퀘어 옥상, 지상 약 229m의 야외 전망 시설. 시부야 노을과 야경을 한눈에."} },
+    { id: "takeshita", name: "竹下通り", nameEn: "Takeshita Street", cat: "カルチャー / Tech & Culture", lat: 35.67125, lng: 139.70481, near: "原宿", nearEn: "Harajuku", desc: "原宿駅前から続く約350mの若者カルチャーの通り。クレープや古着、雑貨店が並ぶ。", descEn: "About 350m youth-culture street from Harajuku Station lined with crepe stands, vintage clothes and boutiques.", showMobile: false, names: {"ja": "竹下通り", "en": "Takeshita Street", "zh-TW": "竹下通", "zh-CN": "竹下通", "ko": "다케시타도리"}, descs: {"ja": "原宿駅前から続く約350mの若者カルチャーの通り。クレープや古着、雑貨店が並ぶ。", "en": "About 350m youth-culture street from Harajuku Station lined with crepe stands, vintage clothes and boutiques.", "zh-TW": "從原宿站前延伸約350m的年輕人文化街道，可麗餅、古著與雜貨店林立。", "zh-CN": "从原宿站前延伸约350米的年轻人文化街道，可丽饼、古着与杂货店林立。", "ko": "하라주쿠역 앞에서 이어지는 약 350m의 젊은이 문화 거리. 크레이프, 구제 의류, 잡화점이 늘어서 있다."} },
+    { id: "omotesando", name: "表参道", nameEn: "Omotesando", cat: "シティ / City Hub", lat: 35.66725, lng: 139.70874, near: "表参道", nearEn: "Omote-sando", desc: "ケヤキ並木とブランドショップ、表参道ヒルズが並ぶ洗練された大通り。", descEn: "Stylish avenue lined with zelkova trees, brand boutiques and Omotesando Hills.", showMobile: false, names: {"ja": "表参道", "en": "Omotesando", "zh-TW": "表參道", "zh-CN": "表参道", "ko": "오모테산도"}, descs: {"ja": "ケヤキ並木とブランドショップ、表参道ヒルズが並ぶ洗練された大通り。", "en": "Stylish avenue lined with zelkova trees, brand boutiques and Omotesando Hills.", "zh-TW": "櫸木林蔭與品牌商店、表參道之丘林立的時尚大道。", "zh-CN": "榉木林荫与品牌商店、表参道Hills林立的时尚大道。", "ko": "느티나무 가로수와 브랜드 숍, 오모테산도 힐스가 늘어선 세련된 거리."} },
+    { id: "tocho_observatory", name: "東京都庁展望室", nameEn: "Tokyo Metropolitan Government Building Observatories", cat: "ランドマーク / Landmark", lat: 35.68951, lng: 139.69171, near: "都庁前", nearEn: "Tochomae", desc: "第一本庁舎45階・高さ202mの展望室。入場無料で新宿の高層ビル群を見渡せる。", descEn: "Free observation decks on the 45th floor (202m) of the TMG Building No. 1, overlooking Shinjuku's skyscrapers.", showMobile: false, names: {"ja": "東京都庁展望室", "en": "Tokyo Metropolitan Government Building Observatories", "zh-TW": "東京都廳展望室", "zh-CN": "东京都厅展望室", "ko": "도쿄도청 전망실"}, descs: {"ja": "第一本庁舎45階・高さ202mの展望室。入場無料で新宿の高層ビル群を見渡せる。", "en": "Free observation decks on the 45th floor (202m) of the TMG Building No. 1, overlooking Shinjuku's skyscrapers.", "zh-TW": "第一本廳舍45樓、高202m的展望室，免費入場，可俯瞰新宿高樓群。", "zh-CN": "第一本厅舍45层、高202米的展望室，免费入场，可俯瞰新宿高楼群。", "ko": "제1본청사 45층, 높이 202m의 전망실. 무료로 신주쿠 고층 빌딩군을 내려다볼 수 있다."} },
+    { id: "kabukicho", name: "歌舞伎町", nameEn: "Kabukicho", cat: "シティ / City Hub", lat: 35.69545, lng: 139.70256, near: "西武新宿", nearEn: "Seibu-Shinjuku", desc: "新宿駅東口の一大歓楽街。ゴジラヘッドやネオン、映画館・飲食店が集まる夜の繁華街。", descEn: "Shinjuku's big entertainment district east of the station, known for the Godzilla head, neon, cinemas and restaurants.", showMobile: false, names: {"ja": "歌舞伎町", "en": "Kabukicho", "zh-TW": "歌舞伎町", "zh-CN": "歌舞伎町", "ko": "가부키초"}, descs: {"ja": "新宿駅東口の一大歓楽街。ゴジラヘッドやネオン、映画館・飲食店が集まる夜の繁華街。", "en": "Shinjuku's big entertainment district east of the station, known for the Godzilla head, neon, cinemas and restaurants.", "zh-TW": "新宿站東口的大型娛樂區，以哥吉拉頭像、霓虹燈、電影院與餐廳聞名的夜晚鬧區。", "zh-CN": "新宿站东口的大型娱乐区，以哥斯拉头像、霓虹灯、电影院与餐厅闻名的夜晚闹区。", "ko": "신주쿠역 동쪽의 대형 유흥가. 고질라 머리와 네온, 영화관·음식점이 모인 밤의 번화가."} },
+    { id: "roppongi_hills", name: "六本木ヒルズ・東京シティビュー", nameEn: "Roppongi Hills & Tokyo City View", cat: "ランドマーク / Landmark", lat: 35.66056, lng: 139.72917, near: "六本木", nearEn: "Roppongi", desc: "森タワー52階・高さ約250mの展望台「東京シティビュー」。東京タワーや富士山を望む。", descEn: "Tokyo City View observatory on the 52nd floor (~250m) of Mori Tower, with views of Tokyo Tower and Mt. Fuji.", showMobile: false, names: {"ja": "六本木ヒルズ・東京シティビュー", "en": "Roppongi Hills & Tokyo City View", "zh-TW": "六本木之丘、Tokyo City View", "zh-CN": "六本木Hills、Tokyo City View", "ko": "롯폰기 힐즈 · 도쿄 시티뷰"}, descs: {"ja": "森タワー52階・高さ約250mの展望台「東京シティビュー」。東京タワーや富士山を望む。", "en": "Tokyo City View observatory on the 52nd floor (~250m) of Mori Tower, with views of Tokyo Tower and Mt. Fuji.", "zh-TW": "森大樓52樓、高約250m的展望台「Tokyo City View」，可眺望東京鐵塔與富士山。", "zh-CN": "森大厦52层、高约250米的展望台“Tokyo City View”，可眺望东京铁塔与富士山。", "ko": "모리 타워 52층, 높이 약 250m의 전망대 '도쿄 시티뷰'. 도쿄 타워와 후지산을 조망."} },
+    { id: "nact", name: "国立新美術館", nameEn: "The National Art Center, Tokyo", cat: "文化・美術館 / Culture", lat: 35.66528, lng: 139.72634, near: "乃木坂", nearEn: "Nogizaka", desc: "収蔵品を持たず企画展を中心に開催する美術館。黒川紀章設計の波打つガラスの外観が特徴。", descEn: "Museum without a permanent collection, focused on exhibitions; known for Kisho Kurokawa's undulating glass facade.", showMobile: false, names: {"ja": "国立新美術館", "en": "The National Art Center, Tokyo", "zh-TW": "國立新美術館", "zh-CN": "国立新美术馆", "ko": "국립신미술관"}, descs: {"ja": "収蔵品を持たず企画展を中心に開催する美術館。黒川紀章設計の波打つガラスの外観が特徴。", "en": "Museum without a permanent collection, focused on exhibitions; known for Kisho Kurokawa's undulating glass facade.", "zh-TW": "沒有館藏、以企劃展為主的美術館，以黑川紀章設計的波浪玻璃外觀為特色。", "zh-CN": "没有馆藏、以企划展为主的美术馆，以黑川纪章设计的波浪玻璃外观为特色。", "ko": "소장품 없이 기획전 중심으로 운영하는 미술관. 구로카와 기쇼가 설계한 물결치는 유리 외관이 특징."} },
+    { id: "azabudai_hills", name: "麻布台ヒルズ（チームラボボーダレス）", nameEn: "Azabudai Hills & teamLab Borderless", cat: "シティ / City Hub", lat: 35.66088, lng: 139.74066, near: "神谷町", nearEn: "Kamiyacho", desc: "2023年開業の大型複合施設。館内にチームラボボーダレスがあり、神谷町駅直結。", descEn: "Large complex opened in 2023, home to teamLab Borderless and directly connected to Kamiyacho Station.", showMobile: false, names: {"ja": "麻布台ヒルズ（チームラボボーダレス）", "en": "Azabudai Hills & teamLab Borderless", "zh-TW": "麻布台之丘（teamLab Borderless）", "zh-CN": "麻布台Hills（teamLab Borderless）", "ko": "아자부다이 힐즈(팀랩 보더리스)"}, descs: {"ja": "2023年開業の大型複合施設。館内にチームラボボーダレスがあり、神谷町駅直結。", "en": "Large complex opened in 2023, home to teamLab Borderless and directly connected to Kamiyacho Station.", "zh-TW": "2023年開業的大型複合設施，館內有teamLab Borderless，與神谷町站直通。", "zh-CN": "2023年开业的大型复合设施，馆内有teamLab Borderless，与神谷町站直通。", "ko": "2023년 개업한 대형 복합시설. 내부에 팀랩 보더리스가 있으며 가미야초역과 직결."} },
+    { id: "takanawa_gateway_city", name: "TAKANAWA GATEWAY CITY", nameEn: "TAKANAWA GATEWAY CITY", cat: "シティ / City Hub", lat: 35.63552, lng: 139.74068, near: "高輪ゲートウェイ", nearEn: "Takanawa Gateway", desc: "高輪ゲートウェイ駅直結の新しい複合まちづくり。商業・文化施設やイベント空間が集まる。", descEn: "New mixed-use development directly connected to Takanawa Gateway Station, with shops, culture venues and event spaces.", showMobile: false, names: {"ja": "TAKANAWA GATEWAY CITY", "en": "TAKANAWA GATEWAY CITY", "zh-TW": "TAKANAWA GATEWAY CITY", "zh-CN": "TAKANAWA GATEWAY CITY", "ko": "TAKANAWA GATEWAY CITY"}, descs: {"ja": "高輪ゲートウェイ駅直結の新しい複合まちづくり。商業・文化施設やイベント空間が集まる。", "en": "New mixed-use development directly connected to Takanawa Gateway Station, with shops, culture venues and event spaces.", "zh-TW": "與高輪Gateway站直通的新複合開發區，匯集商業、文化設施與活動空間。", "zh-CN": "与高轮Gateway站直通的新复合开发区，汇集商业、文化设施与活动空间。", "ko": "다카나와 게이트웨이역과 직결된 새로운 복합 개발 지구. 상업·문화 시설과 이벤트 공간이 모여 있다."} },
+    { id: "sunshine_city", name: "サンシャインシティ", nameEn: "Sunshine City", cat: "シティ / City Hub", lat: 35.72917, lng: 139.71806, near: "東池袋", nearEn: "Higashi-ikebukuro", desc: "池袋東口の大型複合施設。水族館、展望台、プラネタリウム、ポケモンセンターなどが入る。", descEn: "Large Ikebukuro complex with an aquarium, observatory, planetarium and Pokémon Center.", showMobile: false, names: {"ja": "サンシャインシティ", "en": "Sunshine City", "zh-TW": "池袋太陽城", "zh-CN": "池袋太阳城", "ko": "선샤인시티"}, descs: {"ja": "池袋東口の大型複合施設。水族館、展望台、プラネタリウム、ポケモンセンターなどが入る。", "en": "Large Ikebukuro complex with an aquarium, observatory, planetarium and Pokémon Center.", "zh-TW": "池袋東口的大型複合設施，內有水族館、展望台、天文館與寶可夢中心等。", "zh-CN": "池袋东口的大型复合设施，内有水族馆、展望台、天文馆与宝可梦中心等。", "ko": "이케부쿠로 동쪽의 대형 복합시설. 수족관, 전망대, 플라네타리움, 포켓몬센터 등이 있다."} },
+    { id: "tokyo_dome_city", name: "東京ドームシティ", nameEn: "Tokyo Dome City", cat: "シティ / City Hub", lat: 35.7056, lng: 139.752, near: "後楽園", nearEn: "Korakuen", desc: "東京ドーム、遊園地、温泉施設が集まる水道橋の複合レジャーエリア。", descEn: "Leisure complex at Suidobashi with Tokyo Dome, an amusement park and a spa.", showMobile: false, names: {"ja": "東京ドームシティ", "en": "Tokyo Dome City", "zh-TW": "東京巨蛋城", "zh-CN": "东京巨蛋城", "ko": "도쿄 돔 시티"}, descs: {"ja": "東京ドーム、遊園地、温泉施設が集まる水道橋の複合レジャーエリア。", "en": "Leisure complex at Suidobashi with Tokyo Dome, an amusement park and a spa.", "zh-TW": "匯集東京巨蛋、遊樂園與溫泉設施的水道橋複合休閒區。", "zh-CN": "汇集东京巨蛋、游乐园与温泉设施的水道桥复合休闲区。", "ko": "도쿄 돔, 놀이공원, 온천 시설이 모인 스이도바시의 복합 레저 구역."} },
+    { id: "ghibli_inokashira", name: "三鷹の森ジブリ美術館・井の頭公園", nameEn: "Ghibli Museum, Mitaka & Inokashira Park", cat: "文化・美術館 / Culture", lat: 35.69623, lng: 139.57043, near: "吉祥寺", nearEn: "Kichijōji", desc: "井の頭公園の中にあるジブリ作品の美術館。日時指定の事前予約制（三鷹駅から徒歩約15分）。", descEn: "Studio Ghibli museum inside Inokashira Park; advance dated tickets required (about 15 min walk from Mitaka Sta.).", showMobile: false, names: {"ja": "三鷹の森ジブリ美術館・井の頭公園", "en": "Ghibli Museum, Mitaka & Inokashira Park", "zh-TW": "三鷹之森吉卜力美術館、井之頭公園", "zh-CN": "三鹰之森吉卜力美术馆、井之头公园", "ko": "미타카의 숲 지브리 미술관 · 이노카시라 공원"}, descs: {"ja": "井の頭公園の中にあるジブリ作品の美術館。日時指定の事前予約制（三鷹駅から徒歩約15分）。", "en": "Studio Ghibli museum inside Inokashira Park; advance dated tickets required (about 15 min walk from Mitaka Sta.).", "zh-TW": "位於井之頭公園內的吉卜力作品美術館，需事先預約指定日期時段（從三鷹站步行約15分）。", "zh-CN": "位于井之头公园内的吉卜力作品美术馆，需事先预约指定日期时段（从三鹰站步行约15分钟）。", "ko": "이노카시라 공원 안에 있는 지브리 작품 미술관. 날짜 지정 사전 예약제(미타카역에서 도보 약 15분)."} },
+    { id: "wb_studio_tour", name: "ワーナー ブラザース スタジオツアー東京", nameEn: "Warner Bros. Studio Tour Tokyo – The Making of Harry Potter", cat: "カルチャー / Tech & Culture", lat: 35.74562, lng: 139.64574, near: "豊島園", nearEn: "Toshimaen", desc: "ハリー・ポッター映画のセットや小道具を歩く屋内型ツアー施設。豊島園駅から徒歩約2分。", descEn: "Indoor walk-through tour of Harry Potter film sets and props, about 2 min walk from Toshimaen Station.", showMobile: false, names: {"ja": "ワーナー ブラザース スタジオツアー東京", "en": "Warner Bros. Studio Tour Tokyo – The Making of Harry Potter", "zh-TW": "華納兄弟哈利波特影城・東京", "zh-CN": "华纳兄弟哈利波特影城·东京", "ko": "워너 브라더스 스튜디오 투어 도쿄"}, descs: {"ja": "ハリー・ポッター映画のセットや小道具を歩く屋内型ツアー施設。豊島園駅から徒歩約2分。", "en": "Indoor walk-through tour of Harry Potter film sets and props, about 2 min walk from Toshimaen Station.", "zh-TW": "可漫步參觀哈利波特電影場景與道具的室內巡禮設施，從豐島園站步行約2分。", "zh-CN": "可漫步参观哈利波特电影场景与道具的室内巡礼设施，从丰岛园站步行约2分钟。", "ko": "해리 포터 영화 세트와 소품을 걸어 보는 실내 투어 시설. 도시마엔역에서 도보 약 2분."} },
+    { id: "mt_takao", name: "高尾山", nameEn: "Mt. Takao", cat: "自然・公園 / Park", lat: 35.62528, lng: 139.24361, near: "高尾山口", nearEn: "Takaosanguchi", desc: "標高599m、都心から約1時間で登れる人気の山。ケーブルカーやリフト、山頂からの眺めが楽しめる。", descEn: "Popular 599m mountain about an hour from central Tokyo, with a cable car, chair lift and summit views.", showMobile: false, names: {"ja": "高尾山", "en": "Mt. Takao", "zh-TW": "高尾山", "zh-CN": "高尾山", "ko": "다카오산"}, descs: {"ja": "標高599m、都心から約1時間で登れる人気の山。ケーブルカーやリフト、山頂からの眺めが楽しめる。", "en": "Popular 599m mountain about an hour from central Tokyo, with a cable car, chair lift and summit views.", "zh-TW": "標高599m，從市中心約1小時可抵達的人氣山岳，可搭纜車、吊椅並欣賞山頂景色。", "zh-CN": "海拔599米，从市中心约1小时可到达的人气山岳，可乘缆车、吊椅并欣赏山顶景色。", "ko": "해발 599m, 도심에서 약 1시간이면 오를 수 있는 인기 산. 케이블카와 리프트, 정상 전망을 즐길 수 있다."} },
+    { id: "pokepark_kanto", name: "ポケパーク カントー", nameEn: "PokéPark KANTO", cat: "カルチャー / Tech & Culture", lat: 35.62575, lng: 139.52043, near: "京王よみうりランド", nearEn: "Keiō-yomiuri-land", desc: "2026年2月、よみうりランド内に開業したポケモンの屋外常設施設。チケットは事前販売のみ。", descEn: "Permanent outdoor Pokémon attraction inside Yomiuriland, opened February 2026; advance tickets only.", showMobile: false, names: {"ja": "ポケパーク カントー", "en": "PokéPark KANTO", "zh-TW": "PokéPark KANTO", "zh-CN": "PokéPark KANTO", "ko": "포케파크 칸토"}, descs: {"ja": "2026年2月、よみうりランド内に開業したポケモンの屋外常設施設。チケットは事前販売のみ。", "en": "Permanent outdoor Pokémon attraction inside Yomiuriland, opened February 2026; advance tickets only.", "zh-TW": "2026年2月於讀賣樂園內開幕的寶可夢戶外常設設施，門票僅限事先販售。", "zh-CN": "2026年2月于读卖乐园内开幕的宝可梦户外常设设施，门票仅限事先销售。", "ko": "2026년 2월 요미우리랜드 안에 문을 연 포켓몬 야외 상설 시설. 티켓은 사전 판매만."} }
   ];
 
   // Official verified Tokyo Tourist Information Centers (GO TOKYO / JNTO Certified TICs)
@@ -572,16 +615,21 @@
     return k ? LUGGAGE_STORAGE[k] : null;
   }
 
-  function lockerItemsHtml(info, limit) {
+  function lockerItemsHtml(info, limit, single) {
     var items = limit ? info.items.slice(0, limit) : info.items;
     return '<ul class="lk-list">' + items.map(function (it) {
+      if (single) return '<li><span class="lk-ja">📍 ' + escHtml(lockerItemText(it)) + '</span></li>';
       return '<li><span class="lk-ja">📍 ' + it.ja + '</span><span class="lk-en">' + it.en + '</span></li>';
     }).join("") + '</ul>';
   }
 
-  function lockerPillsHtml(info) {
+  function lockerPillsHtml(info, single) {
     var big = info.items.some(function (it) { return it.big; });
     var staffed = info.items.some(function (it) { return it.staffed; });
+    if (single) {
+      return (big ? '<span class="lk-pill">🧳 ' + escHtml(t("lockerSuitcase")) + '</span>' : '') +
+        (staffed ? '<span class="lk-pill staffed">👤 ' + escHtml(t("lockerStaffed")) + '</span>' : '');
+    }
     return (big ? '<span class="lk-pill">🧳 スーツケース対応 / Suitcase OK</span>' : '') +
       (staffed ? '<span class="lk-pill staffed">👤 有人預かり / Staffed</span>' : '');
   }
@@ -658,15 +706,15 @@
     var info = lockerForStation(nearName);
     var fb = SPOT_LOCKER_FALLBACK[spotId];
     var note = "";
-    if (!info && fb) { info = LUGGAGE_STORAGE[fb.key]; note = '<div class="lk-note">' + fb.note + '<span class="lk-en">' + fb.noteEn + '</span></div>'; }
+    if (!info && fb) { info = LUGGAGE_STORAGE[fb.key]; note = '<div class="lk-note">' + escHtml(t("lockerFallback")) + '</div>'; }
     if (!info) { el.hidden = true; el.innerHTML = ""; return; }
     el.innerHTML =
-      '<div class="lk-head"><span class="lk-title">🧳 最寄り大型ロッカー・手荷物 / Suitcase Storage</span></div>' +
-      '<div class="lk-sub">' + info.st + '（' + info.stEn + '）</div>' +
+      '<div class="lk-head"><span class="lk-title">🧳 ' + escHtml(t("lockerTitle")) + '</span></div>' +
+      '<div class="lk-sub">' + escHtml(stationLabelFor(info.st, info.stEn)) + '</div>' +
       note +
-      lockerItemsHtml(info) +
-      '<div class="lk-foot">' + lockerPillsHtml(info) + '<span class="lk-avail">' + LOCKER_AVAIL_JA + ' / ' + LOCKER_AVAIL_EN + '</span></div>' +
-      '<div class="lk-src">出典 / Source: ' + info.src + '</div>';
+      lockerItemsHtml(info, null, true) +
+      '<div class="lk-foot">' + lockerPillsHtml(info, true) + '<span class="lk-avail">' + escHtml(t("lockerAvail")) + '</span></div>' +
+      '<div class="lk-src">' + escHtml(t("srcLabel")) + ': ' + escHtml(info.src) + '</div>';
     el.hidden = false;
   }
 
@@ -1117,7 +1165,7 @@
       var r = runLegBetween(spots[i].near, spots[i + 1].near, state.mode, null);
       if (r && r.fullCoords.length >= 2) {
         r.color = ROUTE_COLORS_QUEST[i % ROUTE_COLORS_QUEST.length];
-        r.badge = "区間" + (i + 1) + "：" + spots[i].name.slice(0, 5) + "→";
+        r.badge = "区間" + (i + 1) + "：" + spotName(spots[i]).slice(0, currentLang === "en" ? 12 : 6) + "→";
         r.questLegIdx = i;
         r.fromSpot = spots[i];
         r.toSpot = spots[i + 1];
@@ -1414,6 +1462,8 @@
       loadKantoTics();
       recalcAndRender(true);
       setupHanedaRadarLayer(map);
+      map.on("moveend", scheduleSpotDeclutter);
+      map.on("zoomend", scheduleSpotDeclutter);
       startTrainAnimation();
     });
   }
@@ -1560,6 +1610,154 @@
     });
   }
 
+
+  // ---------- Tourist spot localization (5 languages) & label declutter ----------
+  var SPOT_CATS = {
+    "ランドマーク / Landmark": { ja: "ランドマーク", en: "Landmark", "zh-TW": "地標", "zh-CN": "地标", ko: "랜드마크" },
+    "歴史・文化 / Heritage": { ja: "歴史・文化", en: "Heritage", "zh-TW": "歷史・文化", "zh-CN": "历史・文化", ko: "역사·문화" },
+    "シティ / City Hub": { ja: "シティ", en: "City Hub", "zh-TW": "城市街區", "zh-CN": "城市街区", ko: "시티" },
+    "自然・公園 / Park": { ja: "自然・公園", en: "Park & Nature", "zh-TW": "自然・公園", "zh-CN": "自然・公园", ko: "자연·공원" },
+    "歴史・拠点 / Historic Hub": { ja: "歴史・拠点", en: "Historic Hub", "zh-TW": "歷史・交通樞紐", "zh-CN": "历史・交通枢纽", ko: "역사·거점" },
+    "ベイエリア / Bay Area": { ja: "ベイエリア", en: "Bay Area", "zh-TW": "灣岸地區", "zh-CN": "湾岸地区", ko: "베이 에어리어" },
+    "文化・美術館 / Culture": { ja: "文化・美術館", en: "Culture & Museums", "zh-TW": "文化・美術館", "zh-CN": "文化・美术馆", ko: "문화·미술관" },
+    "歴史・自然 / Shrine": { ja: "歴史・自然", en: "Shrine & Nature", "zh-TW": "歷史・自然", "zh-CN": "历史・自然", ko: "역사·자연" },
+    "カルチャー / Tech & Culture": { ja: "カルチャー", en: "Tech & Culture", "zh-TW": "次文化", "zh-CN": "二次元文化", ko: "컬처" },
+    "空港・ハブ / Airport": { ja: "空港・ハブ", en: "Airport", "zh-TW": "機場", "zh-CN": "机场", ko: "공항" }
+  };
+  function spotName(spot) {
+    if (!spot) return "";
+    if (spot.names && spot.names[currentLang]) return spot.names[currentLang];
+    return currentLang === "en" && spot.nameEn ? spot.nameEn : (spot.name || spot.nameEn || "");
+  }
+  function spotSubName(spot) {
+    if (!spot) return "";
+    if (currentLang === "ja") return spot.nameEn || "";
+    return spot.name && spot.name !== spotName(spot) ? spot.name : "";
+  }
+  function spotDesc(spot) {
+    if (!spot) return "";
+    if (spot.descs && spot.descs[currentLang]) return spot.descs[currentLang];
+    return currentLang !== "ja" && spot.descEn ? spot.descEn : (spot.desc || "");
+  }
+  function spotCat(spot) {
+    var c = spot && spot.cat ? spot.cat : "";
+    var m = SPOT_CATS[c];
+    return m ? (m[currentLang] || m.ja) : c;
+  }
+  function spotNearLabel(spot) {
+    if (!spot) return "";
+    if (currentLang !== "ja" && spot.nearEn) return spot.near + " (" + spot.nearEn + ")";
+    return spot.near;
+  }
+
+  // Single-language rule for detail cards: show only the language selected in the switcher.
+  function stationLabelFor(jaName, enName) {
+    if (currentLang === "en" && enName) return enName;
+    return jaName || enName || "";
+  }
+  function ticName(tic) {
+    if (!tic) return "";
+    return currentLang === "en" && tic.nameEn ? tic.nameEn : (tic.name || tic.nameEn || "");
+  }
+  function ticPref(tic) {
+    if (!tic) return "";
+    return currentLang === "en" && tic.prefEn ? tic.prefEn : (tic.pref || "");
+  }
+  function ticCatLabel(tic) {
+    var c = (tic && (tic.cat || tic.source)) || "";
+    if (/Category 1/.test(c)) return t("ticCat1");
+    if (/Category 2/.test(c)) return t("ticCat2");
+    if (/Category 3/.test(c)) return t("ticCat3");
+    if (/パートナー/.test(c)) return t("ticCatP");
+    return c;
+  }
+  // Addresses are stored as "日本語住所 / English address".
+  function ticAddr(tic) {
+    var a = (tic && tic.addr) || "";
+    var i = a.indexOf(" / ");
+    if (i < 0) return a;
+    return currentLang === "en" ? a.slice(i + 3).trim() : a.slice(0, i).trim();
+  }
+  function ticAccess(tic) {
+    if (!tic) return "";
+    return currentLang === "en" && tic.accessEn ? tic.accessEn : (tic.access || "");
+  }
+  function ticServices(tic) {
+    if (!tic) return "";
+    return currentLang === "en" && tic.servicesEn ? tic.servicesEn : (tic.services || "");
+  }
+  // Hours contain "（休業日 / Closed: ...）"; keep one language and localize the closed label.
+  function ticHours(tic) {
+    var h = (tic && tic.hours) || "";
+    if (currentLang === "en") {
+      h = h.replace(/休業日\s*\/\s*Closed\s*[:：]?/g, "Closed:");
+    } else {
+      h = h.replace(/（\s*休業日\s*\/\s*Closed\s*[:：]?\s*/g, "（" + t("ticClosed") + "：");
+      h = h.replace(/休業日\s*\/\s*Closed\s*[:：]?/g, t("ticClosed") + "：");
+    }
+    return h;
+  }
+  function lockerItemText(it) {
+    return currentLang === "en" && it.en ? it.en : it.ja;
+  }
+
+  // Greedy screen-space declutter: hide labels that would overlap an already placed label.
+  // Marker DOM transforms are updated during MapLibre's render pass, which can land
+  // after moveend/zoomend; defer measuring until the next frame so boxes are current.
+  var spotDeclutterQueued = false;
+  function scheduleSpotDeclutter() {
+    if (spotDeclutterQueued) return;
+    spotDeclutterQueued = true;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        spotDeclutterQueued = false;
+        declutterSpotLabels();
+      });
+    });
+    setTimeout(declutterSpotLabels, 120);
+  }
+
+  function declutterSpotLabels() {
+    if (!state.map || !state.spotMarkers || !state.spotMarkers.length) return;
+    var mobile = window.innerWidth <= 480;
+    var zoom = state.map.getZoom();
+    var cont = state.map.getContainer();
+    if (cont) cont.classList.toggle("spots-zoomed", zoom >= 12.8);
+    var mapRect = cont.getBoundingClientRect();
+    var items = state.spotMarkers.map(function (m) {
+      var el = m.getElement();
+      el.classList.remove("label-hidden");
+      var ll = m.getLngLat();
+      // Use geographic projection (pitch-aware) instead of DOM rects: marker DOM transforms
+      // can lag behind jumpTo/zoom changes, which made stale boxes overlap.
+      var pt = state.map.project([ll.lng, ll.lat]);
+      var pill = el.querySelector(".spot-pill");
+      var w = pill ? pill.offsetWidth : 0;
+      if (!w && pill) w = Math.max(28, (pill.textContent || "").length * (mobile ? 11.5 : 12.5) + 14);
+      var gemHalf = 10;
+      return {
+        el: el, pill: pill, pri: el.classList.contains("show-label") ? 0 : 1,
+        gem: { left: pt.x - gemHalf, right: pt.x + gemHalf, top: pt.y - gemHalf, bottom: pt.y + gemHalf },
+        box: { left: pt.x + 9, right: pt.x + 9 + w, top: pt.y - 13, bottom: pt.y + 13 },
+        w: w, px: pt.x + mapRect.left, py: pt.y + mapRect.top
+      };
+    }).sort(function (a, b) { return a.pri - b.pri; });
+    var placed = [];
+    function overlaps(a, b, pad) {
+      return !(a.right + pad < b.left || a.left - pad > b.right || a.bottom + pad < b.top || a.top - pad > b.bottom);
+    }
+    items.forEach(function (it, idx) {
+      if (!it.pill) return;
+      var eligible = !mobile || it.pri === 0 || zoom >= 12.8;
+      if (!eligible) return;
+      var box = it.box;
+      var hit = placed.some(function (q) { return overlaps(box, q, 2); });
+      if (!hit) hit = items.some(function (o, j) { return j !== idx && overlaps(box, o.gem, 1); });
+      if (hit) it.el.classList.add("label-hidden");
+      else placed.push(box);
+    });
+  }
+
   // ---------- Tourist Spots on Map ----------
   function renderTouristSpots() {
     state.spotMarkers.forEach(function (m) { m.remove(); });
@@ -1569,7 +1767,8 @@
     TOURIST_SPOTS.forEach(function (spot) {
       var el = document.createElement("div");
       el.className = "spot-pin" + (spot.showMobile ? " show-label" : "");
-      el.innerHTML = '<span class="spot-gem"></span><span class="spot-pill">' + spot.name + '</span>';
+      el.setAttribute("data-spot-id", spot.id);
+      el.innerHTML = '<span class="spot-gem"></span><span class="spot-pill">' + escHtml(spotName(spot)) + '</span>';
       el.addEventListener("click", function (ev) {
         ev.stopPropagation();
         openSpotCard(spot);
@@ -1579,6 +1778,7 @@
         .addTo(state.map);
       state.spotMarkers.push(m);
     });
+    scheduleSpotDeclutter();
   }
 
   // ---------- Kanto JNTO Tourist Information Centers (WebGL clustered) ----------
@@ -1792,24 +1992,26 @@
   function openTicCard(tic, spotKey) {
     state.openSpotId = null;
     var catLabel = tic.cat || tic.source || "JNTO";
-    $("spotCat").textContent = tic.pref + " / " + tic.prefEn + " ・ " + catLabel;
-    $("spotName").innerHTML = escHtml(tic.name) + '<span class="spot-name-en">' + escHtml(tic.nameEn) + '</span>';
-    var desc = "<strong>営業時間 / Hours:</strong> " + escHtml(tic.hours);
-    if (tic.access) desc += "<br><strong>アクセス / Access:</strong> " + escHtml(tic.access);
-    if (tic.addr) desc += "<br><strong>住所 / Address:</strong> " + escHtml(tic.addr);
-    desc += '<span class="spot-desc-en">' + escHtml(tic.services || "") + (tic.servicesEn ? "<br>" + escHtml(tic.servicesEn) : "") + '</span>';
+    state.openTic = { tic: tic, spotKey: spotKey };
+    $("spotCat").textContent = ticPref(tic) + " ・ " + ticCatLabel(tic);
+    $("spotName").textContent = ticName(tic);
+    var desc = "<strong>" + escHtml(t("ticHours")) + ":</strong> " + escHtml(ticHours(tic));
+    if (ticAccess(tic)) desc += "<br><strong>" + escHtml(t("ticAccess")) + ":</strong> " + escHtml(ticAccess(tic));
+    if (tic.addr) desc += "<br><strong>" + escHtml(t("ticAddr")) + ":</strong> " + escHtml(ticAddr(tic));
+    if (ticServices(tic)) desc += '<span class="spot-desc-en">' + escHtml(ticServices(tic)) + '</span>';
     $("spotDesc").innerHTML = desc;
     var nearNode = stationNodeForTic(tic);
     var nearName = nearNode ? nearNode.name : (tic.station || "");
     var nearEn = tic.stationEn && nearNode && tic.station === nearNode.name ? tic.stationEn : (nearNode && nearNode.name || "");
-    var pwTag = GTFS_PATHWAYS_HUBS[nearName] ? ' <span class="pathways-badge">♿ GTFS-Pathways 対象駅</span>' : "";
-    $("spotNear").innerHTML = (tic.station ? "最寄り駅 / Nearest: " + escHtml(tic.station) + (tic.stationEn ? " (" + escHtml(tic.stationEn) + ")" : "") : "最寄り駅 / Nearest: " + escHtml(nearName)) + pwTag +
-      '<br><span class="stic-src">出典 / Source: ' + escHtml(tic.source || "JNTO TIC") + '</span>';
+    var pwTag = GTFS_PATHWAYS_HUBS[nearName] ? ' <span class="pathways-badge">♿ ' + escHtml(t("pathwaysHub")) + '</span>' : "";
+    var ticStationTxt = tic.station ? stationLabelFor(tic.station, tic.stationEn) : stationLabelFor(nearName, nearEn && nearEn !== nearName ? nearEn : "");
+    $("spotNear").innerHTML = escHtml(t("spotNearest") + ": " + ticStationTxt) + pwTag +
+      '<br><span class="stic-src">' + escHtml(t("srcLabel")) + ': ' + escHtml(tic.source || "JNTO TIC") + '</span>';
     if ($("spotTic")) $("spotTic").hidden = true;
     if ($("spotNearby")) $("spotNearby").hidden = true;
     if ($("spotLocker")) renderSpotLocker(null, nearName);
 
-    $("spotGoBtn").textContent = "ここへ行く / Set Dest";
+    $("spotGoBtn").textContent = t("spotGo");
     $("spotGoBtn").onclick = function () {
       if (!nearName) return;
       state.activeQuest = null;
@@ -1819,7 +2021,7 @@
       $("spotCard").hidden = true;
       recalcAndRender(true);
     };
-    $("spotViaBtn").textContent = "+ 寄り道 / Stopover";
+    $("spotViaBtn").textContent = t("spotVia");
     $("spotViaBtn").onclick = function () {
       if (!nearName) return;
       state.activeQuest = null;
@@ -1833,11 +2035,12 @@
   }
 
   function openSpotCard(spot) {
-    $("spotCat").textContent = spot.cat;
-    $("spotName").innerHTML = spot.name + '<span class="spot-name-en">' + spot.nameEn + '</span>';
-    $("spotDesc").innerHTML = spot.desc + '<span class="spot-desc-en">' + spot.descEn + '</span>';
-    var pwTag = GTFS_PATHWAYS_HUBS[spot.near] ? ' <span class="pathways-badge">♿ GTFS-Pathways 対象駅</span>' : "";
-    $("spotNear").innerHTML = "最寄り駅 / Nearest: " + spot.near + " (" + spot.nearEn + ")" + pwTag;
+    state.openTic = null;
+    $("spotCat").textContent = spotCat(spot);
+    $("spotName").textContent = spotName(spot);
+    $("spotDesc").textContent = spotDesc(spot);
+    var pwTag = GTFS_PATHWAYS_HUBS[spot.near] ? ' <span class="pathways-badge">♿ ' + escHtml(t("pathwaysHub")) + '</span>' : "";
+    $("spotNear").innerHTML = escHtml(t("spotNearest") + ": " + stationLabelFor(spot.near, spot.nearEn)) + pwTag;
 
     // Show nearest verified JNTO Tourist Information Center across Kanto (観光案内所)
     state.openSpotId = spot.id;
@@ -1848,9 +2051,9 @@
       if (tic) {
         var dStr = nt.dist >= 1000 ? (nt.dist / 1000).toFixed(1) + "km" : nt.dist + "m";
         ticEl.innerHTML =
-          '<div class="stic-head"><span class="stic-tag">ℹ 最寄り観光案内所 / Nearest Tourist Info</span><span class="stic-src">' + escHtml(tic.pref) + ' ・ ' + escHtml(tic.cat || tic.source || "") + '</span></div>' +
-          '<div class="stic-name">' + escHtml(tic.name) + '<span class="stic-name-en">' + escHtml(tic.nameEn) + '</span></div>' +
-          '<div class="stic-meta">📏 スポットから直線 約' + dStr + ' / approx. straight-line<br>🕒 ' + escHtml(tic.hours) + (tic.access ? '<br>📍 ' + escHtml(tic.access) : '') + (tic.services ? '<br>🌐 ' + escHtml(tic.services) : '') + '</div>';
+          '<div class="stic-head"><span class="stic-tag">ℹ ' + escHtml(t("ticNearest")) + '</span><span class="stic-src">' + escHtml(ticPref(tic)) + ' ・ ' + escHtml(ticCatLabel(tic)) + '</span></div>' +
+          '<div class="stic-name">' + escHtml(ticName(tic)) + '</div>' +
+          '<div class="stic-meta">📏 ' + escHtml(t("ticStraight", { d: dStr })) + (tic.hours ? '<br>🕒 ' + escHtml(ticHours(tic)) : '') + (ticAccess(tic) ? '<br>📍 ' + escHtml(ticAccess(tic)) : '') + (ticServices(tic) ? '<br>🌐 ' + escHtml(ticServices(tic)) : '') + '</div>';
         ticEl.hidden = false;
       } else {
         ticEl.hidden = true;
@@ -1871,14 +2074,14 @@
 
     var nbEl = $("spotNearby");
     if (nbEl) {
-      nbEl.innerHTML = '<div class="sn-title">周辺回遊スポット / Nearby Spots</div><div class="sn-list"></div>';
+      nbEl.innerHTML = '<div class="sn-title">' + escHtml(t("spotNearby")) + '</div><div class="sn-list"></div>';
       var list = nbEl.querySelector(".sn-list");
       nearby.forEach(function (it) {
         var b = document.createElement("button");
         b.type = "button";
         b.className = "sn-btn";
         var distLabel = it.dist >= 1000 ? (it.dist / 1000).toFixed(1) + "km" : it.dist + "m";
-        b.innerHTML = '<span>' + it.spot.name + ' <small style="color:#8aa8c8">(' + it.spot.nameEn + ')</small></span><span class="sn-btn-dist">' + distLabel + '・徒歩約' + it.walkMin + '分</span>';
+        b.innerHTML = '<span>' + escHtml(spotName(it.spot)) + '</span><span class="sn-btn-dist">' + distLabel + '・' + escHtml(t("spotWalk", { n: it.walkMin })) + '</span>';
         b.addEventListener("click", function () {
           openSpotCard(it.spot);
           if (state.map) state.map.easeTo({ center: [it.spot.lng, it.spot.lat], duration: 450 });
@@ -1888,7 +2091,7 @@
       nbEl.hidden = false;
     }
 
-    $("spotGoBtn").textContent = "ここへ行く / Set Dest";
+    $("spotGoBtn").textContent = t("spotGo");
     $("spotGoBtn").onclick = function () {
       state.activeQuest = null;
       state.stopover = null;
@@ -1897,7 +2100,7 @@
       $("spotCard").hidden = true;
       recalcAndRender(true);
     };
-    $("spotViaBtn").textContent = "+ 寄り道 / Stopover";
+    $("spotViaBtn").textContent = t("spotVia");
     $("spotViaBtn").onclick = function () {
       state.activeQuest = null;
       syncQuestChips();
@@ -1973,7 +2176,7 @@
         var qSpots = state.activeQuest.spots.map(spotById).filter(Boolean);
         var qCols = ["#00f0ff", "#ffd166", "#e843ff"];
         qSpots.forEach(function (sp, idx) {
-          addBeacon([sp.lng, sp.lat], (idx + 1) + ". " + sp.name, qCols[idx % qCols.length]);
+          addBeacon([sp.lng, sp.lat], (idx + 1) + ". " + spotName(sp), qCols[idx % qCols.length]);
         });
       } else if (state.stopover && state.routes.length >= 2) {
         addBeacon(state.routes[0].fullCoords[0], t("beaconOrigin", { st: state.origin.name }), "#00f0ff", true);
@@ -2235,9 +2438,9 @@
         var sc = document.createElement("div");
         sc.className = "quest-stop-card";
         sc.innerHTML =
-          '<div class="qsc-head"><span class="qsc-num">' + (idx + 1) + '</span><span>' + sp.name + '（最寄：' + sp.near + '）</span></div>' +
-          '<div class="qsc-en">' + sp.nameEn + ' — ' + sp.nearEn + '</div>' +
-          '<div class="qsc-desc">' + sp.desc + '<br><span style="color:#93b6db">' + sp.descEn + '</span></div>';
+          '<div class="qsc-head"><span class="qsc-num">' + (idx + 1) + '</span><span>' + escHtml(spotName(sp)) + '（' + escHtml(t("questNear", { st: sp.near })) + '）</span></div>' +
+          (spotSubName(sp) ? '<div class="qsc-en">' + escHtml(spotSubName(sp)) + ' — ' + escHtml(sp.nearEn || sp.near) + '</div>' : "") +
+          '<div class="qsc-desc">' + escHtml(spotDesc(sp)) + '</div>';
         stepsEl.appendChild(sc);
         var qInfo = lockerForStation(sp.near) || (SPOT_LOCKER_FALLBACK[sp.id] ? LUGGAGE_STORAGE[SPOT_LOCKER_FALLBACK[sp.id].key] : null);
         if (qInfo) {
@@ -2266,7 +2469,7 @@
       if (sBanner) {
         sBanner.innerHTML =
           '<div class="qb-top">' +
-            '<div class="qb-title">★ 寄り道ルート：' + spv.name + '<span class="qb-title-en">Stopover: ' + spv.nameEn + ' (' + spv.near + ')</span></div>' +
+            '<div class="qb-title">★ ' + escHtml(t("spotVia").replace(/^\+\s*/, "")) + '：' + escHtml(spotName(spv)) + (spotSubName(spv) ? '<span class="qb-title-en">' + escHtml(spotSubName(spv)) + ' (' + escHtml(spv.near) + ')</span>' : "") + '</div>' +
             '<button type="button" id="btnExitStopover" class="qb-clear">寄り道解除</button>' +
           '</div>' +
           '<div class="qb-stats"><span>' + state.origin.name + ' → ' + spv.near + ' → ' + state.dest.name + '</span><span>計 約' + sumMin + '分（概算）</span></div>';
@@ -2282,7 +2485,7 @@
       });
       $("mobileRouteBadge").textContent = "★ 寄り道中";
       $("mobileRouteBadge").style.borderColor = "#ffd166";
-      $("mobileRouteMain").textContent = state.origin.name + "→" + spv.name + "→" + state.dest.name + "（約" + sumMin + "分）";
+      $("mobileRouteMain").textContent = state.origin.name + "→" + spotName(spv) + "→" + state.dest.name + "（約" + sumMin + "分）";
       $("mobileRouteFare").textContent = "徒歩約" + sumWalk + "m";
       return;
     }
@@ -2336,7 +2539,7 @@
           var dTxt = it.dist >= 1000 ? (it.dist / 1000).toFixed(1) + "km" : it.dist + "m";
           row.innerHTML =
             '<div class="sr-info">' +
-              '<div class="sr-name">' + it.spot.name + '<span>' + it.spot.nameEn + '</span></div>' +
+              '<div class="sr-name">' + escHtml(spotName(it.spot)) + (spotSubName(it.spot) ? '<span>' + escHtml(spotSubName(it.spot)) + '</span>' : "") + '</div>' +
               '<div class="sr-meta">' + escHtml(t("stopoverNear", { st: it.spot.near, d: dTxt })) + '</div>' +
             '</div>' +
             '<button type="button" class="sr-add-btn">' + escHtml(t("stopoverAdd")) + '</button>';
@@ -3151,8 +3354,8 @@
         c.className = "wait-spot-card";
         var dStr = it.dist >= 1000 ? (it.dist / 1000).toFixed(1) + "km" : it.dist + "m";
         c.innerHTML =
-          '<div class="wsc-nm">' + it.spot.name + '</div>' +
-          '<div class="wsc-en">' + it.spot.nameEn + '</div>' +
+          '<div class="wsc-nm">' + escHtml(spotName(it.spot)) + '</div>' +
+          (spotSubName(it.spot) ? '<div class="wsc-en">' + escHtml(spotSubName(it.spot)) + '</div>' : "") +
           '<div class="wsc-meta">現在駅から約' + dStr + '（徒歩目安 約' + it.walkMin + '分）</div>';
         c.addEventListener("click", function () {
           closeDrawer();

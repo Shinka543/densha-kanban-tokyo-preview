@@ -1267,3 +1267,15 @@ button{font-family:inherit;color:inherit}
   #paneBoard .l{font-size:17px}
   #paneBoard .l.sm{font-size:13px}
 }
+
+/* ===== T-35: tourist spot labels — hide labels flagged by screen-space declutter ===== */
+.spot-pin.label-hidden .spot-pill{display:none!important}
+@media (max-width:480px){
+  .spot-pill{font-size:11px;padding:2px 6px}
+  .spot-pin.show-label .spot-pill{font-size:11px;padding:2px 6px}
+}
+
+@media (max-width:480px){
+  .maplibregl-map.spots-zoomed .spot-pin .spot-pill{display:inline-block}
+  .maplibregl-map.spots-zoomed .spot-pin.label-hidden .spot-pill{display:none!important}
+}
