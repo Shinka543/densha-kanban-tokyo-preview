@@ -66,6 +66,18 @@
       });
       if (isFinite(top)) bottom = Math.max(8, window.innerHeight - top + 6);
     }
+    // T-50: when the station LED board is open it sits above the bottom HUD;
+    // lift the attribution chip above the board too so it never crosses the
+    // timetable rows. Attribution stays visible (license requirement); cap
+    // the lift so the chip does not slide under the top toolbar.
+    var board = document.getElementById("mapLedBoard");
+    if (board && !board.hidden) {
+      var br = board.getBoundingClientRect();
+      if (br.height > 0) {
+        bottom = Math.max(bottom, window.innerHeight - br.top + 6);
+        bottom = Math.min(bottom, Math.max(8, window.innerHeight - 148));
+      }
+    }
     chip.style.bottom = bottom + "px";
   }
   function buildChip() {
