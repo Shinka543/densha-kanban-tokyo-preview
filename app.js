@@ -41,6 +41,9 @@
   var INDEX = null, cache = {}, mode = "auto", PLAT = {};
   var sel = { op: null, line: null, st: null };
   var live = { delays: {}, info: [], at: 0, src: "", err: "" };
+  // T-51: max per-train delay among departures shown on the board, shared with map-hud
+  // so the board button / alt banner cannot say 平常運転 while the board shows 遅れ.
+  var boardState = null, boardStateSig = "";
   var lastSig = "", lastHtml = "", lastFoot = "";
 
   function p2(n) { return (n < 10 ? "0" : "") + n; }
@@ -453,11 +456,16 @@
     }
 
     var html = "";
+    var boardMaxDelay = 0;
     var code = l.code || l.name.charAt(0);
     order.forEach(function (dir) {
       var g = groups[dir];
       var rows = g.rows.filter(function (r) { return r.m + delayOf(r) >= Math.floor(nowMin); })
         .sort(function (a, b) { return a.m - b.m; }).slice(0, ROWS);
+      rows.forEach(function (r) {
+        var dm = r.next && r.m - nowMin > 180 ? 0 : delayOf(r);
+        if (dm > boardMaxDelay) boardMaxDelay = dm;
+      });
       // header: 主な行先
       var ds = Object.keys(g.dest).sort(function (a, b) { return g.dest[b] - g.dest[a]; });
       var total = ds.reduce(function (a, k) { return a + g.dest[k]; }, 0);
@@ -517,6 +525,14 @@
     if (live.err) foot.push(live.err + "（時刻表の予定時刻だけで表示）");
     var fh = foot.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("");
     if (fh !== lastFoot) { $("foot").innerHTML = fh; lastFoot = fh; }
+    // T-51: publish board delay state (null = unknown: no live data or stale >20min)
+    var bsMax = (live.at && !live.err && !delaysOld) ? boardMaxDelay : null;
+    var bsSig = sel.op + "/" + sel.line + "/" + sel.st + "/" + bsMax + "/" + live.at;
+    if (bsSig !== boardStateSig) {
+      boardStateSig = bsSig;
+      boardState = { op: sel.op, line: sel.line, st: sel.st, maxDelay: bsMax, at: live.at };
+      try { window.dispatchEvent(new CustomEvent("dkt:boardstate", { detail: { board: boardState } })); } catch (e) {}
+    }
   }
 
   // 長い駅名は発車標と同じように短縮
@@ -895,6 +911,7 @@
       getIndex: function () { return INDEX; },
       getSel: function () { return { op: sel.op, line: sel.line, st: sel.st, opObj: opObj(), lineObj: lineObj(), stObj: stObj() }; },
       getLive: function () { return live; },
+      getBoardState: function () { return boardState; },
       loadCoords: loadCoords,
       searchStations: searchStations,
       pickStation: function (e) { cancelSelHist(); pickStation(e); histAdd(e); },
