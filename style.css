@@ -1706,3 +1706,54 @@ button{font-family:inherit;color:inherit}
   .legend-btn{left:334px}
   .map-legend{left:334px}
 }
+
+/* ===== T-49: alt-panel layering, bottom summary wrap, desktop adaptation ===== */
+/* Layer 1 conclusion banner: sub-line smaller, no forced break */
+.alt-banner-sub{display:block;margin-top:2px;font-size:11.5px;opacity:.85}
+/* Layer 3 collapsible details (ODPT status + bus/bike/flex) */
+.alt-details{margin-top:12px;border:1px solid rgba(100,150,220,.28);border-radius:10px;background:rgba(8,18,40,.6);padding:0 12px}
+.alt-details>summary{cursor:pointer;padding:10px 0;font-size:13px;font-weight:800;color:#bfe9ff;list-style:none}
+.alt-details>summary::-webkit-details-marker{display:none}
+.alt-details>summary::after{content:" ▾";color:var(--cyan)}
+.alt-details[open]>summary::after{content:" ▴"}
+.alt-details .odpt-status-box{margin:0 0 10px}
+.alt-details .alt-grid-3{margin-bottom:12px}
+.odpt-other{margin-top:6px}
+.odpt-other>summary{cursor:pointer;font-size:11.5px;font-weight:700;color:#9edfff;padding:4px 0;list-style:none}
+.odpt-other>summary::-webkit-details-marker{display:none}
+.odpt-other>summary::after{content:" ▾"}
+.odpt-other[open]>summary::after{content:" ▴"}
+
+/* Bottom route summary: show full line combo, wrap to two lines instead of ellipsis */
+@media (max-width:899px){
+  .mrb-main{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .mrb-fare{white-space:normal;overflow:visible;text-overflow:clip}
+}
+
+/* Legend: scroll hint fade at bottom of list */
+.lg-list{mask-image:linear-gradient(180deg,#000 calc(100% - 18px),rgba(0,0,0,.35));-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 18px),rgba(0,0,0,.35))}
+/* Picker: single scrollbar (quick chips no longer scroll independently) */
+.picker-quick{overflow:visible;max-height:none}
+.modal-sheet{overflow-y:auto}
+
+@media (min-width:1024px){
+  /* Wider left route panel + thin scrollbars */
+  .route-panel{width:380px}
+  .legend-btn{left:408px}
+  .map-legend{left:408px}
+  .route-panel,.route-steps,.drawer-body,.modal-sheet,.picker-results,.lg-list{scrollbar-width:thin;scrollbar-color:rgba(0,240,255,.4) transparent}
+  .route-panel::-webkit-scrollbar,.route-steps::-webkit-scrollbar,.drawer-body::-webkit-scrollbar,.modal-sheet::-webkit-scrollbar,.picker-results::-webkit-scrollbar,.lg-list::-webkit-scrollbar{width:6px;height:6px}
+  .route-panel::-webkit-scrollbar-thumb,.route-steps::-webkit-scrollbar-thumb,.drawer-body::-webkit-scrollbar-thumb,.modal-sheet::-webkit-scrollbar-thumb,.picker-results::-webkit-scrollbar-thumb,.lg-list::-webkit-scrollbar-thumb{background:rgba(0,240,255,.35);border-radius:3px}
+  .route-panel::-webkit-scrollbar-track,.route-steps::-webkit-scrollbar-track,.drawer-body::-webkit-scrollbar-track,.modal-sheet::-webkit-scrollbar-track,.picker-results::-webkit-scrollbar-track,.lg-list::-webkit-scrollbar-track{background:transparent}
+  .rcard-badge{white-space:nowrap}
+  /* Drawer: centered, capped width instead of full-bleed */
+  .drawer{left:50%;right:auto;transform:translateX(-50%);width:min(1100px,calc(100vw - 48px));border-radius:16px 16px 0 0;border-left:1.5px solid rgba(0,240,255,.55);border-right:1.5px solid rgba(0,240,255,.55)}
+  /* Service notices in 2-3 columns on desktop */
+  .odpt-status-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px}
+  /* Board search field capped */
+  #paneBoard .sfields{max-width:480px}
+  /* Bottom bar: keep only OD selector + action buttons; summary lives in left panel.
+     Sample tag moves to the right so it no longer overlaps the left panel/legend. */
+  .sample-tag{align-self:flex-end}
+  .hud-bottom-row{max-width:none;justify-content:flex-end}
+}
