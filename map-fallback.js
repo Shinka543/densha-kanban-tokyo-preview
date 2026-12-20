@@ -85,7 +85,7 @@
   }
 
   // ---------- Map health ----------
-  var loaded = false, tileErrors = 0, styleFailed = false, attached = null;
+  var loaded = false, tileErrors = 0, styleFailed = false, attached = null, tilesOk = 0;
   function isBaseTileError(e) {
     if (!e) return false;
     var src = e.sourceId || (e.source && e.source.id) || "";
@@ -98,10 +98,19 @@
     if (!map || attached === map) return;
     attached = map;
     map.on("load", function () { loaded = true; hideOverlay(); });
+    // Count successfully loaded base tiles: "load" can fire while every tile
+    // request fails (black map with no message), so errors alone are not enough.
+    map.on("data", function (e) {
+      if (e && e.dataType === "source" && e.tile && (e.sourceId === "openmaptiles" || e.sourceId === "ne2_shaded")) {
+        tilesOk++;
+        if (tilesOk >= 3) hideOverlay();
+      }
+    });
     map.on("error", function (e) {
       if (isBaseTileError(e)) {
         tileErrors++;
         if (!loaded && (styleFailed || tileErrors >= 4)) showOverlay("tiles");
+        else if (loaded && tilesOk === 0 && tileErrors >= 6) showOverlay("tiles");
       }
       if (!loaded && e && !e.sourceId && !e.tile && e.error && /style/i.test(String(e.error.message || e.error.url || ""))) styleFailed = true;
     });
