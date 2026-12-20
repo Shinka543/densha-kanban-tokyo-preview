@@ -133,7 +133,7 @@
     "zh-TW": {
       appTitle: "關東觀光地圖",
       modeFastest: "最速", modeFewest: "少轉乘", modeLesswalk: "少步行",
-      btnSpots: "★ 觀光", btnTics: "ℹ 案內所",
+      btnSpots: "★ 觀光", btnTics: "ℹ 觀光諮詢",
       questLabel: "觀光回遊", questClassic: "🗼 經典必去", questShrine: "🌿 神社・公園",
       questNeon: "⚡ 次文化＆夜景", questHaneda: "✈️ 羽田極限觀光",
       originLbl: "現在地", destLbl: "目的地", btnBoard: "車站看板", btnAlt: "替代移動",
@@ -349,7 +349,7 @@
       hndCounts: "到着 {a}便 ・ 出発 {d}便", hndArr: "到着", hndDep: "出発",
       pathwaysBadge: "♿ GTFS-Pathways 対象駅（{hubs}）",
       stopoverBadge: "★ 寄り道中", stopoverExit: "寄り道解除",
-      approachNote: "📍 駅接近（{st}・約{d}）", nextDayPrefix: "翌", roleBoard: "駅看板情報の駅", lockerNone: "この駅の公式確認済みロッカー情報は未登録です", odptStatusHead: "📡 ODPT リアルタイム運行情報（実データ）", odptStatusWarn: "遅延・変更 {n}件 / 全{tot}路線", odptStatusOk: "全{tot}路線 平常運転", odptStatusOkSub: "ODPT公式運行情報を受信中。現在、大きな運転見合わせはありません。", odptKindSuspend: "運休・見合わせ", odptKindDelay: "遅延", odptKindNotice: "お知らせ", odptStatusNormalCount: "ほか{n}路線は平常運転"
+      approachNote: "📍 駅接近（{st}・約{d}）", nextDayPrefix: "翌", roleBoard: "駅看板情報の駅", lockerNone: "この駅の公式確認済みロッカー情報は未登録です", odptStatusHead: "📡 ODPT リアルタイム運行情報（実データ）", odptStatusWarn: "遅延・変更 {n}件 / 全{tot}路線", odptStatusOk: "全{tot}路線 平常運転", odptStatusOkSub: "ODPT公式運行情報を受信中。現在、大きな運転見合わせはありません。", odptKindSuspend: "運休・見合わせ", odptKindDelay: "遅延", odptKindNotice: "お知らせ", odptStatusNormalCount: "ほか{n}路線は平常運転", altDetailsSummary: "詳細情報（運行情報・バス・自転車）", altOtherLines: "その他の路線の運行情報 {n}件", altRouteLinesOk: "現在のルートの路線に遅延・変更はありません"
     },
     en: {
       odptLive: "LIVE ODPT · {live} + Timetable · {hyb}", odptLiveOnly: "LIVE ODPT · {live} trains", odptHybOnly: "Timetable · {hyb} trains", odptOffline: "ODPT reconnecting", liveRT: "Live trains: {n} · Updated {t}", liveRTHyb: "Live trains: {n} + timetable est. {h} · Updated {t}", liveHyb: "Timetable estimate: {h} trains · Updated {t}", liveStale: ">1m stale", timeNote: "Incl. est. transfer walking, excl. waiting time", calcRoute: "Calculating route…", sampleTag: "Sample route · tap to change", searchNone: "No matching stations", searchLines: "Tap a line to choose", odptLoading: "Connecting to ODPT…",
@@ -380,7 +380,7 @@
       hndCounts: "{a} arrivals · {d} departures", hndArr: "Arrivals", hndDep: "Departures",
       pathwaysBadge: "♿ GTFS-Pathways Hub ({hubs})",
       stopoverBadge: "★ Stopover", stopoverExit: "Clear Stopover",
-      approachNote: "📍 Approaching {st} (~{d})", nextDayPrefix: "+1 ", roleBoard: "Board station", lockerNone: "No verified locker info registered for this station", odptStatusHead: "📡 ODPT Live Service Status", odptStatusWarn: "{n} delays/notices / {tot} lines", odptStatusOk: "All {tot} lines normal", odptStatusOkSub: "Receiving official ODPT live service status. No major suspensions.", odptKindSuspend: "Suspended", odptKindDelay: "Delay", odptKindNotice: "Notice", odptStatusNormalCount: "{n} other lines operating normally"
+      approachNote: "📍 Approaching {st} (~{d})", nextDayPrefix: "+1 ", roleBoard: "Board station", lockerNone: "No verified locker info registered for this station", odptStatusHead: "📡 ODPT Live Service Status", odptStatusWarn: "{n} delays/notices / {tot} lines", odptStatusOk: "All {tot} lines normal", odptStatusOkSub: "Receiving official ODPT live service status. No major suspensions.", odptKindSuspend: "Suspended", odptKindDelay: "Delay", odptKindNotice: "Notice", odptStatusNormalCount: "{n} other lines operating normally", altDetailsSummary: "Details (service status, buses, bikes)", altOtherLines: "Service notices on other lines: {n}", altRouteLinesOk: "No delays or changes on your current route lines"
     },
     "zh-TW": {
       odptLive: "LIVE ODPT · {live} ＋ 時刻表 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}班列車", odptHybOnly: "時刻表 · {hyb}班列車", odptOffline: "ODPT 等待重新連線", liveRT: "即時列車 {n} 班・更新於 {t}", liveRTHyb: "即時列車 {n} 班＋時刻表推算 {h} 班・更新於 {t}", liveHyb: "時刻表推算 {h} 班・更新於 {t}", liveStale: "超過1分未更新", timeNote: "含轉乘步行估計，不含候車時間", calcRoute: "路線計算中…", sampleTag: "範例路線，點此更改", searchNone: "找不到符合的車站", searchLines: "點選路線以切換", odptLoading: "ODPT 連線中…",
@@ -411,7 +411,7 @@
       hndCounts: "抵達 {a}班・出發 {d}班", hndArr: "抵達", hndDep: "出發",
       pathwaysBadge: "♿ GTFS-Pathways 支援樞紐（{hubs}）",
       stopoverBadge: "★ 順遊中", stopoverExit: "取消順遊",
-      approachNote: "📍 接近車站（{st}・約{d}）", nextDayPrefix: "次日 ", roleBoard: "目前看板車站", lockerNone: "此站尚無官方已驗證的置物櫃資料", odptStatusHead: "📡 ODPT 即時運行狀態（實際資料）", odptStatusWarn: "誤點・異動 {n}件／共 {tot} 條路線", odptStatusOk: "全 {tot} 條路線正常行駛", odptStatusOkSub: "正在接收 ODPT 官方即時運行狀態，目前無重大停駛。", odptKindSuspend: "停駛", odptKindDelay: "誤點", odptKindNotice: "運行通知", odptStatusNormalCount: "其他 {n} 條路線正常行駛"
+      approachNote: "📍 接近車站（{st}・約{d}）", nextDayPrefix: "次日 ", roleBoard: "目前看板車站", lockerNone: "此站尚無官方已驗證的置物櫃資料", odptStatusHead: "📡 ODPT 即時運行狀態（實際資料）", odptStatusWarn: "誤點・異動 {n}件／共 {tot} 條路線", odptStatusOk: "全 {tot} 條路線正常行駛", odptStatusOkSub: "正在接收 ODPT 官方即時運行狀態，目前無重大停駛。", odptKindSuspend: "停駛", odptKindDelay: "誤點", odptKindNotice: "運行通知", odptStatusNormalCount: "其他 {n} 條路線正常行駛", altDetailsSummary: "詳細資訊（運行狀態・公車・單車）", altOtherLines: "其他路線另有 {n} 件運行資訊", altRouteLinesOk: "目前路線所經路線無誤點・異動"
     },
     "zh-CN": {
       odptLive: "LIVE ODPT · {live} ＋ 时刻表 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}班列车", odptHybOnly: "时刻表 · {hyb}班列车", odptOffline: "ODPT 等待重连", liveRT: "实时列车 {n} 班・更新于 {t}", liveRTHyb: "实时列车 {n} 班＋时刻表推算 {h} 班・更新于 {t}", liveHyb: "时刻表推算 {h} 班・更新于 {t}", liveStale: "超过1分钟未更新", timeNote: "含换乘步行估算，不含候车时间", calcRoute: "路线计算中…", sampleTag: "示例路线，点击更改", searchNone: "未找到匹配的车站", searchLines: "点击线路以切换", odptLoading: "ODPT 连接中…",
@@ -442,7 +442,7 @@
       hndCounts: "到达 {a}班・出发 {d}班", hndArr: "到达", hndDep: "出发",
       pathwaysBadge: "♿ GTFS-Pathways 支持枢纽（{hubs}）",
       stopoverBadge: "★ 顺游中", stopoverExit: "取消顺游",
-      approachNote: "📍 接近车站（{st}・约{d}）", nextDayPrefix: "次日 ", roleBoard: "当前看板车站", lockerNone: "此站尚无官方已验证的储物柜信息", odptStatusHead: "📡 ODPT 实时运行状态（实际数据）", odptStatusWarn: "晚点・变更 {n}条／共 {tot} 条线路", odptStatusOk: "全 {tot} 条线路正常运行", odptStatusOkSub: "正在接收 ODPT 官方实时运行状态，目前无重大停运。", odptKindSuspend: "停运", odptKindDelay: "晚点", odptKindNotice: "运行通知", odptStatusNormalCount: "其他 {n} 条线路正常运行"
+      approachNote: "📍 接近车站（{st}・约{d}）", nextDayPrefix: "次日 ", roleBoard: "当前看板车站", lockerNone: "此站尚无官方已验证的储物柜信息", odptStatusHead: "📡 ODPT 实时运行状态（实际数据）", odptStatusWarn: "晚点・变更 {n}条／共 {tot} 条线路", odptStatusOk: "全 {tot} 条线路正常运行", odptStatusOkSub: "正在接收 ODPT 官方实时运行状态，目前无重大停运。", odptKindSuspend: "停运", odptKindDelay: "晚点", odptKindNotice: "运行通知", odptStatusNormalCount: "其他 {n} 条线路正常运行", altDetailsSummary: "详细信息（运行状态・公交・单车）", altOtherLines: "其他线路另有 {n} 条运行信息", altRouteLinesOk: "当前路线所经线路无晚点・变更"
     },
     ko: {
       odptLive: "LIVE ODPT · {live} + 시간표 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}편", odptHybOnly: "시간표 · {hyb}편", odptOffline: "ODPT 재연결 대기 중", liveRT: "실시간 열차 {n}편 · {t} 업데이트", liveRTHyb: "실시간 열차 {n}편 + 시간표 추정 {h}편 · {t} 업데이트", liveHyb: "시간표 추정 {h}편 · {t} 업데이트", liveStale: "1분 이상 업데이트 없음", timeNote: "환승 도보 추정치 포함, 대기 시간 제외", calcRoute: "경로 계산 중…", sampleTag: "예시 경로 · 탭하여 변경", searchNone: "일치하는 역이 없습니다", searchLines: "노선을 탭하여 선택", odptLoading: "ODPT 연결 중…",
@@ -473,7 +473,7 @@
       hndCounts: "도착 {a}편 · 출발 {d}편", hndArr: "도착", hndDep: "출발",
       pathwaysBadge: "♿ GTFS-Pathways 대상역 ({hubs})",
       stopoverBadge: "★ 경유 중", stopoverExit: "경유 해제",
-      approachNote: "📍 역 접근 ({st} · 약 {d})", nextDayPrefix: "익일 ", roleBoard: "전광판 역", lockerNone: "이 역의 공식 확인된 보관함 정보가 등록되어 있지 않습니다", odptStatusHead: "📡 ODPT 실시간 운행 정보", odptStatusWarn: "지연·변경 {n}건 / 전체 {tot}개 노선", odptStatusOk: "전체 {tot}개 노선 정상 운행", odptStatusOkSub: "ODPT 공식 실시간 운행 정보를 수신 중입니다. 현재 큰 운행 중단은 없습니다.", odptKindSuspend: "운행 중지", odptKindDelay: "지연", odptKindNotice: "운행 안내", odptStatusNormalCount: "다른 {n}개 노선 정상 운행"
+      approachNote: "📍 역 접근 ({st} · 약 {d})", nextDayPrefix: "익일 ", roleBoard: "전광판 역", lockerNone: "이 역의 공식 확인된 보관함 정보가 등록되어 있지 않습니다", odptStatusHead: "📡 ODPT 실시간 운행 정보", odptStatusWarn: "지연·변경 {n}건 / 전체 {tot}개 노선", odptStatusOk: "전체 {tot}개 노선 정상 운행", odptStatusOkSub: "ODPT 공식 실시간 운행 정보를 수신 중입니다. 현재 큰 운행 중단은 없습니다.", odptKindSuspend: "운행 중지", odptKindDelay: "지연", odptKindNotice: "운행 안내", odptStatusNormalCount: "다른 {n}개 노선 정상 운행", altDetailsSummary: "상세 정보 (운행 정보・버스・자전거)", altOtherLines: "다른 노선 운행 정보 {n}건", altRouteLinesOk: "현재 경로 노선에 지연·변경이 없습니다"
     }
   };
   Object.keys(EXTRA_I18N).forEach(function (lk) {
@@ -2859,7 +2859,7 @@
     state.routes.forEach(function (r) { r.fullCoords.forEach(function (pt) { b.extend(pt); }); });
     var isDesktop = window.innerWidth >= 900;
     state.map.fitBounds(b, {
-      padding: isDesktop ? { top: 135, bottom: 135, left: 370, right: 110 } : { top: 130, bottom: 225, left: 48, right: 48 },
+      padding: isDesktop ? { top: 125, bottom: 110, left: 452, right: 84 } : { top: 130, bottom: 225, left: 48, right: 48 },
       pitch: state.tilt3d ? 56 : 0,
       bearing: state.tilt3d ? -16 : 0,
       duration: 750,
@@ -3736,13 +3736,14 @@
           "icon-allow-overlap": true,
           "icon-ignore-placement": true,
           "icon-size": ["interpolate", ["linear"], ["zoom"], 8, 0.58, 10, 0.82, 12, 1.05, 14, 1.28],
-          "text-field": ["step", ["zoom"], "", 11, ["get", "flightNo"]],
+          "text-field": ["step", ["zoom"], "", 12, ["get", "flightNo"]],
           "text-font": ["Noto Sans Regular"],
           "text-size": 11,
           "text-offset": [0, 1.55],
           "text-anchor": "top",
-          "text-allow-overlap": true,
-          "text-ignore-placement": true
+          "text-allow-overlap": false,
+          "text-ignore-placement": false,
+          "text-optional": true
         },
         paint: {
           "text-color": ["case", ["==", ["get", "kind"], "dep"], "#ffe9a8", "#b8f7ff"],
@@ -3932,25 +3933,40 @@
     if (!state.odpt.statusOk) { box.hidden = true; return; }
     var all = odptAllStatusItems();
     var kanto = all.filter(isKantoStatusItem);
+    // Totals must use the same deduplicated line set as the abnormal list,
+    // otherwise normal + abnormal != total (raw feed has duplicate lines).
+    var dedupedAll = dedupeStatusItems(kanto);
     var abnorm = dedupeStatusItems(kanto.filter(function (a) { return a.kind !== "normal"; }));
-    var normalCount = dedupeStatusItems(kanto).length - abnorm.length;
-    all = kanto;
+    var normalCount = dedupedAll.length - abnorm.length;
+    all = dedupedAll;
     box.hidden = false;
     if (abnorm.length) {
       box.className = "odpt-status-box warn";
       var order = { suspend: 0, delay: 1, notice: 2 };
       abnorm.sort(function (a, b) { return order[a.kind] - order[b.kind]; });
-      var lis = abnorm.map(function (a) {
+      // Split: lines on the current route first, everything else folded away.
+      var routeLineNames = {};
+      var actR = state.routes[state.activeIdx] || state.routes[0];
+      if (actR && actR.railLegs) actR.railLegs.forEach(function (l) { if (l.line) routeLineNames[l.line] = true; });
+      var selNow = window.DKT && window.DKT.getSel ? window.DKT.getSel() : null;
+      if (selNow && selNow.line) routeLineNames[selNow.line] = true;
+      if (state.simDelayLine && state.simDelayLine.line) routeLineNames[state.simDelayLine.line] = true;
+      var relevant = abnorm.filter(function (a) { return !!routeLineNames[railwayJaName(a.rw)]; });
+      var otherAbnorm = abnorm.filter(function (a) { return !routeLineNames[railwayJaName(a.rw)]; });
+      function statusLi(a) {
         var badge = a.kind === "suspend" ? t("odptKindSuspend") : a.kind === "delay" ? t("odptKindDelay") : t("odptKindNotice");
         var detail = "";
         if (currentLang === "ja" && a.text) detail = '<span class="odpt-status-text">' + escHtml(a.text.slice(0, 90)) + '</span>';
         else if (currentLang === "en" && a.textEn) detail = '<span class="odpt-status-text">' + escHtml(a.textEn.slice(0, 140)) + '</span>';
         return '<li><span class="odpt-kind k-' + a.kind + '">' + escHtml(badge) + '</span> <strong>' + escHtml(statusLineLabel(a)) + '</strong>' + detail + '</li>';
-      }).join("");
+      }
+      var lis = relevant.map(statusLi).join("");
+      var otherLis = otherAbnorm.map(statusLi).join("");
       box.innerHTML =
         '<div class="odpt-status-head"><span>' + escHtml(t("odptStatusHead")) + '</span><span>' + escHtml(t("odptStatusWarn", { n: abnorm.length, tot: all.length })) + '</span></div>' +
         '<div class="odpt-status-sub">' + escHtml(t("odptStatusNormalCount", { n: normalCount })) + '</div>' +
-        '<ul class="odpt-status-list">' + lis + '</ul>';
+        (lis ? '<ul class="odpt-status-list">' + lis + '</ul>' : '<div class="odpt-status-sub">' + escHtml(t("altRouteLinesOk")) + '</div>') +
+        (otherLis ? '<details class="odpt-other"><summary>' + escHtml(t("altOtherLines", { n: otherAbnorm.length })) + '</summary><ul class="odpt-status-list">' + otherLis + '</ul></details>' : '');
     } else {
       box.className = "odpt-status-box";
       box.innerHTML =
@@ -4296,11 +4312,13 @@
     renderOdptStatusSummary();
     if (curAlert) {
       banner.className = "alt-banner warn";
-      banner.innerHTML = "<strong>" + escHtml(t("altWarnHead", { line: trLn(sel.line, null, sel.op), label: curAlert.label })) + "</strong><br>" + escHtml(t("altWarnSub"));
+      banner.innerHTML = "<strong>" + escHtml(t("altWarnHead", { line: trLn(sel.line, null, sel.op), label: curAlert.label })) + "</strong><span class=\"alt-banner-sub\">" + escHtml(t("altWarnSub")) + "</span>";
     } else {
       banner.className = "alt-banner";
-      banner.innerHTML = "<strong>" + escHtml(t("altNormalHead")) + "</strong><br>" + escHtml(t("altNormalSub"));
+      banner.innerHTML = "<strong>" + escHtml(t("altNormalHead")) + "</strong>";
     }
+    var altSum = $("altDetailsSummary");
+    if (altSum) altSum.textContent = t("altDetailsSummary");
 
     var actRoute = state.routes[state.activeIdx] || state.routes[0];
     var firstLeg = actRoute && actRoute.railLegs && actRoute.railLegs[0] ? actRoute.railLegs[0] : null;
@@ -5166,6 +5184,9 @@
     $("tabBoard").classList.toggle("on", isBoard);
     $("tabAlt").classList.toggle("on", isAlt);
     if ($("tabData")) $("tabData").classList.toggle("on", isData);
+    $("tabBoard").setAttribute("aria-selected", isBoard ? "true" : "false");
+    $("tabAlt").setAttribute("aria-selected", isAlt ? "true" : "false");
+    if ($("tabData")) $("tabData").setAttribute("aria-selected", isData ? "true" : "false");
     $("paneBoard").hidden = !isBoard;
     $("paneAlt").hidden = !isAlt;
     if ($("paneData")) $("paneData").hidden = !isData;
