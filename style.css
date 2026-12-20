@@ -1757,3 +1757,27 @@ button{font-family:inherit;color:inherit}
   .sample-tag{align-self:flex-end}
   .hud-bottom-row{max-width:none;justify-content:flex-end}
 }
+
+/* ===== T-50: mobile station LED board clear of bottom HUD + attribution =====
+   Root cause: .map-led-board had a fixed bottom:176px (z-index:19) while the
+   mobile bottom HUD (route summary card + OD selector + action buttons,
+   z-index:20) is now taller than 176px, so the HUD covered the board's lower
+   rows. Anchor the board above the measured HUD height instead (the same
+   --hud-bottom-h variable the route panel already uses), cap its height and
+   let it scroll internally on short screens. */
+@media (max-width:899px){
+  .map-led-board{
+    bottom:calc(var(--hud-bottom-h, 240px) + 8px);
+    max-height:calc(100dvh - var(--hud-bottom-h, 240px) - 140px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    z-index:22;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(255,154,46,.55) transparent;
+  }
+  .map-led-board::-webkit-scrollbar{width:5px}
+  .map-led-board::-webkit-scrollbar-thumb{background:rgba(255,154,46,.5);border-radius:4px}
+  /* Keep title/close reachable while the board scrolls */
+  .mlb-head{position:sticky;top:-10px;z-index:1;margin:-10px -12px 6px;padding:10px 12px 4px;background:linear-gradient(180deg,rgba(12,21,40,.98),rgba(10,17,34,.98))}
+}
