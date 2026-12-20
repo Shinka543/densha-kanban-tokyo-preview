@@ -23,7 +23,7 @@
       questLabel: "観光回遊", questClassic: "🗼 王道ハイライト", questShrine: "🌿 神社・公園",
       questNeon: "⚡ サブカル＆夜景", questHaneda: "✈️ 羽田極限観光",
       originLbl: "現在地", destLbl: "目的地", btnBoard: "駅看板情報", btnAlt: "代替移動",
-      details: "詳細 ▴", statusNormal: "平常運転", statusChecking: "確認中", statusDelay: "遅延あり",
+      details: "詳細 ▴", statusNormal: "平常運転", statusChecking: "確認中", statusDelay: "遅延あり", statusDelayMin: "約{m}分遅れ",
       panelTag: "ROUTE TELEMETRY",
       panelFootnote: "※所要時間は距離・停車駅数・乗換から算出した概算値です。",
       badgeFastest: "最短・おすすめ", badgeFewest: "最少乗換", badgeMinWalk: "徒歩最小",
@@ -80,7 +80,7 @@
       questLabel: "Loops", questClassic: "🗼 Highlights", questShrine: "🌿 Shrines",
       questNeon: "⚡ Neon & Subculture", questHaneda: "✈️ Haneda Sprint",
       originLbl: "Origin", destLbl: "Destination", btnBoard: "Station Board", btnAlt: "Alt Transit",
-      details: "Details ▴", statusNormal: "On Time", statusChecking: "Checking", statusDelay: "Delays",
+      details: "Details ▴", statusNormal: "On Time", statusChecking: "Checking", statusDelay: "Delays", statusDelayMin: "~{m}m delay",
       panelTag: "ROUTE TELEMETRY",
       panelFootnote: "* Est. times are calculated from distance, stops & transfers.",
       badgeFastest: "Fastest · Best", badgeFewest: "Fewest Xfers", badgeMinWalk: "Least Walk",
@@ -137,7 +137,7 @@
       questLabel: "觀光回遊", questClassic: "🗼 經典必去", questShrine: "🌿 神社・公園",
       questNeon: "⚡ 次文化＆夜景", questHaneda: "✈️ 羽田極限觀光",
       originLbl: "現在地", destLbl: "目的地", btnBoard: "車站看板", btnAlt: "替代移動",
-      details: "詳情 ▴", statusNormal: "正常行駛", statusChecking: "確認中", statusDelay: "有延誤",
+      details: "詳情 ▴", statusNormal: "正常行駛", statusChecking: "確認中", statusDelay: "有延誤", statusDelayMin: "誤點約{m}分",
       panelTag: "路線詳情 TELEMETRY",
       panelFootnote: "※預估時間係依距離、停靠站數與轉乘推算之概算值。",
       badgeFastest: "最短・推薦", badgeFewest: "最少轉乘", badgeMinWalk: "步行最少",
@@ -194,7 +194,7 @@
       questLabel: "观光环游", questClassic: "🗼 经典必去", questShrine: "🌿 神社・公园",
       questNeon: "⚡ 次文化＆夜景", questHaneda: "✈️ 羽田极限观光",
       originLbl: "当前位置", destLbl: "目的地", btnBoard: "车站看板", btnAlt: "替代出行",
-      details: "详情 ▴", statusNormal: "正常运行", statusChecking: "确认中", statusDelay: "有延误",
+      details: "详情 ▴", statusNormal: "正常运行", statusChecking: "确认中", statusDelay: "有延误", statusDelayMin: "晚点约{m}分",
       panelTag: "路线详情 TELEMETRY",
       panelFootnote: "※预估时间按距离、停靠站数与换乘推算，仅供参考。",
       badgeFastest: "最短・推荐", badgeFewest: "最少换乘", badgeMinWalk: "步行最少",
@@ -251,7 +251,7 @@
       questLabel: "관광 코스", questClassic: "🗼 대표 명소", questShrine: "🌿 신사·공원",
       questNeon: "⚡ 서브컬처·야경", questHaneda: "✈️ 하네다 레이오버",
       originLbl: "현재 위치", destLbl: "목적지", btnBoard: "역 전광판", btnAlt: "대체 이동",
-      details: "상세 ▴", statusNormal: "정상 운행", statusChecking: "확인 중", statusDelay: "지연 있음",
+      details: "상세 ▴", statusNormal: "정상 운행", statusChecking: "확인 중", statusDelay: "지연 있음", statusDelayMin: "약 {m}분 지연",
       panelTag: "경로 상세 TELEMETRY",
       panelFootnote: "※ 소요 시간은 거리·정차역·환승 기준 추정치입니다.",
       badgeFastest: "최단·추천", badgeFewest: "최소 환승", badgeMinWalk: "최소 도보",
@@ -1603,6 +1603,18 @@
     return null;
   }
 
+  // T-51: per-train delay shown on the departure board for the selected station/line.
+  // TrainInformation can say 平常運転 while individual trains run 2-4 min late;
+  // the button/banner must not contradict the board.
+  function boardDelayForSel() {
+    var dkt = window.DKT;
+    if (!dkt || !dkt.getBoardState || !dkt.getSel) return 0;
+    var bs = dkt.getBoardState(), sel = dkt.getSel();
+    if (!bs || !sel || bs.maxDelay == null) return 0;
+    if (bs.op !== sel.op || bs.line !== sel.line || bs.st !== sel.st) return 0;
+    return bs.maxDelay >= 1 ? bs.maxDelay : 0;
+  }
+
   function updateLiveStatusBadge() {
     var dkt = window.DKT;
     var sel = dkt && dkt.getSel ? dkt.getSel() : null;
@@ -1616,9 +1628,13 @@
       return;
     }
     var alert = l ? lineDisruption(l.rws) : null;
+    var bDelay = boardDelayForSel();
     if (alert) {
       dot.className = "live-dot warn";
       txt.textContent = alert.label.slice(0, 6);
+    } else if (bDelay) {
+      dot.className = "live-dot warn";
+      txt.textContent = t("statusDelayMin", { m: bDelay });
     } else {
       dot.className = "live-dot ok";
       txt.textContent = t("statusNormal");
@@ -3965,7 +3981,7 @@
       box.innerHTML =
         '<div class="odpt-status-head"><span>' + escHtml(t("odptStatusHead")) + '</span><span>' + escHtml(t("odptStatusWarn", { n: abnorm.length, tot: all.length })) + '</span></div>' +
         '<div class="odpt-status-sub">' + escHtml(t("odptStatusNormalCount", { n: normalCount })) + '</div>' +
-        (lis ? '<ul class="odpt-status-list">' + lis + '</ul>' : '<div class="odpt-status-sub">' + escHtml(t("altRouteLinesOk")) + '</div>') +
+        (lis ? '<ul class="odpt-status-list">' + lis + '</ul>' : '<div class="odpt-status-sub">' + escHtml(boardDelayForSel() && selNow ? (trLn(selNow.line, null, selNow.op) + " " + t("statusDelayMin", { m: boardDelayForSel() })) : t("altRouteLinesOk")) + '</div>') +
         (otherLis ? '<details class="odpt-other"><summary>' + escHtml(t("altOtherLines", { n: otherAbnorm.length })) + '</summary><ul class="odpt-status-list">' + otherLis + '</ul></details>' : '');
     } else {
       box.className = "odpt-status-box";
@@ -4310,9 +4326,10 @@
     var curAlert = sel && sel.lineObj ? lineDisruption(sel.lineObj.rws) : null;
     var banner = $("altBanner");
     renderOdptStatusSummary();
-    if (curAlert) {
+    var bDelay2 = boardDelayForSel();
+    if (curAlert || bDelay2) {
       banner.className = "alt-banner warn";
-      banner.innerHTML = "<strong>" + escHtml(t("altWarnHead", { line: trLn(sel.line, null, sel.op), label: curAlert.label })) + "</strong><span class=\"alt-banner-sub\">" + escHtml(t("altWarnSub")) + "</span>";
+      banner.innerHTML = "<strong>" + escHtml(t("altWarnHead", { line: trLn(sel.line, null, sel.op), label: curAlert ? curAlert.label : t("statusDelayMin", { m: bDelay2 }) })) + "</strong>" + (curAlert ? "<span class=\"alt-banner-sub\">" + escHtml(t("altWarnSub")) + "</span>" : "");
     } else {
       banner.className = "alt-banner";
       banner.innerHTML = "<strong>" + escHtml(t("altNormalHead")) + "</strong>";
@@ -4769,6 +4786,8 @@
   function hideMapBoard() {
     var el = $("mapLedBoard");
     if (el) el.hidden = true;
+    // T-50: let the attribution chip re-place itself right away
+    window.dispatchEvent(new Event("resize"));
     mapBoardStation = null;
     if (mapBoardTimer) { clearInterval(mapBoardTimer); mapBoardTimer = null; }
   }
@@ -4895,7 +4914,11 @@
     mapBoardStation = { key: approachKey({ name: n.name, op: n.op, line: n.line }), name: n.name, op: chosen.op, line: chosen.line, boardSt: chosen.st,
       options: options, lineIdx: lineIdx, plannedKey: planned ? planned.op + "|" + planned.line : null, dist: n.dist, auto: !!auto };
     if (!auto) dismissedAutoBoardStationKey = null;
+    syncHudBottomHeight();
     $("mapLedBoard").hidden = false;
+    // T-50: board bottom is anchored to --hud-bottom-h; refresh the measured
+    // HUD height and let the attribution chip lift above the board at once
+    window.dispatchEvent(new Event("resize"));
     updateMapBoardHeader(n);
     renderMapBoardLines();
     renderMapBoardBody();
@@ -5358,6 +5381,11 @@
     window.addEventListener("dkt:live", function () {
       updateLiveStatusBadge();
       if (state.routes.length) renderRoutePanel();
+      if (!$("drawer").hidden && !$("paneAlt").hidden) renderAltMobility();
+    });
+    // T-51: board redraws (live refresh / station or line switch) republish delay state
+    window.addEventListener("dkt:boardstate", function () {
+      updateLiveStatusBadge();
       if (!$("drawer").hidden && !$("paneAlt").hidden) renderAltMobility();
     });
   }
