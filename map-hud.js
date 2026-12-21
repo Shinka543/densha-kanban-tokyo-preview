@@ -1622,23 +1622,19 @@
     var live = dkt && dkt.getLive ? dkt.getLive() : null;
     var dot = $("liveDot"), txt = $("livePillText");
     if (!dot || !txt) return;
+    var cls, label;
     if ((!live || !live.at) && !state.odpt.statusOk) {
-      dot.className = "live-dot ok";
-      txt.textContent = "確認中";
-      return;
-    }
-    var alert = l ? lineDisruption(l.rws) : null;
-    var bDelay = boardDelayForSel();
-    if (alert) {
-      dot.className = "live-dot warn";
-      txt.textContent = alert.label.slice(0, 6);
-    } else if (bDelay) {
-      dot.className = "live-dot warn";
-      txt.textContent = t("statusDelayMin", { m: bDelay });
+      cls = "live-dot ok"; label = "確認中";
     } else {
-      dot.className = "live-dot ok";
-      txt.textContent = t("statusNormal");
+      var alert = l ? lineDisruption(l.rws) : null;
+      var bDelay = boardDelayForSel();
+      if (alert) { cls = "live-dot warn"; label = alert.label.slice(0, 6); }
+      else if (bDelay) { cls = "live-dot warn"; label = t("statusDelayMin", { m: bDelay }); }
+      else { cls = "live-dot ok"; label = t("statusNormal"); }
     }
+    // T-52: this runs on every live/board event; skip DOM writes when unchanged
+    if (dot.className !== cls) dot.className = cls;
+    if (txt.textContent !== label) txt.textContent = label;
   }
 
   // ---------- MapLibre 3D Neon Map Setup ----------
@@ -2716,9 +2712,18 @@
 
   // ---------- Render Routes, Beacons, Callouts & HUD Panels ----------
   var sampleRouteActive = true;
+  var lastHudBottomH = "";
   function syncHudBottomHeight() {
     var hb = document.querySelector(".hud-bottom");
-    if (hb) document.documentElement.style.setProperty("--hud-bottom-h", Math.round(hb.getBoundingClientRect().height) + "px");
+    if (!hb) return;
+    var v = Math.round(hb.getBoundingClientRect().height) + "px";
+    // T-52: called every 1.5s; setting a :root custom property invalidates
+    // style for everything using it (route panel, T-50 board anchor) even
+    // when the value is identical — only write on real change.
+    if (v !== lastHudBottomH) {
+      lastHudBottomH = v;
+      document.documentElement.style.setProperty("--hud-bottom-h", v);
+    }
   }
   window.addEventListener("resize", syncHudBottomHeight);
   setInterval(syncHudBottomHeight, 1500);
@@ -4785,9 +4790,12 @@
 
   function hideMapBoard() {
     var el = $("mapLedBoard");
+    var wasVisible = !!(el && !el.hidden);
     if (el) el.hidden = true;
-    // T-50: let the attribution chip re-place itself right away
-    window.dispatchEvent(new Event("resize"));
+    // T-50/T-52: re-place the attribution chip right away via a dedicated
+    // event. Dispatching window "resize" also forced MapLibre canvas resize
+    // + tile redraw and every other resize listener, for a chip move.
+    if (wasVisible) window.dispatchEvent(new Event("dkt:attrib"));
     mapBoardStation = null;
     if (mapBoardTimer) { clearInterval(mapBoardTimer); mapBoardTimer = null; }
   }
@@ -4916,9 +4924,10 @@
     if (!auto) dismissedAutoBoardStationKey = null;
     syncHudBottomHeight();
     $("mapLedBoard").hidden = false;
-    // T-50: board bottom is anchored to --hud-bottom-h; refresh the measured
-    // HUD height and let the attribution chip lift above the board at once
-    window.dispatchEvent(new Event("resize"));
+    // T-50/T-52: board bottom is anchored to --hud-bottom-h (refreshed above);
+    // lift the attribution chip above the board at once via dkt:attrib —
+    // a synthetic window "resize" would also resize/redraw the MapLibre canvas.
+    window.dispatchEvent(new Event("dkt:attrib"));
     updateMapBoardHeader(n);
     renderMapBoardLines();
     renderMapBoardBody();
@@ -5397,7 +5406,11 @@
     var bottom = top.getBoundingClientRect().bottom;
     var rib = $("questRibbon");
     if (rib && !rib.hidden) bottom = Math.max(bottom, rib.getBoundingClientRect().bottom);
-    document.documentElement.style.setProperty("--hud-stack-bottom", Math.round(bottom) + "px");
+    var v = Math.round(bottom) + "px";
+    if (v !== syncHudStackBottom._v) { // T-52: avoid :root style invalidation on no-op writes
+      syncHudStackBottom._v = v;
+      document.documentElement.style.setProperty("--hud-stack-bottom", v);
+    }
   }
   window.addEventListener("resize", syncHudStackBottom);
   document.addEventListener("click", function () { setTimeout(syncHudStackBottom, 0); setTimeout(syncHudStackBottom, 350); }, true);
