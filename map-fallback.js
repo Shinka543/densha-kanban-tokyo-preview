@@ -78,7 +78,8 @@
         bottom = Math.min(bottom, Math.max(8, window.innerHeight - 148));
       }
     }
-    chip.style.bottom = bottom + "px";
+    var v = bottom + "px";
+    if (chip.style.bottom !== v) chip.style.bottom = v; // T-52: runs every 1.5s; skip no-op writes
   }
   function buildChip() {
     if (chip) return;
@@ -89,6 +90,9 @@
     (document.getElementById("appShell") || document.body).appendChild(chip);
     placeChip();
     window.addEventListener("resize", placeChip);
+    // T-52: map-hud fires this when the LED board opens/closes, instead of a
+    // synthetic window resize that would redraw the MapLibre canvas.
+    window.addEventListener("dkt:attrib", placeChip);
     if (window.ResizeObserver) {
       var hb = document.querySelector(".hud-bottom");
       if (hb) { var ro = new ResizeObserver(placeChip); ro.observe(hb); Array.prototype.forEach.call(hb.children, function (c) { ro.observe(c); }); }
