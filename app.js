@@ -526,8 +526,12 @@
     var fh = foot.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("");
     if (fh !== lastFoot) { $("foot").innerHTML = fh; lastFoot = fh; }
     // T-51: publish board delay state (null = unknown: no live data or stale >20min)
+    // T-52: signature excludes live.at — it changes on every 60s live fetch, so
+    // including it dispatched dkt:boardstate (badge + alt-panel re-render) once a
+    // minute even when the delay shown did not change. Staleness still flips
+    // bsMax to null via delaysOld on the 15s redraw, so nothing is lost.
     var bsMax = (live.at && !live.err && !delaysOld) ? boardMaxDelay : null;
-    var bsSig = sel.op + "/" + sel.line + "/" + sel.st + "/" + bsMax + "/" + live.at;
+    var bsSig = sel.op + "/" + sel.line + "/" + sel.st + "/" + bsMax;
     if (bsSig !== boardStateSig) {
       boardStateSig = bsSig;
       boardState = { op: sel.op, line: sel.line, st: sel.st, maxDelay: bsMax, at: live.at };
