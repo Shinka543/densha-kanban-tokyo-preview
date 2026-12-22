@@ -57,7 +57,7 @@
       gpsTimeout: "位置情報の取得がタイムアウトしました。電波状況の良い場所で再度お試しください。",
       gpsErr: "位置情報を取得できませんでした。",
       gpsUnsupported: "このブラウザでは位置情報（GPS）を利用できません。",
-      mlbDetail: "詳細", mlbFirst: "先発", mlbSecond: "次発",
+      mlbDetail: "詳細", mlbFirst: "先発", mlbSecond: "次発", mlbCd: "あと{n}分", mlbDue: "まもなく", mlbSched: "予定{s}",
       mlbNoData: "この駅の時刻表データがありません", mlbEnded: "本日の運転は終了しました",
       mlbLoadErr: "時刻表データを読み込めませんでした", mlbDirSuffix: "方面",
       tabBoard: "駅看板情報", tabAlt: "代替・遅延観光", tabData: "データ連携",
@@ -114,7 +114,7 @@
       gpsTimeout: "GPS timed out. Try again in an open area.",
       gpsErr: "Unable to get GPS location.",
       gpsUnsupported: "Geolocation is not supported in this browser.",
-      mlbDetail: "Full", mlbFirst: "1st", mlbSecond: "2nd",
+      mlbDetail: "Full", mlbFirst: "1st", mlbSecond: "2nd", mlbCd: "in {n}m", mlbDue: "Due", mlbSched: "sched {s}",
       mlbNoData: "No timetable data for this station", mlbEnded: "Service ended for today",
       mlbLoadErr: "Failed to load timetable", mlbDirSuffix: " bound",
       tabBoard: "Station Board", tabAlt: "Alt & Rescue", tabData: "Live Data",
@@ -171,7 +171,7 @@
       gpsTimeout: "GPS 定位逾時，請在訊號良好處重試。",
       gpsErr: "無法取得 GPS 位置。",
       gpsUnsupported: "此瀏覽器不支援 GPS 定位。",
-      mlbDetail: "詳情", mlbFirst: "先發", mlbSecond: "次發",
+      mlbDetail: "詳情", mlbFirst: "先發", mlbSecond: "次發", mlbCd: "還有{n}分", mlbDue: "即將發車", mlbSched: "預定{s}",
       mlbNoData: "此車站暫無時刻表資料", mlbEnded: "今日班次已結束",
       mlbLoadErr: "無法載入時刻表資料", mlbDirSuffix: "方向",
       tabBoard: "車站看板", tabAlt: "替代・延誤觀光", tabData: "資料串接",
@@ -228,7 +228,7 @@
       gpsTimeout: "GPS 定位超时，请在信号良好处重试。",
       gpsErr: "无法获取 GPS 位置。",
       gpsUnsupported: "当前浏览器不支持 GPS 定位。",
-      mlbDetail: "详情", mlbFirst: "先发", mlbSecond: "次发",
+      mlbDetail: "详情", mlbFirst: "先发", mlbSecond: "次发", mlbCd: "还有{n}分", mlbDue: "即将发车", mlbSched: "预定{s}",
       mlbNoData: "该车站暂无时刻表数据", mlbEnded: "今日班次已结束",
       mlbLoadErr: "无法加载时刻表数据", mlbDirSuffix: "方向",
       tabBoard: "车站看板", tabAlt: "替代・延误观光", tabData: "数据联动",
@@ -285,7 +285,7 @@
       gpsTimeout: "GPS 위치 확인 시간이 초과되었습니다.",
       gpsErr: "GPS 위치를 가져올 수 없습니다.",
       gpsUnsupported: "이 브라우저에서는 GPS 위치를 지원하지 않습니다.",
-      mlbDetail: "상세", mlbFirst: "선발", mlbSecond: "차발",
+      mlbDetail: "상세", mlbFirst: "선발", mlbSecond: "차발", mlbCd: "{n}분 후", mlbDue: "곧 출발", mlbSched: "예정 {s}",
       mlbNoData: "이 역의 시간표 데이터가 없습니다", mlbEnded: "오늘 운행이 종료되었습니다",
       mlbLoadErr: "시간표 데이터를 불러올 수 없습니다", mlbDirSuffix: " 방면",
       tabBoard: "역 전광판", tabAlt: "대체·지연 관광", tabData: "데이터 연동",
@@ -1874,10 +1874,12 @@
       }
     });
 
-    // T-58: tap a station on the map -> open the big station board (駅看板情報
-    // drawer) with that station/line selected. The floating LED panel stays
-    // for GPS approach (lightweight, auto), so the two do not fight: a
-    // deliberate tap means "show me this station", proximity means "glance".
+    // T-59 (replaces T-58): tap a station on the map -> floating LED small
+    // panel for that station/line; the big board drawer opens only from the
+    // panel's 詳細 button, so browsing stations does not mean repeatedly
+    // opening/closing the drawer. Tapping another station just swaps the
+    // panel content; tapping empty map closes it. GPS approach uses the
+    // same panel (auto), so the two do not fight.
     // Guards: zoom >= 11 (below that station dots are too dense to tap
     // reliably), and clicks that hit another interactive layer (bus stop,
     // toilet, TIC, bike, plane) belong to that layer's own handler.
@@ -1908,7 +1910,12 @@
           if (p.op && p.line) d -= 2;
           if (d < bestD) { bestD = d; best = p; }
         });
-        if (!best) return;
+        if (!best) {
+          // T-59: tap on empty map closes the small panel (and suppresses
+          // GPS auto re-open for that station until the user moves away).
+          if (mapBoardStation) { dismissedAutoBoardStationKey = mapBoardStation.key; hideMapBoard(); }
+          return;
+        }
         var name = best.name, op = best.op || null, line = best.line || null;
         if (!op || !line) {
           // Merged hub icon/label: pick the planned route's line if this
@@ -1918,8 +1925,7 @@
           var chosen = planned || opts.filter(function (o) { return o.st === name; })[0] || opts[0];
           if (chosen) { name = chosen.st; op = chosen.op; line = chosen.line; }
         }
-        hideMapBoard();
-        openBoardingBoard(name, op, line);
+        showMapBoard({ name: name, op: op, line: line }, false);
       });
     }
   }
@@ -5012,6 +5018,17 @@
     return ["SaturdayHoliday", "Holiday"];
   }
 
+  // T-59: per-train delay (minutes) from app.js live data, same rules as
+  // the big board: stale (>20min) live data ignored, far next-day rows 0.
+  function mlbDelayOf(r, nowMins) {
+    if (r.next && r.m - nowMins > 180) return 0;
+    var live = window.DKT && window.DKT.getLive && window.DKT.getLive();
+    if (!live || !live.at || live.err || Date.now() - live.at > 20 * 60000) return 0;
+    var v = (live.delays || {})[r.t];
+    if (v === undefined && r.pt) v = (live.delays || {})[r.pt];
+    return v ? Math.floor(v / 60000) : 0;
+  }
+
   function upcomingFromFiles(files) {
     var jp = jstParts();
     var today = (jp.dow === 0 || jp.dow === 6 || (jp.mon === 11 && jp.day >= 30) || (jp.mon === 0 && jp.day <= 3)) ? (jp.dow === 6 ? "Saturday" : "Holiday") : "Weekday";
@@ -5030,7 +5047,7 @@
           (file.c[k] || []).forEach(function (r) {
             var dir = S[r[5]];
             if (!groups[dir]) { groups[dir] = []; order.push(dir); }
-            groups[dir].push({ m: r[0] + spec[1], type: S[r[1]], name: S[r[2]], dest: String(S[r[3]] || "").replace(/[〈(（][^〉)）]*[〉)）]/g, "") });
+            groups[dir].push({ m: r[0] + spec[1], type: S[r[1]], name: S[r[2]], dest: String(S[r[3]] || "").replace(/[〈(（][^〉)）]*[〉)）]/g, ""), t: S[r[6]], pt: S[r[7]], next: spec[2] });
           });
         });
       });
@@ -5038,7 +5055,10 @@
     var DIR_ORDER = ["Inbound", "Outbound", "OuterLoop", "InnerLoop", "Northbound", "Southbound", "Eastbound", "Westbound"];
     order.sort(function (a, b) { var ia = DIR_ORDER.indexOf(a), ib = DIR_ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
     return order.map(function (dir) {
-      var rows = groups[dir].filter(function (r) { return r.m >= jp.mins; }).sort(function (a, b) { return a.m - b.m; });
+      // T-59: keep/sort by delay-adjusted time so a delayed train does not
+      // vanish at its scheduled minute and ordering matches displayed times.
+      var rows = groups[dir].filter(function (r) { return r.m + mlbDelayOf(r, jp.mins) >= jp.mins; })
+        .sort(function (a, b) { return (a.m + mlbDelayOf(a, jp.mins)) - (b.m + mlbDelayOf(b, jp.mins)); });
       var seen = {}, uniq = [];
       rows.forEach(function (r) { var k = r.m + "|" + r.dest; if (!seen[k]) { seen[k] = 1; uniq.push(r); } });
       return { dir: dir, rows: uniq.slice(0, 2) };
@@ -5075,9 +5095,18 @@
         var counts = {};
         g.rows.forEach(function (r) { counts[r.dest] = (counts[r.dest] || 0) + 1; });
         var head = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0] || g.dir;
+        var nowMins = jstParts().mins;
         var rows = g.rows.length ? g.rows.map(function (r, i) {
+          // T-59: time column shows delay-adjusted expected time; when
+          // delayed, note the delay and the scheduled time in small text.
+          var dm = mlbDelayOf(r, nowMins);
+          var left = Math.floor(r.m + dm - nowMins);
+          var cd = left <= 0 ? t("mlbDue") : t("mlbCd", { n: left });
+          var delayNote = dm >= 1 ? '<span class="mlb-delay">' + escHtml(t("statusDelayMin", { m: dm })) +
+            ' · ' + escHtml(t("mlbSched", { s: fmtHM(r.m) })) + '</span>' : '';
           return '<div class="mlb-row"><span class="mlb-seq">' + escHtml(i === 0 ? t("mlbFirst") : t("mlbSecond")) + '</span><span class="mlb-type">' + escHtml(trTy(r.name || r.type || "")) +
-            '</span><span class="mlb-dest">' + escHtml(trSt(r.dest)) + '</span><span class="mlb-time">' + fmtHM(r.m) + '</span></div>';
+            '</span><span class="mlb-dest">' + escHtml(trSt(r.dest)) + '</span><span class="mlb-time">' + fmtHM(r.m + dm) +
+            ' <small class="mlb-cd">' + escHtml(cd) + '</small>' + delayNote + '</span></div>';
         }).join("") : '<div class="mlb-empty">' + escHtml(t("mlbEnded")) + '</div>';
         var dirTitle = trDir(head);
         if (dirTitle === head && !/(方面|ゆき|bound|方向|방면)$/.test(head)) dirTitle = trSt(head) + t("mlbDirSuffix");
