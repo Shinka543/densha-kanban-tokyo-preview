@@ -86,7 +86,7 @@
     chip = document.createElement("div");
     chip.id = "osmAttrib";
     chip.className = "osm-attrib";
-    chip.innerHTML = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a>';
+    chip.innerHTML = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" title="© OpenStreetMap contributors">© OSM</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener" title="© OpenMapTiles">OpenMapTiles</a>';
     (document.getElementById("appShell") || document.body).appendChild(chip);
     placeChip();
     window.addEventListener("resize", placeChip);
