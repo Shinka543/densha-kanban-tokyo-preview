@@ -2585,12 +2585,33 @@
   // ---------- T-65 Airport limousine bus stops (proxy GTFS, joint operators) ----------
   var airportBus = { loaded: false, popup: null };
   function loadAirportBusStops() {
-    if (airportBus.loaded || !state.odpt || !state.odpt.proxy) return;
+    if (airportBus.loaded) return;
     airportBus.loaded = true;
-    fetch(state.odpt.proxy + "/api/airport-bus", { headers: { Accept: "application/json" } })
-      .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
-      .then(function (d) {
-        var stops = (d && d.stops) || [];
+    // T-67: prefer offline-prebuilt static data/airport-bus.json; otherwise
+    // fetch one operator at a time from the proxy (all-at-once unzip hit
+    // Cloudflare error 1102). A failed operator does not block the others.
+    var fetchJson = function (url) {
+      return fetch(url, { headers: { Accept: "application/json" } })
+        .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); });
+    };
+    var loadStops = fetchJson("data/airport-bus.json")
+      .then(function (d) { return (d && d.stops) || []; })
+      .catch(function () { return []; })
+      .then(function (stops) {
+        if (stops.length || !state.odpt || !state.odpt.proxy) return stops;
+        var ops = ["keio", "kanto", "seibu"], all = [];
+        var seq = Promise.resolve();
+        ops.forEach(function (op) {
+          seq = seq.then(function () {
+            return fetchJson(state.odpt.proxy + "/api/airport-bus?op=" + op)
+              .then(function (d) { all = all.concat((d && d.stops) || []); })
+              .catch(function () {});
+          });
+        });
+        return seq.then(function () { return all; });
+      });
+    loadStops
+      .then(function (stops) {
         if (!stops.length || !state.map) return;
         var map = state.map;
         var trySetup = function () {
