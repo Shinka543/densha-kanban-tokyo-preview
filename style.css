@@ -1881,3 +1881,8 @@ button{font-family:inherit;color:inherit}
    (41), but keep it below the board drawer (45). map-hud.js also closes
    the floating panel when the menu opens, so nothing fights for space. */
 body:has(#langMenu:not([hidden])) .map-tools{z-index:44}
+
+/* ===== T-62: bike toggle loading / error feedback ===== */
+@keyframes bike-toggle-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.mode-tab.bike-toggle.loading{animation:bike-toggle-pulse 1s ease-in-out infinite;border-color:#4ade80}
+.mode-tab.bike-toggle.err{border-color:#f87171;color:#fecaca;background:rgba(239,68,68,.18)}
