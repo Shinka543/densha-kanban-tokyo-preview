@@ -8,11 +8,11 @@
   var YAHOO_MAX_AGE = 60 * 60000; // status.json の Yahoo!路線情報がこれより古いときは使わない
   var ROWS = 2; // 先発 + 次発のみ表示
   var BOARD_UI = {
-    ja: { searchNone: "一致する駅がありません", searchMore: "ほか {n} 件。駅名や会社名を追加して絞り込んでください。", searchLines: "路線をタップして選択", cdMin: "あと {n} 分", cdDue: "まもなく", majorGrp: "首都圏の主要会社", otherGrp: "その他", colType: "種別", colDest: "行先", colTime: "時分", colNote: "お知らせ", ended: "本日の運転は終了しました", noData: "この駅の時刻表データがありません", loadErr: "時刻表データを読み込めませんでした", nextDay: "翌", normal: "平常運転", wd: "平日ダイヤ", sat: "土休日ダイヤ（土曜）", hol: "土休日ダイヤ", manual: "（手動切替）", late: "（前日ダイヤの深夜列車）", schedNote: "発車時刻は遅れを加えた見込み時刻", delayMin: "約{m}分遅れ", toCut: "{s}まで" },
-    en: { searchNone: "No matching stations", searchMore: "{n} more. Add a station or operator name to narrow results.", searchLines: "Tap a line to choose", cdMin: "in {n} min", cdDue: "Due", majorGrp: "Major Kanto Operators", otherGrp: "Others", colType: "Type", colDest: "Destination", colTime: "Time", colNote: "Notice", ended: "Service has ended for today", noData: "No timetable data for this station", loadErr: "Failed to load timetable data", nextDay: "+1 ", normal: "Normal Service", wd: "Weekday Timetable", sat: "Weekend Timetable (Sat)", hol: "Weekend/Holiday Timetable", manual: " (Manual)", late: " (Late-night service)", schedNote: "Times include delay (expected)", delayMin: "~{m}m delay", toCut: "To {s}" },
-    "zh-TW": { searchNone: "找不到符合的車站", searchMore: "還有 {n} 筆，請加上站名或公司名稱縮小範圍。", searchLines: "點選路線以切換", cdMin: "還有 {n} 分", cdDue: "即將發車", majorGrp: "首都圈主要鐵道", otherGrp: "其他", colType: "車種", colDest: "開往", colTime: "時間", colNote: "備註", ended: "本日班次已結束", noData: "此站無時刻表資料", loadErr: "無法載入時刻表資料", nextDay: "次日 ", normal: "正常行駛", wd: "平日時刻表", sat: "假日時刻表（週六）", hol: "假日時刻表", manual: "（手動切換）", late: "（前日深夜班次）", schedNote: "發車時間為含延誤之預計時間", delayMin: "誤點約{m}分", toCut: "僅至{s}" },
-    "zh-CN": { searchNone: "未找到匹配的车站", searchMore: "还有 {n} 条，请加上站名或公司名称缩小范围。", searchLines: "点击线路以切换", cdMin: "还有 {n} 分", cdDue: "即将发车", majorGrp: "首都圈主要铁道", otherGrp: "其他", colType: "车种", colDest: "开往", colTime: "时间", colNote: "备注", ended: "本日班次已结束", noData: "此站无时刻表数据", loadErr: "无法加载时刻表数据", nextDay: "次日 ", normal: "正常运行", wd: "平日时刻表", sat: "节假日时刻表（周六）", hol: "节假日时刻表", manual: "（手动切换）", late: "（前日深夜班次）", schedNote: "发车时间为含晚点之预计时间", delayMin: "晚点约{m}分", toCut: "仅至{s}" },
-    ko: { searchNone: "일치하는 역이 없습니다", searchMore: "외 {n}건. 역명이나 회사명을 추가해 좁혀 주세요.", searchLines: "노선을 탭하여 선택", cdMin: "{n}분 후", cdDue: "곧 출발", majorGrp: "수도권 주요 철도", otherGrp: "기타", colType: "종별", colDest: "행선지", colTime: "시각", colNote: "안내", ended: "오늘 운행이 종료되었습니다", noData: "이 역의 시간표 데이터가 없습니다", loadErr: "시간표 데이터를 불러올 수 없습니다", nextDay: "익일 ", normal: "정상 운행", wd: "평일 시간표", sat: "주말·휴일 시간표(토)", hol: "주말·휴일 시간표", manual: " (수동)", late: " (심야 열차)", schedNote: "출발 시각은 지연을 더한 예상 시각입니다", delayMin: "약 {m}분 지연", toCut: "{s}까지" }
+    ja: { searchNone: "一致する駅がありません", searchMore: "ほか {n} 件。駅名や会社名を追加して絞り込んでください。", searchLines: "路線をタップして選択", cdMin: "あと {n} 分", cdDue: "まもなく", majorGrp: "首都圏の主要会社", otherGrp: "その他", colType: "種別", colDest: "行先", colTime: "時分", colNote: "お知らせ", ended: "本日の運転は終了しました", noData: "この駅の時刻表データがありません", loadErr: "時刻表データを読み込めませんでした", nextDay: "翌", normal: "平常運転", wd: "平日ダイヤ", sat: "土休日ダイヤ（土曜）", hol: "土休日ダイヤ", manual: "（手動切替）", late: "（前日ダイヤの深夜列車）", schedNote: "発車時刻は遅れを加えた見込み時刻", delayMin: "約{m}分遅れ", toCut: "{s}まで", histEmpty: "まだ履歴がありません", favEmpty: "よく使う駅を登録すると、ここに表示されます（最大4件）", favAdd: "よく使う登録", favAdded: "登録済み", moreLines: "　ほか{n}路線" },
+    en: { searchNone: "No matching stations", searchMore: "{n} more. Add a station or operator name to narrow results.", searchLines: "Tap a line to choose", cdMin: "in {n} min", cdDue: "Due", majorGrp: "Major Kanto Operators", otherGrp: "Others", colType: "Type", colDest: "Destination", colTime: "Time", colNote: "Notice", ended: "Service has ended for today", noData: "No timetable data for this station", loadErr: "Failed to load timetable data", nextDay: "+1 ", normal: "Normal Service", wd: "Weekday Timetable", sat: "Weekend Timetable (Sat)", hol: "Weekend/Holiday Timetable", manual: " (Manual)", late: " (Late-night service)", schedNote: "Times include delay (expected)", delayMin: "~{m}m delay", toCut: "To {s}", histEmpty: "No history yet", favEmpty: "Register favorite stations to show them here (max 4)", favAdd: "Add favorite", favAdded: "Registered", moreLines: " +{n} lines" },
+    "zh-TW": { searchNone: "找不到符合的車站", searchMore: "還有 {n} 筆，請加上站名或公司名稱縮小範圍。", searchLines: "點選路線以切換", cdMin: "還有 {n} 分", cdDue: "即將發車", majorGrp: "首都圈主要鐵道", otherGrp: "其他", colType: "車種", colDest: "開往", colTime: "時間", colNote: "備註", ended: "本日班次已結束", noData: "此站無時刻表資料", loadErr: "無法載入時刻表資料", nextDay: "次日 ", normal: "正常行駛", wd: "平日時刻表", sat: "假日時刻表（週六）", hol: "假日時刻表", manual: "（手動切換）", late: "（前日深夜班次）", schedNote: "發車時間為含延誤之預計時間", delayMin: "誤點約{m}分", toCut: "僅至{s}", histEmpty: "尚無歷史紀錄", favEmpty: "登錄常用車站後會顯示在這裡（最多4個）", favAdd: "登錄常用", favAdded: "已登錄", moreLines: "　另有{n}條路線" },
+    "zh-CN": { searchNone: "未找到匹配的车站", searchMore: "还有 {n} 条，请加上站名或公司名称缩小范围。", searchLines: "点击线路以切换", cdMin: "还有 {n} 分", cdDue: "即将发车", majorGrp: "首都圈主要铁道", otherGrp: "其他", colType: "车种", colDest: "开往", colTime: "时间", colNote: "备注", ended: "本日班次已结束", noData: "此站无时刻表数据", loadErr: "无法加载时刻表数据", nextDay: "次日 ", normal: "正常运行", wd: "平日时刻表", sat: "节假日时刻表（周六）", hol: "节假日时刻表", manual: "（手动切换）", late: "（前日深夜班次）", schedNote: "发车时间为含晚点之预计时间", delayMin: "晚点约{m}分", toCut: "仅至{s}", histEmpty: "暂无历史记录", favEmpty: "登录常用车站后会显示在这里（最多4个）", favAdd: "登录常用", favAdded: "已登录", moreLines: "　另有{n}条线路" },
+    ko: { searchNone: "일치하는 역이 없습니다", searchMore: "외 {n}건. 역명이나 회사명을 추가해 좁혀 주세요.", searchLines: "노선을 탭하여 선택", cdMin: "{n}분 후", cdDue: "곧 출발", majorGrp: "수도권 주요 철도", otherGrp: "기타", colType: "종별", colDest: "행선지", colTime: "시각", colNote: "안내", ended: "오늘 운행이 종료되었습니다", noData: "이 역의 시간표 데이터가 없습니다", loadErr: "시간표 데이터를 불러올 수 없습니다", nextDay: "익일 ", normal: "정상 운행", wd: "평일 시간표", sat: "주말·휴일 시간표(토)", hol: "주말·휴일 시간표", manual: " (수동)", late: " (심야 열차)", schedNote: "출발 시각은 지연을 더한 예상 시각입니다", delayMin: "약 {m}분 지연", toCut: "{s}까지", histEmpty: "아직 기록이 없습니다", favEmpty: "자주 쓰는 역을 등록하면 여기에 표시됩니다(최대 4개)", favAdd: "자주 쓰는 역 등록", favAdded: "등록됨", moreLines: " 외 {n}개 노선" }
   };
   function bLang() { return (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : "ja"; }
   function bt(k, p) { var d = BOARD_UI[bLang()] || BOARD_UI.ja; var s = d[k] || BOARD_UI.ja[k] || k; if (p) Object.keys(p).forEach(function (x) { s = s.split("{" + x + "}").join(String(p[x])); }); return s; }
@@ -645,9 +645,9 @@
     var sw = document.createElement("span"); sw.className = "sw";
     var col = document.createElement("span"); col.className = "col";
     var op = document.createElement("span"), ln = document.createElement("span"), nm = document.createElement("span");
-    op.className = "op"; op.textContent = e.opName;
-    ln.className = "ln"; ln.textContent = e.line + (e.more ? "　ほか" + e.more + "路線" : "");
-    nm.className = "nm"; nm.textContent = e.st;
+    op.className = "op"; op.textContent = bTrOp(e.opName);
+    ln.className = "ln"; ln.textContent = bTrLn(e.line, e.op) + (e.more ? bt("moreLines", { n: e.more }) : "");
+    nm.className = "nm"; nm.textContent = bTrSt(e.st, e.en);
     col.appendChild(op); col.appendChild(ln); col.appendChild(nm); li.appendChild(sw); li.appendChild(col);
     if (dist) { var d = document.createElement("span"); d.className = "dist"; d.textContent = dist; li.appendChild(d); }
     li.addEventListener("click", onPick);
@@ -701,13 +701,13 @@
   function histBarRender() {
     var ul = $("histchips"); ul.innerHTML = "";
     var items = histItems();
-    if (!items.length) { var m = document.createElement("li"); m.className = "empty-h"; m.textContent = "まだ履歴がありません"; ul.appendChild(m); return; }
+    if (!items.length) { var m = document.createElement("li"); m.className = "empty-h"; m.textContent = bt("histEmpty"); ul.appendChild(m); return; }
     items.forEach(function (e) {
       var li = document.createElement("li"), b = document.createElement("button"), n = document.createElement("b"), s = document.createElement("span");
       var w = document.createElement("div"), x = document.createElement("button");
       w.className = "favchip" + ((e.op === sel.op && e.line === sel.line && e.st === sel.st) ? " on" : ""); w.style.setProperty("--lc", e.color || "#888");
       b.type = "button"; b.className = "favpick"; b.title = e.opName + " " + e.line + " " + e.st;
-      n.textContent = e.st; s.textContent = e.line;
+      n.textContent = bTrSt(e.st, e.en); s.textContent = bTrLn(e.line, e.op);
       b.appendChild(n); b.appendChild(s);
       b.addEventListener("click", function () { histPick(e); });
       x.type = "button"; x.className = "favdel"; x.textContent = "×"; x.setAttribute("aria-label", e.st + "を履歴から削除"); x.title = "削除";
@@ -744,13 +744,13 @@
     var ul = $("favchips"); if (!ul) return;
     ul.innerHTML = "";
     var items = favItems();
-    if (!items.length) { var m = document.createElement("li"); m.className = "empty-h"; m.textContent = "よく使う駅を登録すると、ここに表示されます（最大4件）"; ul.appendChild(m); }
+    if (!items.length) { var m = document.createElement("li"); m.className = "empty-h"; m.textContent = bt("favEmpty"); ul.appendChild(m); }
     items.forEach(function (e) {
       var li = document.createElement("li"), w = document.createElement("div");
       var b = document.createElement("button"), n = document.createElement("b"), s = document.createElement("span"), x = document.createElement("button");
       w.className = "favchip" + (sameStation(e) ? " on" : ""); w.style.setProperty("--lc", e.color || "#888");
       b.type = "button"; b.className = "favpick"; b.title = e.opName + " " + e.line + " " + e.st;
-      n.textContent = e.st; s.textContent = e.line; b.appendChild(n); b.appendChild(s);
+      n.textContent = bTrSt(e.st, e.en); s.textContent = bTrLn(e.line, e.op); b.appendChild(n); b.appendChild(s);
       b.addEventListener("click", function () { favNotice = ""; histPick(e); favRender(); }); // 履歴バーと同じ切り替え方
       x.type = "button"; x.className = "favdel"; x.textContent = "×"; x.setAttribute("aria-label", e.st + "を常用駅から削除"); x.title = "削除";
       x.addEventListener("click", function () {
@@ -766,7 +766,7 @@
   function favBtnUpdate() {
     var btn = $("favadd"); if (!btn) return;
     var has = favItems().some(sameStation);
-    btn.textContent = has ? "登録済み" : "よく使う登録";
+    btn.textContent = has ? bt("favAdded") : bt("favAdd");
     btn.disabled = has;
   }
   function favAddCurrent() {
