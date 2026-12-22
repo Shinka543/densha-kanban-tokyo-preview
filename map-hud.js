@@ -27,7 +27,7 @@
       panelTag: "ROUTE TELEMETRY",
       panelFootnote: "※所要時間は距離・停車駅数・乗換から算出した概算値です。",
       badgeFastest: "最短・おすすめ", badgeFewest: "最少乗換", badgeMinWalk: "徒歩最小",
-      badgeSameXfer: "乗換同数", badgeAlt: "別ルート",
+      badgeSameXfer: "乗換同数", badgeAlt: "別ルート", badgeSameRoute: "同じルート", odptOfflineEst: "⚠ リアルタイム接続失敗・時刻表推算で表示中",
       estMin: "約{m}分（概算）", estMinShort: "約{m}分",
       xferCount: "乗換 {n}回", xferCountMin: "乗換 {n}回（目安 約{m}分）",
       walkDist: "徒歩 約{m}m", opsCount: "{n}社利用",
@@ -84,7 +84,7 @@
       panelTag: "ROUTE TELEMETRY",
       panelFootnote: "* Est. times are calculated from distance, stops & transfers.",
       badgeFastest: "Fastest · Best", badgeFewest: "Fewest Xfers", badgeMinWalk: "Least Walk",
-      badgeSameXfer: "Same Xfers", badgeAlt: "Alt Route",
+      badgeSameXfer: "Same Xfers", badgeAlt: "Alt Route", badgeSameRoute: "Same route", odptOfflineEst: "⚠ Live connection failed · timetable estimate",
       estMin: "~{m} min (est.)", estMinShort: "~{m}m",
       xferCount: "{n} xfer", xferCountMin: "{n} xfer (~{m} min)",
       walkDist: "Walk ~{m}m", opsCount: "{n} ops",
@@ -141,7 +141,7 @@
       panelTag: "路線詳情 TELEMETRY",
       panelFootnote: "※預估時間係依距離、停靠站數與轉乘推算之概算值。",
       badgeFastest: "最短・推薦", badgeFewest: "最少轉乘", badgeMinWalk: "步行最少",
-      badgeSameXfer: "同轉乘數", badgeAlt: "替代路線",
+      badgeSameXfer: "同轉乘數", badgeAlt: "替代路線", badgeSameRoute: "相同路線", odptOfflineEst: "⚠ 即時資料連線失敗・目前為時刻表推算",
       estMin: "約{m}分（概算）", estMinShort: "約{m}分",
       xferCount: "轉乘 {n}次", xferCountMin: "轉乘 {n}次（預估約{m}分）",
       walkDist: "步行 約{m}m", opsCount: "{n}家鐵路",
@@ -198,7 +198,7 @@
       panelTag: "路线详情 TELEMETRY",
       panelFootnote: "※预估时间按距离、停靠站数与换乘推算，仅供参考。",
       badgeFastest: "最短・推荐", badgeFewest: "最少换乘", badgeMinWalk: "步行最少",
-      badgeSameXfer: "同换乘数", badgeAlt: "备选路线",
+      badgeSameXfer: "同换乘数", badgeAlt: "备选路线", badgeSameRoute: "相同路线", odptOfflineEst: "⚠ 实时数据连接失败・目前为时刻表推算",
       estMin: "约{m}分（估算）", estMinShort: "约{m}分",
       xferCount: "换乘 {n}次", xferCountMin: "换乘 {n}次（约{m}分）",
       walkDist: "步行 约{m}m", opsCount: "{n}家铁路",
@@ -255,7 +255,7 @@
       panelTag: "경로 상세 TELEMETRY",
       panelFootnote: "※ 소요 시간은 거리·정차역·환승 기준 추정치입니다.",
       badgeFastest: "최단·추천", badgeFewest: "최소 환승", badgeMinWalk: "최소 도보",
-      badgeSameXfer: "동일 환승", badgeAlt: "대체 경로",
+      badgeSameXfer: "동일 환승", badgeAlt: "대체 경로", badgeSameRoute: "같은 경로", odptOfflineEst: "⚠ 실시간 연결 실패 · 시간표 추정 표시 중",
       estMin: "약 {m}분 (추정)", estMinShort: "약 {m}분",
       xferCount: "환승 {n}회", xferCountMin: "환승 {n}회 (약 {m}분)",
       walkDist: "도보 약 {m}m", opsCount: "{n}개 노선사",
@@ -1453,16 +1453,14 @@
 
   function assignRouteBadges(found) {
     if (!found || !found.length) return;
-    var minTransfers = Math.min.apply(null, found.map(function (r) { return r.transfers; }));
-    var minWalk = Math.min.apply(null, found.map(function (r) { return r.walkM; }));
+    var badgeByProfile = { fastest: t("badgeFastest"), fewest: t("badgeFewest"), lesswalk: t("badgeMinWalk") };
+    var seen = {};
     found.forEach(function (r, idx) {
       r.color = ROUTE_COLORS[idx % ROUTE_COLORS.length];
-      if (idx === 0) { r.badge = t("badgeFastest"); return; }
-      var tags = [];
-      if (r.transfers === minTransfers && r.transfers < found[0].transfers) tags.push(t("badgeFewest"));
-      if (r.walkM === minWalk && r.walkM < found[0].walkM) tags.push(t("badgeMinWalk"));
-      if (!tags.length && r.transfers === minTransfers) tags.push(t("badgeSameXfer"));
-      r.badge = tags.length ? tags.join("・") : t("badgeAlt");
+      var base = badgeByProfile[r.profile] || t("badgeAlt");
+      // T-55: same corridor as an earlier card -> say so instead of hiding the card
+      r.badge = seen[r.sig] ? base + "・" + t("badgeSameRoute") : base;
+      seen[r.sig] = true;
     });
   }
 
@@ -1482,14 +1480,16 @@
     var goalSet = {};
     dNodes.forEach(function (idx) { goalSet[idx] = true; });
 
-    // Always try the active mode first, then the remaining modes
-    var order = [state.mode, "fastest", "fewest", "lesswalk"].filter(function (v, i, a) { return a.indexOf(v) === i; });
+    // T-55: one card per profile (最速/乗換少/徒歩少), always all three.
+    // Same corridor is kept and badged 同じルート, never hidden by dedup.
+    var order = ["fastest", "fewest", "lesswalk"];
     var found = [];
     var seenSig = {};
 
     order.forEach(function (prof) {
       var r = runDijkstra(g, sNodes, goalSet, prof, null);
-      if (r && r.fullCoords.length >= 2 && !seenSig[r.sig]) {
+      if (r && r.fullCoords.length >= 2) {
+        r.profile = prof;
         seenSig[r.sig] = true;
         found.push(r);
       }
@@ -1517,8 +1517,11 @@
     // is listed first, selected by default, and badged 最短・おすすめ. Other badges must match the metrics:
     // 最少乗換 only if no other candidate has fewer transfers, 徒歩最小 only if none has less walking.
     found = found.slice(0, 3);
+    // T-55: selected tab's card first (highlight follows the tab), others keep profile order
     found.sort(function (a, b) {
-      return (a.estMin - b.estMin) || (a.transfers - b.transfers) || (a.walkM - b.walkM);
+      var pa = a.profile === state.mode ? 0 : 1, pb = b.profile === state.mode ? 0 : 1;
+      if (pa !== pb) return pa - pb;
+      return order.indexOf(a.profile) - order.indexOf(b.profile);
     });
     assignRouteBadges(found);
 
@@ -3426,6 +3429,11 @@
         ? t("liveRTHyb", { n: state.odpt.trainsMatched, h: hCnt, t: ts })
         : t("liveRT", { n: state.odpt.trainsMatched, t: ts });
       pill.className = "odpt-live-pill" + (stale ? " stale" : "");
+    } else if (state.odpt.trainsFail > 0) {
+      // T-55: live proxy unreachable -> say so, timetable estimate is not Live
+      txt.textContent = t("odptOfflineEst") + (hCnt > 0 ? " · " + hCnt : "");
+      pill.className = "odpt-live-pill offline";
+      return;
     } else if (hCnt > 0) {
       txt.textContent = t("liveHyb", { h: hCnt, t: ts });
       pill.className = "odpt-live-pill" + (stale ? " stale" : "");
@@ -3535,10 +3543,12 @@
         state.odpt.trainsUpdatedAt = data.updatedAt || null;
         state.odpt.lastLiveAt = Date.now();
         state.odpt.trainsOk = true;
+        state.odpt.trainsFail = 0;
         updateOdptPill();
         renderOdptDataCards();
       })
       .catch(function () {
+        state.odpt.trainsFail = (state.odpt.trainsFail || 0) + 1;
         if (!state.odpt.trainsOk) updateOdptPill();
       });
   }
