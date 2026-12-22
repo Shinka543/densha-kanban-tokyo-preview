@@ -69,7 +69,7 @@
       planeArr: "ARR 到着", planeDep: "DEP 出発", planeSched: "定刻", planeAct: "実績/見込",
       planeAircraft: "機材", planeStatus: "状況",
       planeNote: "※ 羽田・成田 ODPT 時刻表に基づく推定航跡",
-      btnToilets: "トイレ", toiletAll: "すべて", toiletW: "多機能・車いす", toiletB: "おむつ交換台", toiletF: "無料", toiletH: "24時間", toiletNearTitle: "近くのトイレ3件", toiletRefGps: "現在地から", toiletRefMap: "地図の中心から", toiletFallback: "公衆トイレ", toiletDist: "約{d}・徒歩約{n}分（目安）", toiletPaid: "有料", toiletNone: "条件に合うトイレが見つかりません", toiletLoading: "読み込み中…", toiletError: "トイレ情報を読み込めませんでした", nearToilet: "近くのトイレ", convStore: "コンビニ・スーパー", supermarket: "スーパー", convHours: "営業時間", convHoursUnknown: "営業時間不明", spotHours: "営業・開放時間", spotOfficial: "公式サイト", convZoom: "拡大するとコンビニを表示", nrtHead: "✈ 成田空港リアルタイム便（JAL・ANAのみ）", nrtNote: "※ 成田はJAL・ANA便のみ表示", airportBus: "空港バス（リムジン）", airportBusNote: "共同運行事業者のGTFS時刻表",
+      btnToilets: "トイレ", toiletAll: "すべて", toiletW: "多機能・車いす", toiletB: "おむつ交換台", toiletF: "無料", toiletH: "24時間", toiletNearTitle: "近くのトイレ3件", toiletRefGps: "現在地から", toiletRefMap: "地図の中心から", toiletFallback: "公衆トイレ", toiletDist: "約{d}・徒歩約{n}分（目安）", toiletPaid: "有料", toiletNone: "条件に合うトイレが見つかりません", toiletLoading: "読み込み中…", toiletError: "トイレ情報を読み込めませんでした", nearToilet: "近くのトイレ", convStore: "コンビニ・スーパー", supermarket: "スーパー", convHours: "営業時間", convHoursUnknown: "営業時間不明", spotHours: "営業・開放時間", spotOfficial: "公式サイト", convZoom: "拡大するとコンビニを表示", convLoading: "コンビニ読み込み中…", convError: "コンビニ情報を読み込めませんでした", nrtHead: "✈ 成田空港リアルタイム便（JAL・ANAのみ）", nrtNote: "※ 成田はJAL・ANA便のみ表示", airportBus: "空港バス（リムジン）", airportBusNote: "共同運行事業者のGTFS時刻表",
       spotNearest: "最寄り駅",
       ticNearest: "最寄り観光案内所", ticHours: "営業時間", ticAccess: "アクセス", ticAddr: "住所", ticStraight: "スポットから直線 約{d}", ticClosed: "休業日", srcLabel: "出典", lockerTitle: "最寄り大型ロッカー・手荷物", lockerSuitcase: "スーツケース対応", lockerStaffed: "有人預かり", lockerAvail: "空き状況は現地・公式案内で確認", lockerFallback: "最寄り駅 新宿御苑前の最寄り確認済み拠点：新宿駅・バスタ新宿", pathwaysHub: "GTFS-Pathways 対象駅", ticCat1: "JNTO認定 カテゴリー1", ticCat2: "JNTO認定 カテゴリー2", ticCat3: "JNTO認定 カテゴリー3", ticCatP: "JNTO認定パートナー施設", spotGo: "ここへ行く", spotVia: "+ 寄り道", spotNearby: "周辺回遊スポット", spotWalk: "徒歩約{n}分", questNear: "最寄：{st}",
     },
@@ -126,7 +126,7 @@
       planeArr: "ARRIVAL", planeDep: "DEPARTURE", planeSched: "Sched", planeAct: "Actual/Est",
       planeAircraft: "Aircraft", planeStatus: "Status",
       planeNote: "* Estimated trajectory from Haneda/Narita ODPT timetable",
-      btnToilets: "Toilets", toiletAll: "All", toiletW: "Wheelchair", toiletB: "Baby", toiletF: "Free", toiletH: "24h", toiletNearTitle: "3 nearest toilets", toiletRefGps: "from your location", toiletRefMap: "from map center", toiletFallback: "Public Restroom", toiletDist: "~{d} · ~{n} min walk (estimate)", toiletPaid: "Paid", toiletNone: "No toilets match this filter", toiletLoading: "Loading…", toiletError: "Could not load toilet data", nearToilet: "Nearest toilets", convStore: "Convenience stores & supermarkets", supermarket: "Supermarket", convHours: "Hours", convHoursUnknown: "Hours unknown", spotHours: "Hours", spotOfficial: "Official site", convZoom: "Zoom in to show convenience stores", nrtHead: "✈ Narita Airport Live Flights (JAL/ANA only)", nrtNote: "* Narita shows JAL/ANA flights only", airportBus: "Airport bus (Limousine)", airportBusNote: "GTFS timetable from joint operators",
+      btnToilets: "Toilets", toiletAll: "All", toiletW: "Wheelchair", toiletB: "Baby", toiletF: "Free", toiletH: "24h", toiletNearTitle: "3 nearest toilets", toiletRefGps: "from your location", toiletRefMap: "from map center", toiletFallback: "Public Restroom", toiletDist: "~{d} · ~{n} min walk (estimate)", toiletPaid: "Paid", toiletNone: "No toilets match this filter", toiletLoading: "Loading…", toiletError: "Could not load toilet data", nearToilet: "Nearest toilets", convStore: "Convenience stores & supermarkets", supermarket: "Supermarket", convHours: "Hours", convHoursUnknown: "Hours unknown", spotHours: "Hours", spotOfficial: "Official site", convZoom: "Zoom in to show convenience stores", convLoading: "Loading stores…", convError: "Could not load store data", nrtHead: "✈ Narita Airport Live Flights (JAL/ANA only)", nrtNote: "* Narita shows JAL/ANA flights only", airportBus: "Airport bus (Limousine)", airportBusNote: "GTFS timetable from joint operators",
       spotNearest: "Nearest station",
       ticNearest: "Nearest Tourist Info", ticHours: "Hours", ticAccess: "Access", ticAddr: "Address", ticStraight: "Approx. {d} straight-line from spot", ticClosed: "Closed", srcLabel: "Source", lockerTitle: "Nearest Suitcase Lockers & Storage", lockerSuitcase: "Suitcase OK", lockerStaffed: "Staffed", lockerAvail: "Check availability on-site or via official info", lockerFallback: "Nearest verified storage hub to Shinjuku-gyoemmae: Shinjuku Sta. / Busta Shinjuku", pathwaysHub: "GTFS-Pathways station", ticCat1: "JNTO Certified Category 1", ticCat2: "JNTO Certified Category 2", ticCat3: "JNTO Certified Category 3", ticCatP: "JNTO Certified Partner Facility", spotGo: "Go here", spotVia: "+ Stopover", spotNearby: "Nearby spots", spotWalk: "about {n} min walk", questNear: "Nearest: {st}",
     },
@@ -183,7 +183,7 @@
       planeArr: "ARR 抵達", planeDep: "DEP 起飛", planeSched: "表定", planeAct: "實際/預估",
       planeAircraft: "機型", planeStatus: "狀態",
       planeNote: "※ 依羽田・成田 ODPT 時刻表推估之航跡",
-      btnToilets: "公廁", toiletAll: "全部", toiletW: "無障礙", toiletB: "尿布台", toiletF: "免費", toiletH: "24小時", toiletNearTitle: "最近的3間公廁", toiletRefGps: "從目前位置", toiletRefMap: "從地圖中心", toiletFallback: "公共廁所", toiletDist: "約{d}・步行約{n}分（估算）", toiletPaid: "付費", toiletNone: "找不到符合條件的公廁", toiletLoading: "載入中…", toiletError: "無法載入公廁資料", nearToilet: "最近廁所", convStore: "便利商店・超市", supermarket: "超市", convHours: "營業時間", convHoursUnknown: "營業時間不明", spotHours: "營業・開放時間", spotOfficial: "官方網站", convZoom: "放大地圖顯示便利商店", nrtHead: "✈ 成田機場即時航班（僅JAL・ANA）", nrtNote: "※ 成田僅顯示JAL・ANA航班", airportBus: "機場巴士（利木津）", airportBusNote: "共同運行業者GTFS時刻表",
+      btnToilets: "公廁", toiletAll: "全部", toiletW: "無障礙", toiletB: "尿布台", toiletF: "免費", toiletH: "24小時", toiletNearTitle: "最近的3間公廁", toiletRefGps: "從目前位置", toiletRefMap: "從地圖中心", toiletFallback: "公共廁所", toiletDist: "約{d}・步行約{n}分（估算）", toiletPaid: "付費", toiletNone: "找不到符合條件的公廁", toiletLoading: "載入中…", toiletError: "無法載入公廁資料", nearToilet: "最近廁所", convStore: "便利商店・超市", supermarket: "超市", convHours: "營業時間", convHoursUnknown: "營業時間不明", spotHours: "營業・開放時間", spotOfficial: "官方網站", convZoom: "放大地圖顯示便利商店", convLoading: "便利商店載入中…", convError: "無法載入便利商店資料", nrtHead: "✈ 成田機場即時航班（僅JAL・ANA）", nrtNote: "※ 成田僅顯示JAL・ANA航班", airportBus: "機場巴士（利木津）", airportBusNote: "共同運行業者GTFS時刻表",
       spotNearest: "最近車站",
       ticNearest: "最近觀光服務處", ticHours: "營業時間", ticAccess: "交通方式", ticAddr: "地址", ticStraight: "距景點直線約{d}", ticClosed: "休息日", srcLabel: "資料來源", lockerTitle: "最近大型置物櫃・行李寄放", lockerSuitcase: "可放行李箱", lockerStaffed: "人工寄放", lockerAvail: "空位狀況請於現場或官方資訊確認", lockerFallback: "距最近車站新宿御苑前最近的已確認寄放據點：新宿站・Busta新宿", pathwaysHub: "GTFS-Pathways 對象車站", ticCat1: "JNTO認證 第1類", ticCat2: "JNTO認證 第2類", ticCat3: "JNTO認證 第3類", ticCatP: "JNTO認證合作設施", spotGo: "前往這裡", spotVia: "+ 順遊", spotNearby: "周邊順遊景點", spotWalk: "步行約{n}分", questNear: "最近：{st}",
     },
@@ -240,7 +240,7 @@
       planeArr: "ARR 到达", planeDep: "DEP 起飞", planeSched: "计划", planeAct: "实际/预计",
       planeAircraft: "机型", planeStatus: "状态",
       planeNote: "※ 依据羽田・成田 ODPT 时刻表推算的航迹",
-      btnToilets: "公厕", toiletAll: "全部", toiletW: "无障碍", toiletB: "尿布台", toiletF: "免费", toiletH: "24小时", toiletNearTitle: "最近的3间公厕", toiletRefGps: "从当前位置", toiletRefMap: "从地图中心", toiletFallback: "公共厕所", toiletDist: "约{d}・步行约{n}分钟（估算）", toiletPaid: "收费", toiletNone: "找不到符合条件的公厕", toiletLoading: "加载中…", toiletError: "无法加载公厕数据", nearToilet: "最近厕所", convStore: "便利店・超市", supermarket: "超市", convHours: "营业时间", convHoursUnknown: "营业时间不明", spotHours: "营业・开放时间", spotOfficial: "官方网站", convZoom: "放大地图显示便利店", nrtHead: "✈ 成田机场实时航班（仅JAL・ANA）", nrtNote: "※ 成田仅显示JAL・ANA航班", airportBus: "机场巴士（利木津）", airportBusNote: "共同运营业者GTFS时刻表",
+      btnToilets: "公厕", toiletAll: "全部", toiletW: "无障碍", toiletB: "尿布台", toiletF: "免费", toiletH: "24小时", toiletNearTitle: "最近的3间公厕", toiletRefGps: "从当前位置", toiletRefMap: "从地图中心", toiletFallback: "公共厕所", toiletDist: "约{d}・步行约{n}分钟（估算）", toiletPaid: "收费", toiletNone: "找不到符合条件的公厕", toiletLoading: "加载中…", toiletError: "无法加载公厕数据", nearToilet: "最近厕所", convStore: "便利店・超市", supermarket: "超市", convHours: "营业时间", convHoursUnknown: "营业时间不明", spotHours: "营业・开放时间", spotOfficial: "官方网站", convZoom: "放大地图显示便利店", convLoading: "便利店加载中…", convError: "无法加载便利店数据", nrtHead: "✈ 成田机场实时航班（仅JAL・ANA）", nrtNote: "※ 成田仅显示JAL・ANA航班", airportBus: "机场巴士（利木津）", airportBusNote: "共同运营业者GTFS时刻表",
       spotNearest: "最近车站",
       ticNearest: "最近旅游咨询处", ticHours: "营业时间", ticAccess: "交通方式", ticAddr: "地址", ticStraight: "距景点直线约{d}", ticClosed: "休息日", srcLabel: "资料来源", lockerTitle: "最近大型储物柜・行李寄存", lockerSuitcase: "可放行李箱", lockerStaffed: "人工寄存", lockerAvail: "空位情况请在现场或官方信息确认", lockerFallback: "距最近车站新宿御苑前最近的已确认寄存点：新宿站・Busta新宿", pathwaysHub: "GTFS-Pathways 对象车站", ticCat1: "JNTO认证 第1类", ticCat2: "JNTO认证 第2类", ticCat3: "JNTO认证 第3类", ticCatP: "JNTO认证合作设施", spotGo: "前往这里", spotVia: "+ 顺游", spotNearby: "周边顺游景点", spotWalk: "步行约{n}分钟", questNear: "最近：{st}",
     },
@@ -297,7 +297,7 @@
       planeArr: "ARR 도착", planeDep: "DEP 출발", planeSched: "정시", planeAct: "실제/예상",
       planeAircraft: "기종", planeStatus: "상태",
       planeNote: "※ 하네다·나리타 ODPT 시간표 기반 추정 항적",
-      btnToilets: "화장실", toiletAll: "전체", toiletW: "휠체어", toiletB: "기저귀", toiletF: "무료", toiletH: "24시간", toiletNearTitle: "가까운 화장실 3곳", toiletRefGps: "현재 위치 기준", toiletRefMap: "지도 중심 기준", toiletFallback: "공중화장실", toiletDist: "약 {d}・도보 약 {n}분(예상)", toiletPaid: "유료", toiletNone: "조건에 맞는 화장실이 없습니다", toiletLoading: "불러오는 중…", toiletError: "화장실 정보를 불러오지 못했습니다", nearToilet: "가까운 화장실", convStore: "편의점·슈퍼", supermarket: "슈퍼마켓", convHours: "영업시간", convHoursUnknown: "영업시간 불명", spotHours: "영업·개방 시간", spotOfficial: "공식 사이트", convZoom: "확대하면 편의점 표시", nrtHead: "✈ 나리타 공항 실시간 항공편 (JAL·ANA만)", nrtNote: "※ 나리타는 JAL·ANA 항공편만 표시", airportBus: "공항버스 (리무진)", airportBusNote: "공동 운행 사업자 GTFS 시간표",
+      btnToilets: "화장실", toiletAll: "전체", toiletW: "휠체어", toiletB: "기저귀", toiletF: "무료", toiletH: "24시간", toiletNearTitle: "가까운 화장실 3곳", toiletRefGps: "현재 위치 기준", toiletRefMap: "지도 중심 기준", toiletFallback: "공중화장실", toiletDist: "약 {d}・도보 약 {n}분(예상)", toiletPaid: "유료", toiletNone: "조건에 맞는 화장실이 없습니다", toiletLoading: "불러오는 중…", toiletError: "화장실 정보를 불러오지 못했습니다", nearToilet: "가까운 화장실", convStore: "편의점·슈퍼", supermarket: "슈퍼마켓", convHours: "영업시간", convHoursUnknown: "영업시간 불명", spotHours: "영업·개방 시간", spotOfficial: "공식 사이트", convZoom: "확대하면 편의점 표시", convLoading: "편의점 불러오는 중…", convError: "편의점 정보를 불러오지 못했습니다", nrtHead: "✈ 나리타 공항 실시간 항공편 (JAL·ANA만)", nrtNote: "※ 나리타는 JAL·ANA 항공편만 표시", airportBus: "공항버스 (리무진)", airportBusNote: "공동 운행 사업자 GTFS 시간표",
       spotNearest: "가장 가까운 역",
       ticNearest: "가장 가까운 관광안내소", ticHours: "영업시간", ticAccess: "교통편", ticAddr: "주소", ticStraight: "명소에서 직선 약 {d}", ticClosed: "휴무일", srcLabel: "출처", lockerTitle: "가장 가까운 대형 물품보관함·수하물", lockerSuitcase: "캐리어 보관 가능", lockerStaffed: "유인 보관", lockerAvail: "빈 공간은 현장·공식 안내에서 확인", lockerFallback: "가장 가까운 역 신주쿠교엔마에에서 가장 가까운 확인된 보관 거점: 신주쿠역·버스타 신주쿠", pathwaysHub: "GTFS-Pathways 대상 역", ticCat1: "JNTO 인정 카테고리 1", ticCat2: "JNTO 인정 카테고리 2", ticCat3: "JNTO 인정 카테고리 3", ticCatP: "JNTO 인정 파트너 시설", spotGo: "여기로 가기", spotVia: "+ 경유", spotNearby: "주변 관광 명소", spotWalk: "도보 약 {n}분", questNear: "가까운 역: {st}",
     }
@@ -2469,7 +2469,16 @@
   // ---------- T-65 Convenience stores (OSM Overpass, viewport, zoom>=14) ----------
   // Icon size matches the bus-stop icons; brand shown by simplified colour
   // blocks + letter (no trademark artwork).
-  var conv = { on: false, popup: null, loading: false, lastKey: "", timer: null, bound: false };
+  var conv = { on: false, popup: null, loading: false, loaded: false, error: false, items: null, timer: null, bound: false };
+  function convToast(msg) {
+    var el = $("convToast");
+    if (!el) {
+      el = document.createElement("div"); el.id = "convToast"; el.className = "conv-toast";
+      var shell = $("appShell") || document.body; shell.appendChild(el);
+    }
+    if (!msg) { el.hidden = true; return; }
+    el.textContent = msg; el.hidden = false;
+  }
   var CONV_BRANDS = [
     { key: "seven", re: /7-?eleven|セブン/i, letter: "7", bg: "#f26522", fg: "#ffffff", label: "7-ELEVEN" },
     { key: "family", re: /family ?mart|ファミリーマート/i, letter: "F", bg: "#009944", fg: "#ffffff", label: "FamilyMart" },
@@ -2513,7 +2522,7 @@
         id: "conv-points", type: "symbol", source: "conv-src", minzoom: 14.0,
         layout: {
           "icon-image": ["case", ["==", ["get", "kind"], "supermarket"], "conv-supermarket", ["concat", "conv-", ["get", "brand"]]],
-          "icon-size": ["interpolate", ["linear"], ["zoom"], 14.0, 0.78, 16, 1.0],
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 14.0, 0.7, 16, 1.0],
           "icon-allow-overlap": false, "icon-padding": 3, visibility: "none"
         }
       }, beforeLbl);
@@ -2524,7 +2533,7 @@
         var html = '<div class="toilet-pop"><div class="tl-name">' + (isSuper ? "🛒 " : "🏪 ") + escHtml(pr.name || pr.brandLabel || t(isSuper ? "supermarket" : "convStore")) + '</div>' +
           (isSuper ? '<div class="tl-dist">' + escHtml(t("supermarket")) + '</div>' : '') +
           (pr.brandLabel ? '<div class="tl-dist">' + escHtml(pr.brandLabel) + '</div>' : '') +
-          '<div class="tl-dist">🕒 ' + escHtml(pr.hours ? t("convHours") + ': ' + pr.hours : t("convHoursUnknown")) + '</div>' +
+          (isSuper ? '<div class="tl-dist">🕒 ' + escHtml(pr.hours ? t("convHours") + ': ' + pr.hours : t("convHoursUnknown")) + '</div>' : '') +
           '<div class="tl-src">© OpenStreetMap contributors (ODbL)</div></div>';
         if (conv.popup) conv.popup.remove();
         conv.popup = new maplibregl.Popup({ closeButton: true, maxWidth: "280px", className: "toilet-popup" })
@@ -2533,38 +2542,69 @@
       map.on("moveend", function () {
         if (!conv.on) return;
         clearTimeout(conv.timer);
-        conv.timer = setTimeout(fetchConvStores, 600);
+        conv.timer = setTimeout(renderConvStores, 250);
       });
     }
   }
-  function fetchConvStores() {
-    var map = state.map;
-    if (!map || !conv.on || conv.loading) return;
-    var src = map.getSource("conv-src");
-    if (!src) return;
-    if (map.getZoom() < 16) { src.setData({ type: "FeatureCollection", features: [] }); conv.lastKey = ""; return; }
-    var b = map.getBounds();
-    var key = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map(function (v) { return v.toFixed(3); }).join(",");
-    if (key === conv.lastKey) return;
-    conv.lastKey = key; conv.loading = true;
-    var q = '[out:json][timeout:25];(node["shop"~"^(convenience|supermarket)$"](' + key + ');way["shop"~"^(convenience|supermarket)$"](' + key + '););out center tags 500;';
-    fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "Content-Type": "application/x-www-form-urlencoded" } })
+  // T-68: prebuilt static data/stores.json (OSM, ODbL) instead of live
+  // Overpass queries: one lazy download, viewport filtering locally,
+  // capped icon count so the map stays smooth. Zoom>=14 to display.
+  function loadConvStores() {
+    if (conv.loaded || conv.loading) return;
+    conv.loading = true; conv.error = false;
+    if (conv.on) convToast(t("convLoading"));
+    fetch("data/stores.json")
       .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
       .then(function (d) {
-        conv.loading = false;
-        if (!conv.on) return;
-        var feats = (d.elements || []).map(function (el) {
-          var lat = el.lat != null ? el.lat : (el.center && el.center.lat);
-          var lng = el.lon != null ? el.lon : (el.center && el.center.lon);
-          if (lat == null || lng == null) return null;
-          var tags = el.tags || {}, br = convBrand(tags);
-          return { type: "Feature", geometry: { type: "Point", coordinates: [lng, lat] },
-            properties: { kind: tags.shop === "supermarket" ? "supermarket" : "convenience", brand: br.key, brandLabel: tags.shop === "supermarket" ? "" : br.label, name: tags.name || "", hours: tags.opening_hours || "" } };
-        }).filter(Boolean);
-        var s2 = state.map && state.map.getSource("conv-src");
-        if (s2) s2.setData({ type: "FeatureCollection", features: feats });
+        conv.loading = false; conv.loaded = true;
+        conv.items = (d && d.stores) || [];
+        convToast("");
+        renderConvStores();
       })
-      .catch(function () { conv.loading = false; conv.lastKey = ""; });
+      .catch(function () {
+        conv.loading = false; conv.error = true;
+        if (conv.on) convToast(t("convError"));
+      });
+  }
+  function renderConvStores() {
+    var map = state.map;
+    if (!map || !conv.on) return;
+    var src = map.getSource("conv-src");
+    if (!src) return;
+    if (map.getZoom() < 14) {
+      src.setData({ type: "FeatureCollection", features: [] });
+      convToast(t("convZoom"));
+      return;
+    }
+    if (!conv.loaded) { loadConvStores(); return; }
+    convToast("");
+    var b = map.getBounds(), pad = 0.01;
+    var sLat = b.getSouth() - pad, nLat = b.getNorth() + pad, wLng = b.getWest() - pad, eLng = b.getEast() + pad;
+    var feats = [], CAP = 600;
+    var items = conv.items || [];
+    var cand = [];
+    for (var i = 0; i < items.length; i++) {
+      var it0 = items[i];
+      if (it0[1] >= sLat && it0[1] <= nLat && it0[0] >= wLng && it0[0] <= eLng) cand.push(it0);
+    }
+    if (cand.length > CAP) { // keep nearest to map center, avoids arbitrary cut
+      var c0 = map.getCenter();
+      cand.sort(function (a, b2) {
+        return ((a[0]-c0.lng)*(a[0]-c0.lng)+(a[1]-c0.lat)*(a[1]-c0.lat)) -
+               ((b2[0]-c0.lng)*(b2[0]-c0.lng)+(b2[1]-c0.lat)*(b2[1]-c0.lat));
+      });
+      cand = cand.slice(0, CAP);
+    }
+    for (var i = 0; i < cand.length; i++) {
+      var it = cand[i]; // [lng, lat, kind(0=conv,1=super), brandKey, name, hours]
+      var isSuper = it[2] === 1;
+      var br = null;
+      for (var j = 0; j < CONV_BRANDS.length; j++) if (CONV_BRANDS[j].key === it[3]) { br = CONV_BRANDS[j]; break; }
+      feats.push({ type: "Feature", geometry: { type: "Point", coordinates: [it[0], it[1]] },
+        properties: { kind: isSuper ? "supermarket" : "convenience", brand: it[3] || "other",
+          brandLabel: isSuper ? "" : (br ? br.label : ""), name: it[4] || "", hours: it[5] || "" } });
+    }
+    src.setData({ type: "FeatureCollection", features: feats });
   }
   function bindConvUi() {
     var btn = $("btnConv");
@@ -2577,8 +2617,8 @@
       setupConvLayers();
       var map = state.map;
       if (map && map.getLayer("conv-points")) map.setLayoutProperty("conv-points", "visibility", conv.on ? "visible" : "none");
-      if (conv.on) fetchConvStores();
-      else if (conv.popup) { conv.popup.remove(); conv.popup = null; }
+      if (conv.on) { loadConvStores(); renderConvStores(); }
+      else { convToast(""); if (conv.popup) { conv.popup.remove(); conv.popup = null; } }
     });
   }
 
