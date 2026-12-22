@@ -4,8 +4,8 @@
   var L = {
     ja: {
       btn: "凡例", title: "地図の凡例", close: "閉じる",
-      live: "リアルタイム列車", liveD: "ODPTによるリアルタイムの位置。対象はJR東日本・東武・京王・京急",
-      est: "時刻表による推定列車", estD: "公式の時刻表から推定した位置。対象は西武・東京メトロ・都営・東急・小田急・京成など",
+      live: "リアルタイム列車", liveD: "ODPTによるリアルタイムの位置（白い芯）。対象はJR東日本・東武・京王・京急・都営",
+      est: "時刻表による推定列車", estD: "公式の時刻表から推定した位置（半透明の光）。対象は西武・東京メトロ・東急・小田急・京成など。白い芯のリアルタイムとは異なります",
       bus: "リアルタイム都営バス", busD: "ODPTのバス位置（バス表示をオンにしたとき）",
       plane: "羽田空港の飛行機", planeD: "ODPTの時刻表から推定した飛行位置",
       bike: "シェアサイクルポート", bikeD: "docomo と HELLO CYCLING のリアルタイムの空き状況。自転車表示をオンにしたとき",
@@ -17,8 +17,8 @@
     },
     en: {
       btn: "Legend", title: "Map Legend", close: "Close",
-      live: "Live train", liveD: "Real-time position from ODPT: JR East, Tobu, Keio, Keikyu",
-      est: "Timetable-estimated train", estD: "Position estimated from the official timetable (Seibu, Tokyo Metro, Toei, Tokyu, Odakyu, Keisei, etc.)",
+      live: "Live train", liveD: "Real-time ODPT position (solid white core): JR East, Tobu, Keio, Keikyu, Toei",
+      est: "Timetable-estimated train", estD: "Position estimated from the official timetable (translucent halo): Seibu, Tokyo Metro, Tokyu, Odakyu, Keisei, etc. Not real-time like the white core",
       bus: "Live Toei Bus", busD: "ODPT bus position (when the bus layer is on)",
       plane: "Haneda Airport flight", planeD: "Position estimated from the ODPT timetable",
       bike: "Bike-share port", bikeD: "Live availability from docomo and HELLO CYCLING (when the bike layer is on)",
@@ -30,8 +30,8 @@
     },
     "zh-TW": {
       btn: "圖例", title: "地圖圖例", close: "關閉",
-      live: "即時列車", liveD: "ODPT 即時位置（JR東日本、東武、京王、京急）",
-      est: "依時刻表推估的列車", estD: "依官方時刻表推估的位置（西武、東京地鐵、都營、東急、小田急、京成等）",
+      live: "即時列車", liveD: "ODPT 即時位置（白芯亮點）：JR東日本、東武、京王、京急、都營",
+      est: "依時刻表推估的列車", estD: "依官方時刻表推估的位置（半透明光圈）：西武、東京地鐵、東急、小田急、京成等。與白芯即時亮點不同",
       bus: "即時都營公車", busD: "ODPT 公車位置（開啟公車圖層時）",
       plane: "羽田機場航班", planeD: "依 ODPT 時刻表推估的飛行位置",
       bike: "共享單車站點", bikeD: "docomo、HELLO CYCLING 即時空位（開啟單車圖層時）",
@@ -43,8 +43,8 @@
     },
     "zh-CN": {
       btn: "图例", title: "地图图例", close: "关闭",
-      live: "实时列车", liveD: "ODPT 实时位置（JR东日本、东武、京王、京急）",
-      est: "按时刻表推算的列车", estD: "按官方时刻表推算的位置（西武、东京地铁、都营、东急、小田急、京成等）",
+      live: "实时列车", liveD: "ODPT 实时位置（白芯亮点）：JR东日本、东武、京王、京急、都营",
+      est: "按时刻表推算的列车", estD: "按官方时刻表推算的位置（半透明光圈）：西武、东京地铁、东急、小田急、京成等。与白芯实时亮点不同",
       bus: "实时都营公交", busD: "ODPT 公交位置（开启公交图层时）",
       plane: "羽田机场航班", planeD: "按 ODPT 时刻表推算的飞行位置",
       bike: "共享单车站点", bikeD: "docomo、HELLO CYCLING 实时空位（开启单车图层时）",
@@ -56,8 +56,8 @@
     },
     ko: {
       btn: "범례", title: "지도 범례", close: "닫기",
-      live: "실시간 열차", liveD: "ODPT 실시간 위치 (JR동일본·도부·게이오·게이큐)",
-      est: "시간표 기반 추정 열차", estD: "공식 시간표로 추정한 위치 (세이부·도쿄메트로·도에이·도큐·오다큐·게이세이 등)",
+      live: "실시간 열차", liveD: "ODPT 실시간 위치 (흰색 중심): JR동일본·도부·게이오·게이큐·도에이",
+      est: "시간표 기반 추정 열차", estD: "공식 시간표로 추정한 위치 (반투명 후광): 세이부·도쿄메트로·도큐·오다큐·게이세이 등. 흰색 중심의 실시간 표시와 다릅니다",
       bus: "실시간 도에이 버스", busD: "ODPT 버스 위치 (버스 표시를 켰을 때)",
       plane: "하네다 공항 항공기", planeD: "ODPT 시간표로 추정한 비행 위치",
       bike: "공유 자전거 포트", bikeD: "docomo·HELLO CYCLING 실시간 현황 (자전거 표시를 켰을 때)",
