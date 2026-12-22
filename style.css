@@ -1843,3 +1843,25 @@ button{font-family:inherit;color:inherit}
   .mrb-main{-webkit-line-clamp:3}
   .hud-title-box h1{white-space:normal;overflow:visible;text-overflow:clip;text-align:center;line-height:1.2}
 }
+
+/* ===== T-54: refresh / favorite buttons on the timetable-mode row =====
+   「更新」and「よく使う登録」sit in the same row as 自動／平日／土休日,
+   immediately after 土休日, instead of occupying their own row below.
+   The three controls are wrapped in .mode-row (index.html) so they always
+   wrap as one unit; on mobile the row spans the full controls grid. */
+#paneBoard .controls .mode-row{display:flex;align-items:stretch;gap:8px;flex-wrap:nowrap;min-width:0}
+#paneBoard .controls .mode-row .seg{flex:none}
+#paneBoard .controls .mode-row .seg button{white-space:nowrap}
+#paneBoard .controls .mode-row button.quiet{white-space:nowrap;flex:none}
+@media (max-width:480px){
+  #paneBoard .controls .mode-row{grid-column:1 / -1;width:100%;gap:6px}
+  #paneBoard .controls .mode-row .seg button{padding:4px 7px;font-size:12px}
+  #paneBoard .controls .mode-row button.quiet{padding:4px 7px;font-size:12px}
+}
+@media (max-width:380px){
+  /* Narrow phones / long labels (en Weekday/Weekend/Refresh/Save Fav):
+     tighten spacing instead of truncating any label. */
+  #paneBoard .controls .mode-row{gap:4px}
+  #paneBoard .controls .mode-row .seg button{padding:4px 5px;font-size:11.5px}
+  #paneBoard .controls .mode-row button.quiet{padding:4px 5px;font-size:11.5px}
+}
