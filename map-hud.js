@@ -1873,6 +1873,55 @@
         "circle-opacity": ["case", ["==", ["get", "live"], 1], 0.98, 0.88]
       }
     });
+
+    // T-58: tap a station on the map -> open the big station board (駅看板情報
+    // drawer) with that station/line selected. The floating LED panel stays
+    // for GPS approach (lightweight, auto), so the two do not fight: a
+    // deliberate tap means "show me this station", proximity means "glance".
+    // Guards: zoom >= 11 (below that station dots are too dense to tap
+    // reliably), and clicks that hit another interactive layer (bus stop,
+    // toilet, TIC, bike, plane) belong to that layer's own handler.
+    if (!map._dktStationTapBound) {
+      map._dktStationTapBound = true;
+      var OTHER_LAYERS = ["toei-buses-squares", "toei-busstop-icons", "toilet-points",
+        "toilet-clusters", "toilet-cluster-count", "tic-points", "tic-clusters",
+        "tic-cluster-count", "bike-points", "bike-clusters", "bike-cluster-count",
+        "haneda-planes-layer"];
+      var STATION_LAYERS = ["station-mini-labels", "station-mini-icons",
+        "route-nodes-core", "station-bg-dots"];
+      map.on("click", function (e) {
+        if (map.getZoom() < 11) return;
+        var tol = 14; // px touch tolerance around the tap point
+        var box = [[e.point.x - tol, e.point.y - tol], [e.point.x + tol, e.point.y + tol]];
+        var others = OTHER_LAYERS.filter(function (id) { return map.getLayer(id); });
+        if (others.length && map.queryRenderedFeatures(box, { layers: others }).length) return;
+        var layers = STATION_LAYERS.filter(function (id) { return map.getLayer(id); });
+        if (!layers.length) return;
+        var feats = map.queryRenderedFeatures(box, { layers: layers });
+        var best = null, bestD = Infinity;
+        feats.forEach(function (f) {
+          var p = f.properties || {};
+          if (!p.name || !f.geometry || f.geometry.type !== "Point") return;
+          var pt = map.project(f.geometry.coordinates);
+          var d = Math.hypot(pt.x - e.point.x, pt.y - e.point.y);
+          // Prefer features that carry op/line (exact platform) on ties.
+          if (p.op && p.line) d -= 2;
+          if (d < bestD) { bestD = d; best = p; }
+        });
+        if (!best) return;
+        var name = best.name, op = best.op || null, line = best.line || null;
+        if (!op || !line) {
+          // Merged hub icon/label: pick the planned route's line if this
+          // station is on it, else the first hub option for the name.
+          var opts = hubLineOptions(name);
+          var planned = plannedLegForHub(opts);
+          var chosen = planned || opts.filter(function (o) { return o.st === name; })[0] || opts[0];
+          if (chosen) { name = chosen.st; op = chosen.op; line = chosen.line; }
+        }
+        hideMapBoard();
+        openBoardingBoard(name, op, line);
+      });
+    }
   }
 
 
