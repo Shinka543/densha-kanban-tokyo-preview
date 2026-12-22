@@ -1781,3 +1781,65 @@ button{font-family:inherit;color:inherit}
   /* Keep title/close reachable while the board scrolls */
   .mlb-head{position:sticky;top:-10px;z-index:1;margin:-10px -12px 6px;padding:10px 12px 4px;background:linear-gradient(180deg,rgba(12,21,40,.98),rgba(10,17,34,.98))}
 }
+
+/* ===== T-53: language menu layering + full text display across locales =====
+   Su's phone screenshots (2026-12-22, Korean): GPS pill station name and
+   floating-board destinations were eaten by ellipsis, toolbar tabs were
+   translucent enough for map labels to show through, and the desktop
+   drawer backdrop dimmed the OSM attribution. Key info (station,
+   destination, time) must display in full in every language: wrap or
+   shrink instead of truncating. (Site has 5 languages: ja/en/zh-TW/zh-CN/ko.) */
+
+/* Attribution above the drawer backdrop (40) but below the drawer (45):
+   on desktop it sits right of the centered drawer and stays readable;
+   it never covers drawer content. */
+.osm-attrib{z-index:41}
+
+/* Language menu: never taller than the viewport */
+.lang-menu{max-height:calc(100dvh - 120px);overflow-y:auto}
+
+/* Toolbar tabs opaque so map station labels cannot show through the text */
+.mode-tab{background:rgba(7,16,38,.95)}
+
+/* GPS pill: station name wraps to a second line instead of "鷺..." */
+.gps-live-pill .glp-text{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.35;text-align:center}
+
+/* Floating LED board: title/direction/destination in full, no ellipsis */
+.mlb-title{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3}
+.mlb-dirhead{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3}
+.mlb-dest{overflow:visible;text-overflow:clip;overflow-wrap:anywhere;min-width:0}
+.mlb-type{overflow-wrap:anywhere}
+@media (max-width:899px){
+  /* Two half-width direction columns cannot fit translated type+dest+time
+     (e.g. ko 각역정차 세이부 신주쿠 09:32); stack directions full-width.
+     The board already caps height and scrolls internally (T-50). */
+  .mlb-body{grid-template-columns:1fr}
+  .mlb-row{font-size:14px}
+}
+
+/* Full board drawer: type/destination/note wrap inside their columns
+   (columns are minmax(0,...) since T-53); time stays on one line. */
+#paneBoard .l{white-space:normal;overflow-wrap:anywhere}
+#paneBoard .l.tcol{white-space:nowrap}
+#paneBoard .l.dest{overflow:visible}
+#paneBoard .lbl{white-space:normal;overflow-wrap:anywhere}
+#paneBoard .bhead .dest{overflow-wrap:anywhere}
+#paneBoard .dir-part{white-space:normal}
+#paneBoard .bhead .en{max-width:none}
+/* Search candidates / history chips: station names in full */
+#paneBoard .cand .op,#paneBoard .cand .ln,#paneBoard .cand .nm{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#paneBoard #histchips button b,#paneBoard #favchips button b{white-space:normal;overflow-wrap:anywhere}
+#paneBoard #histchips button span,#paneBoard #favchips button span{white-space:normal;max-width:none;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#paneBoard select{max-width:100%}
+/* Drawer tabs scroll sideways instead of overflowing with long labels */
+.drawer-tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.drawer-tabs::-webkit-scrollbar{display:none}
+.dtab{flex:none}
+
+/* Bottom HUD: OD station names and action labels wrap instead of ellipsis */
+.od-btn strong{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.action-pill{white-space:normal;text-align:center;line-height:1.3}
+@media (max-width:899px){
+  .mrb-main{-webkit-line-clamp:3}
+  .hud-title-box h1{white-space:normal;overflow:visible;text-overflow:clip;text-align:center;line-height:1.2}
+}
