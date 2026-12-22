@@ -1,5 +1,10 @@
 "use strict";
 (function () {
+  // T-69: lock page zoom; pinch zoom belongs to the map only
+  // (viewport maximum-scale/user-scalable + iOS gesturestart guard).
+  ["gesturestart", "gesturechange", "gestureend"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false });
+  });
   var $ = function (id) { return document.getElementById(id); };
   function trSt(n, en) { return (window.DKT_TR && window.DKT_TR.trStation) ? window.DKT_TR.trStation(n, en) : (n || en || ""); }
   function trLn(n, id, op) { return (window.DKT_TR && window.DKT_TR.trLine) ? window.DKT_TR.trLine(n, id, op) : (n || ""); }
@@ -2224,7 +2229,7 @@
     if (!map || toilets.layersReady) return;
     map.addSource("kanto-toilets-src", { type: "geojson", data: toiletGeoJson(), cluster: true, clusterMaxZoom: 14, clusterRadius: 46 });
     map.addLayer({
-      id: "toilet-clusters", type: "circle", source: "kanto-toilets-src", filter: ["has", "point_count"],
+      id: "toilet-clusters", type: "circle", source: "kanto-toilets-src", minzoom: 14.0, filter: ["has", "point_count"],
       paint: {
         "circle-color": ["step", ["get", "point_count"], "rgba(13,148,136,.88)", 50, "rgba(8,120,140,.9)", 200, "rgba(14,90,160,.92)"],
         "circle-radius": ["step", ["get", "point_count"], 14, 25, 18, 100, 23, 500, 28],
@@ -2232,7 +2237,7 @@
       }
     });
     map.addLayer({
-      id: "toilet-cluster-count", type: "symbol", source: "kanto-toilets-src", filter: ["has", "point_count"],
+      id: "toilet-cluster-count", type: "symbol", source: "kanto-toilets-src", minzoom: 14.0, filter: ["has", "point_count"],
       layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-allow-overlap": true },
       paint: { "text-color": "#f0fffd", "text-halo-color": "#022c2a", "text-halo-width": 1 }
     });
@@ -2240,7 +2245,7 @@
       try { map.addImage("toilet-pin", createToiletIcon(), { pixelRatio: 2 }); } catch (e) {}
     }
     map.addLayer({
-      id: "toilet-points", type: "symbol", source: "kanto-toilets-src", filter: ["!", ["has", "point_count"]],
+      id: "toilet-points", type: "symbol", source: "kanto-toilets-src", minzoom: 14.0, filter: ["!", ["has", "point_count"]],
       layout: { "icon-image": "toilet-pin", "icon-size": ["interpolate", ["linear"], ["zoom"], 12, 0.55, 15, 0.8, 18, 1], "icon-allow-overlap": true, "icon-ignore-placement": true }
     });
     toilets.layersReady = true;
@@ -2273,7 +2278,6 @@
       });
       map.on("moveend", function () {
         if (!toilets.on) return;
-        renderToiletNearest();
         if (toilets.popup && toilets.popupIdx != null) {
           var tl = toiletByIdx(toilets.popupIdx);
           if (tl) toilets.popup.setHTML(toiletPopupHtml(tl));
@@ -2317,91 +2321,24 @@
   }
 
   function updateToiletButton() {
-    var btn = $("btnToilets");
+    var btn = $("btnNearToilet");
     if (!btn) return;
-    var lbl = btn.querySelector(".tt-lbl");
-    if (lbl) lbl.textContent = t("btnToilets");
     btn.title = t("btnToilets");
     btn.setAttribute("aria-label", t("btnToilets"));
     btn.classList.toggle("on", toilets.on);
     btn.setAttribute("aria-pressed", toilets.on ? "true" : "false");
   }
 
-  function renderToiletFilters() {
-    var wrap = $("toiletFilters");
-    if (!wrap) return;
-    wrap.innerHTML = "";
-    TOILET_FILTERS.forEach(function (f) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "tf-chip" + (toilets.filter === f.key ? " on" : "");
-      b.setAttribute("data-tf", f.key);
-      b.setAttribute("aria-pressed", toilets.filter === f.key ? "true" : "false");
-      b.textContent = (f.icon ? f.icon + " " : "") + t(f.label);
-      b.addEventListener("click", function () {
-        toilets.filter = f.key;
-        renderToiletFilters();
-        refreshToiletSource();
-        renderToiletNearest();
-        if (toilets.popup && toilets.popupIdx != null) {
-          var tl = toiletByIdx(toilets.popupIdx);
-          if (tl && !toiletMatches(tl)) { var pp = toilets.popup; toilets.popup = null; pp.remove(); }
-        }
-      });
-      wrap.appendChild(b);
-    });
-  }
-
-  function renderToiletNearest() {
-    var panel = $("toiletPanel");
-    var list = $("toiletNearList");
-    if (!panel || !list) return;
-    if ($("toiletNearTitle")) $("toiletNearTitle").textContent = "🚻 " + t("toiletNearTitle");
-    var ref = toiletRefPoint();
-    if ($("toiletNearRef")) $("toiletNearRef").textContent = ref ? t(ref.gps ? "toiletRefGps" : "toiletRefMap") : "";
-    list.innerHTML = "";
-    if (!toilets.items) {
-      list.innerHTML = '<div class="tn-msg">' + escHtml(t(toilets.error ? "toiletError" : "toiletLoading")) + '</div>';
-      return;
-    }
-    if (!ref) return;
-    var near = toilets.items.filter(toiletMatches).map(function (tl) {
-      return { tl: tl, d: hav(ref.lat, ref.lng, tl.lat, tl.lng) };
-    }).sort(function (a, b) { return a.d - b.d; }).slice(0, 3);
-    if (!near.length) {
-      list.innerHTML = '<div class="tn-msg">' + escHtml(t("toiletNone")) + '</div>';
-      return;
-    }
-    near.forEach(function (it, i) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "tn-item";
-      b.setAttribute("data-idx", String(it.tl.idx));
-      var fl = it.tl.flags || "";
-      var icons = (fl.indexOf("w") >= 0 ? "♿" : "") + (fl.indexOf("b") >= 0 ? "👶" : "") + (fl.indexOf("f") >= 0 ? "🆓" : "") + (fl.indexOf("h") >= 0 ? "🕒" : "");
-      b.innerHTML = '<span class="tn-num">' + (i + 1) + '</span><span class="tn-name">' + escHtml(toiletName(it.tl)) + (icons ? ' <small>' + icons + '</small>' : '') + '</span><span class="tn-dist">' + escHtml(toiletDistLabel(it.d)) + '</span>';
-      b.addEventListener("click", function () {
-        if (!state.map) return;
-        setToiletPanel(false); // T-65: picking a toilet closes the panel, back to the map
-        state.map.flyTo({ center: [it.tl.lng, it.tl.lat], zoom: Math.max(state.map.getZoom(), 16), duration: 900 });
-        setTimeout(function () { openToiletPopup(it.tl.idx); }, 950);
-      });
-      list.appendChild(b);
-    });
-  }
+  // T-69: no filter strip / nearest-3 panel. Side button is a simple
+  // on/off toggle showing all toilets (zoom>=14, same as stores).
+  function renderToiletFilters() {}
+  function renderToiletNearest() {}
 
   function refreshToiletsLanguage() {
     updateToiletButton();
-    var nb = $("btnNearToilet");
-    if (nb) { nb.title = t("nearToilet"); nb.setAttribute("aria-label", t("nearToilet")); }
     var cb = $("btnConv");
     if (cb) { cb.title = t("convStore"); cb.setAttribute("aria-label", t("convStore")); }
-    if (!toilets.on) return;
-    if (!toilets.panelOpen) { /* layer only */ }
-    if (!toilets.on) return;
-    renderToiletFilters();
-    renderToiletNearest();
-    if (toilets.popup && toilets.popupIdx != null) {
+    if (toilets.on && toilets.popup && toilets.popupIdx != null) {
       var tl = toiletByIdx(toilets.popupIdx);
       if (tl) toilets.popup.setHTML(toiletPopupHtml(tl));
     }
@@ -2410,58 +2347,24 @@
   function setToiletsOn(on) {
     toilets.on = !!on;
     updateToiletButton();
-    var panel = $("toiletPanel");
     if (!toilets.on) {
-      toilets.panelOpen = false;
-      if (panel) panel.hidden = true;
-      gps.pillSuppressed = false; updateGpsUi();
       if (toilets.popup) { var pp = toilets.popup; toilets.popup = null; pp.remove(); }
       setToiletVisibility();
       return;
     }
-    if (panel) panel.hidden = !toilets.panelOpen; // T-65: layer on does not open the panel
     toilets.error = false;
-    renderToiletFilters();
-    renderToiletNearest();
     loadToilets().then(function () {
       if (!state.map) return;
       setupToiletLayers();
       refreshToiletSource();
       setToiletVisibility();
-      renderToiletNearest();
       updateToiletButton();
-    }).catch(function () { renderToiletNearest(); });
-  }
-
-  // T-65: nearest-toilet panel is opened from its own map-tool button next to
-  // GPS (not inside the GPS pill); while open the GPS pill is suppressed so
-  // the two windows never stack.
-  function setToiletPanel(open) {
-    toilets.panelOpen = !!open;
-    var panel = $("toiletPanel");
-    if (panel) panel.hidden = !toilets.panelOpen;
-    gps.pillSuppressed = toilets.panelOpen;
-    var nb = $("btnNearToilet");
-    if (nb) { nb.classList.toggle("on", toilets.panelOpen); nb.setAttribute("aria-expanded", toilets.panelOpen ? "true" : "false"); }
-    updateGpsUi();
-    if (toilets.panelOpen) { renderToiletFilters(); renderToiletNearest(); }
+    }).catch(function () {});
   }
 
   function bindToiletUi() {
-    var btn = $("btnToilets");
-    if (btn) btn.addEventListener("click", function () { setToiletsOn(!toilets.on); });
     var nb = $("btnNearToilet");
-    if (nb) nb.addEventListener("click", function () {
-      if (!toilets.on) setToiletsOn(true);
-      setToiletPanel(!toilets.panelOpen);
-    });
-    var nt = $("toiletNearToggle");
-    if (nt) nt.addEventListener("click", function () {
-      var list = $("toiletNearList");
-      if (!list) return;
-      var collapsed = list.classList.toggle("collapsed");
-      nt.setAttribute("aria-expanded", collapsed ? "false" : "true");
-    });
+    if (nb) nb.addEventListener("click", function () { setToiletsOn(!toilets.on); });
     updateToiletButton();
   }
 
