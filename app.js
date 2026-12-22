@@ -8,11 +8,11 @@
   var YAHOO_MAX_AGE = 60 * 60000; // status.json の Yahoo!路線情報がこれより古いときは使わない
   var ROWS = 2; // 先発 + 次発のみ表示
   var BOARD_UI = {
-    ja: { searchNone: "一致する駅がありません", searchMore: "ほか {n} 件。駅名や会社名を追加して絞り込んでください。", searchLines: "路線をタップして選択", cdMin: "あと {n} 分", cdDue: "まもなく", majorGrp: "首都圏の主要会社", otherGrp: "その他", colType: "種別", colDest: "行先", colTime: "時分", colNote: "お知らせ", ended: "本日の運転は終了しました", noData: "この駅の時刻表データがありません", loadErr: "時刻表データを読み込めませんでした", nextDay: "翌", normal: "平常運転", wd: "平日ダイヤ", sat: "土休日ダイヤ（土曜）", hol: "土休日ダイヤ", manual: "（手動切替）", late: "（前日ダイヤの深夜列車）", schedNote: "発車時刻は遅れを加えた見込み時刻", delayMin: "約{m}分遅れ", toCut: "{s}まで" },
-    en: { searchNone: "No matching stations", searchMore: "{n} more. Add a station or operator name to narrow results.", searchLines: "Tap a line to choose", cdMin: "in {n} min", cdDue: "Due", majorGrp: "Major Kanto Operators", otherGrp: "Others", colType: "Type", colDest: "Destination", colTime: "Time", colNote: "Notice", ended: "Service has ended for today", noData: "No timetable data for this station", loadErr: "Failed to load timetable data", nextDay: "+1 ", normal: "Normal Service", wd: "Weekday Timetable", sat: "Weekend Timetable (Sat)", hol: "Weekend/Holiday Timetable", manual: " (Manual)", late: " (Late-night service)", schedNote: "Times include delay (expected)", delayMin: "~{m}m delay", toCut: "To {s}" },
-    "zh-TW": { searchNone: "找不到符合的車站", searchMore: "還有 {n} 筆，請加上站名或公司名稱縮小範圍。", searchLines: "點選路線以切換", cdMin: "還有 {n} 分", cdDue: "即將發車", majorGrp: "首都圈主要鐵道", otherGrp: "其他", colType: "車種", colDest: "開往", colTime: "時間", colNote: "備註", ended: "本日班次已結束", noData: "此站無時刻表資料", loadErr: "無法載入時刻表資料", nextDay: "次日 ", normal: "正常行駛", wd: "平日時刻表", sat: "假日時刻表（週六）", hol: "假日時刻表", manual: "（手動切換）", late: "（前日深夜班次）", schedNote: "發車時間為含延誤之預計時間", delayMin: "誤點約{m}分", toCut: "僅至{s}" },
-    "zh-CN": { searchNone: "未找到匹配的车站", searchMore: "还有 {n} 条，请加上站名或公司名称缩小范围。", searchLines: "点击线路以切换", cdMin: "还有 {n} 分", cdDue: "即将发车", majorGrp: "首都圈主要铁道", otherGrp: "其他", colType: "车种", colDest: "开往", colTime: "时间", colNote: "备注", ended: "本日班次已结束", noData: "此站无时刻表数据", loadErr: "无法加载时刻表数据", nextDay: "次日 ", normal: "正常运行", wd: "平日时刻表", sat: "节假日时刻表（周六）", hol: "节假日时刻表", manual: "（手动切换）", late: "（前日深夜班次）", schedNote: "发车时间为含晚点之预计时间", delayMin: "晚点约{m}分", toCut: "仅至{s}" },
-    ko: { searchNone: "일치하는 역이 없습니다", searchMore: "외 {n}건. 역명이나 회사명을 추가해 좁혀 주세요.", searchLines: "노선을 탭하여 선택", cdMin: "{n}분 후", cdDue: "곧 출발", majorGrp: "수도권 주요 철도", otherGrp: "기타", colType: "종별", colDest: "행선지", colTime: "시각", colNote: "안내", ended: "오늘 운행이 종료되었습니다", noData: "이 역의 시간표 데이터가 없습니다", loadErr: "시간표 데이터를 불러올 수 없습니다", nextDay: "익일 ", normal: "정상 운행", wd: "평일 시간표", sat: "주말·휴일 시간표(토)", hol: "주말·휴일 시간표", manual: " (수동)", late: " (심야 열차)", schedNote: "출발 시각은 지연을 더한 예상 시각입니다", delayMin: "약 {m}분 지연", toCut: "{s}까지" }
+    ja: { searchNone: "一致する駅がありません", searchMore: "ほか {n} 件。駅名や会社名を追加して絞り込んでください。", searchLines: "路線をタップして選択", cdMin: "あと {n} 分", cdDue: "まもなく", majorGrp: "首都圏の主要会社", otherGrp: "その他", colType: "種別", colDest: "行先", colTime: "時分", colNote: "お知らせ", ended: "本日の運転は終了しました", noData: "この駅の時刻表データがありません", loadErr: "時刻表データを読み込めませんでした", nextDay: "翌", normal: "平常運転", wd: "平日ダイヤ", sat: "土休日ダイヤ（土曜）", hol: "土休日ダイヤ", manual: "（手動切替）", late: "（前日ダイヤの深夜列車）", schedNote: "発車時刻は時刻表の予定時刻", delayMin: "約{m}分遅れ", toCut: "{s}まで" },
+    en: { searchNone: "No matching stations", searchMore: "{n} more. Add a station or operator name to narrow results.", searchLines: "Tap a line to choose", cdMin: "in {n} min", cdDue: "Due", majorGrp: "Major Kanto Operators", otherGrp: "Others", colType: "Type", colDest: "Destination", colTime: "Time", colNote: "Notice", ended: "Service has ended for today", noData: "No timetable data for this station", loadErr: "Failed to load timetable data", nextDay: "+1 ", normal: "Normal Service", wd: "Weekday Timetable", sat: "Weekend Timetable (Sat)", hol: "Weekend/Holiday Timetable", manual: " (Manual)", late: " (Late-night service)", schedNote: "Scheduled timetable departures", delayMin: "~{m}m delay", toCut: "To {s}" },
+    "zh-TW": { searchNone: "找不到符合的車站", searchMore: "還有 {n} 筆，請加上站名或公司名稱縮小範圍。", searchLines: "點選路線以切換", cdMin: "還有 {n} 分", cdDue: "即將發車", majorGrp: "首都圈主要鐵道", otherGrp: "其他", colType: "車種", colDest: "開往", colTime: "時間", colNote: "備註", ended: "本日班次已結束", noData: "此站無時刻表資料", loadErr: "無法載入時刻表資料", nextDay: "次日 ", normal: "正常行駛", wd: "平日時刻表", sat: "假日時刻表（週六）", hol: "假日時刻表", manual: "（手動切換）", late: "（前日深夜班次）", schedNote: "發車時間為時刻表預定時間", delayMin: "誤點約{m}分", toCut: "僅至{s}" },
+    "zh-CN": { searchNone: "未找到匹配的车站", searchMore: "还有 {n} 条，请加上站名或公司名称缩小范围。", searchLines: "点击线路以切换", cdMin: "还有 {n} 分", cdDue: "即将发车", majorGrp: "首都圈主要铁道", otherGrp: "其他", colType: "车种", colDest: "开往", colTime: "时间", colNote: "备注", ended: "本日班次已结束", noData: "此站无时刻表数据", loadErr: "无法加载时刻表数据", nextDay: "次日 ", normal: "正常运行", wd: "平日时刻表", sat: "节假日时刻表（周六）", hol: "节假日时刻表", manual: "（手动切换）", late: "（前日深夜班次）", schedNote: "发车时间为时刻表预定时间", delayMin: "晚点约{m}分", toCut: "仅至{s}" },
+    ko: { searchNone: "일치하는 역이 없습니다", searchMore: "외 {n}건. 역명이나 회사명을 추가해 좁혀 주세요.", searchLines: "노선을 탭하여 선택", cdMin: "{n}분 후", cdDue: "곧 출발", majorGrp: "수도권 주요 철도", otherGrp: "기타", colType: "종별", colDest: "행선지", colTime: "시각", colNote: "안내", ended: "오늘 운행이 종료되었습니다", noData: "이 역의 시간표 데이터가 없습니다", loadErr: "시간표 데이터를 불러올 수 없습니다", nextDay: "익일 ", normal: "정상 운행", wd: "평일 시간표", sat: "주말·휴일 시간표(토)", hol: "주말·휴일 시간표", manual: " (수동)", late: " (심야 열차)", schedNote: "출발 시각은 시간표 예정 시각입니다", delayMin: "약 {m}분 지연", toCut: "{s}까지" }
   };
   function bLang() { return (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : "ja"; }
   function bt(k, p) { var d = BOARD_UI[bLang()] || BOARD_UI.ja; var s = d[k] || BOARD_UI.ja[k] || k; if (p) Object.keys(p).forEach(function (x) { s = s.split("{" + x + "}").join(String(p[x])); }); return s; }
@@ -305,7 +305,7 @@
     } else if (live.at && !live.err) {
       msg = l.name + "　現在、遅れなどの運行情報はありません";
     } else {
-      msg = "電車は遅れを加えた見込み時刻で表示しています";
+      msg = "電車は時刻表の予定時刻で表示しています";
     }
 
     // 方面名は「・」の区切りでだけ折り返す（駅名の途中で切らない）
@@ -461,7 +461,7 @@
     order.forEach(function (dir) {
       var g = groups[dir];
       var rows = g.rows.filter(function (r) { return r.m + delayOf(r) >= Math.floor(nowMin); })
-        .sort(function (a, b) { return (a.m + delayOf(a)) - (b.m + delayOf(b)); }).slice(0, ROWS);
+        .sort(function (a, b) { return a.m - b.m; }).slice(0, ROWS);
       rows.forEach(function (r) {
         var dm = r.next && r.m - nowMin > 180 ? 0 : delayOf(r);
         if (dm > boardMaxDelay) boardMaxDelay = dm;
@@ -508,10 +508,7 @@
         '<div class="led"><div class="grid" style="grid-template-columns:' + cols + '">' +
         '<span class="lbl">' + esc(bt("colType")) + '</span><span class="lbl">' + esc(bt("colDest")) + '</span><span class="lbl tcol">' + esc(bt("colTime")) + '</span><span class="lbl">' + esc(bt("colNote")) + '</span>';
       rows.forEach(function (r, i) {
-        // T-59: time column shows delay-adjusted expected time (scheduled
-        // + delay); the note column still states the delay minutes.
-        var dm = r.next && r.m - nowMin > 180 ? 0 : delayOf(r);
-        var m = (r.m + dm) % 1440, hh = Math.floor(m / 60), mm = m % 60;
+        var m = r.m % 1440, hh = Math.floor(m / 60), mm = m % 60;
         html += '<span class="l">' + esc(bTrTy(r.name || r.type)) + '</span><span class="l dest">' + esc(bTrSt(destOf(r))) + "</span>" +
           '<span class="l tcol">' + (r.next ? esc(bt("nextDay")) : "") + hh + ":" + p2(mm) + cdHtml(r) + "</span>" + '<span class="l sm dcol">' + esc(notes[i]) + "</span>";
       });
@@ -528,7 +525,7 @@
     var foot = [calText + (mode === "auto" && holiday && bLang() === "ja" ? "（" + holiday + "）" : "") + (mode !== "auto" ? bt("manual") : "") +
       (mode === "auto" && lateNight ? bt("late") : "") + " · " + bt("schedNote")];
     if (live.at) foot.push("遅延データ " + hm(live.at) + "（" + live.src + "）" + (delaysOld ? " ・ 古いため列車ごとの遅れは表示していません" : ""));
-    if (live.err) foot.push(live.err + "（遅れ情報なし・時刻表の予定時刻で表示）");
+    if (live.err) foot.push(live.err + "（時刻表の予定時刻だけで表示）");
     var fh = foot.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("");
     if (fh !== lastFoot) { $("foot").innerHTML = fh; lastFoot = fh; }
     // T-51: publish board delay state (null = unknown: no live data or stale >20min)
