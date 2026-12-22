@@ -49,7 +49,7 @@
   function p2(n) { return (n < 10 ? "0" : "") + n; }
   function dateKey(ms) { var d = new Date(ms + JST); return d.getUTCFullYear() + "-" + p2(d.getUTCMonth() + 1) + "-" + p2(d.getUTCDate()); }
   function hm(ms) { var d = new Date(ms + JST); return p2(d.getUTCHours()) + ":" + p2(d.getUTCMinutes()); }
-  // 運行日の種別（Mini Tokyo 3D と同じ：日曜・祝日・12/30〜1/3 は休日）
+  // 運行日の種別（日曜・祝日・12/30〜1/3 は休日）
   function calOf(noonMs) {
     var d = new Date(noonMs + JST), dow = d.getUTCDay(), m = d.getUTCMonth(), day = d.getUTCDate();
     if (dow === 0 || HOLIDAYS[dateKey(noonMs)] || (m === 11 && day >= 30) || (m === 0 && day <= 3)) return "Holiday";
@@ -174,7 +174,7 @@
     return out;
   }
   function normText(s) { return String(s || "").replace(/[\s　。、，,.]/g, ""); }
-  // Mini Tokyo 3D と Yahoo!路線情報の運行情報を路線ごとにあわせる（どちらか一方にしかない情報も落とさない）。
+  // リアルタイム運行情報と Yahoo!路線情報の運行情報を路線ごとにあわせる（どちらか一方にしかない情報も落とさない）。
   // 同じ路線に同じ内容（本文が同じ）があれば1件にまとめ、内容が違えば両方残す（原因が別のことがある）。
   function mergeInfo(mt, yh) {
     var out = (mt || []).slice();
@@ -197,8 +197,8 @@
     }
     return v;
   }
-  // Mini Tokyo 3D はときどき 503 を返す（CORS ヘッダなし）ので、1回リトライしてから GitHub Actions 版に切り替える。
-  // status.json（Mini Tokyo 3D の控え＋Yahoo!路線情報）は毎回読み、運行情報をあわせる。
+  // リアルタイム配信元はときどき 503 を返す（CORS ヘッダなし）ので、1回リトライしてから GitHub Actions 版に切り替える。
+  // status.json（リアルタイム運行情報の控え＋Yahoo!路線情報）は毎回読み、運行情報をあわせる。
   var liveFetching = false;
   function fetchLive() {
     if (liveFetching) return; // 前回の取得が終わるまでは重ねて取りに行かない（古い応答が新しい表示を上書きしないため）
@@ -210,9 +210,9 @@
       .then(function (tid) {
         return Promise.all([infoP, fbP]).then(function (a) {
           var info = a[0], fb = a[1], v = { delays: compactTid(tid), at: Date.now(), err: "" };
-          if (info) { v.info = info; v.src = "Mini Tokyo 3D（直接取得）"; }
-          else if (fb) { v.info = fb.info || []; v.src = "Mini Tokyo 3D（直接取得）"; }
-          else { v.info = []; v.src = "Mini Tokyo 3D（直接取得・運行情報なし）"; }
+          if (info) { v.info = info; v.src = "リアルタイム運行情報（直接取得）"; }
+          else if (fb) { v.info = fb.info || []; v.src = "リアルタイム運行情報（直接取得）"; }
+          else { v.info = []; v.src = "リアルタイム運行情報（直接取得・運行情報なし）"; }
           return withYahoo(v, fb);
         });
       }, function () {
@@ -935,7 +935,7 @@
     window.addEventListener("dkt-dict-ready", function () { if (INDEX) { syncSelects(); lastHtml = ""; lastFoot = ""; render(true); } });
     syncSelects();
     try { window.dispatchEvent(new CustomEvent("dkt:ready", { detail: { index: INDEX, sel: sel } })); } catch (e) {}
-    $("dataver").textContent = "時刻表データ：Mini Tokyo 3D " + (idx.upstream ? "（commit " + idx.upstream.slice(0, 7) + "）" : "") + " ・ 作成 " + idx.built;
+    $("dataver").textContent = "時刻表データ（公共交通オープンデータセンター由来）・作成 " + idx.built;
     $("op").onchange = function () { sel.op = this.value; sel.line = null; sel.st = null; syncSelects(); render(true); scheduleSelHist(); };
     $("line").onchange = function () {
       var prev = sel.st; sel.line = this.value; syncSelects();
