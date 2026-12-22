@@ -68,8 +68,8 @@
       pickerPlaceholder: "駅名・路線名・鉄道会社で検索（例：新宿、山手線）", pickerGps: "📍 現在地",
       planeArr: "ARR 到着", planeDep: "DEP 出発", planeSched: "定刻", planeAct: "実績/見込",
       planeAircraft: "機材", planeStatus: "状況",
-      planeNote: "※ 羽田 ODPT 時刻表に基づく推定航跡",
-      btnToilets: "トイレ", toiletAll: "すべて", toiletW: "多機能・車いす", toiletB: "おむつ交換台", toiletF: "無料", toiletH: "24時間", toiletNearTitle: "近くのトイレ3件", toiletRefGps: "現在地から", toiletRefMap: "地図の中心から", toiletFallback: "公衆トイレ", toiletDist: "約{d}・徒歩約{n}分（目安）", toiletPaid: "有料", toiletNone: "条件に合うトイレが見つかりません", toiletLoading: "読み込み中…", toiletError: "トイレ情報を読み込めませんでした",
+      planeNote: "※ 羽田・成田 ODPT 時刻表に基づく推定航跡",
+      btnToilets: "トイレ", toiletAll: "すべて", toiletW: "多機能・車いす", toiletB: "おむつ交換台", toiletF: "無料", toiletH: "24時間", toiletNearTitle: "近くのトイレ3件", toiletRefGps: "現在地から", toiletRefMap: "地図の中心から", toiletFallback: "公衆トイレ", toiletDist: "約{d}・徒歩約{n}分（目安）", toiletPaid: "有料", toiletNone: "条件に合うトイレが見つかりません", toiletLoading: "読み込み中…", toiletError: "トイレ情報を読み込めませんでした", nearToilet: "近くのトイレ", convStore: "コンビニ・スーパー", supermarket: "スーパー", convHours: "営業時間", convHoursUnknown: "営業時間不明", spotHours: "営業・開放時間", spotOfficial: "公式サイト", convZoom: "拡大するとコンビニを表示", nrtHead: "✈ 成田空港リアルタイム便（JAL・ANAのみ）", nrtNote: "※ 成田はJAL・ANA便のみ表示", airportBus: "空港バス（リムジン）", airportBusNote: "共同運行事業者のGTFS時刻表",
       spotNearest: "最寄り駅",
       ticNearest: "最寄り観光案内所", ticHours: "営業時間", ticAccess: "アクセス", ticAddr: "住所", ticStraight: "スポットから直線 約{d}", ticClosed: "休業日", srcLabel: "出典", lockerTitle: "最寄り大型ロッカー・手荷物", lockerSuitcase: "スーツケース対応", lockerStaffed: "有人預かり", lockerAvail: "空き状況は現地・公式案内で確認", lockerFallback: "最寄り駅 新宿御苑前の最寄り確認済み拠点：新宿駅・バスタ新宿", pathwaysHub: "GTFS-Pathways 対象駅", ticCat1: "JNTO認定 カテゴリー1", ticCat2: "JNTO認定 カテゴリー2", ticCat3: "JNTO認定 カテゴリー3", ticCatP: "JNTO認定パートナー施設", spotGo: "ここへ行く", spotVia: "+ 寄り道", spotNearby: "周辺回遊スポット", spotWalk: "徒歩約{n}分", questNear: "最寄：{st}",
     },
@@ -125,8 +125,8 @@
       pickerPlaceholder: "Search station, line, or operator", pickerGps: "📍 My Location",
       planeArr: "ARRIVAL", planeDep: "DEPARTURE", planeSched: "Sched", planeAct: "Actual/Est",
       planeAircraft: "Aircraft", planeStatus: "Status",
-      planeNote: "* Estimated trajectory from Haneda ODPT timetable",
-      btnToilets: "Toilets", toiletAll: "All", toiletW: "Wheelchair", toiletB: "Baby", toiletF: "Free", toiletH: "24h", toiletNearTitle: "3 nearest toilets", toiletRefGps: "from your location", toiletRefMap: "from map center", toiletFallback: "Public Restroom", toiletDist: "~{d} · ~{n} min walk (estimate)", toiletPaid: "Paid", toiletNone: "No toilets match this filter", toiletLoading: "Loading…", toiletError: "Could not load toilet data",
+      planeNote: "* Estimated trajectory from Haneda/Narita ODPT timetable",
+      btnToilets: "Toilets", toiletAll: "All", toiletW: "Wheelchair", toiletB: "Baby", toiletF: "Free", toiletH: "24h", toiletNearTitle: "3 nearest toilets", toiletRefGps: "from your location", toiletRefMap: "from map center", toiletFallback: "Public Restroom", toiletDist: "~{d} · ~{n} min walk (estimate)", toiletPaid: "Paid", toiletNone: "No toilets match this filter", toiletLoading: "Loading…", toiletError: "Could not load toilet data", nearToilet: "Nearest toilets", convStore: "Convenience stores & supermarkets", supermarket: "Supermarket", convHours: "Hours", convHoursUnknown: "Hours unknown", spotHours: "Hours", spotOfficial: "Official site", convZoom: "Zoom in to show convenience stores", nrtHead: "✈ Narita Airport Live Flights (JAL/ANA only)", nrtNote: "* Narita shows JAL/ANA flights only", airportBus: "Airport bus (Limousine)", airportBusNote: "GTFS timetable from joint operators",
       spotNearest: "Nearest station",
       ticNearest: "Nearest Tourist Info", ticHours: "Hours", ticAccess: "Access", ticAddr: "Address", ticStraight: "Approx. {d} straight-line from spot", ticClosed: "Closed", srcLabel: "Source", lockerTitle: "Nearest Suitcase Lockers & Storage", lockerSuitcase: "Suitcase OK", lockerStaffed: "Staffed", lockerAvail: "Check availability on-site or via official info", lockerFallback: "Nearest verified storage hub to Shinjuku-gyoemmae: Shinjuku Sta. / Busta Shinjuku", pathwaysHub: "GTFS-Pathways station", ticCat1: "JNTO Certified Category 1", ticCat2: "JNTO Certified Category 2", ticCat3: "JNTO Certified Category 3", ticCatP: "JNTO Certified Partner Facility", spotGo: "Go here", spotVia: "+ Stopover", spotNearby: "Nearby spots", spotWalk: "about {n} min walk", questNear: "Nearest: {st}",
     },
@@ -182,8 +182,8 @@
       pickerPlaceholder: "輸入站名・路線・公司（例：新宿、山手線）", pickerGps: "📍 現在地",
       planeArr: "ARR 抵達", planeDep: "DEP 起飛", planeSched: "表定", planeAct: "實際/預估",
       planeAircraft: "機型", planeStatus: "狀態",
-      planeNote: "※ 依羽田 ODPT 時刻表推估之航跡",
-      btnToilets: "公廁", toiletAll: "全部", toiletW: "無障礙", toiletB: "尿布台", toiletF: "免費", toiletH: "24小時", toiletNearTitle: "最近的3間公廁", toiletRefGps: "從目前位置", toiletRefMap: "從地圖中心", toiletFallback: "公共廁所", toiletDist: "約{d}・步行約{n}分（估算）", toiletPaid: "付費", toiletNone: "找不到符合條件的公廁", toiletLoading: "載入中…", toiletError: "無法載入公廁資料",
+      planeNote: "※ 依羽田・成田 ODPT 時刻表推估之航跡",
+      btnToilets: "公廁", toiletAll: "全部", toiletW: "無障礙", toiletB: "尿布台", toiletF: "免費", toiletH: "24小時", toiletNearTitle: "最近的3間公廁", toiletRefGps: "從目前位置", toiletRefMap: "從地圖中心", toiletFallback: "公共廁所", toiletDist: "約{d}・步行約{n}分（估算）", toiletPaid: "付費", toiletNone: "找不到符合條件的公廁", toiletLoading: "載入中…", toiletError: "無法載入公廁資料", nearToilet: "最近廁所", convStore: "便利商店・超市", supermarket: "超市", convHours: "營業時間", convHoursUnknown: "營業時間不明", spotHours: "營業・開放時間", spotOfficial: "官方網站", convZoom: "放大地圖顯示便利商店", nrtHead: "✈ 成田機場即時航班（僅JAL・ANA）", nrtNote: "※ 成田僅顯示JAL・ANA航班", airportBus: "機場巴士（利木津）", airportBusNote: "共同運行業者GTFS時刻表",
       spotNearest: "最近車站",
       ticNearest: "最近觀光服務處", ticHours: "營業時間", ticAccess: "交通方式", ticAddr: "地址", ticStraight: "距景點直線約{d}", ticClosed: "休息日", srcLabel: "資料來源", lockerTitle: "最近大型置物櫃・行李寄放", lockerSuitcase: "可放行李箱", lockerStaffed: "人工寄放", lockerAvail: "空位狀況請於現場或官方資訊確認", lockerFallback: "距最近車站新宿御苑前最近的已確認寄放據點：新宿站・Busta新宿", pathwaysHub: "GTFS-Pathways 對象車站", ticCat1: "JNTO認證 第1類", ticCat2: "JNTO認證 第2類", ticCat3: "JNTO認證 第3類", ticCatP: "JNTO認證合作設施", spotGo: "前往這裡", spotVia: "+ 順遊", spotNearby: "周邊順遊景點", spotWalk: "步行約{n}分", questNear: "最近：{st}",
     },
@@ -239,8 +239,8 @@
       pickerPlaceholder: "输入站名・路线・公司（例：新宿、山手线）", pickerGps: "📍 当前位置",
       planeArr: "ARR 到达", planeDep: "DEP 起飞", planeSched: "计划", planeAct: "实际/预计",
       planeAircraft: "机型", planeStatus: "状态",
-      planeNote: "※ 依据羽田 ODPT 时刻表推算的航迹",
-      btnToilets: "公厕", toiletAll: "全部", toiletW: "无障碍", toiletB: "尿布台", toiletF: "免费", toiletH: "24小时", toiletNearTitle: "最近的3间公厕", toiletRefGps: "从当前位置", toiletRefMap: "从地图中心", toiletFallback: "公共厕所", toiletDist: "约{d}・步行约{n}分钟（估算）", toiletPaid: "收费", toiletNone: "找不到符合条件的公厕", toiletLoading: "加载中…", toiletError: "无法加载公厕数据",
+      planeNote: "※ 依据羽田・成田 ODPT 时刻表推算的航迹",
+      btnToilets: "公厕", toiletAll: "全部", toiletW: "无障碍", toiletB: "尿布台", toiletF: "免费", toiletH: "24小时", toiletNearTitle: "最近的3间公厕", toiletRefGps: "从当前位置", toiletRefMap: "从地图中心", toiletFallback: "公共厕所", toiletDist: "约{d}・步行约{n}分钟（估算）", toiletPaid: "收费", toiletNone: "找不到符合条件的公厕", toiletLoading: "加载中…", toiletError: "无法加载公厕数据", nearToilet: "最近厕所", convStore: "便利店・超市", supermarket: "超市", convHours: "营业时间", convHoursUnknown: "营业时间不明", spotHours: "营业・开放时间", spotOfficial: "官方网站", convZoom: "放大地图显示便利店", nrtHead: "✈ 成田机场实时航班（仅JAL・ANA）", nrtNote: "※ 成田仅显示JAL・ANA航班", airportBus: "机场巴士（利木津）", airportBusNote: "共同运营业者GTFS时刻表",
       spotNearest: "最近车站",
       ticNearest: "最近旅游咨询处", ticHours: "营业时间", ticAccess: "交通方式", ticAddr: "地址", ticStraight: "距景点直线约{d}", ticClosed: "休息日", srcLabel: "资料来源", lockerTitle: "最近大型储物柜・行李寄存", lockerSuitcase: "可放行李箱", lockerStaffed: "人工寄存", lockerAvail: "空位情况请在现场或官方信息确认", lockerFallback: "距最近车站新宿御苑前最近的已确认寄存点：新宿站・Busta新宿", pathwaysHub: "GTFS-Pathways 对象车站", ticCat1: "JNTO认证 第1类", ticCat2: "JNTO认证 第2类", ticCat3: "JNTO认证 第3类", ticCatP: "JNTO认证合作设施", spotGo: "前往这里", spotVia: "+ 顺游", spotNearby: "周边顺游景点", spotWalk: "步行约{n}分钟", questNear: "最近：{st}",
     },
@@ -296,8 +296,8 @@
       pickerPlaceholder: "역명·노선명·철도사 검색", pickerGps: "📍 현재 위치",
       planeArr: "ARR 도착", planeDep: "DEP 출발", planeSched: "정시", planeAct: "실제/예상",
       planeAircraft: "기종", planeStatus: "상태",
-      planeNote: "※ 하네다 ODPT 시간표 기반 추정 항적",
-      btnToilets: "화장실", toiletAll: "전체", toiletW: "휠체어", toiletB: "기저귀", toiletF: "무료", toiletH: "24시간", toiletNearTitle: "가까운 화장실 3곳", toiletRefGps: "현재 위치 기준", toiletRefMap: "지도 중심 기준", toiletFallback: "공중화장실", toiletDist: "약 {d}・도보 약 {n}분(예상)", toiletPaid: "유료", toiletNone: "조건에 맞는 화장실이 없습니다", toiletLoading: "불러오는 중…", toiletError: "화장실 정보를 불러오지 못했습니다",
+      planeNote: "※ 하네다·나리타 ODPT 시간표 기반 추정 항적",
+      btnToilets: "화장실", toiletAll: "전체", toiletW: "휠체어", toiletB: "기저귀", toiletF: "무료", toiletH: "24시간", toiletNearTitle: "가까운 화장실 3곳", toiletRefGps: "현재 위치 기준", toiletRefMap: "지도 중심 기준", toiletFallback: "공중화장실", toiletDist: "약 {d}・도보 약 {n}분(예상)", toiletPaid: "유료", toiletNone: "조건에 맞는 화장실이 없습니다", toiletLoading: "불러오는 중…", toiletError: "화장실 정보를 불러오지 못했습니다", nearToilet: "가까운 화장실", convStore: "편의점·슈퍼", supermarket: "슈퍼마켓", convHours: "영업시간", convHoursUnknown: "영업시간 불명", spotHours: "영업·개방 시간", spotOfficial: "공식 사이트", convZoom: "확대하면 편의점 표시", nrtHead: "✈ 나리타 공항 실시간 항공편 (JAL·ANA만)", nrtNote: "※ 나리타는 JAL·ANA 항공편만 표시", airportBus: "공항버스 (리무진)", airportBusNote: "공동 운행 사업자 GTFS 시간표",
       spotNearest: "가장 가까운 역",
       ticNearest: "가장 가까운 관광안내소", ticHours: "영업시간", ticAccess: "교통편", ticAddr: "주소", ticStraight: "명소에서 직선 약 {d}", ticClosed: "휴무일", srcLabel: "출처", lockerTitle: "가장 가까운 대형 물품보관함·수하물", lockerSuitcase: "캐리어 보관 가능", lockerStaffed: "유인 보관", lockerAvail: "빈 공간은 현장·공식 안내에서 확인", lockerFallback: "가장 가까운 역 신주쿠교엔마에에서 가장 가까운 확인된 보관 거점: 신주쿠역·버스타 신주쿠", pathwaysHub: "GTFS-Pathways 대상 역", ticCat1: "JNTO 인정 카테고리 1", ticCat2: "JNTO 인정 카테고리 2", ticCat3: "JNTO 인정 카테고리 3", ticCatP: "JNTO 인정 파트너 시설", spotGo: "여기로 가기", spotVia: "+ 경유", spotNearby: "주변 관광 명소", spotWalk: "도보 약 {n}분", questNear: "가까운 역: {st}",
     }
@@ -584,6 +584,7 @@
 
 
   // Curated Tokyo tourist spots with accurate coordinates & nearest station
+  var SPOT_META = {"akiba": {"hours": "店舖各自（多為10:00/11:00–20:00左右）；週日中央通步行者天國13:00–17:00（10–3月）／18:00（4–9月）", "url": "https://akiba.or.jp/"}, "ameyoko": {"hours": "店舖各自，多數約10:00–19:00/20:00，飲食店較晚", "url": "http://www.ameyoko.net/"}, "azabudai_hills": {"hours": "商店11:00–20:00、餐廳11:00–23:00、Market 10:00–20:00；teamLab Borderless通常8:30–21:00（最終入館20:30，依日異動）；店舖各自", "url": "https://www.azabudai-hills.com/"}, "edotokyo_museum": {"hours": "9:30–17:30（週六至19:30），最終入館閉館前30分；週一休（祝日順延翌平日）、年末年始休", "url": "https://www.edo-tokyo-museum.or.jp/"}, "ghibli_inokashira": {"hours": "吉卜力美術館10:00–18:00，指定入場10:00–16:00每小時一梯；週二休（另有長期休館）；井之頭公園常時開放", "url": "https://www.ghibli-museum.jp/"}, "ginza": {"hours": "店舖各自；中央通步行者天國週六日・祝日12:00–17:00（10–3月）／18:00（4–9月）", "url": "https://www.ginza.jp/"}, "gyoen": {"hours": "9:00–16:30（10/1–3/14）、9:00–18:00（3/15–9/30，6/11–7/31至19:00），最終入園閉園前30分；週一休（祝日順延翌平日）、12/29–1/3休", "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/"}, "haneda": {"hours": "展望台：第1・第2航廈6:30–22:00，第3航廈24小時", "url": "https://tokyo-haneda.com/"}, "imperial": {"hours": "皇居東御苑9:00開園，閉園依季節16:00–18:00（最終入園閉園前30分）；週一・週五休（祝日等例外）、12/28–1/3休", "url": "https://www.kunaicho.go.jp/visit/higashigyoen/index.html"}, "kabukicho": {"hours": "店舖各自，許多餐飲・娛樂店營業至深夜", "url": "https://www.kabukicho.or.jp/"}, "kabukiza": {"hours": "公演依月而定：二部制11:00・16:30開演，或三部制11:00・14:30・18:00開演；每月休演約2日", "url": "https://www.kabuki-bito.jp/theaters/kabukiza"}, "kappabashi": {"hours": "店舖各自，多數約9:00/10:00–17:00；週日・祝日約七成店家休息", "url": "https://www.kappabashi.or.jp/"}, "meiji": {"hours": "日出開門・日落閉門，依月約5:00–6:40開、16:00–18:30閉；全年無休", "url": "https://www.meijijingu.or.jp/"}, "mt_takao": {"hours": "登山道常時可入；纜車8:00起，末班依月17:15–18:30；吊椅9:00–16:00/16:30", "url": "https://www.takaotozan.co.jp/timeprice/"}, "nact": {"hours": "10:00–18:00（最終入館17:30），企劃展期週五・六至20:00（最終19:30）；週二休（祝日順延翌平日）、年末年始休", "url": "https://www.nact.jp/"}, "odaiba": {"hours": "東京國際展示場8:00–22:00，展覽・活動時間依主辦單位；不定休", "url": "https://www.bigsight.jp/"}, "odaiba_marine_park": {"hours": "常時開放（24小時）", "url": "https://www.tptc.co.jp/park/01_02"}, "omotesando": {"hours": "店舖各自", "url": "https://omotesando.or.jp/"}, "pokepark_kanto": {"hours": "2026/10–2027/1 11:00–19:00，2027/2起10:00–18:00（7–9月12:00–20:00）；不定休，事先購票", "url": "https://www.pokepark-kanto.co.jp/"}, "roppongi_hills": {"hours": "Tokyo City View 10:00–22:00（最終入館21:30）", "url": "https://www.roppongihills.com/"}, "senkyaku_banrai": {"hours": "餐飲多為10:00–22:00、物販10:00–18:00、足湯9:00–22:00、溫浴24小時；全年無休（店舖各自）", "url": "https://www.toyosu-senkyakubanrai.jp/"}, "sensoji": {"hours": "本堂6:00–17:00（10–3月6:30開堂）；境內常時可入，仲見世店舖各自", "url": "https://www.senso-ji.jp/"}, "shibuya": {"hours": "常時開放（公道）", "url": "https://www.gotokyo.org/jp/spot/78/index.html"}, "shibuya_sky": {"hours": "10:00–22:30（最終入場21:20）；1/1休（年末年始時間異動）", "url": "https://www.shibuya-scramble-square.com/sky/"}, "skytree": {"hours": "展望台：週一至五10:00–22:00，週六日・祝日9:00–22:00（最終入場21:00）", "url": "https://www.tokyo-skytree.jp/"}, "sunshine_city": {"hours": "專門店10:00–20:00、餐廳11:00–22:00、展望台11:00–21:00；水族館等設施各自", "url": "https://sunshinecity.jp/"}, "takanawa_gateway_city": {"hours": "NEWoMan高輪基準11:00–20:00、MIMURE 10:00–22:00；店舖・設施各自", "url": "https://www.takanawagateway-city.com/"}, "takeshita": {"hours": "店舖各自；步行者天國每日11:00–18:00", "url": "https://www.takeshita-street.com/"}, "teamlab_planets": {"hours": "8:00–22:00（最終入館21:00）；不定休", "url": "https://www.teamlab.art/jp/e/planets/"}, "tocho_observatory": {"hours": "南展望室9:30–22:00（最終入室21:30，第1・3週二休）；北展望室9:30–17:30（最終入室17:00，第2・4週一休）；12/29–31、1/2–3休", "url": "https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou"}, "tokyo_dome_city": {"hours": "遊樂園依日約10:00/11:00–19:00/20:00/21:00；LaQua商店11:00–21:00、餐廳11:00–22:00；Spa LaQua 11:00–翌9:00", "url": "https://www.tokyo-dome.co.jp/"}, "tokyotower": {"hours": "主展望台9:00–23:00（最終入場22:30）；Top Deck Tour至22:45（最終22:15）", "url": "https://www.tokyotower.co.jp/"}, "tsukiji_outer": {"hours": "通常販售9:00–14:00，14:00後店舖各自；週日・祝日及部分週三多數店家休息", "url": "https://www.tsukiji.or.jp/"}, "ueno": {"hours": "常時開園；園內博物館・動物園等設施各自", "url": "https://www.tokyo-park.or.jp/park/ueno/"}, "ueno_zoo": {"hours": "9:30–17:00（最終入園16:00）；週一休（祝日順延翌日）、12/29–1/1休", "url": "https://www.tokyo-zoo.net/zoo/ueno/"}, "wb_studio_tour": {"hours": "依日而定：開館約8:30–10:30、閉館17:30–21:00，指定時間入場；不定休", "url": "https://www.wbstudiotour.jp/"}, "yanaka_ginza": {"hours": "店舖各自", "url": "https://www.yanakaginza.com/"}};
   var TOURIST_SPOTS = [
     { id: "skytree", name: "東京スカイツリー", nameEn: "Tokyo Skytree", cat: "ランドマーク / Landmark", lat: 35.71006, lng: 139.81070, near: "押上", nearEn: "Oshiage", desc: "高さ634mの電波塔。展望デッキから関東一円を一望できる東京東部のシンボル。", descEn: "634m broadcasting tower with panoramic decks overlooking Tokyo and Kanto.", showMobile: true , names: {"ja": "東京スカイツリー（東京ソラマチ）", "en": "TOKYO SKYTREE & TOKYO Solamachi", "zh-TW": "東京晴空塔（東京晴空街道）", "zh-CN": "东京晴空塔（东京晴空街道）", "ko": "도쿄 스카이트리(도쿄 소라마치)"}, descs: {"ja": "高さ634m、自立式電波塔として世界一。天望デッキ350m・天望回廊450mから富士山まで望める。", "en": "World's tallest freestanding broadcasting tower (634m) with decks at 350m and 450m; Mt. Fuji visible on clear days.", "zh-TW": "高634m，世界最高的自立式電波塔，可從350m展望台與450m迴廊遠眺富士山。", "zh-CN": "高634米，世界最高的自立式电视塔，可从350米展望台与450米回廊远眺富士山。", "ko": "높이 634m, 자립식 전파탑으로는 세계 최고. 350m·450m 전망대에서 후지산까지 보인다."} },
     { id: "sensoji", name: "浅草寺", nameEn: "Senso-ji Temple", cat: "歴史・文化 / Heritage", lat: 35.71476, lng: 139.79665, near: "浅草", nearEn: "Asakusa", desc: "雷門と仲見世通りで知られる都内最古の寺院。下町散策と水上バスの拠点。", descEn: "Tokyo's oldest Buddhist temple, famous for Kaminarimon Gate and Nakamise Street.", showMobile: false , names: {"ja": "浅草寺・仲見世通り", "en": "Senso-ji Temple & Nakamise", "zh-TW": "淺草寺、仲見世商店街", "zh-CN": "浅草寺、仲见世商店街", "ko": "센소지 · 나카미세도리"}, descs: {"ja": "雷門と約250mの仲見世通りが続く、628年創建と伝わる東京最古の寺院。", "en": "Tokyo's oldest temple (founded 628), fronted by the Kaminarimon gate and 250m Nakamise shopping street.", "zh-TW": "東京最古老的寺院（相傳建於628年），雷門與約250m的仲見世商店街相連。", "zh-CN": "东京最古老的寺院（相传建于628年），雷门与约250米的仲见世商店街相连。", "ko": "가미나리몬과 약 250m의 나카미세 거리가 이어지는, 628년 창건으로 전해지는 도쿄에서 가장 오래된 절."} },
@@ -621,7 +622,19 @@
     { id: "ghibli_inokashira", name: "三鷹の森ジブリ美術館・井の頭公園", nameEn: "Ghibli Museum, Mitaka & Inokashira Park", cat: "文化・美術館 / Culture", lat: 35.69623, lng: 139.57043, near: "吉祥寺", nearEn: "Kichijōji", desc: "井の頭公園の中にあるジブリ作品の美術館。日時指定の事前予約制（三鷹駅から徒歩約15分）。", descEn: "Studio Ghibli museum inside Inokashira Park; advance dated tickets required (about 15 min walk from Mitaka Sta.).", showMobile: false, names: {"ja": "三鷹の森ジブリ美術館・井の頭公園", "en": "Ghibli Museum, Mitaka & Inokashira Park", "zh-TW": "三鷹之森吉卜力美術館、井之頭公園", "zh-CN": "三鹰之森吉卜力美术馆、井之头公园", "ko": "미타카의 숲 지브리 미술관 · 이노카시라 공원"}, descs: {"ja": "井の頭公園の中にあるジブリ作品の美術館。日時指定の事前予約制（三鷹駅から徒歩約15分）。", "en": "Studio Ghibli museum inside Inokashira Park; advance dated tickets required (about 15 min walk from Mitaka Sta.).", "zh-TW": "位於井之頭公園內的吉卜力作品美術館，需事先預約指定日期時段（從三鷹站步行約15分）。", "zh-CN": "位于井之头公园内的吉卜力作品美术馆，需事先预约指定日期时段（从三鹰站步行约15分钟）。", "ko": "이노카시라 공원 안에 있는 지브리 작품 미술관. 날짜 지정 사전 예약제(미타카역에서 도보 약 15분)."} },
     { id: "wb_studio_tour", name: "ワーナー ブラザース スタジオツアー東京", nameEn: "Warner Bros. Studio Tour Tokyo – The Making of Harry Potter", cat: "カルチャー / Tech & Culture", lat: 35.74562, lng: 139.64574, near: "豊島園", nearEn: "Toshimaen", desc: "ハリー・ポッター映画のセットや小道具を歩く屋内型ツアー施設。豊島園駅から徒歩約2分。", descEn: "Indoor walk-through tour of Harry Potter film sets and props, about 2 min walk from Toshimaen Station.", showMobile: false, names: {"ja": "ワーナー ブラザース スタジオツアー東京", "en": "Warner Bros. Studio Tour Tokyo – The Making of Harry Potter", "zh-TW": "華納兄弟哈利波特影城・東京", "zh-CN": "华纳兄弟哈利波特影城·东京", "ko": "워너 브라더스 스튜디오 투어 도쿄"}, descs: {"ja": "ハリー・ポッター映画のセットや小道具を歩く屋内型ツアー施設。豊島園駅から徒歩約2分。", "en": "Indoor walk-through tour of Harry Potter film sets and props, about 2 min walk from Toshimaen Station.", "zh-TW": "可漫步參觀哈利波特電影場景與道具的室內巡禮設施，從豐島園站步行約2分。", "zh-CN": "可漫步参观哈利波特电影场景与道具的室内巡礼设施，从丰岛园站步行约2分钟。", "ko": "해리 포터 영화 세트와 소품을 걸어 보는 실내 투어 시설. 도시마엔역에서 도보 약 2분."} },
     { id: "mt_takao", name: "高尾山", nameEn: "Mt. Takao", cat: "自然・公園 / Park", lat: 35.62528, lng: 139.24361, near: "高尾山口", nearEn: "Takaosanguchi", desc: "標高599m、都心から約1時間で登れる人気の山。ケーブルカーやリフト、山頂からの眺めが楽しめる。", descEn: "Popular 599m mountain about an hour from central Tokyo, with a cable car, chair lift and summit views.", showMobile: false, names: {"ja": "高尾山", "en": "Mt. Takao", "zh-TW": "高尾山", "zh-CN": "高尾山", "ko": "다카오산"}, descs: {"ja": "標高599m、都心から約1時間で登れる人気の山。ケーブルカーやリフト、山頂からの眺めが楽しめる。", "en": "Popular 599m mountain about an hour from central Tokyo, with a cable car, chair lift and summit views.", "zh-TW": "標高599m，從市中心約1小時可抵達的人氣山岳，可搭纜車、吊椅並欣賞山頂景色。", "zh-CN": "海拔599米，从市中心约1小时可到达的人气山岳，可乘缆车、吊椅并欣赏山顶景色。", "ko": "해발 599m, 도심에서 약 1시간이면 오를 수 있는 인기 산. 케이블카와 리프트, 정상 전망을 즐길 수 있다."} },
-    { id: "pokepark_kanto", name: "ポケパーク カントー", nameEn: "PokéPark KANTO", cat: "カルチャー / Tech & Culture", lat: 35.62575, lng: 139.52043, near: "京王よみうりランド", nearEn: "Keiō-yomiuri-land", desc: "2026年2月、よみうりランド内に開業したポケモンの屋外常設施設。チケットは事前販売のみ。", descEn: "Permanent outdoor Pokémon attraction inside Yomiuriland, opened February 2026; advance tickets only.", showMobile: false, names: {"ja": "ポケパーク カントー", "en": "PokéPark KANTO", "zh-TW": "PokéPark KANTO", "zh-CN": "PokéPark KANTO", "ko": "포케파크 칸토"}, descs: {"ja": "2026年2月、よみうりランド内に開業したポケモンの屋外常設施設。チケットは事前販売のみ。", "en": "Permanent outdoor Pokémon attraction inside Yomiuriland, opened February 2026; advance tickets only.", "zh-TW": "2026年2月於讀賣樂園內開幕的寶可夢戶外常設設施，門票僅限事先販售。", "zh-CN": "2026年2月于读卖乐园内开幕的宝可梦户外常设设施，门票仅限事先销售。", "ko": "2026년 2월 요미우리랜드 안에 문을 연 포켓몬 야외 상설 시설. 티켓은 사전 판매만."} }
+    { id: "pokepark_kanto", name: "ポケパーク カントー", nameEn: "PokéPark KANTO", cat: "カルチャー / Tech & Culture", lat: 35.62575, lng: 139.52043, near: "京王よみうりランド", nearEn: "Keiō-yomiuri-land", desc: "2026年2月、よみうりランド内に開業したポケモンの屋外常設施設。チケットは事前販売のみ。", descEn: "Permanent outdoor Pokémon attraction inside Yomiuriland, opened February 2026; advance tickets only.", showMobile: false, names: {"ja": "ポケパーク カントー", "en": "PokéPark KANTO", "zh-TW": "PokéPark KANTO", "zh-CN": "PokéPark KANTO", "ko": "포케파크 칸토"}, descs: {"ja": "2026年2月、よみうりランド内に開業したポケモンの屋外常設施設。チケットは事前販売のみ。", "en": "Permanent outdoor Pokémon attraction inside Yomiuriland, opened February 2026; advance tickets only.", "zh-TW": "2026年2月於讀賣樂園內開幕的寶可夢戶外常設設施，門票僅限事先販售。", "zh-CN": "2026年2月于读卖乐园内开幕的宝可梦户外常设设施，门票仅限事先销售。", "ko": "2026년 2월 요미우리랜드 안에 문을 연 포켓몬 야외 상설 시설. 티켓은 사전 판매만."} },
+    { id: "meguro_river", name: "目黒川桜並木", nameEn: "Meguro River Cherry Blossoms", cat: "自然・公園 / Park", lat: 35.64593, lng: 139.69858, near: "中目黒", nearEn: "Naka-meguro", desc: "中目黒を流れる目黒川沿い約800本の桜並木。春のライトアップで知られる。", descEn: "About 800 cherry trees line the Meguro River in Naka-Meguro.", showMobile: false, hours: "河川沿い遊歩道：常時開放・無公休（桜ライトアップ期間中17:00–20:00）", url: "https://www.meguro-kanko.com/", names: {"ja": "目黒川桜並木（中目黒）", "en": "Meguro River Cherry Blossoms (Naka-Meguro)", "zh-TW": "目黑川櫻花並木（中目黑）", "zh-CN": "目黑川樱花并木（中目黑）", "ko": "메구로강 벚꽃길(나카메구로)"}, descs: {"ja": "中目黒を流れる目黒川沿いに約800本のソメイヨシノが咲く、都内屈指の花見スポット。", "en": "One of Tokyo's top hanami spots, with about 800 cherry trees along the Meguro River.", "zh-TW": "中目黑的目黑川沿岸約800棵染井吉野櫻盛開，是東京數一數二的賞櫻名所。", "zh-CN": "中目黑的目黑川沿岸约800棵染井吉野樱盛开，是东京数一数二的赏樱名所。", "ko": "메구로강을 따라 약 800그루의 벚꽃이 피는 도쿄 대표 꽃놀이 명소."} },
+    { id: "gotokuji", name: "豪徳寺", nameEn: "Gotokuji Temple", cat: "歴史・文化 / Heritage", lat: 35.64878, lng: 139.64742, near: "宮の坂", nearEn: "Miyanoshaka", desc: "招き猫発祥の地と伝わる世田谷の禅寺。", descEn: "Setagaya Zen temple said to be the birthplace of the maneki-neko.", showMobile: false, hours: "境内6:00–17:00、寺務所8:00–15:00、固定公休なし", url: "https://gotokuji.jp/", names: {"ja": "豪徳寺", "en": "Gotokuji Temple", "zh-TW": "豪德寺", "zh-CN": "豪德寺", "ko": "고토쿠지"}, descs: {"ja": "招き猫発祥の地と伝わり、無数の白い招福猫児が奉納される世田谷の禅寺。", "en": "A Zen temple in Setagaya, said to be the birthplace of the maneki-neko.", "zh-TW": "相傳為招財貓發源地的世田谷禪寺，境內供奉無數白色招福貓。", "zh-CN": "相传为招财猫发源地的世田谷禅寺，境内供奉无数白色招福猫。", "ko": "마네키네코의 발상지로 전해지는 세타가야의 선종 사찰."} },
+    { id: "shinagawa_shrine", name: "品川神社", nameEn: "Shinagawa Shrine", cat: "歴史・自然 / Shrine", lat: 35.61847, lng: 139.73964, near: "新馬場", nearEn: "Shinbamba", desc: "東京十社の一社。双龍鳥居と富士塚「品川富士」がある。", descEn: "One of the Tokyo Ten Shrines, with a twin-dragon torii.", showMobile: false, hours: "社務所受付9:00–17:00、年中無休", url: "https://shinagawajinja.tokyo/", names: {"ja": "品川神社", "en": "Shinagawa Shrine", "zh-TW": "品川神社", "zh-CN": "品川神社", "ko": "시나가와 신사"}, descs: {"ja": "東京十社の一社で、双龍鳥居と富士塚「品川富士」が見どころ。", "en": "One of the Tokyo Ten Shrines, known for its twin-dragon torii gate.", "zh-TW": "東京十社之一，以雙龍鳥居與富士塚「品川富士」聞名。", "zh-CN": "东京十社之一，以双龙鸟居与富士冢“品川富士”闻名。", "ko": "도쿄 십사 중 하나로 쌍룡 도리이가 볼거리."} },
+    { id: "nakano_broadway", name: "中野ブロードウェイ", nameEn: "Nakano Broadway", cat: "カルチャー / Tech & Culture", lat: 35.70917, lng: 139.66556, near: "中野", nearEn: "Nakano", desc: "まんだらけなどサブカルチャー専門店が集まる複合商業ビル。", descEn: "Nakano complex packed with subculture shops such as Mandarake.", showMobile: false, hours: "目安10:00–20:00（店舗により異なる）、2月第3水曜は全館休業", url: "https://nakano-broadway.com/", names: {"ja": "中野ブロードウェイ", "en": "Nakano Broadway", "zh-TW": "中野百老匯", "zh-CN": "中野百老汇", "ko": "나카노 브로드웨이"}, descs: {"ja": "まんだらけをはじめ漫画・フィギュアなどサブカル専門店が集まるビル。", "en": "A maze-like complex of manga, figure and subculture shops.", "zh-TW": "以MANDARAKE為首，漫畫、公仔等次文化專門店聚集的大樓。", "zh-CN": "以MANDARAKE为首，漫画、手办等二次元专门店聚集的大楼。", "ko": "만다라케를 비롯한 서브컬처 전문점이 모인 건물."} },
+    { id: "koenji_junjo", name: "高円寺純情商店街", nameEn: "Koenji Junjo Shotengai", cat: "シティ / City Hub", lat: 35.70528, lng: 139.65111, near: "高円寺", nearEn: "Koenji", desc: "高円寺駅北口のアーケード商店街。古着と下町グルメの街。", descEn: "Arcade shopping street at Koenji Station north exit.", showMobile: false, hours: "店舗により異なる（概ね10:00–22:00）、統一公休なし", url: "https://www.kouenji.or.jp/", names: {"ja": "高円寺純情商店街", "en": "Koenji Junjo Shopping Street", "zh-TW": "高圓寺純情商店街", "zh-CN": "高圆寺纯情商店街", "ko": "고엔지 준조 상점가"}, descs: {"ja": "高円寺駅北口のアーケード商店街。古着店と飲食店が並ぶ。", "en": "Arcade street at Koenji Station north exit, lined with vintage and food shops.", "zh-TW": "位於高圓寺站北口的商店街，古著店與餐飲店林立。", "zh-CN": "位于高圆寺站北口的商店街，古着店与餐饮店林立。", "ko": "고엔지역 북쪽 출구의 아케이드 상점가."} },
+    { id: "asukayama_park", name: "飛鳥山公園", nameEn: "Asukayama Park", cat: "自然・公園 / Park", lat: 35.75056, lng: 139.73889, near: "王子", nearEn: "Oji", desc: "江戸時代からの桜の名所。日本最初の公園の一つ。", descEn: "Historic cherry-blossom park in Oji.", showMobile: false, hours: "常時開園・年中無休（園内施設は別時間）", url: "https://www.city.kita.lg.jp/parks/asukayamapark/index.html", names: {"ja": "飛鳥山公園", "en": "Asukayama Park", "zh-TW": "飛鳥山公園", "zh-CN": "飞鸟山公园", "ko": "아스카야마 공원"}, descs: {"ja": "徳川吉宗が桜を植えた江戸以来の花見の名所。", "en": "An Edo-era cherry-blossom spot planted under Tokugawa Yoshimune.", "zh-TW": "德川吉宗植櫻的江戶時代賞櫻名所。", "zh-CN": "德川吉宗植樱的江户时代赏樱名所。", "ko": "에도 시대부터의 꽃놀이 명소."} },
+    { id: "arakawa_yuen", name: "あらかわ遊園", nameEn: "Arakawa Yuen", cat: "ランドマーク / Landmark", lat: 35.75349, lng: 139.75802, near: "荒川遊園地前", nearEn: "Arakawa-yuenchimae", desc: "23区唯一の公営遊園地。観覧車とどうぶつ広場。", descEn: "The only ward-run amusement park in the 23 wards.", showMobile: false, hours: "9:00–17:00（夜間開園日は20:00まで）、火曜休園（祝日の場合は翌日）、12/29–1/1休園", url: "https://www.city.arakawa.tokyo.jp/yuuen/index.html", names: {"ja": "あらかわ遊園", "en": "Arakawa Yuen", "zh-TW": "荒川遊園", "zh-CN": "荒川游园", "ko": "아라카와 유엔"}, descs: {"ja": "荒川区営で23区唯一の公営遊園地。40mの観覧車が人気。", "en": "The only public amusement park in the 23 wards, with a 40m Ferris wheel.", "zh-TW": "荒川區營、23區唯一的公營遊樂園，以40m摩天輪受歡迎。", "zh-CN": "荒川区营、23区唯一的公营游乐园，以40米摩天轮受欢迎。", "ko": "23구 유일의 공영 놀이공원."} },
+    { id: "tokyo_daibutsu", name: "東京大仏（乗蓮寺）", nameEn: "Tokyo Daibutsu (Jorenji)", cat: "歴史・文化 / Heritage", lat: 35.78181, lng: 139.64411, near: "下赤塚", nearEn: "Shimo-Akatsuka", desc: "板橋・乗蓮寺にある高さ約13mの青銅阿弥陀如来坐像。", descEn: "A roughly 13m bronze seated Amida Buddha in Itabashi.", showMobile: false, hours: "9:00開門・15:45最終入門・16:00閉門、固定公休なし", url: "https://www.tokyo-daibutsu.com/", names: {"ja": "東京大仏（乗蓮寺）", "en": "Tokyo Daibutsu (Jorenji Temple)", "zh-TW": "東京大佛（乘蓮寺）", "zh-CN": "东京大佛（乘莲寺）", "ko": "도쿄 대불(조렌지)"}, descs: {"ja": "1977年に開眼した高さ約13mの青銅製阿弥陀如来坐像。", "en": "A 13m bronze seated Amida Buddha consecrated in 1977.", "zh-TW": "1977年開眼、高約13m的青銅阿彌陀如來坐像。", "zh-CN": "1977年开眼、高约13米的青铜阿弥陀如来坐像。", "ko": "높이 약 13m의 청동 아미타여래 좌상."} },
+    { id: "nishiarai_daishi", name: "西新井大師（總持寺）", nameEn: "Nishiarai Daishi (Sojiji)", cat: "歴史・文化 / Heritage", lat: 35.78014, lng: 139.78000, near: "大師前", nearEn: "Daishimae", desc: "関東厄除け三大師の一つ。毎日お護摩が行われる。", descEn: "One of the Kanto Three Daishi temples, with daily goma prayers.", showMobile: false, hours: "境内6:00–20:00・本堂8:00–18:00", url: "https://www.nishiaraidaishi.or.jp/", names: {"ja": "西新井大師（總持寺）", "en": "Nishiarai Daishi (Sojiji Temple)", "zh-TW": "西新井大師（總持寺）", "zh-CN": "西新井大师（总持寺）", "ko": "니시아라이 다이시(소지지)"}, descs: {"ja": "関東厄除け三大師の一つで、毎日お護摩祈願が行われる。", "en": "One of the Kanto Three Daishi, with goma fire prayers daily.", "zh-TW": "關東厄除三大師之一，每日舉行護摩祈願。", "zh-CN": "关东厄除三大师之一，每日举行护摩祈愿。", "ko": "간토 액막이 삼대사 중 하나."} },
+    { id: "shibamata_taishakuten", name: "柴又帝釈天（題経寺）", nameEn: "Shibamata Taishakuten (Daikyoji)", cat: "歴史・文化 / Heritage", lat: 35.75840, lng: 139.87820, near: "柴又", nearEn: "Shibamata", desc: "寅さんの街・柴又の帝釈天。彫刻ギャラリーが名物。", descEn: "Temple in Shibamata, famed for its carving gallery.", showMobile: false, hours: "開門5:00–20:00、彫刻ギャラリー9:00–16:00（16:30閉館）", url: "https://www.taishakuten.com/", names: {"ja": "柴又帝釈天（題経寺）", "en": "Shibamata Taishakuten (Daikyoji Temple)", "zh-TW": "柴又帝釋天（題經寺）", "zh-CN": "柴又帝释天（题经寺）", "ko": "시바마타 다이샤쿠텐(다이쿄지)"}, descs: {"ja": "映画『男はつらいよ』の舞台・柴又にある日蓮宗の寺。", "en": "A Nichiren temple in Shibamata, setting of the Tora-san films.", "zh-TW": "位於電影《男人真命苦》舞台柴又的日蓮宗寺院。", "zh-CN": "位于电影《男人真命苦》舞台柴又的日莲宗寺院。", "ko": "영화 '남자는 괴로워'의 무대 시바마타의 사찰."} },
+    { id: "kasai_rinkai_park", name: "葛西臨海公園", nameEn: "Kasai Rinkai Park", cat: "自然・公園 / Park", lat: 35.64201, lng: 139.86031, near: "葛西臨海公園", nearEn: "Kasai-rinkai-koen", desc: "東京湾に面した都立公園。水族園と117mの大観覧車。", descEn: "Bayside park with an aquarium and a 117m Ferris wheel.", showMobile: false, hours: "常時開園（各施設は定休日あり）", url: "https://www.tokyo-park.or.jp/park/kasairinkai/", names: {"ja": "葛西臨海公園", "en": "Kasai Rinkai Park", "zh-TW": "葛西臨海公園", "zh-CN": "葛西临海公园", "ko": "가사이 임해공원"}, descs: {"ja": "葛西臨海水族園とダイヤと花の大観覧車がある都立公園。", "en": "Home to Tokyo Sea Life Park and the 117m Diamond and Flower Ferris Wheel.", "zh-TW": "設有葛西臨海水族園與117m鑽石花大摩天輪。", "zh-CN": "设有葛西临海水族园与117米钻石花大摩天轮。", "ko": "수족원과 117m 대관람차가 있는 공원."} },
+    { id: "shakujii_park", name: "石神井公園", nameEn: "Shakujii Park", cat: "自然・公園 / Park", lat: 35.73889, lng: 139.59750, near: "石神井公園", nearEn: "Shakujii-koen", desc: "石神井池と三宝寺池の二つの池を中心とした練馬の都立公園。", descEn: "Nerima park around Shakujii and Sanpoji ponds.", showMobile: false, hours: "常時開園・年中無休（園内施設は別時間）", url: "https://www.tokyo-park.or.jp/park/format/index006.html", names: {"ja": "石神井公園", "en": "Shakujii Park", "zh-TW": "石神井公園", "zh-CN": "石神井公园", "ko": "샤쿠지이 공원"}, descs: {"ja": "ボートの石神井池と三宝寺池、二つの池を巡る公園。", "en": "A green Nerima park around two ponds.", "zh-TW": "環繞石神井池與三寶寺池的練馬綠意公園。", "zh-CN": "环绕石神井池与三宝寺池的练马绿意公园。", "ko": "두 연못을 둘러싼 네리마의 공원."} }
   ];
 
   // Official verified Tokyo Tourist Information Centers (GO TOKYO / JNTO Certified TICs)
@@ -1888,7 +1901,7 @@
       var OTHER_LAYERS = ["toei-buses-squares", "toei-busstop-icons", "toilet-points",
         "toilet-clusters", "toilet-cluster-count", "tic-points", "tic-clusters",
         "tic-cluster-count", "bike-points", "bike-clusters", "bike-cluster-count",
-        "haneda-planes-layer"];
+        "haneda-planes-layer", "conv-points", "airport-bus-stops"];
       var STATION_LAYERS = ["station-mini-labels", "station-mini-icons",
         "route-nodes-core", "station-bg-dots"];
       map.on("click", function (e) {
@@ -2102,7 +2115,7 @@
 
 
   // ---------- Kanto Public Toilets (OSM, lazy-loaded) + Emergency Nearest-3 ----------
-  var toilets = { on: false, items: null, loading: null, error: false, filter: "all", layersReady: false, popup: null, popupIdx: null, handlersBound: false };
+  var toilets = { on: false, panelOpen: false, items: null, loading: null, error: false, filter: "all", layersReady: false, popup: null, popupIdx: null, handlersBound: false };
   var TOILET_LAYERS = ["toilet-clusters", "toilet-cluster-count", "toilet-points"];
   var TOILET_FILTERS = [
     { key: "all", icon: "", label: "toiletAll" },
@@ -2369,12 +2382,7 @@
       b.innerHTML = '<span class="tn-num">' + (i + 1) + '</span><span class="tn-name">' + escHtml(toiletName(it.tl)) + (icons ? ' <small>' + icons + '</small>' : '') + '</span><span class="tn-dist">' + escHtml(toiletDistLabel(it.d)) + '</span>';
       b.addEventListener("click", function () {
         if (!state.map) return;
-        if (window.innerWidth < 900) {
-          var nl = $("toiletNearList");
-          if (nl) nl.classList.add("collapsed");
-          var nt = $("toiletNearToggle");
-          if (nt) nt.setAttribute("aria-expanded", "false");
-        }
+        setToiletPanel(false); // T-65: picking a toilet closes the panel, back to the map
         state.map.flyTo({ center: [it.tl.lng, it.tl.lat], zoom: Math.max(state.map.getZoom(), 16), duration: 900 });
         setTimeout(function () { openToiletPopup(it.tl.idx); }, 950);
       });
@@ -2384,6 +2392,12 @@
 
   function refreshToiletsLanguage() {
     updateToiletButton();
+    var nb = $("btnNearToilet");
+    if (nb) { nb.title = t("nearToilet"); nb.setAttribute("aria-label", t("nearToilet")); }
+    var cb = $("btnConv");
+    if (cb) { cb.title = t("convStore"); cb.setAttribute("aria-label", t("convStore")); }
+    if (!toilets.on) return;
+    if (!toilets.panelOpen) { /* layer only */ }
     if (!toilets.on) return;
     renderToiletFilters();
     renderToiletNearest();
@@ -2398,12 +2412,14 @@
     updateToiletButton();
     var panel = $("toiletPanel");
     if (!toilets.on) {
+      toilets.panelOpen = false;
       if (panel) panel.hidden = true;
+      gps.pillSuppressed = false; updateGpsUi();
       if (toilets.popup) { var pp = toilets.popup; toilets.popup = null; pp.remove(); }
       setToiletVisibility();
       return;
     }
-    if (panel) panel.hidden = false;
+    if (panel) panel.hidden = !toilets.panelOpen; // T-65: layer on does not open the panel
     toilets.error = false;
     renderToiletFilters();
     renderToiletNearest();
@@ -2417,9 +2433,28 @@
     }).catch(function () { renderToiletNearest(); });
   }
 
+  // T-65: nearest-toilet panel is opened from its own map-tool button next to
+  // GPS (not inside the GPS pill); while open the GPS pill is suppressed so
+  // the two windows never stack.
+  function setToiletPanel(open) {
+    toilets.panelOpen = !!open;
+    var panel = $("toiletPanel");
+    if (panel) panel.hidden = !toilets.panelOpen;
+    gps.pillSuppressed = toilets.panelOpen;
+    var nb = $("btnNearToilet");
+    if (nb) { nb.classList.toggle("on", toilets.panelOpen); nb.setAttribute("aria-expanded", toilets.panelOpen ? "true" : "false"); }
+    updateGpsUi();
+    if (toilets.panelOpen) { renderToiletFilters(); renderToiletNearest(); }
+  }
+
   function bindToiletUi() {
     var btn = $("btnToilets");
     if (btn) btn.addEventListener("click", function () { setToiletsOn(!toilets.on); });
+    var nb = $("btnNearToilet");
+    if (nb) nb.addEventListener("click", function () {
+      if (!toilets.on) setToiletsOn(true);
+      setToiletPanel(!toilets.panelOpen);
+    });
     var nt = $("toiletNearToggle");
     if (nt) nt.addEventListener("click", function () {
       var list = $("toiletNearList");
@@ -2428,6 +2463,182 @@
       nt.setAttribute("aria-expanded", collapsed ? "false" : "true");
     });
     updateToiletButton();
+  }
+
+
+  // ---------- T-65 Convenience stores (OSM Overpass, viewport, zoom>=14) ----------
+  // Icon size matches the bus-stop icons; brand shown by simplified colour
+  // blocks + letter (no trademark artwork).
+  var conv = { on: false, popup: null, loading: false, lastKey: "", timer: null, bound: false };
+  var CONV_BRANDS = [
+    { key: "seven", re: /7-?eleven|セブン/i, letter: "7", bg: "#f26522", fg: "#ffffff", label: "7-ELEVEN" },
+    { key: "family", re: /family ?mart|ファミリーマート/i, letter: "F", bg: "#009944", fg: "#ffffff", label: "FamilyMart" },
+    { key: "lawson", re: /lawson|ローソン/i, letter: "L", bg: "#0068b7", fg: "#ffffff", label: "LAWSON" },
+    { key: "ministop", re: /ministop|ミニストップ/i, letter: "M", bg: "#f5c400", fg: "#003399", label: "MINISTOP" },
+    { key: "daily", re: /daily ?yamazaki|デイリーヤマザキ|ヤマザキ/i, letter: "D", bg: "#d22630", fg: "#ffffff", label: "Daily Yamazaki" },
+    { key: "other", re: /./, letter: "店", bg: "#5b6b82", fg: "#ffffff", label: "" }
+  ];
+  function convBrand(tags) {
+    var hay = ((tags.brand || "") + " " + (tags.name || "") + " " + (tags.operator || ""));
+    for (var i = 0; i < CONV_BRANDS.length; i++) if (CONV_BRANDS[i].re.test(hay)) return CONV_BRANDS[i];
+    return CONV_BRANDS[CONV_BRANDS.length - 1];
+  }
+  function createConvIcon(b) {
+    var size = 64, c = document.createElement("canvas");
+    c.width = size; c.height = size;
+    var ctx = c.getContext("2d");
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(6, 6, 52, 52, 12); else ctx.rect(6, 6, 52, 52);
+    ctx.fillStyle = b.bg; ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.stroke();
+    ctx.font = "bold 34px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = b.fg; ctx.fillText(b.letter, 32, 35);
+    return ctx.getImageData(0, 0, size, size);
+  }
+  function setupConvLayers() {
+    var map = state.map;
+    if (!map || conv.bound) return;
+    conv.bound = true;
+    CONV_BRANDS.forEach(function (b) {
+      if (!map.hasImage("conv-" + b.key)) { try { map.addImage("conv-" + b.key, createConvIcon(b), { pixelRatio: 2 }); } catch (e) {} }
+    });
+    // T-65b: supermarkets share the layer/button but get a distinct cart icon
+    if (!map.hasImage("conv-supermarket")) {
+      try { map.addImage("conv-supermarket", createConvIcon({ letter: "🛒", bg: "#0e7c61", fg: "#ffffff" }), { pixelRatio: 2 }); } catch (e) {}
+    }
+    if (!map.getSource("conv-src")) map.addSource("conv-src", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+    if (!map.getLayer("conv-points")) {
+      var beforeLbl = map.getLayer("station-mini-labels") ? "station-mini-labels" : undefined;
+      map.addLayer({
+        id: "conv-points", type: "symbol", source: "conv-src", minzoom: 14.0,
+        layout: {
+          "icon-image": ["case", ["==", ["get", "kind"], "supermarket"], "conv-supermarket", ["concat", "conv-", ["get", "brand"]]],
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 14.0, 0.78, 16, 1.0],
+          "icon-allow-overlap": false, "icon-padding": 3, visibility: "none"
+        }
+      }, beforeLbl);
+      map.on("click", "conv-points", function (e) {
+        var f = e.features && e.features[0]; if (!f) return;
+        var pr = f.properties || {};
+        var isSuper = pr.kind === "supermarket";
+        var html = '<div class="toilet-pop"><div class="tl-name">' + (isSuper ? "🛒 " : "🏪 ") + escHtml(pr.name || pr.brandLabel || t(isSuper ? "supermarket" : "convStore")) + '</div>' +
+          (isSuper ? '<div class="tl-dist">' + escHtml(t("supermarket")) + '</div>' : '') +
+          (pr.brandLabel ? '<div class="tl-dist">' + escHtml(pr.brandLabel) + '</div>' : '') +
+          '<div class="tl-dist">🕒 ' + escHtml(pr.hours ? t("convHours") + ': ' + pr.hours : t("convHoursUnknown")) + '</div>' +
+          '<div class="tl-src">© OpenStreetMap contributors (ODbL)</div></div>';
+        if (conv.popup) conv.popup.remove();
+        conv.popup = new maplibregl.Popup({ closeButton: true, maxWidth: "280px", className: "toilet-popup" })
+          .setLngLat(f.geometry.coordinates.slice()).setHTML(html).addTo(map);
+      });
+      map.on("moveend", function () {
+        if (!conv.on) return;
+        clearTimeout(conv.timer);
+        conv.timer = setTimeout(fetchConvStores, 600);
+      });
+    }
+  }
+  function fetchConvStores() {
+    var map = state.map;
+    if (!map || !conv.on || conv.loading) return;
+    var src = map.getSource("conv-src");
+    if (!src) return;
+    if (map.getZoom() < 16) { src.setData({ type: "FeatureCollection", features: [] }); conv.lastKey = ""; return; }
+    var b = map.getBounds();
+    var key = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map(function (v) { return v.toFixed(3); }).join(",");
+    if (key === conv.lastKey) return;
+    conv.lastKey = key; conv.loading = true;
+    var q = '[out:json][timeout:25];(node["shop"~"^(convenience|supermarket)$"](' + key + ');way["shop"~"^(convenience|supermarket)$"](' + key + '););out center tags 500;';
+    fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "Content-Type": "application/x-www-form-urlencoded" } })
+      .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
+      .then(function (d) {
+        conv.loading = false;
+        if (!conv.on) return;
+        var feats = (d.elements || []).map(function (el) {
+          var lat = el.lat != null ? el.lat : (el.center && el.center.lat);
+          var lng = el.lon != null ? el.lon : (el.center && el.center.lon);
+          if (lat == null || lng == null) return null;
+          var tags = el.tags || {}, br = convBrand(tags);
+          return { type: "Feature", geometry: { type: "Point", coordinates: [lng, lat] },
+            properties: { kind: tags.shop === "supermarket" ? "supermarket" : "convenience", brand: br.key, brandLabel: tags.shop === "supermarket" ? "" : br.label, name: tags.name || "", hours: tags.opening_hours || "" } };
+        }).filter(Boolean);
+        var s2 = state.map && state.map.getSource("conv-src");
+        if (s2) s2.setData({ type: "FeatureCollection", features: feats });
+      })
+      .catch(function () { conv.loading = false; conv.lastKey = ""; });
+  }
+  function bindConvUi() {
+    var btn = $("btnConv");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      conv.on = !conv.on;
+      btn.classList.toggle("on", conv.on);
+      btn.setAttribute("aria-pressed", conv.on ? "true" : "false");
+      if (conv.on && state.map && state.map.getZoom() < 14) btn.title = t("convZoom");
+      setupConvLayers();
+      var map = state.map;
+      if (map && map.getLayer("conv-points")) map.setLayoutProperty("conv-points", "visibility", conv.on ? "visible" : "none");
+      if (conv.on) fetchConvStores();
+      else if (conv.popup) { conv.popup.remove(); conv.popup = null; }
+    });
+  }
+
+  // ---------- T-65 Airport limousine bus stops (proxy GTFS, joint operators) ----------
+  var airportBus = { loaded: false, popup: null };
+  function loadAirportBusStops() {
+    if (airportBus.loaded || !state.odpt || !state.odpt.proxy) return;
+    airportBus.loaded = true;
+    fetch(state.odpt.proxy + "/api/airport-bus", { headers: { Accept: "application/json" } })
+      .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
+      .then(function (d) {
+        var stops = (d && d.stops) || [];
+        if (!stops.length || !state.map) return;
+        var map = state.map;
+        var trySetup = function () {
+          if (!state.mapReady) { setTimeout(trySetup, 1500); return; }
+          if (!map.hasImage("airport-bus-icon")) {
+            var size = 64, c = document.createElement("canvas"); c.width = size; c.height = size;
+            var ctx = c.getContext("2d");
+            ctx.beginPath(); ctx.arc(32, 32, 27, 0, Math.PI * 2);
+            ctx.fillStyle = "#2a1a05"; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = "#ffb020"; ctx.stroke();
+            ctx.font = "30px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText("✈", 32, 34);
+            try { map.addImage("airport-bus-icon", ctx.getImageData(0, 0, size, size), { pixelRatio: 2 }); } catch (e) {}
+          }
+          if (!map.getSource("airport-bus-src")) {
+            map.addSource("airport-bus-src", { type: "geojson", data: { type: "FeatureCollection", features: stops.map(function (st, i) {
+              return { type: "Feature", geometry: { type: "Point", coordinates: [st.lng, st.lat] },
+                properties: { idx: i, name: st.name || "", operator: st.operator || "", deps: JSON.stringify(st.departures || []) } };
+            }) } });
+          }
+          if (!map.getLayer("airport-bus-stops")) {
+            var beforeLbl = map.getLayer("station-mini-labels") ? "station-mini-labels" : undefined;
+            map.addLayer({ id: "airport-bus-stops", type: "symbol", source: "airport-bus-src", minzoom: 11,
+              layout: { "icon-image": "airport-bus-icon",
+                "icon-size": ["interpolate", ["linear"], ["zoom"], 11, 0.55, 14, 0.78, 16, 1.0],
+                "icon-allow-overlap": false, "icon-padding": 3 } }, beforeLbl);
+            map.on("click", "airport-bus-stops", function (e) {
+              var f = e.features && e.features[0]; if (!f) return;
+              var pr = f.properties || {}, deps = [];
+              try { deps = JSON.parse(pr.deps || "[]"); } catch (err) {}
+              var now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
+              var nowMin = now.getHours() * 60 + now.getMinutes();
+              var next = deps.filter(function (x) { return x.min >= nowMin; }).slice(0, 5);
+              var rows = next.length ? next.map(function (x) {
+                return '<div><b>' + escHtml(x.time) + '</b> ' + escHtml(x.route || "") + ' ' + escHtml(x.destination || "") + '</div>';
+              }).join("") : '<div>—</div>';
+              var html = '<div class="toilet-pop"><div class="tl-name">✈🚌 ' + escHtml(t("airportBus")) + '</div>' +
+                '<div class="tl-dist">' + escHtml(pr.name) + (pr.operator ? ' · ' + escHtml(pr.operator) : '') + '</div>' +
+                '<div class="tl-dist">' + rows + '</div>' +
+                '<div class="tl-src">' + escHtml(t("airportBusNote")) + ' (ODPT)</div></div>';
+              if (airportBus.popup) airportBus.popup.remove();
+              airportBus.popup = new maplibregl.Popup({ closeButton: true, maxWidth: "300px", className: "toilet-popup" })
+                .setLngLat(f.geometry.coordinates.slice()).setHTML(html).addTo(map);
+            });
+          }
+        };
+        trySetup();
+      })
+      .catch(function () { /* no airport-bus data: layer simply absent */ });
   }
 
   // ---------- Kanto JNTO Tourist Information Centers (WebGL clustered) ----------
@@ -2696,6 +2907,14 @@
     $("spotCat").textContent = spotCat(spot);
     $("spotName").textContent = spotName(spot);
     $("spotDesc").textContent = spotDesc(spot);
+    var sm = SPOT_META[spot.id] || {};
+    var sHours = spot.hours || sm.hours || "", sUrl = spot.url || sm.url || "";
+    var metaEl = $("spotMeta");
+    if (metaEl) {
+      metaEl.innerHTML = (sHours ? '<div>🕒 ' + escHtml(t("spotHours")) + ': ' + escHtml(sHours) + '</div>' : '') +
+        (sUrl ? '<div>🔗 <a href="' + escHtml(sUrl) + '" target="_blank" rel="noopener noreferrer">' + escHtml(t("spotOfficial")) + ' ↗</a></div>' : '');
+      metaEl.hidden = !(sHours || sUrl);
+    }
     var pwTag = GTFS_PATHWAYS_HUBS[spot.near] ? ' <span class="pathways-badge">♿ ' + escHtml(t("pathwaysHub")) + '</span>' : "";
     $("spotNear").innerHTML = escHtml(t("spotNearest") + ": " + stationLabelFor(spot.near, spot.nearEn)) + pwTag;
 
@@ -3674,6 +3893,17 @@
       [[139.776, 35.544], [139.805, 35.475], [139.848, 35.395], [139.905, 35.305]]
     ]
   };
+  // T-65 Narita corridors (centre 35.7647,140.3860; JAL/ANA only, see proxy)
+  var NARITA_CORRIDORS = {
+    arr: [
+      [[140.620, 35.520], [140.500, 35.650], [140.415, 35.735], [140.390, 35.762]],
+      [[140.150, 35.980], [140.280, 35.880], [140.360, 35.800], [140.384, 35.766]]
+    ],
+    dep: [
+      [[140.392, 35.768], [140.500, 35.830], [140.640, 35.900], [140.780, 35.960]],
+      [[140.388, 35.760], [140.300, 35.660], [140.210, 35.560], [140.120, 35.470]]
+    ]
+  };
   var planePopup = null;
   var planeTimer = null;
 
@@ -3782,8 +4012,9 @@
           if (diff > 720) diff -= 1440;
           if (diff < -720) diff += 1440;
           if (diff < -minBefore || diff > minAfter) return;
-          var fn = (f.flights && f.flights[0]) || "HND";
-          var corridors = HANEDA_CORRIDORS[kind];
+          var home = f.airport === "NRT" ? "NRT" : "HND";
+          var fn = (f.flights && f.flights[0]) || home;
+          var corridors = (home === "NRT" ? NARITA_CORRIDORS : HANEDA_CORRIDORS)[kind];
           var corr = corridors[hashStr(fn) % corridors.length];
           // Progress along corridor: arrivals approach from 0 -> 1 as diff goes +minAfter -> 0;
           // departures climb from 0 -> 1 as diff goes 0 -> +minAfter
@@ -3799,6 +4030,7 @@
             geometry: { type: "Point", coordinates: [pt.lng, pt.lat] },
             properties: {
               kind: kind,
+              homeAirport: home,
               flightNo: fn,
               airline: String(f.airline || "").replace(/^odpt\.Operator:/, ""),
               airport: shortAirport(kind === "arr" ? f.origin : f.destination),
@@ -3806,7 +4038,7 @@
               actual: f.actual || "",
               aircraft: f.aircraft || "",
               status: String(f.status || "").replace(/^odpt\.FlightStatus:/, ""),
-              terminal: String(f.terminal || "").replace(/^odpt\.AirportTerminal:HND\./, ""),
+              terminal: String(f.terminal || "").replace(/^odpt\.AirportTerminal:(HND|NRT)\./, ""),
               bearing: Math.round(pt.bearing)
             }
           });
@@ -3870,7 +4102,8 @@
         if (!f) return;
         var p = f.properties || {};
         var isDep = p.kind === "dep";
-        var hndLbl = trAp("HND");
+        var homeCode = p.homeAirport === "NRT" ? "NRT" : "HND";
+        var hndLbl = trAp(homeCode);
         var otherAp = p.airport ? trAp(p.airport) : "---";
         var routeTxt = isDep ? (hndLbl + " → " + otherAp) : (otherAp + " → " + hndLbl);
         var html =
@@ -3887,7 +4120,7 @@
               (p.aircraft ? '<span>' + escHtml(t("planeAircraft")) + ': ' + escHtml(p.aircraft) + '</span>' : '') +
               (p.status ? '<span>' + escHtml(t("planeStatus")) + ': ' + escHtml(trFs(p.status)) + '</span>' : '') +
             '</div>' +
-            '<div class="pp-note">' + escHtml(t("planeNote")) + '</div>' +
+            '<div class="pp-note">' + escHtml(t("planeNote")) + (homeCode === "NRT" ? ' ' + escHtml(t("nrtNote")) : '') + '</div>' +
           '</div>';
         if (planePopup) planePopup.remove();
         planePopup = new maplibregl.Popup({ closeButton: true, maxWidth: "280px", className: "plane-popup" })
@@ -3926,11 +4159,15 @@
     }
     var n = limit || 3;
     var hnd = trAp("HND");
-    var arrRows = (fl.arrivals || []).slice(0, n).map(function (f) {
+    var hndArr = (fl.arrivals || []).filter(function (f) { return f.airport !== "NRT"; });
+    var hndDep = (fl.departures || []).filter(function (f) { return f.airport !== "NRT"; });
+    var nrtArr = (fl.arrivals || []).filter(function (f) { return f.airport === "NRT"; });
+    var nrtDep = (fl.departures || []).filter(function (f) { return f.airport === "NRT"; });
+    var arrRows = hndArr.slice(0, n).map(function (f) {
       var fn = (f.flights && f.flights[0]) || "---";
       return '<div class="hnd-row"><span class="hnd-fn">' + escHtml(fn) + '</span><span class="hnd-ap">' + escHtml(trAp(shortAirport(f.origin))) + '→' + escHtml(hnd) + '</span><span class="hnd-tm">' + escHtml(f.actual || f.scheduled || "--:--") + '</span></div>';
     }).join("");
-    var depRows = (fl.departures || []).slice(0, n).map(function (f) {
+    var depRows = hndDep.slice(0, n).map(function (f) {
       var fn = (f.flights && f.flights[0]) || "---";
       return '<div class="hnd-row"><span class="hnd-fn">' + escHtml(fn) + '</span><span class="hnd-ap">' + escHtml(hnd) + '→' + escHtml(trAp(shortAirport(f.destination))) + '</span><span class="hnd-tm">' + escHtml(f.actual || f.scheduled || "--:--") + '</span></div>';
     }).join("");
@@ -3938,12 +4175,21 @@
       '<div class="hnd-flights-wrap">' +
         '<div class="hnd-flights-head">' +
           '<span>' + escHtml(t("hndHead")) + '</span>' +
-          '<span class="hnd-flights-counts">' + escHtml(t("hndCounts", { a: fl.arrivalsCount, d: fl.departuresCount })) + '</span>' +
+          '<span class="hnd-flights-counts">' + escHtml(t("hndCounts", { a: hndArr.length, d: hndDep.length })) + '</span>' +
         '</div>' +
         '<div class="hnd-flights-grid">' +
           '<div class="hnd-col"><div class="hnd-col-title">' + escHtml(t("hndArr")) + '</div>' + (arrRows || '<div class="hnd-row">—</div>') + '</div>' +
           '<div class="hnd-col"><div class="hnd-col-title">' + escHtml(t("hndDep")) + '</div>' + (depRows || '<div class="hnd-row">—</div>') + '</div>' +
         '</div>' +
+        (nrtArr.length || nrtDep.length ?
+          '<div class="hnd-flights-head"><span>' + escHtml(t("nrtHead")) + '</span>' +
+          '<span class="hnd-flights-counts">' + escHtml(t("hndCounts", { a: nrtArr.length, d: nrtDep.length })) + '</span></div>' +
+          '<div class="hnd-flights-grid">' +
+            '<div class="hnd-col"><div class="hnd-col-title">' + escHtml(t("hndArr")) + '</div>' +
+              (nrtArr.slice(0, n).map(function (f) { return '<div class="hnd-row"><span class="hnd-fn">' + escHtml((f.flights && f.flights[0]) || "---") + '</span><span class="hnd-ap">' + escHtml(trAp(shortAirport(f.origin))) + '→' + escHtml(trAp("NRT")) + '</span><span class="hnd-tm">' + escHtml(f.actual || f.scheduled || "--:--") + '</span></div>'; }).join("") || '<div class="hnd-row">—</div>') + '</div>' +
+            '<div class="hnd-col"><div class="hnd-col-title">' + escHtml(t("hndDep")) + '</div>' +
+              (nrtDep.slice(0, n).map(function (f) { return '<div class="hnd-row"><span class="hnd-fn">' + escHtml((f.flights && f.flights[0]) || "---") + '</span><span class="hnd-ap">' + escHtml(trAp("NRT")) + '→' + escHtml(trAp(shortAirport(f.destination))) + '</span><span class="hnd-tm">' + escHtml(f.actual || f.scheduled || "--:--") + '</span></div>'; }).join("") || '<div class="hnd-row">—</div>') + '</div>' +
+          '</div><div class="pp-note">' + escHtml(t("nrtNote")) + '</div>' : '') +
       '</div>'
     );
   }
@@ -4704,7 +4950,7 @@
 
 
   // ---------- Real-time GPS tracking (GPS時時定位) ----------
-  var gps = { on: false, follow: false, watchId: null, pos: null, marker: null, nearest: null, msg: "", programmatic: false };
+  var gps = { on: false, follow: false, pillSuppressed: false, watchId: null, pos: null, marker: null, nearest: null, msg: "", programmatic: false };
 
 
   function nearestStationTo(lat, lng) {
@@ -4799,6 +5045,7 @@
       btn.setAttribute("aria-pressed", gps.on ? "true" : "false");
       btn.title = !gps.on ? "GPS時時定位を開始" : (gps.follow ? "GPS追跡 ON（追従中）・タップでGPS終了" : "GPS追跡中（追従一時停止）・タップで現在地へ戻る");
     }
+    if (gps.pillSuppressed) { pill.hidden = true; return; }
     if (!gps.on && !gps.msg) { pill.hidden = true; return; }
     pill.hidden = false;
     pill.classList.toggle("paused", gps.on && !gps.follow);
@@ -5394,6 +5641,8 @@
     }
     $("spotClose").addEventListener("click", function () { $("spotCard").hidden = true; });
     bindToiletUi();
+    bindConvUi();
+    loadAirportBusStops();
 
     // Top-right ◎ shares the same live GPS tracking as the bottom-left crosshair
     $("btnRecenter").addEventListener("click", function () { onLocateButton(); });
