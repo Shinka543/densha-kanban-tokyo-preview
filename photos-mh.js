@@ -220,7 +220,7 @@
         '</button>' +
         (ph.note === "sekkoku" ? '<figcaption class="spot-photo-note">' + esc(t("sekkoku")) + '</figcaption>' : "");
       fig.querySelector(".spot-photo-btn").onclick = open;
-      nameEl.parentNode.insertBefore(fig, nameEl.nextSibling);
+      card.insertBefore(fig, card.firstChild); // T-66: photo on top of spot card
     });
   }
 
@@ -351,6 +351,29 @@
         }, map.getLayer("tic-points") ? "tic-points" : undefined);
       }
       if (map.getLayer("tic-mh-ring")) map.setLayoutProperty("tic-mh-ring", "visibility", ticsOn() ? "visible" : "none");
+      // T-66: all manhole-card distribution places on map (not only TIC-linked)
+      if (!map.getSource("mh-cards-src")) {
+        var feats2 = mh.cards.filter(function (c) { return c.la && c.lo; }).map(function (c) {
+          return { type: "Feature", properties: { id: c.id, st: c.st }, geometry: { type: "Point", coordinates: [c.lo, c.la] } };
+        });
+        (mh.extra || []).forEach(function (x) {
+          if (x.la && x.lo) feats2.push({ type: "Feature", properties: { id: x.id, st: "active" }, geometry: { type: "Point", coordinates: [x.lo, x.la] } });
+        });
+        map.addSource("mh-cards-src", { type: "geojson", data: { type: "FeatureCollection", features: feats2 } });
+        map.addLayer({
+          id: "mh-card-points", type: "circle", source: "mh-cards-src", minzoom: 11,
+          paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 4, 15, 7],
+            "circle-color": ["match", ["get", "st"], "active", "#f59e0b", "upcoming", "#38bdf8", "#94a3b8"],
+            "circle-stroke-width": 1.4, "circle-stroke-color": "#fff7e0", "circle-opacity": 0.95 }
+        });
+        map.on("click", "mh-card-points", function (e) {
+          var f = e.features && e.features[0]; if (!f) return;
+          var c = cardById[f.properties.id]; if (c) openCardLightbox(c, null);
+        });
+        map.on("mouseenter", "mh-card-points", function () { map.getCanvas().style.cursor = "pointer"; });
+        map.on("mouseleave", "mh-card-points", function () { map.getCanvas().style.cursor = ""; });
+      }
+      if (map.getLayer("mh-card-points")) map.setLayoutProperty("mh-card-points", "visibility", ticsOn() ? "visible" : "none");
     };
     if (!ticCoords) {
       fetch("data/kanto-tics.json").then(function (r) { return r.json(); }).then(function (d) {
@@ -363,7 +386,7 @@
   }
   function syncRingVisibility() {
     var map = window._dktMap;
-    if (map && map.getLayer && map.getLayer("tic-mh-ring")) map.setLayoutProperty("tic-mh-ring", "visibility", ticsOn() ? "visible" : "none");
+    if (map && map.getLayer) { ["tic-mh-ring","mh-card-points"].forEach(function (id) { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", ticsOn() ? "visible" : "none"); }); }
   }
 
   // ---------- Browser ----------
