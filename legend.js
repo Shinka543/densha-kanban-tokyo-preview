@@ -13,7 +13,7 @@
       busstop: "都営バス停", busstopD: "ズーム14.0以上、バス表示をオンにしたとき",
       spot: "観光スポット", spotD: "名前をタップすると写真を表示",
       toilet: "公衆トイレ", toiletD: "トイレ表示をオンにしたとき",
-      tic: "観光案内所", ticD: "金色のリングはマンホールカード配布あり"
+      tic: "観光案内所", ticD: "金色のリング／金色の点＝マンホールカード配布場所（案内所はリング、その他は点）"
     },
     en: {
       btn: "Legend", title: "Map Legend", close: "Close",
@@ -26,7 +26,7 @@
       busstop: "Toei bus stop", busstopD: "From zoom 14.0, when the bus layer is on",
       spot: "Tourist spot", spotD: "Tap the name to see a photo",
       toilet: "Public toilet", toiletD: "When the toilet layer is on",
-      tic: "Tourist information center", ticD: "Gold ring = distributes manhole cards"
+      tic: "Tourist information center", ticD: "Gold ring/dot = manhole card pickup (ring at info centers, dot elsewhere)"
     },
     "zh-TW": {
       btn: "圖例", title: "地圖圖例", close: "關閉",
@@ -39,7 +39,7 @@
       busstop: "都營公車站", busstopD: "縮放 14.0 以上，開啟公車圖層時",
       spot: "觀光景點", spotD: "點擊名稱可看照片",
       toilet: "公共廁所", toiletD: "開啟廁所圖層時",
-      tic: "旅客服務中心", ticD: "金色圓環＝可領取人孔蓋卡"
+      tic: "旅客服務中心", ticD: "金色圓環／金色圓點＝人孔蓋卡領取地點（案內所為圓環、其他地點為圓點）"
     },
     "zh-CN": {
       btn: "图例", title: "地图图例", close: "关闭",
@@ -52,7 +52,7 @@
       busstop: "都营公交站", busstopD: "缩放 14.0 以上，开启公交图层时",
       spot: "旅游景点", spotD: "点击名称可查看照片",
       toilet: "公共厕所", toiletD: "开启厕所图层时",
-      tic: "旅游咨询处", ticD: "金色圆环＝可领取井盖卡"
+      tic: "旅游咨询处", ticD: "金色圆环／金色圆点＝井盖卡领取地点（咨询处为圆环、其他地点为圆点）"
     },
     ko: {
       btn: "범례", title: "지도 범례", close: "닫기",
@@ -65,7 +65,7 @@
       busstop: "도에이 버스 정류장", busstopD: "줌 14.0 이상, 버스 표시를 켰을 때",
       spot: "관광 명소", spotD: "이름을 누르면 사진 표시",
       toilet: "공중화장실", toiletD: "화장실 표시를 켰을 때",
-      tic: "관광안내소", ticD: "금색 링 = 맨홀 카드 배포"
+      tic: "관광안내소", ticD: "금색 링/점 = 맨홀 카드 배포 장소 (안내소는 링, 그 외는 점)"
     }
   };
   function lang() {
