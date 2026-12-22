@@ -82,7 +82,7 @@
       busTitle: "都營公車即時位置",
       busRoute: "路線", busNumber: "車號", busFrom: "目前附近", busTerm: "開往",
       busSrc: "資料來源：ODPT 公開 API（都營公車）",
-      busTtTitle: "都營公車時刻表", busTtNext: "接下來的班次", busTtIn: "約{m}分後", busTtNone: "今天已無班次。", busTtFail: "⚠ 時刻表取得失敗。", busTtLoading: "正在取得時刻表…", kantoTtTitle: "関東バス時刻表", kantoSrc: "資料來源：ODPT 関東バス GTFS",
+      busTtTitle: "都營公車時刻表", busTtNext: "接下來的班次", busTtIn: "約{m}分後", busTtNone: "今天已無班次。", busTtFail: "⚠ 時刻表取得失敗。", busTtLoading: "正在取得時刻表…", kantoTtTitle: "關東巴士時刻表", kantoSrc: "資料來源：ODPT 關東巴士 GTFS",
       busCardTitle: "周邊路線公車（都營公車 LIVE）",
       busCardTag: "都營公車 LIVE",
       busCardNote: "※都營公車為即時連線資料；西武・京王等公車需另行申請 api.odpt.org 金鑰。",
@@ -176,7 +176,12 @@
   };
 
   function getLang() {
-    return (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : "ja";
+    // T-70: do not depend solely on DKT_TR (dictionary file) — if it fails
+    // to load, bus/bike labels used to stay Japanese in every language.
+    var l = (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : "";
+    if (!LM_I18N[l]) l = document.documentElement.lang || "";
+    if (!LM_I18N[l]) { try { l = localStorage.getItem("dkt_lang") || ""; } catch (e) {} }
+    return LM_I18N[l] ? l : "ja";
   }
 
   function lt(key, params) {
@@ -395,9 +400,7 @@
     }
   }
 
-  function currentStationLang() {
-    return (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : (document.documentElement.lang || "ja");
-  }
+  function currentStationLang() { return getLang(); }
   function havM(a, b) {
     var R = 6371000, dLat = (b[1] - a[1]) * Math.PI / 180, dLng = (b[0] - a[0]) * Math.PI / 180;
     var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[1] * Math.PI / 180) * Math.cos(b[1] * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
@@ -512,9 +515,9 @@
     var menu = document.getElementById("langMenu");
     if (menu && !menu._stLabelBound) {
       menu._stLabelBound = true;
-      menu.addEventListener("click", function () { setTimeout(function () { refreshStationLabels(map); refreshBusStopLabels(); }, 0); }, true);
+      menu.addEventListener("click", function () { setTimeout(function () { refreshStationLabels(map); refreshBusStopLabels(); refreshKantoLabels(); }, 0); }, true);
     }
-    window.addEventListener("dkt-dict-ready", function () { refreshStationLabels(map, true); refreshBusStopLabels(); });
+    window.addEventListener("dkt-dict-ready", function () { refreshStationLabels(map, true); refreshBusStopLabels(); refreshKantoLabels(); });
   }
 
   // ---------- Toei Bus Data + Square Dot Layer + Mini Bus Stop Layer ----------
@@ -575,8 +578,22 @@
   // T-42: single-language bus stop name (English when EN and available, otherwise the Japanese source name)
   function busStopLabel(ja, en) {
     var l = currentStationLang();
-    if (l === "en" && en) return en;
-    return ja || en || "";
+    if (l === "ja") return ja || en || "";
+    if (window.DKT_TR && window.DKT_TR.trStation && ja) {
+      var tr = window.DKT_TR.trStation(ja, en);
+      if (tr && tr !== ja) return tr;
+    }
+    if (en) return en;
+    return ja || "";
+  }
+  function busDestLabel(dest) {
+    if (!dest) return "";
+    var l = currentStationLang();
+    if (l === "ja") return dest;
+    var base = String(dest).replace(/(ゆき|行き|方面)$/, "");
+    var label = busStopLabel(base, "");
+    var suffix = { en: " bound", ko: " 방면", "zh-TW": " 方向", "zh-CN": " 方向" }[l] || "";
+    return label + (base !== dest ? suffix : "");
   }
   function refreshBusStopLabels() {
     var sSrc = mapRef && mapRef.getSource("toei-busstops-src");
@@ -608,9 +625,13 @@
     return {
       type: "FeatureCollection",
       features: (busState.kantoStops || []).map(function (st) {
-        return { type: "Feature", properties: { key: st[0], ja: st[1], label: st[1] }, geometry: { type: "Point", coordinates: [st[2], st[3]] } };
+        return { type: "Feature", properties: { key: st[0], ja: st[1], label: busStopLabel(st[1], "") }, geometry: { type: "Point", coordinates: [st[2], st[3]] } };
       })
     };
+  }
+  function refreshKantoLabels() {
+    var src = mapRef && mapRef.getSource("kanto-busstops-src");
+    if (src && busState.kantoStops) src.setData(kantoStopsGeoJson());
   }
   function setupKantoBusLayer() {
     var map = mapRef;
@@ -644,7 +665,7 @@
       function popHtml(body) {
         return '<div class="lm-pop bus-pop">' +
           '<div class="lmp-head"><span class="lmp-sq">■</span><strong>' + escHtml(lt("kantoTtTitle")) + '</strong></div>' +
-          '<div class="lmp-title">' + escHtml(p.ja || "") + '</div>' + body +
+          '<div class="lmp-title">' + escHtml(busStopLabel(p.ja, p.en)) + '</div>' + body +
           '<div class="lmp-src">' + escHtml(lt("kantoSrc")) + '</div></div>';
       }
       if (busState.popup) busState.popup.remove();
@@ -662,7 +683,7 @@
           var next = (d.departures || []).filter(function (x) { return x.min >= nowMin; }).slice(0, 5);
           if (!next.length) { popup.setHTML(popHtml('<div class="lmp-meta">' + escHtml(lt("busTtNone")) + '</div>')); return; }
           var rows = next.map(function (x) {
-            return '<div><b>' + escHtml(x.time) + '</b> ' + escHtml(x.route) + ' ' + escHtml(x.destination) +
+            return '<div><b>' + escHtml(x.time) + '</b> ' + escHtml(x.route) + ' ' + escHtml(busDestLabel(x.destination)) +
               ' <span class="lmp-note">(' + escHtml(lt("busTtIn", { m: x.min - nowMin })) + ')</span></div>';
           }).join("");
           popup.setHTML(popHtml('<div class="lmp-meta"><div><b>' + escHtml(lt("busTtNext")) + '</b></div>' + rows + '</div>'));
@@ -740,9 +761,8 @@
         var f = e.features && e.features[0];
         if (!f) return;
         var p = f.properties || {};
-        var isEn = getLang() === "en";
-        var fromName = (isEn && p.fromEn) ? p.fromEn : (p.fromJa || p.fromEn || "");
-        var termName = (isEn && p.termEn) ? p.termEn : (p.termJa || p.termEn || "");
+        var fromName = busStopLabel(p.fromJa, p.fromEn);
+        var termName = busStopLabel(p.termJa, p.termEn);
         var html =
           '<div class="lm-pop bus-pop">' +
             '<div class="lmp-head"><span class="lmp-sq">■</span><strong>' + escHtml(lt("busTitle")) + '</strong></div>' +
@@ -796,7 +816,7 @@
             }).filter(function (x) { return x._min >= nowMin; }).slice(0, 5);
             if (!next.length) { popup.setHTML(popHtml('<div class="lmp-meta">' + escHtml(lt("busTtNone")) + '</div>')); return; }
             var rows = next.map(function (x) {
-              return '<div><b>' + escHtml(x.time) + '</b> ' + escHtml(x.route) + ' ' + escHtml(x.destination) +
+              return '<div><b>' + escHtml(x.time) + '</b> ' + escHtml(x.route) + ' ' + escHtml(busDestLabel(x.destination)) +
                 ' <span class="lmp-note">(' + escHtml(lt("busTtIn", { m: x._min - nowMin })) + ')</span></div>';
             }).join("");
             popup.setHTML(popHtml('<div class="lmp-meta"><div><b>' + escHtml(lt("busTtNext")) + '</b></div>' + rows + '</div>'));
@@ -1275,7 +1295,7 @@
       } else if (nearStops.length) {
         stopHtml = '<p class="lm-summary">' + escHtml(lt("busNearCount", { n: busState.buses.length, s: nearStops.length })) + '</p>' +
           '<ul class="lm-list">' + nearStops.map(function (x) {
-            var nm = (getLang() === "en" && x.st.en) ? x.st.en : (x.st.ja || x.st.en);
+            var nm = busStopLabel(x.st.ja, x.st.en);
             return '<li><span class="lm-nm">■ ' + escHtml(nm) + '</span><span class="lm-dist">' + escHtml(fmtDist(x.d)) + '</span></li>';
           }).join("") + '</ul>';
       } else {
@@ -1417,6 +1437,7 @@
   }
 
   bindToggleButtons(); // T-62: script runs after the toolbar DOM exists
+  updateToggleButtons(); // T-70: label bus/bike buttons in saved language immediately
 
   window.DKT_LASTMILE = {
     init: init,
@@ -1428,6 +1449,11 @@
     refreshLanguage: function () {
       updateToggleButtons();
       renderAltLastMile();
+      refreshBusStopLabels();
+      refreshKantoLabels();
+      if (mapRef) refreshStationLabels(mapRef, true);
+      if (busState.popup) { busState.popup.remove(); busState.popup = null; }
+      if (bikeState.popup) { bikeState.popup.remove(); bikeState.popup = null; }
     },
     getState: function () {
       return {
