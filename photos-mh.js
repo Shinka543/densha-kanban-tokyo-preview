@@ -100,6 +100,52 @@
     return s;
   }
   function prefLabel(p) { return (L[lang()].prefs && L[lang()].prefs[p]) || p; }
+  // Phrase-level translation for pickup place / address / hours free text
+  var PHRASE = [
+    ["観光案内所", { en: "Tourist Information Center", "zh-TW": "觀光服務處", "zh-CN": "旅游咨询处", ko: "관광안내소" }],
+    ["案内所", { en: "Information Center", "zh-TW": "服務處", "zh-CN": "咨询处", ko: "안내소" }],
+    ["ねりま", { en: "Nerima ", "zh-TW": "練馬", "zh-CN": "练马", ko: "네리마 " }],
+    ["年末年始", { en: "New Year holidays", "zh-TW": "年末年初", "zh-CN": "年末年初", ko: "연말연시" }],
+    ["ただし、", { en: "Note: ", "zh-TW": "但", "zh-CN": "但", ko: "단, " }],
+    ["ただし", { en: "Note: ", "zh-TW": "但", "zh-CN": "但", ko: "단 " }],
+    ["はお休みです", { en: " closed", "zh-TW": "休息", "zh-CN": "休息", ko: " 휴무" }],
+    ["お休みです", { en: "closed", "zh-TW": "休息", "zh-CN": "休息", ko: "휴무" }],
+    ["休業日", { en: "Closed", "zh-TW": "休息日", "zh-CN": "休息日", ko: "휴무일" }],
+    ["休館日", { en: "Closed", "zh-TW": "休館日", "zh-CN": "闭馆日", ko: "휴관일" }],
+    ["定休日", { en: "Closed", "zh-TW": "公休日", "zh-CN": "公休日", ko: "정기 휴무" }],
+    ["年中無休", { en: "open daily", "zh-TW": "全年無休", "zh-CN": "全年无休", ko: "연중무휴" }],
+    ["平日", { en: "Weekdays", "zh-TW": "平日", "zh-CN": "平日", ko: "평일" }],
+    ["土日祝", { en: "Weekends/holidays", "zh-TW": "週六日・祝日", "zh-CN": "周六日・节假日", ko: "주말·공휴일" }],
+    ["土曜", { en: "Sat", "zh-TW": "週六", "zh-CN": "周六", ko: "토요일" }],
+    ["日曜", { en: "Sun", "zh-TW": "週日", "zh-CN": "周日", ko: "일요일" }],
+    ["月曜", { en: "Mon", "zh-TW": "週一", "zh-CN": "周一", ko: "월요일" }],
+    ["火曜", { en: "Tue", "zh-TW": "週二", "zh-CN": "周二", ko: "화요일" }],
+    ["水曜", { en: "Wed", "zh-TW": "週三", "zh-CN": "周三", ko: "수요일" }],
+    ["木曜", { en: "Thu", "zh-TW": "週四", "zh-CN": "周四", ko: "목요일" }],
+    ["金曜", { en: "Fri", "zh-TW": "週五", "zh-CN": "周五", ko: "금요일" }],
+    ["祝日", { en: "holidays", "zh-TW": "祝日", "zh-CN": "节假日", ko: "공휴일" }],
+    ["市役所", { en: "City Hall", "zh-TW": "市役所", "zh-CN": "市政府", ko: "시청" }],
+    ["区役所", { en: "Ward Office", "zh-TW": "區役所", "zh-CN": "区政府", ko: "구청" }],
+    ["図書館", { en: "Library", "zh-TW": "圖書館", "zh-CN": "图书馆", ko: "도서관" }],
+    ["博物館", { en: "Museum", "zh-TW": "博物館", "zh-CN": "博物馆", ko: "박물관" }],
+    ["公園", { en: "Park", "zh-TW": "公園", "zh-CN": "公园", ko: "공원" }],
+    ["センター", { en: "Center", "zh-TW": "中心", "zh-CN": "中心", ko: "센터" }],
+    ["東京都", { en: "Tokyo", "zh-TW": "東京都", "zh-CN": "东京都", ko: "도쿄도" }],
+    ["練馬区", { en: "Nerima Ward", "zh-TW": "練馬區", "zh-CN": "练马区", ko: "네리마구" }],
+    ["練馬", { en: "Nerima", "zh-TW": "練馬", "zh-CN": "练马", ko: "네리마" }],
+    ["丁目", { en: "-chome", "zh-TW": "丁目", "zh-CN": "丁目", ko: "초메" }],
+    ["階", { en: "F", "zh-TW": "樓", "zh-CN": "楼", ko: "층" }],
+    ["駅", { en: " Sta.", "zh-TW": "站", "zh-CN": "站", ko: "역" }],
+    ["区", { en: " Ward", "zh-TW": "區", "zh-CN": "区", ko: "구" }],
+    ["市", { en: " City", "zh-TW": "市", "zh-CN": "市", ko: "시" }],
+    ["町", { en: "-cho", "zh-TW": "町", "zh-CN": "町", ko: "초" }]
+  ];
+  function phrase(text) {
+    var out = String(text || ""), l = lang();
+    if (l === "ja" || !out) return out;
+    PHRASE.forEach(function (pair) { var v = pair[1][l]; if (v != null) out = out.split(pair[0]).join(v); });
+    return out;
+  }
   function seriesLabel(s) {
     var m = /第\s*(\d+)\s*弾/.exec(s || "");
     if (!m) return s || "";
@@ -285,10 +331,10 @@
     if (c.gp) links.push('<a href="' + esc(c.gp) + '" target="_blank" rel="noopener noreferrer">' + esc(t("gkp")) + '</a>');
     return (
       '<div class="mh-meta">' +
-        (c.pl ? '<div>📍 <b>' + esc(t("pickup")) + ':</b> ' + esc(c.pl) + '</div>' : '') +
-        (c.ad ? '<div class="mh-addr">' + esc(c.ad) + '</div>' : '') +
-        (nearby && match.pn && match.pn !== c.pl ? '<div class="mh-near">' + esc(t("nearbyNote", { p: match.pn })) + '</div>' : '') +
-        (c.h ? '<div>🕒 <b>' + esc(t("hours")) + ':</b> ' + esc(c.h) + '</div>' : '') +
+        (c.pl ? '<div>📍 <b>' + esc(t("pickup")) + ':</b> ' + esc(phrase(c.pl)) + '</div>' : '') +
+        (c.ad ? '<div class="mh-addr">' + esc(phrase(c.ad)) + '</div>' : '') +
+        (nearby && match.pn && match.pn !== c.pl ? '<div class="mh-near">' + esc(t("nearbyNote", { p: phrase(match.pn) })) + '</div>' : '') +
+        (c.h ? '<div>🕒 <b>' + esc(t("hours")) + ':</b> ' + esc(phrase(c.h)) + '</div>' : '') +
         (links.length ? '<div class="mh-links">' + links.join(" · ") + '</div>' : '') +
       '</div>'
     );
@@ -519,7 +565,7 @@
         '<span class="mhb-img"><img loading="lazy" referrerpolicy="no-referrer" src="' + esc(c.img) + '" alt="' + esc(cardTitle(c)) + '"></span>' +
         '<span class="mhb-name">' + esc(cardTitle(c)) + '</span>' +
         '<span class="mh-status st-' + esc(c.st) + '">' + esc(statusLabel(c.st)) + '</span>' +
-        (c.pl ? '<span class="mhb-place">📍 ' + esc(c.pl) + '</span>' : '');
+        (c.pl ? '<span class="mhb-place">📍 ' + esc(phrase(c.pl)) + '</span>' : '');
       el.onclick = function () { openCardLightbox(c, null); };
       grid.appendChild(el);
     });
