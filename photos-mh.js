@@ -188,7 +188,50 @@
 
   // ---------- Spot photo ----------
   function currentTitle() { var n = $("spotName"); return n ? n.textContent.trim() : ""; }
+  // T-69: spot card shows a manhole card ONLY when the pickup place is
+  // the same facility/address as the spot (verified spot-by-spot for all
+  // 49 spots against kanto-manhole-cards.json; nearest-card distance
+  // alone is NOT used -- e.g. Kappabashi's nearest pickup is 85m away
+  // at a different facility/address and must not be shown).
+  var SPOT_MH_SAME_FACILITY = {
+    tocho_observatory: ["13-100-P1-01"],       // 全国観光PRコーナー, 都庁第一本庁舎1階 (same building)
+    takanawa_gateway_city: ["13-101-S-01"],    // TAKANAWA GATEWAY Travel Service Center (same complex)
+    asukayama_park: ["13-100-F1-01"]           // 飛鳥山おみやげ館, 飛鳥山公園管理事務所内 (same park)
+  };
+  function decorateSpotMh(spotId) {
+    var card = $("spotCard");
+    if (!card) return;
+    var old = card.querySelector(".tic-mh"); if (old) old.remove();
+    var oldTag = card.querySelector(".mh-tic-badge"); if (oldTag) oldTag.remove();
+    var ids = SPOT_MH_SAME_FACILITY[spotId];
+    if (!ids || !ids.length) return;
+    loadMh().then(function (d) {
+      var card2 = $("spotCard");
+      if (!card2 || card2.hidden || card2.dataset.kind !== "spot" || card2.dataset.spotId !== spotId) return;
+      var stale = card2.querySelector(".tic-mh"); if (stale) stale.remove();
+      var cards = ids.map(function (id) { return cardById[id]; }).filter(Boolean);
+      if (!cards.length) return;
+      var sec = document.createElement("div");
+      sec.className = "tic-mh";
+      sec.innerHTML = '<div class="mh-head">🕳️ ' + esc(t("mhTitle")) + ' <span class="mh-count">' + cards.length + '</span></div><div class="mh-items"></div><div class="mh-credit">' + esc(t("credit")) + '</div>';
+      var items = sec.querySelector(".mh-items");
+      cards.forEach(function (c) {
+        var it = document.createElement("div");
+        it.className = "mh-item";
+        it.innerHTML =
+          '<button type="button" class="mh-thumb" aria-label="' + esc(t("viewPhoto")) + '"><img loading="lazy" referrerpolicy="no-referrer" src="' + esc(c.img) + '" alt="' + esc(cardTitle(c)) + '"></button>' +
+          '<div class="mh-body"><div class="mh-name">' + esc(cardTitle(c)) + '</div>' +
+          '<span class="mh-status st-' + esc(c.st) + '">' + esc(statusLabel(c.st)) + '</span>' +
+          cardDetailHtml(c, null) + '</div>';
+        it.querySelector(".mh-thumb").onclick = function () { openCardLightbox(c, null); };
+        items.appendChild(it);
+      });
+      var anchor = $("spotLocker") || $("spotNear");
+      anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+    }).catch(function () {});
+  }
   function decorateSpot(spotId) {
+    decorateSpotMh(spotId); // T-69: also clears stale TIC manhole section
     loadPhotos().then(function (p) {
       var card = $("spotCard");
       if (!p || !card || card.hidden || card.dataset.kind !== "spot" || card.dataset.spotId !== spotId) return;
