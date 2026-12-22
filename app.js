@@ -496,7 +496,10 @@
         var r0 = rows[0], d0 = r0 && !(r0.next && r0.m - nowMin > 180) ? delayOf(r0) : 0;
         if (d0 >= 1) bmsg = bLang() === "ja" ? (l.name + "　先発の" + r0.dest + "ゆきは約" + d0 + "分遅れています") : (bTrLn(l.name, o.id) + " · " + bTrSt(r0.dest) + " · " + bt("delayMin", { m: d0 }));
       }
-      var cols = "minmax(max-content,.55fr) minmax(max-content,1.35fr) minmax(max-content,.9fr) minmax(max-content,1.15fr)";
+      // T-53: minmax(0,...) instead of max-content so long translated
+      // type/destination/note text wraps inside its column on phones
+      // instead of overflowing the LED area and being clipped.
+      var cols = "minmax(0,.55fr) minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1.15fr)";
       html += '<div class="board"><div class="bhead" style="--lc:' + esc(l.color) + '">' +
         (dirDisp ? '<div class="en"><b>' + esc(dirDisp) + "</b></div>" : "") +
         '<span class="lcode">' + esc(code) + '</span>' +
