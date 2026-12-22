@@ -5273,6 +5273,11 @@
       btnLang.addEventListener("click", function (ev) {
         ev.stopPropagation();
         var open = langMenu.hidden;
+        // T-53: the menu lives inside .map-tools (z-index:18) while the mobile
+        // route panel is z-index:35, so an open panel covered all but the
+        // first language option. Close the panel first; the menu then sits
+        // next to the language button with nothing over it.
+        if (open) { var rp = $("routePanel"); if (rp) rp.classList.remove("open"); }
         langMenu.hidden = !open;
         btnLang.setAttribute("aria-expanded", open ? "true" : "false");
       });
