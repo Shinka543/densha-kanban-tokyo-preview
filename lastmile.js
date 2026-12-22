@@ -230,7 +230,9 @@
     lastFetch: 0,
     loading: null,
     layersReady: false,
-    popup: null
+    popup: null,
+    error: false,      // T-62: last load produced no ports at all
+    infoCache: {}      // T-62: station_information rarely changes; cache 30 min
   };
 
   // ---------- HiDPI Canvas Icons ----------
@@ -875,16 +877,43 @@
     return lat >= 34.8 && lat <= 37.0 && lon >= 138.4 && lon <= 141.0;
   }
 
+  // T-62: GBFS payloads are large (HELLO info ~8.4MB raw); a hung request
+  // must not leave the layer silently empty forever.
+  function fetchJsonTimeout(url, ms) {
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms) : null;
+    return fetch(url, ctrl ? { signal: ctrl.signal } : undefined).then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).catch(function (e) {
+      if (timer) clearTimeout(timer);
+      throw e;
+    });
+  }
+
   function loadBikes(force) {
     var now = Date.now();
-    if (!force && bikeState.ports && now - bikeState.lastFetch < 60000) {
+    if (!force && bikeState.ports && bikeState.ports.length && now - bikeState.lastFetch < 60000) {
       return Promise.resolve(bikeState.ports);
     }
     if (bikeState.loading) return bikeState.loading;
+    bikeState.error = false;
+    // T-62: mark loading before fetching so the toggle shows feedback at once.
+    var resolveLoad, rejectLoad;
+    bikeState.loading = new Promise(function (res, rej) { resolveLoad = res; rejectLoad = rej; });
+    updateToggleButtons();
     function fetchPair(infoUrl, statUrl, provider) {
+      var cached = bikeState.infoCache[provider];
+      var infoP = (cached && now - cached.at < 1800000)
+        ? Promise.resolve(cached.data)
+        : fetchJsonTimeout(infoUrl, 20000).then(function (d) {
+            bikeState.infoCache[provider] = { at: Date.now(), data: d };
+            return d;
+          });
       return Promise.all([
-        fetch(infoUrl).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
-        fetch(statUrl).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        infoP,
+        fetchJsonTimeout(statUrl, 20000)
       ]).then(function (res) {
         var infos = (res[0] && res[0].data && res[0].data.stations) || [];
         var stats = (res[1] && res[1].data && res[1].data.stations) || [];
@@ -908,27 +937,66 @@
           });
         });
         return list;
-      }).catch(function () { return []; });
+      }).catch(function () { return null; }); // T-62: null = provider failed (not "zero ports")
     }
-    bikeState.loading = Promise.all([
-      fetchPair(GBFS_DOCOMO_INFO, GBFS_DOCOMO_STAT, "docomo"),
-      fetchPair(GBFS_HELLO_INFO, GBFS_HELLO_STAT, "hello")
-    ]).then(function (res) {
-      bikeState.ports = res[0].concat(res[1]);
-      bikeState.lastFetch = Date.now();
+    // T-62: progressive render — docomo (~1/6 the bytes) usually lands first;
+    // show it immediately instead of waiting for HELLO's 8.4MB info file.
+    var byProvider = { docomo: null, hello: null };
+    function publish() {
+      var merged = (byProvider.docomo || []).concat(byProvider.hello || []);
+      if (merged.length) {
+        bikeState.ports = merged;
+        updateBikeSource();
+        renderAltLastMile();
+      }
+      return merged;
+    }
+    Promise.all([
+      fetchPair(GBFS_DOCOMO_INFO, GBFS_DOCOMO_STAT, "docomo").then(function (l) { byProvider.docomo = l; publish(); return l; }),
+      fetchPair(GBFS_HELLO_INFO, GBFS_HELLO_STAT, "hello").then(function (l) { byProvider.hello = l; publish(); return l; })
+    ]).then(function () {
+      var merged = publish();
       bikeState.loading = null;
-      updateBikeSource();
-      return bikeState.ports;
+      if (merged.length) {
+        bikeState.error = false;
+        bikeState.lastFetch = Date.now();
+      } else {
+        // T-62: total failure must be visible and retryable, not cached empty.
+        bikeState.error = true;
+        bikeState.ports = null;
+        bikeState.lastFetch = 0;
+        if (bikeState.on) showBikeErrorNotice();
+      }
+      updateToggleButtons();
+      renderAltLastMile();
+      resolveLoad(bikeState.ports || []);
     }).catch(function (e) {
       bikeState.loading = null;
-      throw e;
+      bikeState.error = true;
+      updateToggleButtons();
+      rejectLoad(e);
     });
     return bikeState.loading;
   }
 
+  // T-62: explicit offline notice instead of a silently empty map.
+  function showBikeErrorNotice() {
+    if (!mapRef || typeof maplibregl === "undefined") return;
+    if (bikeState.popup) bikeState.popup.remove();
+    var c = mapRef.getCenter();
+    bikeState.popup = new maplibregl.Popup({ closeButton: true, maxWidth: "280px", className: "lm-popup" })
+      .setLngLat([c.lng, c.lat])
+      .setHTML('<div class="lm-pop bike-pop"><div class="lmp-title">⚠ ' + escHtml(lt("bikeErr")) + '</div>' +
+        '<div class="lmp-src">' + escHtml(lt("bikeSrc")) + '</div></div>')
+      .addTo(mapRef);
+  }
+
   function setupBikeLayers() {
     var map = mapRef;
-    if (!map || bikeState.layersReady) return;
+    if (!map) return;
+    // T-62: if the style was reloaded the layers are gone; allow re-setup.
+    if (bikeState.layersReady && map.getLayer("bike-points")) return;
+    bikeState.layersReady = false;
     if (!map.hasImage("bike-docomo-icon")) map.addImage("bike-docomo-icon", createBicycleIcon("docomo"), { pixelRatio: 2 });
     if (!map.hasImage("bike-hello-icon")) map.addImage("bike-hello-icon", createBicycleIcon("hello"), { pixelRatio: 2 });
 
@@ -1041,6 +1109,11 @@
     setupBikeLayers();
     var src = mapRef.getSource("gbfs-bikes-src");
     if (!src) return;
+    // T-62: keep visibility in sync if layers were just re-created.
+    var vis = bikeState.on ? "visible" : "none";
+    ["bike-clusters", "bike-cluster-count", "bike-points"].forEach(function (ly) {
+      if (mapRef.getLayer(ly)) mapRef.setLayoutProperty(ly, "visibility", vis);
+    });
     src.setData({
       type: "FeatureCollection",
       features: bikeState.ports.map(function (pt) {
@@ -1059,7 +1132,11 @@
   function setBikeLayer(on) {
     bikeState.on = !!on;
     updateToggleButtons();
-    if (!mapRef) return;
+    if (!mapRef) {
+      // T-62: toggled before map load — start fetching now, init() applies it.
+      if (bikeState.on) loadBikes(false).catch(function () {});
+      return;
+    }
     setupBikeLayers();
     var vis = bikeState.on ? "visible" : "none";
     ["bike-clusters", "bike-cluster-count", "bike-points"].forEach(function (ly) {
@@ -1132,7 +1209,10 @@
     // 2. Bike Card (docomo + HELLO CYCLING LIVE GBFS)
     if (bikeCard) {
       var bikeHtml = "";
-      if (!bikeState.ports) {
+      if (!bikeState.ports && bikeState.error) {
+        // T-62: explicit failure state with retry via the toggle below.
+        bikeHtml = '<p class="lm-muted">⚠ ' + escHtml(lt("bikeErr")) + '</p>';
+      } else if (!bikeState.ports) {
         bikeHtml = '<p class="lm-muted">' + escHtml(lt("bikeLoading")) + '</p>';
       } else {
         var nearest = bikeState.ports.map(function (pt) {
@@ -1191,8 +1271,11 @@
     }
     if (bBike) {
       bBike.classList.toggle("on", bikeState.on);
+      // T-62: visible loading / error feedback on the toggle itself.
+      bBike.classList.toggle("loading", !!bikeState.loading);
+      bBike.classList.toggle("err", bikeState.on && bikeState.error && !bikeState.loading);
       bBike.setAttribute("aria-pressed", bikeState.on ? "true" : "false");
-      bBike.title = lt("btnBike");
+      bBike.title = bikeState.loading ? lt("bikeLoading") : (bikeState.error ? lt("bikeErr") : lt("btnBike"));
       var blbl = bBike.querySelector(".lm-lbl");
       if (blbl) blbl.textContent = lt("btnBike");
     }
@@ -1211,15 +1294,10 @@
   });
   window.addEventListener("pageshow", function () { refreshBusesForeground(); startBusAnimation(); });
 
-  function init(map, getRefFn) {
-    mapRef = map;
-    refProvider = getRefFn;
-    setupMiniStationIcons(map);
-    setupStationLabels(map);
-    setupBusLayers();
-    setupBikeLayers();
-    updateToggleButtons();
-
+  // T-62: bind toggles as soon as the script runs (it sits after the DOM),
+  // not only after the map finishes loading — taps during map load used to
+  // do nothing at all, which reads as "the bike layer is broken".
+  function bindToggleButtons() {
     var bBus = $("btnBus");
     if (bBus && !bBus._lmBound) {
       bBus._lmBound = true;
@@ -1231,6 +1309,25 @@
       bBike.addEventListener("click", function () { setBikeLayer(!bikeState.on); });
     }
   }
+
+  function init(map, getRefFn) {
+    mapRef = map;
+    refProvider = getRefFn;
+    bindToggleButtons();
+    // T-62: one setup throwing must not kill the remaining layers/buttons.
+    [function () { setupMiniStationIcons(map); },
+     function () { setupStationLabels(map); },
+     setupBusLayers,
+     setupBikeLayers].forEach(function (fn) {
+      try { fn(); } catch (e) { if (window.console) console.warn("[lastmile] setup failed", e); }
+    });
+    updateToggleButtons();
+    // T-62: apply toggles the user flipped before the map was ready.
+    if (busState.on) setBusLayer(true);
+    if (bikeState.on) setBikeLayer(true);
+  }
+
+  bindToggleButtons(); // T-62: script runs after the toolbar DOM exists
 
   window.DKT_LASTMILE = {
     init: init,
