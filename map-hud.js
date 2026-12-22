@@ -1456,10 +1456,14 @@
     var badgeByProfile = { fastest: t("badgeFastest"), fewest: t("badgeFewest"), lesswalk: t("badgeMinWalk") };
     var seen = {};
     found.forEach(function (r, idx) {
-      r.color = ROUTE_COLORS[idx % ROUTE_COLORS.length];
+      // T-56: keep the profile colour even when only the selected route is
+      // returned (idx is then 0); colour was assigned on the full list.
+      if (!r.color) r.color = ROUTE_COLORS[idx % ROUTE_COLORS.length];
       var base = badgeByProfile[r.profile] || t("badgeAlt");
-      // T-55: same corridor as an earlier card -> say so instead of hiding the card
-      r.badge = seen[r.sig] ? base + "・" + t("badgeSameRoute") : base;
+      // Same corridor as an earlier profile -> say so. The flag survives
+      // language switches, when only the selected route remains to re-badge.
+      if (seen[r.sig]) r.sameRoute = true;
+      r.badge = r.sameRoute ? base + "・" + t("badgeSameRoute") : base;
       seen[r.sig] = true;
     });
   }
@@ -1480,8 +1484,10 @@
     var goalSet = {};
     dNodes.forEach(function (idx) { goalSet[idx] = true; });
 
-    // T-55: one card per profile (最速/乗換少/徒歩少), always all three.
-    // Same corridor is kept and badged 同じルート, never hidden by dedup.
+    // T-56: compute all three profiles (最速/乗換少/徒歩少) so a same-corridor
+    // result can be badged 同じルート, but return only the selected tab's
+    // route: the left column shows a single card whose content, detail list
+    // and map line switch with the tab. The other cards are removed, not hidden.
     var order = ["fastest", "fewest", "lesswalk"];
     var found = [];
     var seenSig = {};
@@ -1513,17 +1519,19 @@
       } else break;
     }
 
-    // Limit to 3 routes. The fastest (lowest estimated minutes, tie -> fewer transfers -> less walking)
-    // is listed first, selected by default, and badged 最短・おすすめ. Other badges must match the metrics:
-    // 最少乗換 only if no other candidate has fewer transfers, 徒歩最小 only if none has less walking.
+    // Badge/colour on the full profile-ordered list first, so the selected
+    // route keeps its profile badge (最短・おすすめ / 最少乗換 / 徒歩最小),
+    // its profile colour, and the 同じルート suffix when applicable.
     found = found.slice(0, 3);
-    // T-55: selected tab's card first (highlight follows the tab), others keep profile order
-    found.sort(function (a, b) {
-      var pa = a.profile === state.mode ? 0 : 1, pb = b.profile === state.mode ? 0 : 1;
-      if (pa !== pb) return pa - pb;
-      return order.indexOf(a.profile) - order.indexOf(b.profile);
-    });
     assignRouteBadges(found);
+
+    // T-56: single card — keep only the selected tab's route (default 最速).
+    // Fall back to the first route if that profile produced nothing.
+    var selected = null;
+    for (var si = 0; si < found.length; si++) {
+      if (found[si].profile === state.mode) { selected = found[si]; break; }
+    }
+    found = selected ? [selected] : found.slice(0, 1);
 
     // Pick well-separated callout points on each route so floating HUD cards never collide
     var pickedPts = [];
