@@ -1869,3 +1869,15 @@ button{font-family:inherit;color:inherit}
 /* T-59: delay note in floating station panel */
 .mlb-delay{display:block;font-size:11px;color:#fbbf24;font-weight:600}
 .mlb-cd{font-size:11px;opacity:.85}
+
+/* ===== T-61: language menu above the floating station panel =====
+   Root cause: .lang-menu has z-index:40, but it lives inside .map-tools
+   (z-index:18), which creates a stacking context — so the menu's effective
+   layer is 18, below the mobile floating station panel (.map-led-board,
+   z-index:22) and the OSM attribution chip (z-index:41). With the panel
+   open, the menu's lower options (한국어) were covered (Su's screenshot
+   2026-12-23). While the menu is open, lift the whole tools column above
+   the panel, route panel (35), legend (26), popups (27) and attribution
+   (41), but keep it below the board drawer (45). map-hud.js also closes
+   the floating panel when the menu opens, so nothing fights for space. */
+body:has(#langMenu:not([hidden])) .map-tools{z-index:44}
