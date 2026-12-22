@@ -353,7 +353,7 @@
       hndHead: "✈ 羽田空港リアルタイム便（ODPT）", hndLoading: "ODPT取得中…",
       hndCounts: "到着 {a}便 ・ 出発 {d}便", hndArr: "到着", hndDep: "出発",
       pathwaysBadge: "♿ GTFS-Pathways 対象駅（{hubs}）",
-      stopoverBadge: "★ 寄り道中", stopoverExit: "寄り道解除",
+      stopoverSub: "途中下車", questExit: "通常ルートへ", stopoverBadge: "★ 寄り道中", stopoverExit: "寄り道解除", approxMinParen: "（約{m}分）", walkApproxM: "徒歩約{w}m", questLoopBadge: " 観光回遊", questLoopFare: "3スポット周遊", questLoopMain: "{title} ｜ 移動計 約{m}分（概算）", totalApproxMin: "計 約{m}分（概算）",
       approachNote: "📍 駅接近（{st}・約{d}）", nextDayPrefix: "翌", roleBoard: "駅看板情報の駅", lockerNone: "この駅の公式確認済みロッカー情報は未登録です", odptStatusHead: "📡 ODPT リアルタイム運行情報（実データ）", odptStatusWarn: "遅延・変更 {n}件 / 全{tot}路線", odptStatusOk: "全{tot}路線 平常運転", odptStatusOkSub: "ODPT公式運行情報を受信中。現在、大きな運転見合わせはありません。", odptKindSuspend: "運休・見合わせ", odptKindDelay: "遅延", odptKindNotice: "お知らせ", odptStatusNormalCount: "ほか{n}路線は平常運転", altDetailsSummary: "詳細情報（運行情報・バス・自転車）", altOtherLines: "その他の路線の運行情報 {n}件", altRouteLinesOk: "現在のルートの路線に遅延・変更はありません"
     },
     en: {
@@ -384,7 +384,7 @@
       hndHead: "✈ Haneda Airport Live Flights (ODPT)", hndLoading: "Loading ODPT…",
       hndCounts: "{a} arrivals · {d} departures", hndArr: "Arrivals", hndDep: "Departures",
       pathwaysBadge: "♿ GTFS-Pathways Hub ({hubs})",
-      stopoverBadge: "★ Stopover", stopoverExit: "Clear Stopover",
+      stopoverSub: "En-Route Stopover", questExit: "Back to normal route", stopoverBadge: "★ Stopover", stopoverExit: "Clear Stopover", approxMinParen: " (~{m} min)", walkApproxM: "Walk ~{w}m", questLoopBadge: " Sightseeing loop", questLoopFare: "3-spot loop", questLoopMain: "{title} | Travel ~{m} min (est.)", totalApproxMin: "Total ~{m} min (est.)",
       approachNote: "📍 Approaching {st} (~{d})", nextDayPrefix: "+1 ", roleBoard: "Board station", lockerNone: "No verified locker info registered for this station", odptStatusHead: "📡 ODPT Live Service Status", odptStatusWarn: "{n} delays/notices / {tot} lines", odptStatusOk: "All {tot} lines normal", odptStatusOkSub: "Receiving official ODPT live service status. No major suspensions.", odptKindSuspend: "Suspended", odptKindDelay: "Delay", odptKindNotice: "Notice", odptStatusNormalCount: "{n} other lines operating normally", altDetailsSummary: "Details (service status, buses, bikes)", altOtherLines: "Service notices on other lines: {n}", altRouteLinesOk: "No delays or changes on your current route lines"
     },
     "zh-TW": {
@@ -415,7 +415,7 @@
       hndHead: "✈ 羽田機場即時航班（ODPT）", hndLoading: "正在取得 ODPT…",
       hndCounts: "抵達 {a}班・出發 {d}班", hndArr: "抵達", hndDep: "出發",
       pathwaysBadge: "♿ GTFS-Pathways 支援樞紐（{hubs}）",
-      stopoverBadge: "★ 順遊中", stopoverExit: "取消順遊",
+      stopoverSub: "途中順遊", questExit: "回到一般路線", stopoverBadge: "★ 順遊中", stopoverExit: "取消順遊", approxMinParen: "（約{m}分）", walkApproxM: "步行約{w}m", questLoopBadge: " 觀光周遊", questLoopFare: "3景點周遊", questLoopMain: "{title} ｜ 移動共約{m}分（估算）", totalApproxMin: "共約{m}分（估算）",
       approachNote: "📍 接近車站（{st}・約{d}）", nextDayPrefix: "次日 ", roleBoard: "目前看板車站", lockerNone: "此站尚無官方已驗證的置物櫃資料", odptStatusHead: "📡 ODPT 即時運行狀態（實際資料）", odptStatusWarn: "誤點・異動 {n}件／共 {tot} 條路線", odptStatusOk: "全 {tot} 條路線正常行駛", odptStatusOkSub: "正在接收 ODPT 官方即時運行狀態，目前無重大停駛。", odptKindSuspend: "停駛", odptKindDelay: "誤點", odptKindNotice: "運行通知", odptStatusNormalCount: "其他 {n} 條路線正常行駛", altDetailsSummary: "詳細資訊（運行狀態・公車・單車）", altOtherLines: "其他路線另有 {n} 件運行資訊", altRouteLinesOk: "目前路線所經路線無誤點・異動"
     },
     "zh-CN": {
@@ -446,7 +446,7 @@
       hndHead: "✈ 羽田机场实时航班（ODPT）", hndLoading: "正在获取 ODPT…",
       hndCounts: "到达 {a}班・出发 {d}班", hndArr: "到达", hndDep: "出发",
       pathwaysBadge: "♿ GTFS-Pathways 支持枢纽（{hubs}）",
-      stopoverBadge: "★ 顺游中", stopoverExit: "取消顺游",
+      stopoverSub: "途中顺游", questExit: "回到一般路线", stopoverBadge: "★ 顺游中", stopoverExit: "取消顺游", approxMinParen: "（约{m}分）", walkApproxM: "步行约{w}m", questLoopBadge: " 观光周游", questLoopFare: "3景点周游", questLoopMain: "{title} ｜ 移动共约{m}分（估算）", totalApproxMin: "共约{m}分（估算）",
       approachNote: "📍 接近车站（{st}・约{d}）", nextDayPrefix: "次日 ", roleBoard: "当前看板车站", lockerNone: "此站尚无官方已验证的储物柜信息", odptStatusHead: "📡 ODPT 实时运行状态（实际数据）", odptStatusWarn: "晚点・变更 {n}条／共 {tot} 条线路", odptStatusOk: "全 {tot} 条线路正常运行", odptStatusOkSub: "正在接收 ODPT 官方实时运行状态，目前无重大停运。", odptKindSuspend: "停运", odptKindDelay: "晚点", odptKindNotice: "运行通知", odptStatusNormalCount: "其他 {n} 条线路正常运行", altDetailsSummary: "详细信息（运行状态・公交・单车）", altOtherLines: "其他线路另有 {n} 条运行信息", altRouteLinesOk: "当前路线所经线路无晚点・变更"
     },
     ko: {
@@ -477,7 +477,7 @@
       hndHead: "✈ 하네다 공항 실시간 항공편 (ODPT)", hndLoading: "ODPT 불러오는 중…",
       hndCounts: "도착 {a}편 · 출발 {d}편", hndArr: "도착", hndDep: "출발",
       pathwaysBadge: "♿ GTFS-Pathways 대상역 ({hubs})",
-      stopoverBadge: "★ 경유 중", stopoverExit: "경유 해제",
+      stopoverSub: "경유 관광", questExit: "일반 경로로", stopoverBadge: "★ 경유 중", stopoverExit: "경유 해제", approxMinParen: " (약 {m}분)", walkApproxM: "도보 약 {w}m", questLoopBadge: " 관광 순회", questLoopFare: "3곳 순회", questLoopMain: "{title} | 이동 약 {m}분 (추정)", totalApproxMin: "합계 약 {m}분 (추정)",
       approachNote: "📍 역 접근 ({st} · 약 {d})", nextDayPrefix: "익일 ", roleBoard: "전광판 역", lockerNone: "이 역의 공식 확인된 보관함 정보가 등록되어 있지 않습니다", odptStatusHead: "📡 ODPT 실시간 운행 정보", odptStatusWarn: "지연·변경 {n}건 / 전체 {tot}개 노선", odptStatusOk: "전체 {tot}개 노선 정상 운행", odptStatusOkSub: "ODPT 공식 실시간 운행 정보를 수신 중입니다. 현재 큰 운행 중단은 없습니다.", odptKindSuspend: "운행 중지", odptKindDelay: "지연", odptKindNotice: "운행 안내", odptStatusNormalCount: "다른 {n}개 노선 정상 운행", altDetailsSummary: "상세 정보 (운행 정보・버스・자전거)", altOtherLines: "다른 노선 운행 정보 {n}건", altRouteLinesOk: "현재 경로 노선에 지연·변경이 없습니다"
     }
   };
@@ -578,6 +578,7 @@
     var simTag = document.querySelector("#simControlBar .sim-tag"); if (simTag) simTag.textContent = t("simTag");
     var altH3 = document.querySelector("#paneAlt .alt-sec-head h3"); if (altH3) altH3.textContent = t("altSecHead");
     updateOdptPill();
+    if (typeof updateSampleTag === "function") updateSampleTag();
     if (window.DKT && window.DKT.refreshLang) window.DKT.refreshLang();
     localizeDataPane();
     if (window.DKT_LASTMILE && window.DKT_LASTMILE.refreshLanguage) window.DKT_LASTMILE.refreshLanguage();
@@ -933,7 +934,7 @@
       note +
       lockerItemsHtml(info, null, true) +
       '<div class="lk-foot">' + lockerPillsHtml(info, true) + '<span class="lk-avail">' + escHtml(t("lockerAvail")) + '</span></div>' +
-      '<div class="lk-src">' + escHtml(t("srcLabel")) + ': ' + escHtml(info.src) + '</div>';
+      '<div class="lk-src">' + escHtml(t("srcLabel")) + ': ' + escHtml(phraseI18n(info.src)) + '</div>';
     el.hidden = false;
   }
 
@@ -948,7 +949,7 @@
     return '<div class="dlk-card"><div class="dlk-head"><span class="lk-role">' + escHtml(roleLbl) + '・' + escHtml(stDisp) + '</span>' +
       lockerPillsHtml(info, true) + '</div>' +
       lockerItemsHtml(info, 0, true) +
-      '<div class="lk-foot"><span class="lk-avail">' + escHtml(t("lockerAvail")) + '</span><span class="lk-src">' + escHtml(t("srcLabel")) + ': ' + escHtml(info.src) + '</span></div></div>';
+      '<div class="lk-foot"><span class="lk-avail">' + escHtml(t("lockerAvail")) + '</span><span class="lk-src">' + escHtml(t("srcLabel")) + ': ' + escHtml(phraseI18n(info.src)) + '</span></div></div>';
   }
 
   function renderDrawerLockers() {
@@ -979,6 +980,14 @@
 
   var HUB_STATIONS = ["東京", "新宿", "渋谷", "池袋", "品川", "新橋", "国際展示場", "上野", "浅草", "秋葉原", "羽田空港第１・第２ターミナル"];
 
+  var QUEST_I18N = {
+    classic: { "zh-TW": ["經典王道巡遊", "淺草・晴空塔・東京鐵塔一線巡遊的定番觀光路線。"], "zh-CN": ["经典王道巡游", "浅草・晴空塔・东京塔一线巡游的经典观光路线。"], ko: ["클래식 하이라이트 순회", "아사쿠사·스카이트리·도쿄타워를 잇는 정석 관광 루프."] },
+    shrine: { "zh-TW": ["神社・公園巡遊", "都心神社庭園與美術館的療癒散步路線。"], "zh-CN": ["神社・公园巡游", "神社与绿意公园的治愈路线。"], ko: ["신사·공원 순회", "신사와 녹음 공원을 도는 힐링 루프."] },
+    neon: { "zh-TW": ["次文化＆夜景巡遊", "秋葉原到澀谷再到臨海副都心夜景的城市路線。"], "zh-CN": ["二次元＆夜景巡游", "动漫街区与东京夜景路线。"], ko: ["서브컬처＆야경 순회", "애니메이션 거리와 도쿄 야경 루프."] },
+    haneda: { "zh-TW": ["羽田極限觀光", "轉機數小時制霸羽田→東京站・皇居→淺草寺的彈丸路線。"], "zh-CN": ["羽田极限观光", "转机空档也能玩的羽田周边路线。"], ko: ["하네다 극한 관광", "환승 대기 시간에도 즐길 수 있는 하네다 주변 루프."] }
+  };
+  function questTitle(q) { var m = QUEST_I18N[q.id]; return currentLang === "ja" ? q.title : (m && m[currentLang] ? m[currentLang][0] : (q.titleEn || q.title)); }
+  function questSub(q) { var m = QUEST_I18N[q.id]; return currentLang === "ja" ? q.sub : (m && m[currentLang] ? m[currentLang][1] : (q.subEn || q.sub)); }
   var ROUTE_COLORS = ["#00f0ff", "#e843ff", "#00ff9d"];
   var GTFS_PATHWAYS_HUBS = {
     "東京": true, "新宿": true, "池袋": true, "渋谷": true, "品川": true, "高輪ゲートウェイ": true
@@ -2011,12 +2020,12 @@
   function ticAddr(tic) {
     var a = (tic && tic.addr) || "";
     var i = a.indexOf(" / ");
-    if (i < 0) return a;
-    return currentLang === "en" ? a.slice(i + 3).trim() : a.slice(0, i).trim();
+    if (i < 0) return phraseI18n(a);
+    return currentLang === "en" ? a.slice(i + 3).trim() : phraseI18n(a.slice(0, i).trim());
   }
   function ticAccess(tic) {
     if (!tic) return "";
-    return currentLang === "en" && tic.accessEn ? tic.accessEn : (tic.access || "");
+    return currentLang === "en" && tic.accessEn ? tic.accessEn : phraseI18n(tic.access || "");
   }
   function ticServices(tic) {
     if (!tic) return "";
@@ -2032,10 +2041,72 @@
       h = h.replace(/（\s*休業日\s*\/\s*Closed\s*[:：]?\s*/g, "（" + t("ticClosed") + "：");
       h = h.replace(/休業日\s*\/\s*Closed\s*[:：]?/g, t("ticClosed") + "：");
     }
-    return h;
+    return phraseI18n(h);
   }
   function lockerItemText(it) {
     return trLk(it.ja, it.en);
+  }
+  // Phrase-level translation for address / hours / access free text (proper nouns kept)
+  var PHRASE_I18N = [
+    ["年末年始", { en: "New Year holidays", "zh-TW": "年末年初", "zh-CN": "年末年初", ko: "연말연시" }],
+    ["ただし、", { en: "Note: ", "zh-TW": "但", "zh-CN": "但", ko: "단, " }],
+    ["ただし", { en: "Note: ", "zh-TW": "但", "zh-CN": "但", ko: "단 " }],
+    ["はお休みです", { en: " closed", "zh-TW": "休息", "zh-CN": "休息", ko: " 휴무" }],
+    ["お休みです", { en: "closed", "zh-TW": "休息", "zh-CN": "休息", ko: "휴무" }],
+    ["休業日", { en: "Closed", "zh-TW": "休息日", "zh-CN": "休息日", ko: "휴무일" }],
+    ["休館日", { en: "Closed", "zh-TW": "休館日", "zh-CN": "闭馆日", ko: "휴관일" }],
+    ["定休日", { en: "Closed", "zh-TW": "公休日", "zh-CN": "公休日", ko: "정기 휴무" }],
+    ["年中無休", { en: "open daily", "zh-TW": "全年無休", "zh-CN": "全年无休", ko: "연중무휴" }],
+    ["固定公休なし", { en: "no fixed closing day", "zh-TW": "無固定公休", "zh-CN": "无固定公休", ko: "고정 휴무 없음" }],
+    ["統一公休なし", { en: "no fixed closing day", "zh-TW": "無統一公休", "zh-CN": "无统一公休", ko: "고정 휴무 없음" }],
+    ["公休なし", { en: "no closing day", "zh-TW": "無公休", "zh-CN": "无公休", ko: "휴무 없음" }],
+    ["常時開放", { en: "always open", "zh-TW": "常時開放", "zh-CN": "全天开放", ko: "상시 개방" }],
+    ["常時開園", { en: "always open", "zh-TW": "常時開園", "zh-CN": "全天开园", ko: "상시 개원" }],
+    ["店舗により異なる", { en: "varies by shop", "zh-TW": "依店舖而定", "zh-CN": "依店铺而定", ko: "점포마다 다름" }],
+    ["店舖各自", { en: "varies by shop", "zh-TW": "店舖各自", "zh-CN": "店铺各自", ko: "점포마다 다름" }],
+    ["店舗各自", { en: "varies by shop", "zh-TW": "店舖各自", "zh-CN": "店铺各自", ko: "점포마다 다름" }],
+    ["施設各自", { en: "varies by facility", "zh-TW": "設施各自", "zh-CN": "设施各自", ko: "시설마다 다름" }],
+    ["平日", { en: "Weekdays", "zh-TW": "平日", "zh-CN": "平日", ko: "평일" }],
+    ["土日祝", { en: "Weekends/holidays", "zh-TW": "週六日・祝日", "zh-CN": "周六日・节假日", ko: "주말·공휴일" }],
+    ["土曜", { en: "Sat", "zh-TW": "週六", "zh-CN": "周六", ko: "토요일" }],
+    ["日曜", { en: "Sun", "zh-TW": "週日", "zh-CN": "周日", ko: "일요일" }],
+    ["月曜", { en: "Mon", "zh-TW": "週一", "zh-CN": "周一", ko: "월요일" }],
+    ["火曜", { en: "Tue", "zh-TW": "週二", "zh-CN": "周二", ko: "화요일" }],
+    ["水曜", { en: "Wed", "zh-TW": "週三", "zh-CN": "周三", ko: "수요일" }],
+    ["木曜", { en: "Thu", "zh-TW": "週四", "zh-CN": "周四", ko: "목요일" }],
+    ["金曜", { en: "Fri", "zh-TW": "週五", "zh-CN": "周五", ko: "금요일" }],
+    ["祝日", { en: "holidays", "zh-TW": "祝日", "zh-CN": "节假日", ko: "공휴일" }],
+    ["徒歩", { en: "walk", "zh-TW": "步行", "zh-CN": "步行", ko: "도보" }],
+    ["すぐ", { en: "right by", "zh-TW": "即達", "zh-CN": "即达", ko: "바로 앞" }],
+    ["観光案内所", { en: "Tourist Information Center", "zh-TW": "觀光服務處", "zh-CN": "旅游咨询处", ko: "관광안내소" }],
+    ["案内所", { en: "Information Center", "zh-TW": "服務處", "zh-CN": "咨询处", ko: "안내소" }],
+    ["東京都", { en: "Tokyo", "zh-TW": "東京都", "zh-CN": "东京都", ko: "도쿄도" }],
+    ["神奈川県", { en: "Kanagawa", "zh-TW": "神奈川縣", "zh-CN": "神奈川县", ko: "가나가와현" }],
+    ["千葉県", { en: "Chiba", "zh-TW": "千葉縣", "zh-CN": "千叶县", ko: "지바현" }],
+    ["埼玉県", { en: "Saitama", "zh-TW": "埼玉縣", "zh-CN": "埼玉县", ko: "사이타마현" }],
+    ["茨城県", { en: "Ibaraki", "zh-TW": "茨城縣", "zh-CN": "茨城县", ko: "이바라키현" }],
+    ["栃木県", { en: "Tochigi", "zh-TW": "櫪木縣", "zh-CN": "栃木县", ko: "도치기현" }],
+    ["群馬県", { en: "Gunma", "zh-TW": "群馬縣", "zh-CN": "群马县", ko: "군마현" }],
+    ["練馬区", { en: "Nerima Ward", "zh-TW": "練馬區", "zh-CN": "练马区", ko: "네리마구" }],
+    ["練馬", { en: "Nerima", "zh-TW": "練馬", "zh-CN": "练马", ko: "네리마" }],
+    ["ねりま", { en: "Nerima ", "zh-TW": "練馬", "zh-CN": "练马", ko: "네리마 " }],
+    ["丁目", { en: "-chome", "zh-TW": "丁目", "zh-CN": "丁目", ko: "초메" }],
+    ["番地", { en: "", "zh-TW": "番地", "zh-CN": "番地", ko: "번지" }],
+    ["階", { en: "F", "zh-TW": "樓", "zh-CN": "楼", ko: "층" }],
+    ["駅", { en: " Sta.", "zh-TW": "站", "zh-CN": "站", ko: "역" }],
+    ["区", { en: " Ward", "zh-TW": "區", "zh-CN": "区", ko: "구" }],
+    ["市", { en: " City", "zh-TW": "市", "zh-CN": "市", ko: "시" }],
+    ["町", { en: "-cho", "zh-TW": "町", "zh-CN": "町", ko: "초" }],
+    ["公式", { en: "official", "zh-TW": "官方", "zh-CN": "官方", ko: "공식" }]
+  ];
+  function phraseI18n(text) {
+    var out = String(text || "");
+    if (currentLang === "ja" || !out) return out;
+    PHRASE_I18N.forEach(function (pair) {
+      var v = pair[1][currentLang];
+      if (v != null) out = out.split(pair[0]).join(v);
+    });
+    return out;
   }
 
   // Greedy screen-space declutter: hide labels that would overlap an already placed label.
@@ -2152,7 +2223,7 @@
 
   function toiletName(tl) {
     if (tl && tl.name) {
-      if (currentLang === "en" && tl.loc && tl.loc.en) return tl.loc.en;
+      if (tl.loc && tl.loc[currentLang]) return tl.loc[currentLang];
       return tl.name;
     }
     return t("toiletFallback");
@@ -2875,7 +2946,7 @@
     var sHours = spot.hours || sm.hours || "", sUrl = spot.url || sm.url || "";
     var metaEl = $("spotMeta");
     if (metaEl) {
-      metaEl.innerHTML = (sHours ? '<div>🕒 ' + escHtml(t("spotHours")) + ': ' + escHtml(sHours) + '</div>' : '') +
+      metaEl.innerHTML = (sHours ? '<div>🕒 ' + escHtml(t("spotHours")) + ': ' + escHtml(phraseI18n(sHours)) + '</div>' : '') +
         (sUrl ? '<div>🔗 <a href="' + escHtml(sUrl) + '" target="_blank" rel="noopener noreferrer">' + escHtml(t("spotOfficial")) + ' ↗</a></div>' : '');
       metaEl.hidden = !(sHours || sUrl);
     }
@@ -3111,7 +3182,7 @@
     if (isOrigin || label.indexOf("現在地：") === 0) {
       el.classList.add("beacon-origin");
       el.setAttribute("role", "button");
-      el.setAttribute("title", "🚉 乗車準備・駅看板 / Boarding departure board");
+      el.setAttribute("title", t("legBoardBtn"));
       el.addEventListener("click", function (ev) {
         ev.stopPropagation();
         var dist = null;
@@ -3202,7 +3273,7 @@
       if (near && near.legKey === legKeyOf(seg)) {
         var nb = document.createElement("div");
         nb.className = "gps-near-badge";
-        nb.textContent = t("gpsNearHere", { st: near.name, d: fmtDist(near.dist) });
+        nb.textContent = t("gpsNearHere", { st: trSt(near.name), d: fmtDist(near.dist) });
         div.appendChild(nb);
       }
 
@@ -3240,7 +3311,7 @@
       div.classList.add("leg-tappable");
       div.setAttribute("role", "button");
       div.setAttribute("tabindex", "0");
-      div.setAttribute("aria-label", seg.line + " " + seg.fromName + " → " + seg.toName + " の経由駅を表示");
+      div.setAttribute("aria-label", trLn(seg.line, null, seg.op) + " " + trSt(seg.fromName) + " → " + trSt(seg.toName) + " " + t("showStops", { n: stations.length }));
       div.addEventListener("click", function (ev) {
         if (ev.target.closest && ev.target.closest(".leg-board-btn")) return;
         expandedLegs[key] = !expandedLegs[key];
@@ -3313,12 +3384,12 @@
         var hndHtml = (q.id === "haneda") ? buildHanedaFlightsHtml(3) : "";
         qBanner.innerHTML =
           '<div class="qb-top">' +
-            '<div class="qb-title">' + q.icon + ' ' + q.title + '<span class="qb-title-en">' + q.titleEn + '</span></div>' +
-            '<button type="button" id="btnExitQuest" class="qb-clear">通常ルートへ</button>' +
+            '<div class="qb-title">' + q.icon + ' ' + escHtml(questTitle(q)) + '</div>' +
+            '<button type="button" id="btnExitQuest" class="qb-clear">' + escHtml(t("questExit")) + '</button>' +
           '</div>' +
-          '<div class="qb-sub">' + q.sub + '<br><span style="color:#9bc0e6">' + q.subEn + '</span></div>' +
+          '<div class="qb-sub">' + escHtml(questSub(q)) + '</div>' +
           hndHtml +
-          '<div class="qb-stats"><span>移動計 約' + totalMin + '分（概算）</span><span>乗換徒歩 約' + totalWalk + 'm</span></div>';
+          '<div class="qb-stats"><span>' + escHtml(t("totalApproxMin", { m: totalMin })) + '</span><span>' + escHtml(t("walkDist", { m: totalWalk })) + '</span></div>';
         qBanner.hidden = false;
         var exitBtn = $("btnExitQuest");
         if (exitBtn) exitBtn.onclick = function () {
@@ -3332,8 +3403,8 @@
         var sc = document.createElement("div");
         sc.className = "quest-stop-card";
         sc.innerHTML =
-          '<div class="qsc-head"><span class="qsc-num">' + (idx + 1) + '</span><span>' + escHtml(spotName(sp)) + '（' + escHtml(t("questNear", { st: sp.near })) + '）</span></div>' +
-          (spotSubName(sp) ? '<div class="qsc-en">' + escHtml(spotSubName(sp)) + ' — ' + escHtml(sp.nearEn || sp.near) + '</div>' : "") +
+          '<div class="qsc-head"><span class="qsc-num">' + (idx + 1) + '</span><span>' + escHtml(spotName(sp)) + '（' + escHtml(t("questNear", { st: trSt(sp.near, sp.nearEn) })) + '）</span></div>' +
+          (spotSubName(sp) ? '<div class="qsc-en">' + escHtml(spotSubName(sp)) + ' — ' + escHtml(trSt(sp.near, sp.nearEn)) + '</div>' : "") +
           '<div class="qsc-desc">' + escHtml(spotDesc(sp)) + '</div>';
         stepsEl.appendChild(sc);
         var qInfo = lockerForStation(sp.near) || (SPOT_LOCKER_FALLBACK[sp.id] ? LUGGAGE_STORAGE[SPOT_LOCKER_FALLBACK[sp.id].key] : null);
@@ -3348,10 +3419,10 @@
         }
       });
 
-      $("mobileRouteBadge").textContent = q.icon + " 観光回遊";
+      $("mobileRouteBadge").textContent = q.icon + t("questLoopBadge");
       $("mobileRouteBadge").style.borderColor = "#ffd166";
-      $("mobileRouteMain").textContent = q.title + " ｜ 移動計 約" + totalMin + "分（概算）";
-      $("mobileRouteFare").textContent = "3スポット周遊";
+      $("mobileRouteMain").textContent = t("questLoopMain", { title: currentLang === "ja" ? q.title : (q.titleEn || q.title), m: totalMin });
+      $("mobileRouteFare").textContent = t("questLoopFare");
       setMobileRouteNote("");
       return;
     }
@@ -3364,10 +3435,10 @@
       if (sBanner) {
         sBanner.innerHTML =
           '<div class="qb-top">' +
-            '<div class="qb-title">★ ' + escHtml(t("spotVia").replace(/^\+\s*/, "")) + '：' + escHtml(spotName(spv)) + (spotSubName(spv) ? '<span class="qb-title-en">' + escHtml(spotSubName(spv)) + ' (' + escHtml(spv.near) + ')</span>' : "") + '</div>' +
-            '<button type="button" id="btnExitStopover" class="qb-clear">寄り道解除</button>' +
+            '<div class="qb-title">★ ' + escHtml(t("spotVia").replace(/^\+\s*/, "")) + '：' + escHtml(spotName(spv)) + (spotSubName(spv) ? '<span class="qb-title-en">' + escHtml(spotSubName(spv)) + ' (' + escHtml(trSt(spv.near)) + ')</span>' : "") + '</div>' +
+            '<button type="button" id="btnExitStopover" class="qb-clear">' + escHtml(t("stopoverExit")) + '</button>' +
           '</div>' +
-          '<div class="qb-stats"><span>' + state.origin.name + ' → ' + spv.near + ' → ' + state.dest.name + '</span><span>計 約' + sumMin + '分（概算）</span></div>';
+          '<div class="qb-stats"><span>' + escHtml(trSt(state.origin.name)) + ' → ' + escHtml(trSt(spv.near)) + ' → ' + escHtml(trSt(state.dest.name)) + '</span><span>' + escHtml(t("totalApproxMin", { m: sumMin })) + '</span></div>';
         sBanner.hidden = false;
         var exS = $("btnExitStopover");
         if (exS) exS.onclick = function () {
@@ -3378,10 +3449,10 @@
       state.routes.forEach(function (leg) {
         appendSegmentsWithLockers(stepsEl, leg);
       });
-      $("mobileRouteBadge").textContent = "★ 寄り道中";
+      $("mobileRouteBadge").textContent = t("stopoverBadge");
       $("mobileRouteBadge").style.borderColor = "#ffd166";
-      $("mobileRouteMain").textContent = state.origin.name + "→" + spotName(spv) + "→" + state.dest.name + "（約" + sumMin + "分）";
-      $("mobileRouteFare").textContent = "徒歩約" + sumWalk + "m";
+      $("mobileRouteMain").textContent = trSt(state.origin.name) + "→" + spotName(spv) + "→" + trSt(state.dest.name) + t("approxMinParen", { m: sumMin });
+      $("mobileRouteFare").textContent = t("walkApproxM", { w: sumWalk });
       setMobileRouteNote("");
       return;
     }
@@ -3428,7 +3499,7 @@
         radarEl.innerHTML =
           '<div class="sr-head">' +
             '<span class="sr-title">' + escHtml(t("stopoverTitle")) + '</span>' +
-            '<span class="sr-sub">En-Route Stopover</span>' +
+            '<span class="sr-sub">' + escHtml(t("stopoverSub")) + '</span>' +
           '</div>';
         detours.forEach(function (it) {
           var row = document.createElement("div");
@@ -3437,7 +3508,7 @@
           row.innerHTML =
             '<div class="sr-info">' +
               '<div class="sr-name">' + escHtml(spotName(it.spot)) + (spotSubName(it.spot) ? '<span>' + escHtml(spotSubName(it.spot)) + '</span>' : "") + '</div>' +
-              '<div class="sr-meta">' + escHtml(t("stopoverNear", { st: it.spot.near, d: dTxt })) + '</div>' +
+              '<div class="sr-meta">' + escHtml(t("stopoverNear", { st: trSt(it.spot.near, it.spot.nearEn), d: dTxt })) + '</div>' +
             '</div>' +
             '<button type="button" class="sr-add-btn">' + escHtml(t("stopoverAdd")) + '</button>';
           row.querySelector(".sr-add-btn").addEventListener("click", function () {
@@ -5019,7 +5090,7 @@
     else if (!gps.pos) txt = "📍 " + t("gpsLocating");
     else {
       var st = gps.follow ? t("gpsTracking") : t("gpsPaused");
-      txt = "📍 " + st + (gps.nearest ? " · " + t("gpsNearest", { st: gps.nearest.name, d: fmtDist(gps.nearest.dist) }) : "");
+      txt = "📍 " + st + (gps.nearest ? " · " + t("gpsNearest", { st: trSt(gps.nearest.name), d: fmtDist(gps.nearest.dist) }) : "");
       if (gps.msg) txt += " · " + gps.msg;
     }
     $("gpsLiveText").textContent = txt;
