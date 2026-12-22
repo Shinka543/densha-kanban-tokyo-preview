@@ -590,6 +590,8 @@
     if (!map.getSource("toei-buses-src")) {
       map.addSource("toei-buses-src", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
     }
+    // T-55: bus layers go UNDER station name labels so a passing bus never covers 駅名
+    var beforeLbl = map.getLayer("station-mini-labels") ? "station-mini-labels" : undefined;
     if (!map.getLayer("toei-busstop-icons")) {
       map.addLayer({
         id: "toei-busstop-icons",
@@ -621,7 +623,7 @@
           "text-halo-width": 1.8,
           "text-halo-blur": 0.4
         }
-      });
+      }, beforeLbl);
     }
     if (!map.getLayer("toei-buses-squares")) {
       map.addLayer({
@@ -632,9 +634,11 @@
           "icon-image": "bus-square-icon",
           "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.65, 13, 0.88, 16, 1.05],
           "icon-allow-overlap": true,
+          "icon-ignore-placement": true,
           visibility: "none"
-        }
-      });
+        },
+        paint: { "icon-opacity": 0.9 }
+      }, beforeLbl);
       map.on("mouseenter", "toei-buses-squares", function () { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", "toei-buses-squares", function () { map.getCanvas().style.cursor = ""; });
       map.on("click", "toei-buses-squares", function (e) {
