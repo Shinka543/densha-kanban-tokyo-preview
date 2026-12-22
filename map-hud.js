@@ -5373,7 +5373,13 @@
         // route panel is z-index:35, so an open panel covered all but the
         // first language option. Close the panel first; the menu then sits
         // next to the language button with nothing over it.
-        if (open) { var rp = $("routePanel"); if (rp) rp.classList.remove("open"); }
+        if (open) {
+          var rp = $("routePanel"); if (rp) rp.classList.remove("open");
+          // T-61: also close the floating station panel — it overlaps the
+          // menu's lower options on phones. Mark it dismissed so GPS
+          // proximity does not immediately reopen it under the menu.
+          if (mapBoardStation) { dismissedAutoBoardStationKey = mapBoardStation.key; hideMapBoard(); }
+        }
         langMenu.hidden = !open;
         btnLang.setAttribute("aria-expanded", open ? "true" : "false");
       });
