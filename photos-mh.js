@@ -310,8 +310,14 @@
     ticBar.className = "mh-tic-bar";
     ticBar.hidden = true;
     ticBar.innerHTML = '<button type="button" id="mhBrowserBtn" class="mh-browser-btn"></button>';
-    var host = document.querySelector(".hud-modes") || document.body;
-    host.parentNode.insertBefore(ticBar, host.nextSibling);
+    // T-64: own row in the top HUD stack after the quest (tourism) ribbon:
+    // tourism row shown -> third row; hidden -> second row. Never squeezed
+    // into the modes row (long label wrapped and was covered by the > cue).
+    var quest = $("questRibbon");
+    var top = document.querySelector(".hud-top");
+    if (quest && quest.parentNode) quest.parentNode.insertBefore(ticBar, quest.nextSibling);
+    else if (top) top.appendChild(ticBar);
+    else document.body.appendChild(ticBar);
     ticBar.querySelector("#mhBrowserBtn").onclick = openBrowser;
     return ticBar;
   }
