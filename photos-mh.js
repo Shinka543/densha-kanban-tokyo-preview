@@ -351,20 +351,37 @@
         }, map.getLayer("tic-points") ? "tic-points" : undefined);
       }
       if (map.getLayer("tic-mh-ring")) map.setLayoutProperty("tic-mh-ring", "visibility", ticsOn() ? "visible" : "none");
-      // T-66: all manhole-card distribution places on map (not only TIC-linked)
+      // T-68: gold dot = manhole-card pickup place. Places already at a
+      // tourist information center (same facility/building, or within
+      // ~150m of a TIC gold ring) are NOT marked again to avoid overlap
+      // with the TIC i-marker; only non-TIC distribution places get dots.
       if (!map.getSource("mh-cards-src")) {
-        var feats2 = mh.cards.filter(function (c) { return c.la && c.lo; }).map(function (c) {
+        var atTic = {};
+        Object.keys(mh.tic || {}).forEach(function (k) {
+          (mh.tic[k] || []).forEach(function (x) {
+            if (x.mt === "same_facility" || x.mt === "same_building") atTic[x.id] = true;
+          });
+        });
+        var nearTicRing = function (lo, la) {
+          return (ticCoords || []).some(function (f) {
+            var c = f.geometry.coordinates;
+            return Math.abs(c[0] - lo) < 0.0016 && Math.abs(c[1] - la) < 0.0014;
+          });
+        };
+        var feats2 = mh.cards.filter(function (c) {
+          return c.la && c.lo && !atTic[c.id] && !nearTicRing(c.lo, c.la);
+        }).map(function (c) {
           return { type: "Feature", properties: { id: c.id, st: c.st }, geometry: { type: "Point", coordinates: [c.lo, c.la] } };
         });
         (mh.extra || []).forEach(function (x) {
-          if (x.la && x.lo) feats2.push({ type: "Feature", properties: { id: x.id, st: "active" }, geometry: { type: "Point", coordinates: [x.lo, x.la] } });
+          if (x.la && x.lo && !nearTicRing(x.lo, x.la)) feats2.push({ type: "Feature", properties: { id: x.id, st: "active" }, geometry: { type: "Point", coordinates: [x.lo, x.la] } });
         });
         map.addSource("mh-cards-src", { type: "geojson", data: { type: "FeatureCollection", features: feats2 } });
         map.addLayer({
           id: "mh-card-points", type: "circle", source: "mh-cards-src", minzoom: 11,
-          paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 4, 15, 7],
-            "circle-color": ["match", ["get", "st"], "active", "#f59e0b", "upcoming", "#38bdf8", "#94a3b8"],
-            "circle-stroke-width": 1.4, "circle-stroke-color": "#fff7e0", "circle-opacity": 0.95 }
+          paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 5, 15, 8],
+            "circle-color": ["match", ["get", "st"], "upcoming", "rgba(251,191,36,0.15)", "ended", "#94a3b8", "#fbbf24"],
+            "circle-stroke-width": 2.2, "circle-stroke-color": "#b45309", "circle-opacity": 0.95 }
         });
         map.on("click", "mh-card-points", function (e) {
           var f = e.features && e.features[0]; if (!f) return;
