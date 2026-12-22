@@ -5,6 +5,7 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var TOEI_BUS_URL = "https://api-public.odpt.org/api/v4/odpt:Bus?odpt:operator=odpt.Operator:Toei";
+  var BUS_TT_PROXY = "https://odpt-challenge-proxy.shinka543-odpt.workers.dev/api/bus-timetable"; // T-57
   var GBFS_DOCOMO_INFO = "https://api-public.odpt.org/api/v4/gbfs/docomo-cycle/station_information.json";
   var GBFS_DOCOMO_STAT = "https://api-public.odpt.org/api/v4/gbfs/docomo-cycle/station_status.json";
   var GBFS_HELLO_INFO = "https://api-public.odpt.org/api/v4/gbfs/hellocycling/station_information.json";
@@ -16,6 +17,7 @@
       busTitle: "都営バス リアルタイム位置",
       busRoute: "系統", busNumber: "車両", busFrom: "現在付近", busTerm: "行先",
       busSrc: "出典：ODPT 公開API（都営バス）",
+      busTtTitle: "都営バス 時刻表", busTtNext: "次のバス", busTtIn: "あと{m}分", busTtNone: "本日の残りのバスはありません。", busTtFail: "⚠ 時刻表を取得できませんでした。", busTtLoading: "時刻表を取得中…",
       busCardTitle: "周辺路線バス（都営バス LIVE）",
       busCardTag: "都営バス LIVE",
       busCardNote: "※都営バスはリアルタイム取得中。西武・京王バス等は別途 api.odpt.org キーが必要です。",
@@ -47,6 +49,7 @@
       busTitle: "Toei Bus Live Position",
       busRoute: "Route", busNumber: "Bus", busFrom: "Near stop", busTerm: "To",
       busSrc: "Source: ODPT Public API (Toei Bus)",
+      busTtTitle: "Toei Bus Timetable", busTtNext: "Next buses", busTtIn: "in {m} min", busTtNone: "No more buses today.", busTtFail: "⚠ Could not load the timetable.", busTtLoading: "Loading timetable…",
       busCardTitle: "Local Buses (Toei Bus LIVE)",
       busCardTag: "Toei Bus LIVE",
       busCardNote: "* Toei Bus is live. Seibu / Keio buses require an additional api.odpt.org key.",
@@ -78,6 +81,7 @@
       busTitle: "都營公車即時位置",
       busRoute: "路線", busNumber: "車號", busFrom: "目前附近", busTerm: "開往",
       busSrc: "資料來源：ODPT 公開 API（都營公車）",
+      busTtTitle: "都營公車時刻表", busTtNext: "接下來的班次", busTtIn: "約{m}分後", busTtNone: "今天已無班次。", busTtFail: "⚠ 時刻表取得失敗。", busTtLoading: "正在取得時刻表…",
       busCardTitle: "周邊路線公車（都營公車 LIVE）",
       busCardTag: "都營公車 LIVE",
       busCardNote: "※都營公車為即時連線資料；西武・京王等公車需另行申請 api.odpt.org 金鑰。",
@@ -109,6 +113,7 @@
       busTitle: "都营公交实时位置",
       busRoute: "线路", busNumber: "车号", busFrom: "当前附近", busTerm: "开往",
       busSrc: "数据来源：ODPT 公开 API（都营公交）",
+      busTtTitle: "都营公交时刻表", busTtNext: "接下来的班次", busTtIn: "约{m}分钟后", busTtNone: "今天已无班次。", busTtFail: "⚠ 时刻表获取失败。", busTtLoading: "正在获取时刻表…",
       busCardTitle: "周边线路公交（都营公交 LIVE）",
       busCardTag: "都营公交 LIVE",
       busCardNote: "※都营公交为实时连接数据；西武・京王等公交需另行申请 api.odpt.org 密钥。",
@@ -140,6 +145,7 @@
       busTitle: "도에이 버스 실시간 위치",
       busRoute: "노선", busNumber: "차량", busFrom: "현재 부근", busTerm: "방면",
       busSrc: "출처: ODPT 공개 API (도에이 버스)",
+      busTtTitle: "도에이 버스 시간표", busTtNext: "다음 버스", busTtIn: "{m}분 후", busTtNone: "오늘 남은 버스가 없습니다.", busTtFail: "⚠ 시간표를 불러오지 못했습니다.", busTtLoading: "시간표를 불러오는 중…",
       busCardTitle: "주변 시내버스 (도에이 버스 LIVE)",
       busCardTag: "도에이 버스 LIVE",
       busCardNote: "※ 도에이 버스는 실시간 연동 중입니다. 세이부·게이오 버스는 별도의 api.odpt.org 키가 필요합니다.",
@@ -573,7 +579,7 @@
     sSrc.setData({
       type: "FeatureCollection",
       features: busState.stopsArr.map(function (st) {
-        return { type: "Feature", properties: { ja: st.ja, en: st.en, label: busStopLabel(st.ja, st.en) }, geometry: { type: "Point", coordinates: [st.lng, st.lat] } };
+        return { type: "Feature", properties: { key: st.key, ja: st.ja, en: st.en, label: busStopLabel(st.ja, st.en) }, geometry: { type: "Point", coordinates: [st.lng, st.lat] } };
       })
     });
   }
@@ -664,6 +670,51 @@
           .setLngLat(f.geometry.coordinates.slice())
           .setHTML(html)
           .addTo(map);
+      });
+    }
+    // T-57: click a bus stop -> next Toei departures from the proxy timetable
+    if (!map._dktBusTtBound) {
+      map._dktBusTtBound = true;
+      map.on("mouseenter", "toei-busstop-icons", function () { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", "toei-busstop-icons", function () { map.getCanvas().style.cursor = ""; });
+      map.on("click", "toei-busstop-icons", function (e) {
+        var f = e.features && e.features[0];
+        if (!f) return;
+        var p = f.properties || {};
+        var name = busStopLabel(p.ja, p.en);
+        function popHtml(body) {
+          return '<div class="lm-pop bus-pop">' +
+            '<div class="lmp-head"><span class="lmp-sq">■</span><strong>' + escHtml(lt("busTtTitle")) + '</strong></div>' +
+            '<div class="lmp-title">' + escHtml(name) + '</div>' + body +
+            '<div class="lmp-src">' + escHtml(lt("busSrc")) + '</div></div>';
+        }
+        if (busState.popup) busState.popup.remove();
+        var popup = new maplibregl.Popup({ closeButton: true, maxWidth: "300px", className: "lm-popup" })
+          .setLngLat(f.geometry.coordinates.slice())
+          .setHTML(popHtml('<div class="lmp-meta">' + escHtml(lt("busTtLoading")) + '</div>'))
+          .addTo(map);
+        busState.popup = popup;
+        fetch(BUS_TT_PROXY + "?pole=" + encodeURIComponent(p.key || ""), { headers: { Accept: "application/json" } })
+          .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
+          .then(function (d) {
+            if (!popup.isOpen()) return;
+            var now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
+            var nowMin = now.getHours() * 60 + now.getMinutes();
+            var next = (d.departures || []).map(function (x) {
+              var m = String(x.time || "").match(/(\d+):(\d+)/);
+              x._min = m ? (+m[1]) * 60 + (+m[2]) : -1;
+              return x;
+            }).filter(function (x) { return x._min >= nowMin; }).slice(0, 5);
+            if (!next.length) { popup.setHTML(popHtml('<div class="lmp-meta">' + escHtml(lt("busTtNone")) + '</div>')); return; }
+            var rows = next.map(function (x) {
+              return '<div><b>' + escHtml(x.time) + '</b> ' + escHtml(x.route) + ' ' + escHtml(x.destination) +
+                ' <span class="lmp-note">(' + escHtml(lt("busTtIn", { m: x._min - nowMin })) + ')</span></div>';
+            }).join("");
+            popup.setHTML(popHtml('<div class="lmp-meta"><div><b>' + escHtml(lt("busTtNext")) + '</b></div>' + rows + '</div>'));
+          })
+          .catch(function () {
+            if (popup.isOpen()) popup.setHTML(popHtml('<div class="lmp-meta">' + escHtml(lt("busTtFail")) + '</div>'));
+          });
       });
     }
     busState.layersReady = true;
@@ -786,7 +837,7 @@
         features: busState.stopsArr.map(function (st) {
           return {
             type: "Feature",
-            properties: { ja: st.ja, en: st.en, label: busStopLabel(st.ja, st.en) },
+            properties: { key: st.key, ja: st.ja, en: st.en, label: busStopLabel(st.ja, st.en) },
             geometry: { type: "Point", coordinates: [st.lng, st.lat] }
           };
         })
