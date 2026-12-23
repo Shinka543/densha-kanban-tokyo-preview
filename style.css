@@ -1946,3 +1946,24 @@ html[lang="en"] .od-lbl{white-space:nowrap}
 .walk-src{margin-top:6px;font-size:11px;color:#94a3b8}
 .walk-close{position:absolute;top:6px;right:8px;border:0;background:transparent;color:#e6fff5;font-size:18px;cursor:pointer}
 @media (min-width:900px){.walk-card{left:auto;right:16px;width:380px}}
+
+/* T-72 walking mode: shrunken bottom bar, blue-dot route markers */
+body.walk-mode .mobile-route-bar,
+body.walk-mode .sample-tag,
+body.walk-mode .hud-actions,
+body.walk-mode .route-panel,
+body.walk-mode .gps-live-pill,
+body.walk-mode .spot-card,
+body.walk-mode .map-led-board{display:none!important}
+body.walk-mode .od-swap,
+body.walk-mode .od-gps{display:none}
+body.walk-mode .od-btn{pointer-events:none}
+body.walk-mode .od-lbl{display:none}
+.walk-card{left:12px;right:12px;bottom:calc(var(--hud-bottom-h,64px) + 10px);max-width:520px;padding:10px 42px 10px 14px;border-radius:16px;border:1px solid rgba(37,99,235,.65);background:rgba(4,14,32,.95);color:#eef6ff}
+.walk-main{font-size:20px;font-weight:800;line-height:1.25}
+.walk-sub{font-size:13px;color:#bfdbfe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.walk-pin{width:30px;height:30px;position:relative;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.55))}
+.walk-pin::before{content:"";position:absolute;left:3px;top:0;width:24px;height:24px;border-radius:50% 50% 50% 0;background:#e11d48;border:2px solid #fff;transform:rotate(-45deg);box-sizing:border-box}
+.walk-pin span{position:absolute;left:11px;top:8px;width:8px;height:8px;border-radius:50%;background:#1f2937;z-index:1}
+.walk-time-label{pointer-events:none;padding:4px 10px;border-radius:8px;background:#1d4ed8;color:#fff;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+@media (min-width:900px){.walk-card{left:auto;right:16px;width:380px}}
