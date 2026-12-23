@@ -74,7 +74,7 @@
       planeArr: "ARR 到着", planeDep: "DEP 出発", planeSched: "定刻", planeAct: "実績/見込",
       planeAircraft: "機材", planeStatus: "状況",
       planeNote: "※ 羽田・成田 ODPT 時刻表に基づく推定航跡",
-      btnToilets: "トイレ", toiletAll: "すべて", toiletW: "多機能・車いす", toiletB: "おむつ交換台", toiletF: "無料", toiletH: "24時間", toiletNearTitle: "近くのトイレ3件", toiletRefGps: "現在地から", toiletRefMap: "地図の中心から", toiletFallback: "公衆トイレ", toiletDist: "約{d}・徒歩約{n}分（目安）", toiletPaid: "有料", toiletNone: "条件に合うトイレが見つかりません", toiletLoading: "読み込み中…", toiletError: "トイレ情報を読み込めませんでした", nearToilet: "近くのトイレ", convStore: "コンビニ・スーパー", supermarket: "スーパー", convHours: "営業時間", convHoursUnknown: "営業時間不明", spotHours: "営業・開放時間", spotOfficial: "公式サイト", convZoom: "拡大するとコンビニを表示", convLoading: "コンビニ読み込み中…", convError: "コンビニ情報を読み込めませんでした", nrtHead: "✈ 成田空港リアルタイム便（JAL・ANAのみ）", nrtNote: "※ 成田はJAL・ANA便のみ表示", airportBus: "空港バス（リムジン）", airportBusNote: "共同運行事業者のGTFS時刻表", walkBtn: "🚶 ここまで徒歩", walkTitle: "徒歩ルート", walkSummary: "約{d}・徒歩約{n}分", walkLoading: "徒歩ルート計算中…", walkFail: "ルートを取得できませんでした（直線の目安を表示）", walkEst: "直線距離の目安", walkNoGps: "GPSがオフのため出発駅から表示しています。現在地から見るにはGPSをオンにしてください", walkFromStation: "出発駅（{st}）から", walkBusHint: "🚌 近くのバス停: {name}（目的地から約{d}）バスも利用できます", walkBusBtn: "バス停と時刻表を見る", walkSrc: "徒歩ルート: OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n}分・{d}", walkMinLabel: "{n}分", walkArrive: "到着 {time}", walkCurrent: "現在位置", walkUnitM: "{m}m", walkUnitKm: "{km}km", convHoursRef: "営業時間（参考・ブランドの一般的な時間）: {h}", walkCombo: "🚃 交通機関を使う場合（目安）", walkPure: "徒歩のみ", walkComboNote: "※ 乗車時間は時刻表ベースの目安。バスの組合せ検索は未対応（近くのバス停案内のみ）", walkComboLeg: "🚶{a}駅 → 🚃{lines} → 🚶目的地",
+      btnToilets: "トイレ", toiletAll: "すべて", toiletW: "多機能・車いす", toiletB: "おむつ交換台", toiletF: "無料", toiletH: "24時間", toiletNearTitle: "近くのトイレ3件", toiletRefGps: "現在地から", toiletRefMap: "地図の中心から", toiletFallback: "公衆トイレ", toiletDist: "約{d}・徒歩約{n}分（目安）", toiletPaid: "有料", toiletNone: "条件に合うトイレが見つかりません", toiletLoading: "読み込み中…", toiletError: "トイレ情報を読み込めませんでした", nearToilet: "近くのトイレ", convStore: "コンビニ・スーパー", supermarket: "スーパー", convHours: "営業時間", convHoursUnknown: "営業時間不明", spotHours: "営業・開放時間", spotOfficial: "公式サイト", convZoom: "拡大するとコンビニを表示", convLoading: "コンビニ読み込み中…", convError: "コンビニ情報を読み込めませんでした", nrtHead: "✈ 成田空港リアルタイム便（JAL・ANAのみ）", nrtNote: "※ 成田はJAL・ANA便のみ表示", airportBus: "空港バス（リムジン）", airportBusNote: "共同運行事業者のGTFS時刻表", walkBtn: "🚶 ここまでいく", setDestBtn: "目的地に設定", walkTitle: "徒歩ルート", walkSummary: "約{d}・徒歩約{n}分", walkLoading: "徒歩ルート計算中…", walkFail: "ルートを取得できませんでした（直線の目安を表示）", walkEst: "直線距離の目安", walkNoGps: "GPSがオフのため出発駅から表示しています。現在地から見るにはGPSをオンにしてください", walkFromStation: "出発駅（{st}）から", walkBusHint: "🚌 近くのバス停: {name}（目的地から約{d}）バスも利用できます", walkBusBtn: "バス停と時刻表を見る", walkSrc: "徒歩ルート: OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n}分・{d}", walkMinLabel: "{n}分", walkArrive: "到着 {time}", walkCurrent: "現在位置", walkUnitM: "{m}m", walkUnitKm: "{km}km", convHoursRef: "営業時間（参考・ブランドの一般的な時間）: {h}", walkCombo: "🚃 交通機関を使う場合（目安）", walkPure: "徒歩のみ", walkComboNote: "※ 乗車時間は時刻表ベースの目安。バスの組合せ検索は未対応（近くのバス停案内のみ）", walkComboLeg: "🚶{a}駅 → 🚃{lines} → 🚶目的地",
       spotNearest: "最寄り駅",
       ticNearest: "最寄り観光案内所", ticHours: "営業時間", ticAccess: "アクセス", ticAddr: "住所", ticStraight: "スポットから直線 約{d}", ticClosed: "休業日", srcLabel: "出典", lockerTitle: "最寄り大型ロッカー・手荷物", lockerSuitcase: "スーツケース対応", lockerStaffed: "有人預かり", lockerAvail: "空き状況は現地・公式案内で確認", lockerFallback: "最寄り駅 新宿御苑前の最寄り確認済み拠点：新宿駅・バスタ新宿", pathwaysHub: "GTFS-Pathways 対象駅", ticCat1: "JNTO認定 カテゴリー1", ticCat2: "JNTO認定 カテゴリー2", ticCat3: "JNTO認定 カテゴリー3", ticCatP: "JNTO認定パートナー施設", spotGo: "ここへ行く", spotVia: "+ 寄り道", spotNearby: "周辺回遊スポット", spotWalk: "徒歩約{n}分", questNear: "最寄：{st}",
     },
@@ -131,7 +131,7 @@
       planeArr: "ARRIVAL", planeDep: "DEPARTURE", planeSched: "Sched", planeAct: "Actual/Est",
       planeAircraft: "Aircraft", planeStatus: "Status",
       planeNote: "* Estimated trajectory from Haneda/Narita ODPT timetable",
-      btnToilets: "Toilets", toiletAll: "All", toiletW: "Wheelchair", toiletB: "Baby", toiletF: "Free", toiletH: "24h", toiletNearTitle: "3 nearest toilets", toiletRefGps: "from your location", toiletRefMap: "from map center", toiletFallback: "Public Restroom", toiletDist: "~{d} · ~{n} min walk (estimate)", toiletPaid: "Paid", toiletNone: "No toilets match this filter", toiletLoading: "Loading…", toiletError: "Could not load toilet data", nearToilet: "Nearest toilets", convStore: "Convenience stores & supermarkets", supermarket: "Supermarket", convHours: "Hours", convHoursUnknown: "Hours unknown", spotHours: "Hours", spotOfficial: "Official site", convZoom: "Zoom in to show convenience stores", convLoading: "Loading stores…", convError: "Could not load store data", nrtHead: "✈ Narita Airport Live Flights (JAL/ANA only)", nrtNote: "* Narita shows JAL/ANA flights only", airportBus: "Airport bus (Limousine)", airportBusNote: "GTFS timetable from joint operators", walkBtn: "🚶 Walk here", walkTitle: "Walking route", walkSummary: "~{d} · ~{n} min walk", walkLoading: "Calculating walking route…", walkFail: "Could not get route (showing straight-line estimate)", walkEst: "Straight-line estimate", walkNoGps: "GPS is off, so this starts from your origin station. Turn GPS on for your current location", walkFromStation: "From origin station ({st})", walkBusHint: "🚌 Nearby bus stop: {name} (~{d} from destination) — bus is an option too", walkBusBtn: "See bus stop & timetable", walkSrc: "Walking route: OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n} min · {d}", walkMinLabel: "{n} min", walkArrive: "Arrive {time}", walkCurrent: "Current location", walkUnitM: "{m} m", walkUnitKm: "{km} km", convHoursRef: "Hours (reference, typical for this chain): {h}", walkCombo: "🚃 With transit (estimate)", walkPure: "Walk only", walkComboNote: "* Ride time is a timetable-based estimate. Bus combinations are not searched yet (nearby stop hint only)", walkComboLeg: "🚶{a} Stn → 🚃{lines} → 🚶destination",
+      btnToilets: "Toilets", toiletAll: "All", toiletW: "Wheelchair", toiletB: "Baby", toiletF: "Free", toiletH: "24h", toiletNearTitle: "3 nearest toilets", toiletRefGps: "from your location", toiletRefMap: "from map center", toiletFallback: "Public Restroom", toiletDist: "~{d} · ~{n} min walk (estimate)", toiletPaid: "Paid", toiletNone: "No toilets match this filter", toiletLoading: "Loading…", toiletError: "Could not load toilet data", nearToilet: "Nearest toilets", convStore: "Convenience stores & supermarkets", supermarket: "Supermarket", convHours: "Hours", convHoursUnknown: "Hours unknown", spotHours: "Hours", spotOfficial: "Official site", convZoom: "Zoom in to show convenience stores", convLoading: "Loading stores…", convError: "Could not load store data", nrtHead: "✈ Narita Airport Live Flights (JAL/ANA only)", nrtNote: "* Narita shows JAL/ANA flights only", airportBus: "Airport bus (Limousine)", airportBusNote: "GTFS timetable from joint operators", walkBtn: "🚶 Go here", setDestBtn: "Set Destination", walkTitle: "Walking route", walkSummary: "~{d} · ~{n} min walk", walkLoading: "Calculating walking route…", walkFail: "Could not get route (showing straight-line estimate)", walkEst: "Straight-line estimate", walkNoGps: "GPS is off, so this starts from your origin station. Turn GPS on for your current location", walkFromStation: "From origin station ({st})", walkBusHint: "🚌 Nearby bus stop: {name} (~{d} from destination) — bus is an option too", walkBusBtn: "See bus stop & timetable", walkSrc: "Walking route: OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n} min · {d}", walkMinLabel: "{n} min", walkArrive: "Arrive {time}", walkCurrent: "Current location", walkUnitM: "{m} m", walkUnitKm: "{km} km", convHoursRef: "Hours (reference, typical for this chain): {h}", walkCombo: "🚃 With transit (estimate)", walkPure: "Walk only", walkComboNote: "* Ride time is a timetable-based estimate. Bus combinations are not searched yet (nearby stop hint only)", walkComboLeg: "🚶{a} Stn → 🚃{lines} → 🚶destination",
       spotNearest: "Nearest station",
       ticNearest: "Nearest Tourist Info", ticHours: "Hours", ticAccess: "Access", ticAddr: "Address", ticStraight: "Approx. {d} straight-line from spot", ticClosed: "Closed", srcLabel: "Source", lockerTitle: "Nearest Suitcase Lockers & Storage", lockerSuitcase: "Suitcase OK", lockerStaffed: "Staffed", lockerAvail: "Check availability on-site or via official info", lockerFallback: "Nearest verified storage hub to Shinjuku-gyoemmae: Shinjuku Sta. / Busta Shinjuku", pathwaysHub: "GTFS-Pathways station", ticCat1: "JNTO Certified Category 1", ticCat2: "JNTO Certified Category 2", ticCat3: "JNTO Certified Category 3", ticCatP: "JNTO Certified Partner Facility", spotGo: "Go here", spotVia: "+ Stopover", spotNearby: "Nearby spots", spotWalk: "about {n} min walk", questNear: "Nearest: {st}",
     },
@@ -188,7 +188,7 @@
       planeArr: "ARR 抵達", planeDep: "DEP 起飛", planeSched: "表定", planeAct: "實際/預估",
       planeAircraft: "機型", planeStatus: "狀態",
       planeNote: "※ 依羽田・成田 ODPT 時刻表推估之航跡",
-      btnToilets: "公廁", toiletAll: "全部", toiletW: "無障礙", toiletB: "尿布台", toiletF: "免費", toiletH: "24小時", toiletNearTitle: "最近的3間公廁", toiletRefGps: "從目前位置", toiletRefMap: "從地圖中心", toiletFallback: "公共廁所", toiletDist: "約{d}・步行約{n}分（估算）", toiletPaid: "付費", toiletNone: "找不到符合條件的公廁", toiletLoading: "載入中…", toiletError: "無法載入公廁資料", nearToilet: "最近廁所", convStore: "便利商店・超市", supermarket: "超市", convHours: "營業時間", convHoursUnknown: "營業時間不明", spotHours: "營業・開放時間", spotOfficial: "官方網站", convZoom: "放大地圖顯示便利商店", convLoading: "便利商店載入中…", convError: "無法載入便利商店資料", nrtHead: "✈ 成田機場即時航班（僅JAL・ANA）", nrtNote: "※ 成田僅顯示JAL・ANA航班", airportBus: "機場巴士（利木津）", airportBusNote: "共同運行業者GTFS時刻表", walkBtn: "🚶 步行到這裡", walkTitle: "步行路線", walkSummary: "約{d}・步行約{n}分", walkLoading: "步行路線計算中…", walkFail: "無法取得路線（顯示直線估算）", walkEst: "直線距離估算", walkNoGps: "GPS 未開啟，先從出發站顯示；要從現在地看請開啟 GPS", walkFromStation: "從出發站（{st}）", walkBusHint: "🚌 附近巴士站：{name}（離目的地約{d}），也可以利用巴士", walkBusBtn: "看巴士站與時刻表", walkSrc: "步行路線：OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n} 分鐘・{d}", walkMinLabel: "{n} 分鐘", walkArrive: "抵達 {time}", walkCurrent: "現在位置", walkUnitM: "{m} 公尺", walkUnitKm: "{km} 公里", convHoursRef: "營業時間（參考・品牌常見時間）：{h}", walkCombo: "🚃 搭交通工具（估算）", walkPure: "只步行", walkComboNote: "※ 乘車時間為時刻表估算。巴士組合搜尋尚未支援（只有附近巴士站提示）", walkComboLeg: "🚶{a}站 → 🚃{lines} → 🚶目的地",
+      btnToilets: "公廁", toiletAll: "全部", toiletW: "無障礙", toiletB: "尿布台", toiletF: "免費", toiletH: "24小時", toiletNearTitle: "最近的3間公廁", toiletRefGps: "從目前位置", toiletRefMap: "從地圖中心", toiletFallback: "公共廁所", toiletDist: "約{d}・步行約{n}分（估算）", toiletPaid: "付費", toiletNone: "找不到符合條件的公廁", toiletLoading: "載入中…", toiletError: "無法載入公廁資料", nearToilet: "最近廁所", convStore: "便利商店・超市", supermarket: "超市", convHours: "營業時間", convHoursUnknown: "營業時間不明", spotHours: "營業・開放時間", spotOfficial: "官方網站", convZoom: "放大地圖顯示便利商店", convLoading: "便利商店載入中…", convError: "無法載入便利商店資料", nrtHead: "✈ 成田機場即時航班（僅JAL・ANA）", nrtNote: "※ 成田僅顯示JAL・ANA航班", airportBus: "機場巴士（利木津）", airportBusNote: "共同運行業者GTFS時刻表", walkBtn: "🚶 去這裡", setDestBtn: "設為目的地", walkTitle: "步行路線", walkSummary: "約{d}・步行約{n}分", walkLoading: "步行路線計算中…", walkFail: "無法取得路線（顯示直線估算）", walkEst: "直線距離估算", walkNoGps: "GPS 未開啟，先從出發站顯示；要從現在地看請開啟 GPS", walkFromStation: "從出發站（{st}）", walkBusHint: "🚌 附近巴士站：{name}（離目的地約{d}），也可以利用巴士", walkBusBtn: "看巴士站與時刻表", walkSrc: "步行路線：OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n} 分鐘・{d}", walkMinLabel: "{n} 分鐘", walkArrive: "抵達 {time}", walkCurrent: "現在位置", walkUnitM: "{m} 公尺", walkUnitKm: "{km} 公里", convHoursRef: "營業時間（參考・品牌常見時間）：{h}", walkCombo: "🚃 搭交通工具（估算）", walkPure: "只步行", walkComboNote: "※ 乘車時間為時刻表估算。巴士組合搜尋尚未支援（只有附近巴士站提示）", walkComboLeg: "🚶{a}站 → 🚃{lines} → 🚶目的地",
       spotNearest: "最近車站",
       ticNearest: "最近觀光服務處", ticHours: "營業時間", ticAccess: "交通方式", ticAddr: "地址", ticStraight: "距景點直線約{d}", ticClosed: "休息日", srcLabel: "資料來源", lockerTitle: "最近大型置物櫃・行李寄放", lockerSuitcase: "可放行李箱", lockerStaffed: "人工寄放", lockerAvail: "空位狀況請於現場或官方資訊確認", lockerFallback: "距最近車站新宿御苑前最近的已確認寄放據點：新宿站・Busta新宿", pathwaysHub: "GTFS-Pathways 對象車站", ticCat1: "JNTO認證 第1類", ticCat2: "JNTO認證 第2類", ticCat3: "JNTO認證 第3類", ticCatP: "JNTO認證合作設施", spotGo: "前往這裡", spotVia: "+ 順遊", spotNearby: "周邊順遊景點", spotWalk: "步行約{n}分", questNear: "最近：{st}",
     },
@@ -245,7 +245,7 @@
       planeArr: "ARR 到达", planeDep: "DEP 起飞", planeSched: "计划", planeAct: "实际/预计",
       planeAircraft: "机型", planeStatus: "状态",
       planeNote: "※ 依据羽田・成田 ODPT 时刻表推算的航迹",
-      btnToilets: "公厕", toiletAll: "全部", toiletW: "无障碍", toiletB: "尿布台", toiletF: "免费", toiletH: "24小时", toiletNearTitle: "最近的3间公厕", toiletRefGps: "从当前位置", toiletRefMap: "从地图中心", toiletFallback: "公共厕所", toiletDist: "约{d}・步行约{n}分钟（估算）", toiletPaid: "收费", toiletNone: "找不到符合条件的公厕", toiletLoading: "加载中…", toiletError: "无法加载公厕数据", nearToilet: "最近厕所", convStore: "便利店・超市", supermarket: "超市", convHours: "营业时间", convHoursUnknown: "营业时间不明", spotHours: "营业・开放时间", spotOfficial: "官方网站", convZoom: "放大地图显示便利店", convLoading: "便利店加载中…", convError: "无法加载便利店数据", nrtHead: "✈ 成田机场实时航班（仅JAL・ANA）", nrtNote: "※ 成田仅显示JAL・ANA航班", airportBus: "机场巴士（利木津）", airportBusNote: "共同运营业者GTFS时刻表", walkBtn: "🚶 步行到这里", walkTitle: "步行路线", walkSummary: "约{d}・步行约{n}分钟", walkLoading: "步行路线计算中…", walkFail: "无法取得路线（显示直线估算）", walkEst: "直线距离估算", walkNoGps: "GPS 未开启，先从出发站显示；要从当前位置看请开启 GPS", walkFromStation: "从出发站（{st}）", walkBusHint: "🚌 附近公交站：{name}（离目的地约{d}），也可以利用公交", walkBusBtn: "看公交站与时刻表", walkSrc: "步行路线：OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n} 分钟・{d}", walkMinLabel: "{n} 分钟", walkArrive: "抵达 {time}", walkCurrent: "当前位置", walkUnitM: "{m} 米", walkUnitKm: "{km} 公里", convHoursRef: "营业时间（参考・品牌常见时间）：{h}", walkCombo: "🚃 乘交通工具（估算）", walkPure: "只步行", walkComboNote: "※ 乘车时间为时刻表估算。公交组合搜索尚未支持（只有附近公交站提示）", walkComboLeg: "🚶{a}站 → 🚃{lines} → 🚶目的地",
+      btnToilets: "公厕", toiletAll: "全部", toiletW: "无障碍", toiletB: "尿布台", toiletF: "免费", toiletH: "24小时", toiletNearTitle: "最近的3间公厕", toiletRefGps: "从当前位置", toiletRefMap: "从地图中心", toiletFallback: "公共厕所", toiletDist: "约{d}・步行约{n}分钟（估算）", toiletPaid: "收费", toiletNone: "找不到符合条件的公厕", toiletLoading: "加载中…", toiletError: "无法加载公厕数据", nearToilet: "最近厕所", convStore: "便利店・超市", supermarket: "超市", convHours: "营业时间", convHoursUnknown: "营业时间不明", spotHours: "营业・开放时间", spotOfficial: "官方网站", convZoom: "放大地图显示便利店", convLoading: "便利店加载中…", convError: "无法加载便利店数据", nrtHead: "✈ 成田机场实时航班（仅JAL・ANA）", nrtNote: "※ 成田仅显示JAL・ANA航班", airportBus: "机场巴士（利木津）", airportBusNote: "共同运营业者GTFS时刻表", walkBtn: "🚶 去这里", setDestBtn: "设为目的地", walkTitle: "步行路线", walkSummary: "约{d}・步行约{n}分钟", walkLoading: "步行路线计算中…", walkFail: "无法取得路线（显示直线估算）", walkEst: "直线距离估算", walkNoGps: "GPS 未开启，先从出发站显示；要从当前位置看请开启 GPS", walkFromStation: "从出发站（{st}）", walkBusHint: "🚌 附近公交站：{name}（离目的地约{d}），也可以利用公交", walkBusBtn: "看公交站与时刻表", walkSrc: "步行路线：OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n} 分钟・{d}", walkMinLabel: "{n} 分钟", walkArrive: "抵达 {time}", walkCurrent: "当前位置", walkUnitM: "{m} 米", walkUnitKm: "{km} 公里", convHoursRef: "营业时间（参考・品牌常见时间）：{h}", walkCombo: "🚃 乘交通工具（估算）", walkPure: "只步行", walkComboNote: "※ 乘车时间为时刻表估算。公交组合搜索尚未支持（只有附近公交站提示）", walkComboLeg: "🚶{a}站 → 🚃{lines} → 🚶目的地",
       spotNearest: "最近车站",
       ticNearest: "最近旅游咨询处", ticHours: "营业时间", ticAccess: "交通方式", ticAddr: "地址", ticStraight: "距景点直线约{d}", ticClosed: "休息日", srcLabel: "资料来源", lockerTitle: "最近大型储物柜・行李寄存", lockerSuitcase: "可放行李箱", lockerStaffed: "人工寄存", lockerAvail: "空位情况请在现场或官方信息确认", lockerFallback: "距最近车站新宿御苑前最近的已确认寄存点：新宿站・Busta新宿", pathwaysHub: "GTFS-Pathways 对象车站", ticCat1: "JNTO认证 第1类", ticCat2: "JNTO认证 第2类", ticCat3: "JNTO认证 第3类", ticCatP: "JNTO认证合作设施", spotGo: "前往这里", spotVia: "+ 顺游", spotNearby: "周边顺游景点", spotWalk: "步行约{n}分钟", questNear: "最近：{st}",
     },
@@ -302,7 +302,7 @@
       planeArr: "ARR 도착", planeDep: "DEP 출발", planeSched: "정시", planeAct: "실제/예상",
       planeAircraft: "기종", planeStatus: "상태",
       planeNote: "※ 하네다·나리타 ODPT 시간표 기반 추정 항적",
-      btnToilets: "화장실", toiletAll: "전체", toiletW: "휠체어", toiletB: "기저귀", toiletF: "무료", toiletH: "24시간", toiletNearTitle: "가까운 화장실 3곳", toiletRefGps: "현재 위치 기준", toiletRefMap: "지도 중심 기준", toiletFallback: "공중화장실", toiletDist: "약 {d}・도보 약 {n}분(예상)", toiletPaid: "유료", toiletNone: "조건에 맞는 화장실이 없습니다", toiletLoading: "불러오는 중…", toiletError: "화장실 정보를 불러오지 못했습니다", nearToilet: "가까운 화장실", convStore: "편의점·슈퍼", supermarket: "슈퍼마켓", convHours: "영업시간", convHoursUnknown: "영업시간 불명", spotHours: "영업·개방 시간", spotOfficial: "공식 사이트", convZoom: "확대하면 편의점 표시", convLoading: "편의점 불러오는 중…", convError: "편의점 정보를 불러오지 못했습니다", nrtHead: "✈ 나리타 공항 실시간 항공편 (JAL·ANA만)", nrtNote: "※ 나리타는 JAL·ANA 항공편만 표시", airportBus: "공항버스 (리무진)", airportBusNote: "공동 운행 사업자 GTFS 시간표", walkBtn: "🚶 여기로 도보", walkTitle: "도보 경로", walkSummary: "약 {d}・도보 약 {n}분", walkLoading: "도보 경로 계산 중…", walkFail: "경로를 가져오지 못했습니다(직선 추정 표시)", walkEst: "직선 거리 추정", walkNoGps: "GPS가 꺼져 있어 출발역부터 표시합니다. 현재 위치에서 보려면 GPS를 켜세요", walkFromStation: "출발역({st})부터", walkBusHint: "🚌 가까운 버스 정류장: {name}(목적지에서 약 {d}) 버스도 이용할 수 있습니다", walkBusBtn: "정류장과 시간표 보기", walkSrc: "도보 경로: OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n}분・{d}", walkMinLabel: "{n}분", walkArrive: "도착 {time}", walkCurrent: "현재 위치", walkUnitM: "{m}m", walkUnitKm: "{km}km", convHoursRef: "영업시간(참고·브랜드 일반 시간): {h}", walkCombo: "🚃 대중교통 이용 시(예상)", walkPure: "도보만", walkComboNote: "※ 승차 시간은 시간표 기반 예상. 버스 조합 검색은 미지원(가까운 정류장 안내만)", walkComboLeg: "🚶{a}역 → 🚃{lines} → 🚶목적지",
+      btnToilets: "화장실", toiletAll: "전체", toiletW: "휠체어", toiletB: "기저귀", toiletF: "무료", toiletH: "24시간", toiletNearTitle: "가까운 화장실 3곳", toiletRefGps: "현재 위치 기준", toiletRefMap: "지도 중심 기준", toiletFallback: "공중화장실", toiletDist: "약 {d}・도보 약 {n}분(예상)", toiletPaid: "유료", toiletNone: "조건에 맞는 화장실이 없습니다", toiletLoading: "불러오는 중…", toiletError: "화장실 정보를 불러오지 못했습니다", nearToilet: "가까운 화장실", convStore: "편의점·슈퍼", supermarket: "슈퍼마켓", convHours: "영업시간", convHoursUnknown: "영업시간 불명", spotHours: "영업·개방 시간", spotOfficial: "공식 사이트", convZoom: "확대하면 편의점 표시", convLoading: "편의점 불러오는 중…", convError: "편의점 정보를 불러오지 못했습니다", nrtHead: "✈ 나리타 공항 실시간 항공편 (JAL·ANA만)", nrtNote: "※ 나리타는 JAL·ANA 항공편만 표시", airportBus: "공항버스 (리무진)", airportBusNote: "공동 운행 사업자 GTFS 시간표", walkBtn: "🚶 여기로 가기", setDestBtn: "목적지 설정", walkTitle: "도보 경로", walkSummary: "약 {d}・도보 약 {n}분", walkLoading: "도보 경로 계산 중…", walkFail: "경로를 가져오지 못했습니다(직선 추정 표시)", walkEst: "직선 거리 추정", walkNoGps: "GPS가 꺼져 있어 출발역부터 표시합니다. 현재 위치에서 보려면 GPS를 켜세요", walkFromStation: "출발역({st})부터", walkBusHint: "🚌 가까운 버스 정류장: {name}(목적지에서 약 {d}) 버스도 이용할 수 있습니다", walkBusBtn: "정류장과 시간표 보기", walkSrc: "도보 경로: OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n}분・{d}", walkMinLabel: "{n}분", walkArrive: "도착 {time}", walkCurrent: "현재 위치", walkUnitM: "{m}m", walkUnitKm: "{km}km", convHoursRef: "영업시간(참고·브랜드 일반 시간): {h}", walkCombo: "🚃 대중교통 이용 시(예상)", walkPure: "도보만", walkComboNote: "※ 승차 시간은 시간표 기반 예상. 버스 조합 검색은 미지원(가까운 정류장 안내만)", walkComboLeg: "🚶{a}역 → 🚃{lines} → 🚶목적지",
       spotNearest: "가장 가까운 역",
       ticNearest: "가장 가까운 관광안내소", ticHours: "영업시간", ticAccess: "교통편", ticAddr: "주소", ticStraight: "명소에서 직선 약 {d}", ticClosed: "휴무일", srcLabel: "출처", lockerTitle: "가장 가까운 대형 물품보관함·수하물", lockerSuitcase: "캐리어 보관 가능", lockerStaffed: "유인 보관", lockerAvail: "빈 공간은 현장·공식 안내에서 확인", lockerFallback: "가장 가까운 역 신주쿠교엔마에에서 가장 가까운 확인된 보관 거점: 신주쿠역·버스타 신주쿠", pathwaysHub: "GTFS-Pathways 대상 역", ticCat1: "JNTO 인정 카테고리 1", ticCat2: "JNTO 인정 카테고리 2", ticCat3: "JNTO 인정 카테고리 3", ticCatP: "JNTO 인정 파트너 시설", spotGo: "여기로 가기", spotVia: "+ 경유", spotNearby: "주변 관광 명소", spotWalk: "도보 약 {n}분", questNear: "가까운 역: {st}",
     }
@@ -548,6 +548,8 @@
     if ($("gpsFollowBtn")) $("gpsFollowBtn").textContent = t("gpsResume");
     if ($("gpsStopBtn")) $("gpsStopBtn").textContent = t("gpsStop");
     if ($("mlbDetail")) $("mlbDetail").textContent = t("mlbDetail");
+    if ($("mlbSetOrigin")) $("mlbSetOrigin").textContent = t("gpsSetOrigin");
+    if ($("mlbSetDest")) $("mlbSetDest").textContent = t("setDestBtn");
 
     // Recompute route badges in active language & re-render visible views
     if (state.routes && state.routes.length && !state.activeQuest && !state.stopover) {
@@ -1333,13 +1335,14 @@
         if (!curSeg || curSeg.type !== "rail" || curSeg.op !== u.op || curSeg.line !== u.line) {
           curSeg = {
             type: "rail", op: u.op, opName: u.opName, line: u.line, lineColor: u.lineColor,
-            rws: u.rws, fromName: u.name, toName: v.name, fromId: u.id, toId: v.id, stops: 1,
+            rws: u.rws, fromName: u.name, toName: v.name, fromId: u.id, toId: v.id, stops: 1, mins: e.mins,
             stations: [u.name], coords: [[u.lng, u.lat], [v.lng, v.lat]]
           };
           segments.push(curSeg);
         } else {
           curSeg.toName = v.name;
           curSeg.toId = v.id;
+          curSeg.mins += e.mins;
           curSeg.stops++;
           curSeg.stations.push(v.name);
           curSeg.coords.push([v.lng, v.lat]);
@@ -1348,7 +1351,7 @@
         walkM += e.dist;
         // Only count as a real transfer if surrounded by rail legs
         segments.push({
-          type: "xfer", fromName: u.name, toName: v.name, dist: e.dist,
+          type: "xfer", fromName: u.name, toName: v.name, dist: e.dist, mins: e.mins,
           coords: [[u.lng, u.lat], [v.lng, v.lat]]
         });
         curSeg = null;
@@ -5187,7 +5190,8 @@
     el.hidden = true;
     el.setAttribute("aria-label", "駅接近 LED発車案内");
     el.innerHTML = '<div class="mlb-head"><span id="mlbTitle" class="mlb-title"></span>' +
-      '<button type="button" id="mlbWalk" class="mlb-btn">' + escHtml(t("walkBtn")) + '</button>' +
+      '<button type="button" id="mlbSetOrigin" class="mlb-btn">' + escHtml(t("gpsSetOrigin")) + '</button>' +
+      '<button type="button" id="mlbSetDest" class="mlb-btn">' + escHtml(t("setDestBtn")) + '</button>' +
       '<button type="button" id="mlbDetail" class="mlb-btn">' + escHtml(t("mlbDetail")) + '</button>' +
       '<button type="button" id="mlbClose" class="mlb-btn mlb-close" aria-label="閉じる">×</button></div>' +
       '<div id="mlbLines" class="mlb-lines" role="tablist" aria-label="路線切替" hidden></div>' +
@@ -5197,7 +5201,21 @@
       if (mapBoardStation) dismissedAutoBoardStationKey = mapBoardStation.key;
       hideMapBoard();
     });
-    $("mlbWalk").addEventListener("click", function () {
+    // T-74 (problem 30): station small board gets 出発に設定 / 目的地に設定
+    // instead of ここまでいく, so it is not confused with the origin/dest
+    // fields below. Destination = same as ここまでいく (GPS auto + calc).
+    $("mlbSetOrigin").addEventListener("click", function () {
+      if (!mapBoardStation) return;
+      var m = mapBoardStation, rawSt = m.boardSt || m.name;
+      state.origin = { name: rawSt, op: m.op, line: m.line };
+      markRouteCustom();
+      suppressOriginFromBoard = true;
+      try { if (window.DKT && window.DKT.pickStation) window.DKT.pickStation({ op: m.op, line: m.line, st: rawSt }); }
+      finally { suppressOriginFromBoard = false; }
+      hideMapBoard();
+      recalcAndRender(true);
+    });
+    $("mlbSetDest").addEventListener("click", function () {
       if (!mapBoardStation) return;
       var rawSt = mapBoardStation.boardSt || mapBoardStation.name;
       var c = stationCoordByName(rawSt);
@@ -5488,6 +5506,7 @@
   }
 
   function maybeAutoShowApproachBoard() {
+    if (typeof walkState !== "undefined" && walkState && walkState.active) return; // T-74: GPS auto-start must not reopen board over walk card
     if (!gps.on || !gps.pos || !gps.nearest) return;
     var n = gps.nearest;
     var key = approachKey(n);
@@ -5932,23 +5951,79 @@
     var labels = { fastest: t("badgeFastest"), fewest: t("badgeFewest"), lesswalk: t("badgeMinWalk") };
     var html = '<div class="walk-combo"><div class="walk-combo-head">' + escHtml(t("walkCombo")) + '</div><div class="walk-combo-btns">';
     html += '<button type="button" class="walk-combo-btn' + (walkState.comboMode === "pure" ? " on" : "") +
-      '" data-combo="pure">' + escHtml(t("walkPure")) + " " + res.minutes + "</button>";
+      '" data-combo="pure">' + escHtml(t("walkPure")) + " " + escHtml(t("walkMinLabel", { n: res.minutes })) + "</button>";
     ["fastest", "fewest", "lesswalk"].forEach(function (p) {
       if (!c.opts[p]) return;
       html += '<button type="button" class="walk-combo-btn' + (walkState.comboMode === p ? " on" : "") +
-        '" data-combo="' + p + '">' + escHtml(labels[p]) + " " + c.opts[p].total + "</button>";
+        '" data-combo="' + p + '">' + escHtml(labels[p]) + " " + escHtml(t("walkMinLabel", { n: c.opts[p].total })) + "</button>";
     });
     html += "</div>";
     var opt = c.opts[walkState.comboMode];
     if (opt) {
-      var lines = opt.route.railLegs.map(function (l) { return trLn(l.line, null, l.op); }).join(" → ");
-      html += '<div class="walk-combo-leg">' + escHtml(t("walkComboLeg", { a: trSt(c.A.name), lines: lines })) +
-        " · " + escHtml(fmtWalkDist(opt.walkM)) + "</div>";
+      // T-74 (problem 29): detailed legs — walk to station, each rail leg
+      // (line, direction, board -> alight, stops, minutes), transfer walks,
+      // final walk. Card height stays phone-friendly via scrollable legs.
+      var legs = [];
+      legs.push("🚶 " + walkOriginName() + " → " + trSt(c.A.name) + " · " +
+        fmtWalkDist(c.walkA) + " · " + t("walkMinLabel", { n: walkMinutes(c.walkA) }));
+      opt.route.segments.forEach(function (seg) {
+        if (seg.type === "rail") {
+          legs.push("🚃 " + trLn(seg.line, null, seg.op) + "（" + trSt(seg.toName) + t("mlbDirSuffix") + "）" +
+            trSt(seg.fromName) + " → " + trSt(seg.toName) + t("stopsUnit", { n: seg.stops }) +
+            " · " + t("walkMinLabel", { n: Math.max(1, Math.round(seg.mins || 0)) }));
+        } else {
+          legs.push(t("xferWalk", { d: Math.round(seg.dist), a: trSt(seg.fromName), b: trSt(seg.toName) }) +
+            " · " + t("walkMinLabel", { n: Math.max(1, Math.round(seg.mins || 0)) }));
+        }
+      });
+      legs.push("🚶 " + trSt(c.B.name) + " → " + walkDestName() + " · " +
+        fmtWalkDist(c.walkB) + " · " + t("walkMinLabel", { n: walkMinutes(c.walkB) }));
+      html += '<div class="walk-combo-legs">' + legs.map(function (x) {
+        return '<div class="walk-combo-leg">' + escHtml(x) + "</div>";
+      }).join("") + "</div>";
     }
     html += '<div class="walk-note">' + escHtml(t("walkComboNote")) + "</div></div>";
     return html;
   }
   function showWalkingRoute(destLat, destLng, destName, destNameFn) {
+    var map = state.map;
+    if (!map) return;
+    // T-74 (problem 28): ここまでいく auto-starts GPS first, then calculates
+    // from the current position. Wait up to 8s for a fix; on denial/timeout
+    // fall back to the origin station (previous behaviour, note shown).
+    if (!(gps.on && gps.pos)) {
+      var seq0 = ++walkState.seq;
+      walkState.dest = { lat: destLat, lng: destLng, name: destName || "", nameFn: destNameFn || null };
+      walkState.origin = walkOrigin();
+      walkState.result = null; walkState.busStop = null; walkState.combo = null; walkState.comboMode = "pure";
+      walkState.markers.forEach(function (m) { m.remove(); });
+      walkState.markers = []; walkState.timeEl = null;
+      enterWalkMode(); setupWalkLayers();
+      var el0 = ensureWalkCard();
+      el0.innerHTML = '<div class="walk-main">📍 ' + escHtml(t("gpsLocating")) + '</div>' +
+        '<div class="walk-sub">' + escHtml(walkDestName()) + '</div>' +
+        '<button type="button" class="walk-close" aria-label="close">×</button>';
+      el0.hidden = false;
+      el0.querySelector(".walk-close").addEventListener("click", clearWalkingRoute);
+      if (!gps.on) startGpsTracking();
+      gps.follow = false; updateGpsUi(); // route view wins over follow-centering
+      var waited = 0;
+      var iv = setInterval(function () {
+        if (seq0 !== walkState.seq) { clearInterval(iv); return; }
+        waited += 400;
+        if (gps.on && gps.pos) {
+          clearInterval(iv);
+          beginWalkingRoute(destLat, destLng, destName, destNameFn);
+        } else if (!gps.on || waited >= 8000) {
+          clearInterval(iv);
+          beginWalkingRoute(destLat, destLng, destName, destNameFn);
+        }
+      }, 400);
+      return;
+    }
+    beginWalkingRoute(destLat, destLng, destName, destNameFn);
+  }
+  function beginWalkingRoute(destLat, destLng, destName, destNameFn) {
     var map = state.map;
     if (!map) return;
     var origin = walkOrigin();
