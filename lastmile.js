@@ -642,13 +642,13 @@
     }
     var beforeLbl = map.getLayer("station-mini-labels") ? "station-mini-labels" : undefined;
     map.addLayer({
-      id: "kanto-busstop-icons", type: "symbol", source: "kanto-busstops-src", minzoom: 14.0,
+      id: "kanto-busstop-icons", type: "symbol", source: "kanto-busstops-src", minzoom: 13.5,
       layout: {
         "icon-image": "mini-busstop-icon",
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 14.0, 0.78, 16, 1.0],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 13.5, 0.78, 16, 1.0],
         "icon-allow-overlap": false, "icon-padding": 3,
         "text-field": ["get", "label"], "text-font": ["Noto Sans Regular"],
-        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 10.5, 16, 12],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 13.5, 10.5, 16, 12],
         "text-anchor": "bottom", "text-offset": [0, -0.85],
         "text-allow-overlap": false, "text-optional": true, "text-padding": 2, "text-max-width": 8,
         "text-pitch-alignment": "viewport", "text-rotation-alignment": "viewport",
@@ -713,16 +713,16 @@
         id: "toei-busstop-icons",
         type: "symbol",
         source: "toei-busstops-src",
-        minzoom: 14.0,
+        minzoom: 13.5,
         layout: {
           "icon-image": "mini-busstop-icon",
-          "icon-size": ["interpolate", ["linear"], ["zoom"], 14.0, 0.78, 16, 1.0],
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 13.5, 0.78, 16, 1.0],
           "icon-allow-overlap": false,
           "icon-padding": 3,
           // T-42: bus stop name paired with each mini bus-stop icon
           "text-field": ["get", "label"],
           "text-font": ["Noto Sans Regular"],
-          "text-size": ["interpolate", ["linear"], ["zoom"], 14, 10.5, 16, 12],
+          "text-size": ["interpolate", ["linear"], ["zoom"], 13.5, 10.5, 16, 12],
           "text-anchor": "bottom",
           "text-offset": [0, -0.85],
           "text-allow-overlap": false,
@@ -746,6 +746,7 @@
         id: "toei-buses-squares",
         type: "symbol",
         source: "toei-buses-src",
+        minzoom: 13.0,
         layout: {
           "icon-image": "bus-square-icon",
           "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.65, 13, 0.88, 16, 1.05],
@@ -1454,6 +1455,24 @@
       if (mapRef) refreshStationLabels(mapRef, true);
       if (busState.popup) { busState.popup.remove(); busState.popup = null; }
       if (bikeState.popup) { bikeState.popup.remove(); bikeState.popup = null; }
+    },
+    // T-71: nearest bus stop (Toei + Kanto) for the walking-route bus hint
+    nearestBusStop: function (lat, lng) {
+      return Promise.all([
+        loadToeiStops().then(function () { return busState.stopsArr || []; }).catch(function () { return []; }),
+        loadKantoStops().then(function (s) { return s || []; }).catch(function () { return []; })
+      ]).then(function (parts) {
+        var best = null;
+        (parts[0] || []).forEach(function (st) {
+          var d = havM([lng, lat], [st.lng, st.lat]);
+          if (!best || d < best.dist) best = { name: busStopLabel(st.ja, st.en), lat: st.lat, lng: st.lng, dist: d, kind: "toei", key: st.key };
+        });
+        (parts[1] || []).forEach(function (st) {
+          var d = havM([lng, lat], [st[2], st[3]]);
+          if (!best || d < best.dist) best = { name: busStopLabel(st[1], ""), lat: st[3], lng: st[2], dist: d, kind: "kanto", key: st[0] };
+        });
+        return best;
+      });
     },
     getState: function () {
       return {
