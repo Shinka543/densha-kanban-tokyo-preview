@@ -42,7 +42,7 @@
       flexMizuho: "瑞穂町「チョイソコみずほまち」— 125停留所（東京都西多摩郡）",
       flexKawagoe: "川越市「かわまる」— 374停留所（埼玉県川越市）",
       distApprox: "約{d}", walkMin: "徒歩約{m}分",
-      busStopLabel: "都営バス停",
+      busStopLabel: "都営バス停", goBtn: "🚶 ここまでいく",
       refGps: "現在地", refOrigin: "出発駅", refCenter: "地図中心"
     },
     en: {
@@ -74,7 +74,7 @@
       flexMizuho: "Mizuho Town 'Choisoko Mizuhomachi' — 125 stops (Western Tokyo)",
       flexKawagoe: "Kawagoe City 'Kawamaru' — 374 stops (Saitama)",
       distApprox: "~{d}", walkMin: "~{m} min walk",
-      busStopLabel: "Toei Bus Stop",
+      busStopLabel: "Toei Bus Stop", goBtn: "🚶 Go here",
       refGps: "your location", refOrigin: "origin station", refCenter: "map center"
     },
     "zh-TW": {
@@ -106,7 +106,7 @@
       flexMizuho: "瑞穗町「Choisoko Mizuhomachi」— 125 站（東京都西多摩郡）",
       flexKawagoe: "川越市「Kawamaru」— 374 站（埼玉縣川越市）",
       distApprox: "約{d}", walkMin: "步行約{m}分",
-      busStopLabel: "都營公車站",
+      busStopLabel: "都營公車站", goBtn: "🚶 去這裡",
       refGps: "目前位置", refOrigin: "出發站", refCenter: "地圖中心"
     },
     "zh-CN": {
@@ -138,7 +138,7 @@
       flexMizuho: "瑞穗町「Choisoko Mizuhomachi」— 125 站（东京都西多摩郡）",
       flexKawagoe: "川越市「Kawamaru」— 374 站（埼玉县川越市）",
       distApprox: "约{d}", walkMin: "步行约{m}分",
-      busStopLabel: "都营公交站",
+      busStopLabel: "都营公交站", goBtn: "🚶 去这里",
       refGps: "当前位置", refOrigin: "出发站", refCenter: "地图中心"
     },
     ko: {
@@ -170,7 +170,7 @@
       flexMizuho: "미즈호마치 '초이소코 미즈호마치' — 125개 정류장 (도쿄 니시타마군)",
       flexKawagoe: "가와고에시 '가와마루' — 374개 정류장 (사이타마현 가와고에시)",
       distApprox: "약 {d}", walkMin: "도보 약 {m}분",
-      busStopLabel: "도에이 버스 정류장",
+      busStopLabel: "도에이 버스 정류장", goBtn: "🚶 여기로 가기",
       refGps: "현재 위치", refOrigin: "출발역", refCenter: "지도 중심"
     }
   };
@@ -576,7 +576,14 @@
   }
 
   // T-42: single-language bus stop name (English when EN and available, otherwise the Japanese source name)
-  function busStopLabel(ja, en) {
+    // T-74 (problem 32): bus-stop popups get ここまでいく too. The button
+  // reuses map-hud's .walk-btn click handler (GPS auto + route calc).
+  function goBtnHtml(lngLat, name) {
+    return '<button type="button" class="walk-btn" data-walk-lat="' + lngLat[1] +
+      '" data-walk-lng="' + lngLat[0] + '" data-walk-name="' + escHtml(name || "") + '">' +
+      escHtml(lt("goBtn")) + '</button>';
+  }
+function busStopLabel(ja, en) {
     var l = currentStationLang();
     if (l === "ja") return ja || en || "";
     if (window.DKT_TR && window.DKT_TR.trStation && ja) {
@@ -666,6 +673,7 @@
         return '<div class="lm-pop bus-pop">' +
           '<div class="lmp-head"><span class="lmp-sq">■</span><strong>' + escHtml(lt("kantoTtTitle")) + '</strong></div>' +
           '<div class="lmp-title">' + escHtml(busStopLabel(p.ja, p.en)) + '</div>' + body +
+          goBtnHtml(f.geometry.coordinates, busStopLabel(p.ja, p.en)) +
           '<div class="lmp-src">' + escHtml(lt("kantoSrc")) + '</div></div>';
       }
       if (busState.popup) busState.popup.remove();
@@ -796,6 +804,7 @@
           return '<div class="lm-pop bus-pop">' +
             '<div class="lmp-head"><span class="lmp-sq">■</span><strong>' + escHtml(lt("busTtTitle")) + '</strong></div>' +
             '<div class="lmp-title">' + escHtml(name) + '</div>' + body +
+            goBtnHtml(f.geometry.coordinates, name) +
             '<div class="lmp-src">' + escHtml(lt("busSrc")) + '</div></div>';
         }
         if (busState.popup) busState.popup.remove();
