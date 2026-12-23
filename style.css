@@ -1975,3 +1975,5 @@ body.walk-mode .od-lbl{display:none}
 .walk-combo-btn{padding:5px 10px;border-radius:999px;border:1px solid rgba(56,189,248,.7);background:rgba(8,32,52,.9);color:#bae6fd;font-size:12px;cursor:pointer}
 .walk-combo-btn.on{background:#2563eb;color:#fff;border-color:#93c5fd}
 .walk-combo-leg{margin-top:6px;color:#e0f2fe}
+.walk-combo-legs{max-height:168px;overflow-y:auto;margin-top:2px;padding-right:2px}
+.walk-combo-legs .walk-combo-leg{margin-top:4px}
