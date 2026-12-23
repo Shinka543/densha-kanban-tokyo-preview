@@ -1967,3 +1967,11 @@ body.walk-mode .od-lbl{display:none}
 .walk-pin span{position:absolute;left:11px;top:8px;width:8px;height:8px;border-radius:50%;background:#1f2937;z-index:1}
 .walk-time-label{pointer-events:none;padding:4px 10px;border-radius:8px;background:#1d4ed8;color:#fff;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.5)}
 @media (min-width:900px){.walk-card{left:auto;right:16px;width:380px}}
+
+/* T-73 walk+transit combo */
+.walk-combo{margin-top:8px}
+.walk-combo-head{font-weight:700}
+.walk-combo-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.walk-combo-btn{padding:5px 10px;border-radius:999px;border:1px solid rgba(56,189,248,.7);background:rgba(8,32,52,.9);color:#bae6fd;font-size:12px;cursor:pointer}
+.walk-combo-btn.on{background:#2563eb;color:#fff;border-color:#93c5fd}
+.walk-combo-leg{margin-top:6px;color:#e0f2fe}
