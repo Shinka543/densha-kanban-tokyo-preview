@@ -1484,6 +1484,70 @@ function busStopLabel(ja, en) {
         return best;
       });
     },
+    // T-76 (problem 39): usable bus leg — nearest Toei/Kanto stops at both
+    // ends (<=800m), timetable departures matched on same route+destination
+    // serving both stops. Ride minutes estimated by distance (labelled in UI);
+    // departure time is from the timetable. No match -> null (honest degrade).
+    busLeg: function (oLat, oLng, dLat, dLng) {
+      function near(lat, lng, toei, kanto) {
+        var out = [];
+        (toei || []).forEach(function (st) { var d = havM([lng, lat], [st.lng, st.lat]); if (d <= 800) out.push({ kind: "toei", key: st.key, name: busStopLabel(st.ja, st.en), lat: st.lat, lng: st.lng, dist: d }); });
+        (kanto || []).forEach(function (st) { var d = havM([lng, lat], [st[2], st[3]]); if (d <= 800) out.push({ kind: "kanto", key: st[0], name: busStopLabel(st[1], ""), lat: st[3], lng: st[2], dist: d }); });
+        return out.sort(function (a, b) { return a.dist - b.dist; }).slice(0, 3);
+      }
+      function deps(stop) {
+        var url = stop.kind === "toei" ? BUS_TT_PROXY + "?pole=" + encodeURIComponent(stop.key)
+                                       : KANTO_BUS_PROXY + "?stop=" + encodeURIComponent(stop.key);
+        return fetch(url, { headers: { Accept: "application/json" } })
+          .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
+          .then(function (d) {
+            return (d.departures || []).map(function (x) {
+              var m = String(x.time || "").match(/(\d+):(\d+)/);
+              return { route: x.route || "", dest: x.destination || "", time: x.time || "", min: x.min != null ? x.min : (m ? (+m[1]) * 60 + (+m[2]) : -1) };
+            }).filter(function (x) { return x.route && x.min >= 0; });
+          }).catch(function () { return []; });
+      }
+      return Promise.all([
+        loadToeiStops().then(function () { return busState.stopsArr || []; }).catch(function () { return []; }),
+        loadKantoStops().catch(function () { return []; })
+      ]).then(function (parts) {
+        var froms = near(oLat, oLng, parts[0], parts[1]);
+        var tos = near(dLat, dLng, parts[0], parts[1]);
+        if (!froms.length || !tos.length) return null;
+        var jobs = [];
+        froms.forEach(function (f) { jobs.push(deps(f).then(function (d) { return { stop: f, deps: d }; })); });
+        tos.forEach(function (t2) { jobs.push(deps(t2).then(function (d) { return { stop: t2, deps: d, isTo: true }; })); });
+        return Promise.all(jobs).then(function (res) {
+          var now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
+          var nowMin = now.getHours() * 60 + now.getMinutes();
+          var best = null;
+          res.filter(function (r) { return !r.isTo; }).forEach(function (fr) {
+            res.filter(function (r) { return r.isTo && r.stop.kind === fr.stop.kind; }).forEach(function (tr) {
+              var toKeys = {};
+              tr.deps.forEach(function (x) { toKeys[x.route + "|" + x.dest] = true; });
+              fr.deps.forEach(function (x) {
+                if (!toKeys[x.route + "|" + x.dest]) return;
+                var walkA = fr.stop.dist * 1.25, walkB = tr.stop.dist * 1.25;
+                var rideDist = havM([fr.stop.lng, fr.stop.lat], [tr.stop.lng, tr.stop.lat]);
+                if (rideDist < 400) return;
+                var rideMin = Math.max(3, Math.round(rideDist / 220));
+                var wait = x.min - nowMin;
+                if (wait < Math.ceil(walkA / 70) || wait > 60) return;
+                var total = Math.ceil(walkA / 70) + wait + rideMin + Math.ceil(walkB / 70);
+                if (!best || total < best.total) best = {
+                  op: fr.stop.kind === "toei" ? "都営バス" : "関東バス", route: x.route,
+                  dest: busDestLabel(x.dest), time: x.time, rideMin: rideMin, total: total,
+                  fromName: fr.stop.name, toName: tr.stop.name,
+                  fromLat: fr.stop.lat, fromLng: fr.stop.lng, toLat: tr.stop.lat, toLng: tr.stop.lng,
+                  walkA: walkA, walkB: walkB
+                };
+              });
+            });
+          });
+          return best;
+        });
+      });
+    },
     getState: function () {
       return {
         busOn: busState.on,
