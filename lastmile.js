@@ -1130,7 +1130,7 @@ function busStopLabel(ja, en) {
     }
     if (!map.getLayer("bike-clusters")) {
       map.addLayer({
-        id: "bike-clusters",
+        id: "bike-clusters", minzoom: 14.0,
         type: "circle",
         source: "gbfs-bikes-src",
         filter: ["has", "point_count"],
@@ -1144,7 +1144,7 @@ function busStopLabel(ja, en) {
         }
       });
       map.addLayer({
-        id: "bike-cluster-count",
+        id: "bike-cluster-count", minzoom: 14.0,
         type: "symbol",
         source: "gbfs-bikes-src",
         filter: ["has", "point_count"],
@@ -1157,7 +1157,7 @@ function busStopLabel(ja, en) {
         paint: { "text-color": "#ffffff" }
       });
       map.addLayer({
-        id: "bike-points",
+        id: "bike-points", minzoom: 14.0,
         type: "symbol",
         source: "gbfs-bikes-src",
         filter: ["!", ["has", "point_count"]],
@@ -1213,6 +1213,7 @@ function busStopLabel(ja, en) {
           '<span class="lmp-stat ok">🚲 ' + escHtml(lt("bikePopupBikes")) + ': <b>' + pt.bikes + '</b></span>' +
           '<span class="lmp-stat">🅿 ' + escHtml(lt("bikePopupDocks")) + ': <b>' + pt.docks + '</b></span>' +
         '</div>' +
+        goBtnHtml([pt.lng, pt.lat], pt.name) +
         (pt.url ? '<a class="lmp-link" href="' + escHtml(pt.url) + '" target="_blank" rel="noopener">' + escHtml(lt("bikeOpenApp")) + '</a>' : '') +
         '<div class="lmp-src">' + escHtml(lt("bikeSrc")) + '</div>' +
       '</div>';
