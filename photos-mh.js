@@ -13,7 +13,7 @@
   }
   var L = {
     ja: {
-      viewPhoto: "写真を見る", photo: "写真", close: "閉じる",
+      viewPhoto: "写真を見る", goBtn: "🚶 ここまでいく", photo: "写真", close: "閉じる",
       commons: "写真：Wikimedia Commons",
       sekkoku: "※ポケパーク カントーの外観写真はまだ Wikimedia にないため、ポケモンフォレスト入口にある「セッコク研究所」の内観写真を表示しています。",
       mhTitle: "マンホールカード", mhShort: "マンホールカード",
@@ -29,7 +29,7 @@
       prefs: { "東京都": "東京都", "神奈川県": "神奈川県", "千葉県": "千葉県", "埼玉県": "埼玉県", "茨城県": "茨城県", "栃木県": "栃木県", "群馬県": "群馬県" }
     },
     en: {
-      viewPhoto: "View photo", photo: "Photo", close: "Close",
+      viewPhoto: "View photo", goBtn: "🚶 Go here", photo: "Photo", close: "Close",
       commons: "Photo: Wikimedia Commons",
       sekkoku: "* Wikimedia has no exterior photo of PokéPark KANTO yet, so this shows the interior of Prof. Sekkoku Lab at the Pokémon Forest entrance.",
       mhTitle: "Manhole Cards", mhShort: "Manhole Cards",
@@ -45,7 +45,7 @@
       prefs: { "東京都": "Tokyo", "神奈川県": "Kanagawa", "千葉県": "Chiba", "埼玉県": "Saitama", "茨城県": "Ibaraki", "栃木県": "Tochigi", "群馬県": "Gunma" }
     },
     "zh-TW": {
-      viewPhoto: "查看照片", photo: "照片", close: "關閉",
+      viewPhoto: "查看照片", goBtn: "🚶 去這裡", photo: "照片", close: "關閉",
       commons: "照片：維基共享資源",
       sekkoku: "※維基共享資源目前尚無寶可夢樂園關都的外觀照片，因此顯示寶可夢森林入口處「石斛博士研究所」的內部照片。",
       mhTitle: "人孔蓋卡", mhShort: "人孔蓋卡",
@@ -61,7 +61,7 @@
       prefs: { "東京都": "東京都", "神奈川県": "神奈川縣", "千葉県": "千葉縣", "埼玉県": "埼玉縣", "茨城県": "茨城縣", "栃木県": "櫪木縣", "群馬県": "群馬縣" }
     },
     "zh-CN": {
-      viewPhoto: "查看照片", photo: "照片", close: "关闭",
+      viewPhoto: "查看照片", goBtn: "🚶 去这里", photo: "照片", close: "关闭",
       commons: "照片：维基共享资源",
       sekkoku: "※维基共享资源目前尚无宝可梦乐园关都的外观照片，因此显示宝可梦森林入口处“石斛博士研究所”的内部照片。",
       mhTitle: "井盖卡", mhShort: "井盖卡",
@@ -77,7 +77,7 @@
       prefs: { "東京都": "东京都", "神奈川県": "神奈川县", "千葉県": "千叶县", "埼玉県": "埼玉县", "茨城県": "茨城县", "栃木県": "栃木县", "群馬県": "群马县" }
     },
     ko: {
-      viewPhoto: "사진 보기", photo: "사진", close: "닫기",
+      viewPhoto: "사진 보기", goBtn: "🚶 여기로 가기", photo: "사진", close: "닫기",
       commons: "사진: 위키미디어 공용",
       sekkoku: "※ 위키미디어 공용에 포켓파크 간토 외관 사진이 아직 없어, 포켓몬 숲 입구에 있는 '세키코쿠 박사 연구소' 내부 사진을 표시합니다.",
       mhTitle: "맨홀 카드", mhShort: "맨홀 카드",
@@ -345,7 +345,9 @@
       title: cardTitle(c),
       creditText: t("credit"),
       creditUrl: c.gp || "https://www.gk-p.jp/mhcard/",
-      extraHtml: '<div class="mh-lb"><span class="mh-status st-' + esc(c.st) + '">' + esc(statusLabel(c.st)) + '</span>' + cardDetailHtml(c, match) + '</div>'
+      extraHtml: '<div class="mh-lb"><span class="mh-status st-' + esc(c.st) + '">' + esc(statusLabel(c.st)) + '</span>' + cardDetailHtml(c, match) +
+        ((c.la && c.lo) ? '<button type="button" class="walk-btn" data-walk-lat="' + c.la + '" data-walk-lng="' + c.lo +
+          '" data-walk-name="' + esc(phrase(c.pl) || cardTitle(c)) + '">' + esc(t("goBtn")) + '</button>' : '') + '</div>'
     });
   }
   function decorateTic(ticId) {
@@ -435,7 +437,7 @@
       if (!map.getSource("tic-mh-src")) {
         map.addSource("tic-mh-src", { type: "geojson", data: { type: "FeatureCollection", features: ticCoords } });
         map.addLayer({
-          id: "tic-mh-ring", type: "circle", source: "tic-mh-src",
+          id: "tic-mh-ring", type: "circle", source: "tic-mh-src", minzoom: 14.0,
           paint: { "circle-radius": 13, "circle-color": "rgba(0,0,0,0)", "circle-stroke-width": 2.4, "circle-stroke-color": "#fbbf24", "circle-opacity": 0.95 }
         }, map.getLayer("tic-points") ? "tic-points" : undefined);
       }
@@ -467,7 +469,7 @@
         });
         map.addSource("mh-cards-src", { type: "geojson", data: { type: "FeatureCollection", features: feats2 } });
         map.addLayer({
-          id: "mh-card-points", type: "circle", source: "mh-cards-src", minzoom: 11,
+          id: "mh-card-points", type: "circle", source: "mh-cards-src", minzoom: 14.0,
           paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 5, 15, 8],
             "circle-color": ["match", ["get", "st"], "upcoming", "rgba(251,191,36,0.15)", "ended", "#94a3b8", "#fbbf24"],
             "circle-stroke-width": 2.2, "circle-stroke-color": "#b45309", "circle-opacity": 0.95 }
