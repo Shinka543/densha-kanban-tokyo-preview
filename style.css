@@ -1954,7 +1954,7 @@ body.walk-mode .hud-actions,
 body.walk-mode .route-panel,
 body.walk-mode .gps-live-pill,
 body.walk-mode .spot-card,
-body.walk-mode .map-led-board{display:none!important}
+body.walk-mode .map-led-board,body.walk-mode .photo-lightbox,body.walk-mode .mh-browser{display:none!important}
 body.walk-mode .od-swap,
 body.walk-mode .od-gps{display:none}
 body.walk-mode .od-btn{pointer-events:none}
