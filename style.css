@@ -1977,3 +1977,7 @@ body.walk-mode .od-lbl{display:none}
 .walk-combo-leg{margin-top:6px;color:#e0f2fe}
 .walk-combo-legs{max-height:168px;overflow-y:auto;margin-top:2px;padding-right:2px}
 .walk-combo-legs .walk-combo-leg{margin-top:4px}
+/* T-76 detailed route card */
+.walk-detail-head{margin-top:8px;font-weight:700;color:#7dd3fc}
+.walk-leg-rail{border-left:3px solid #38bdf8;padding-left:8px}
+.walk-leg-op{color:#94a3b8;font-size:12px}
