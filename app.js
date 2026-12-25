@@ -958,7 +958,9 @@
     window.addEventListener("dkt-dict-ready", function () { if (INDEX) { syncSelects(); lastHtml = ""; lastFoot = ""; render(true); } });
     syncSelects();
     try { window.dispatchEvent(new CustomEvent("dkt:ready", { detail: { index: INDEX, sel: sel } })); } catch (e) {}
-    $("dataver").textContent = "時刻表データ（公共交通オープンデータセンター由来）・作成 " + idx.built;
+    var dvLang = (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : "ja";
+    var dvMap = { ja: "時刻表データ（公共交通オープンデータセンター由来）・作成 ", en: "Timetable data (Public Transportation Open Data Center), built ", "zh-TW": "時刻表資料（公共交通開放資料中心）· 製作 ", "zh-CN": "时刻表数据（公共交通开放数据中心）· 制作 ", ko: "시간표 데이터(대중교통 오픈데이터센터) · 작성 " };
+    $("dataver").textContent = (dvMap[dvLang] || dvMap.ja) + idx.built;
     $("op").onchange = function () { sel.op = this.value; sel.line = null; sel.st = null; syncSelects(); render(true); scheduleSelHist(); };
     $("line").onchange = function () {
       var prev = sel.st; sel.line = this.value; syncSelects();

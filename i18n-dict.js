@@ -66,6 +66,23 @@
 
   // Common Japanese railway operators -> 5 languages
   var OPERATORS = {
+    "いすみ鉄道": { en: "Isumi Railway", "zh-TW": "夷隅鐵道", "zh-CN": "夷隅铁道", ko: "이스미 철도" },
+    "ひたちなか海浜鉄道": { en: "Hitachinaka Seaside Railway", "zh-TW": "常陸那珂海濱鐵道", "zh-CN": "常陆那珂海滨铁道", ko: "히타치나카 해변 철도" },
+    "宇都宮ライトレール": { en: "Utsunomiya Light Rail", "zh-TW": "宇都宮輕軌", "zh-CN": "宇都宫轻轨", ko: "우쓰노미야 라이트레일" },
+    "わたらせ渓谷鐵道": { en: "Watarase Keikoku Railway", "zh-TW": "渡良瀨溪谷鐵道", "zh-CN": "渡良濑溪谷铁道", ko: "와타라세 계곡 철도" },
+    "わたらせ渓谷鉄道": { en: "Watarase Keikoku Railway", "zh-TW": "渡良瀨溪谷鐵道", "zh-CN": "渡良濑溪谷铁道", ko: "와타라세 계곡 철도" },
+    "都営": { en: "Toei", "zh-TW": "都營", "zh-CN": "都营", ko: "도에이" },
+    "芝山鉄道": { en: "Shibayama Railway", "zh-TW": "芝山鐵道", "zh-CN": "芝山铁道", ko: "시바야마 철도" },
+    "山万": { en: "Yamaman", "zh-TW": "山萬", "zh-CN": "山万", ko: "야마만" },
+    "関東鉄道": { en: "Kanto Railway", "zh-TW": "關東鐵道", "zh-CN": "关东铁道", ko: "간토 철도" },
+    "流鉄": { en: "Ryutetsu", "zh-TW": "流鐵", "zh-CN": "流铁", ko: "류테쓰" },
+    "伊豆箱根鉄道": { en: "Izuhakone Railway", "zh-TW": "伊豆箱根鐵道", "zh-CN": "伊豆箱根铁道", ko: "이즈하코네 철도" },
+    "富士山麓電気鉄道": { en: "Fuji Kyuko", "zh-TW": "富士山麓電氣鐵道", "zh-CN": "富士山麓电气铁道", ko: "후지산로쿠 전기철도" },
+    "秩父鉄道": { en: "Chichibu Railway", "zh-TW": "秩父鐵道", "zh-CN": "秩父铁道", ko: "지치부 철도" },
+    "銚子電気鉄道": { en: "Choshi Electric Railway", "zh-TW": "銚子電氣鐵道", "zh-CN": "铫子电气铁道", ko: "조시 전기철도" },
+    "鹿島臨海鉄道": { en: "Kashima Rinkai Railway", "zh-TW": "鹿島臨海鐵道", "zh-CN": "鹿岛临海铁道", ko: "가시마 린카이 철도" },
+    "上毛電気鉄道": { en: "Jomo Electric Railway", "zh-TW": "上毛電氣鐵道", "zh-CN": "上毛电气铁道", ko: "조모 전기철도" },
+    "上信電鉄": { en: "Joshin Electric Railway", "zh-TW": "上信電鐵", "zh-CN": "上信电铁", ko: "조신 전철" },
     "JR東日本": { en: "JR East", "zh-TW": "JR東日本", "zh-CN": "JR东日本", ko: "JR 동일본" },
     "東京メトロ": { en: "Tokyo Metro", "zh-TW": "東京Metro地鐵", "zh-CN": "东京地铁", ko: "도쿄 메트로" },
     "都営地下鉄": { en: "Toei Subway", "zh-TW": "都營地下鐵", "zh-CN": "都营地铁", ko: "도에이 지하철" },
@@ -546,7 +563,7 @@
 
   function loadDictionaries() {
     Promise.all([
-      fetch("data/mt3d-i18n.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch("data/mt3d-i18n.json?v=20261225j").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
       fetch("data/airports-5lang.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
       if (res[0]) {

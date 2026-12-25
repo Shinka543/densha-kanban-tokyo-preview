@@ -2080,22 +2080,24 @@ body.walk-mode .od-lbl{display:none}
 
 /* T-58: Haneda / Narita airport markers + live flight board */
 .airport-marker{
-  display:inline-flex;align-items:center;gap:4px;
-  min-height:36px;padding:3px 9px 3px 6px;border-radius:999px;
-  border:1.5px solid rgba(125,225,255,.95);
+  display:inline-flex;align-items:center;gap:2px;
+  min-height:20px;height:20px;padding:2px 5px;border-radius:999px;
+  border:1px solid rgba(125,225,255,.95);
   background:linear-gradient(180deg,rgba(10,30,64,.96),rgba(4,12,30,.96));
-  color:#eaf9ff;font-size:12px;font-weight:800;line-height:1;white-space:nowrap;
-  box-shadow:0 0 0 2px rgba(56,189,248,.25),0 0 16px rgba(56,217,255,.55),0 4px 12px rgba(0,0,0,.6);
+  color:#eaf9ff;font-size:10px;font-weight:800;line-height:1;white-space:nowrap;
+  box-shadow:0 0 0 1px rgba(56,189,248,.25),0 1px 4px rgba(0,0,0,.55);
   cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;
+  animation:none;transition:none;transform:none;
 }
-.airport-marker .airport-marker-ico{font-size:20px;line-height:1;filter:drop-shadow(0 0 4px rgba(125,225,255,.8))}
-.airport-marker .airport-marker-lbl{letter-spacing:.02em}
-.airport-marker.on{border-color:#ffd166;box-shadow:0 0 0 2px rgba(255,209,102,.35),0 0 18px rgba(255,209,102,.6),0 4px 12px rgba(0,0,0,.6)}
+.airport-marker .airport-marker-ico{font-size:11px;line-height:1}
+.airport-marker .airport-marker-lbl{letter-spacing:.01em;font-size:10px}
+.airport-marker.on{border-color:#ffd166;box-shadow:0 0 0 1px rgba(255,209,102,.45),0 1px 4px rgba(0,0,0,.55)}
 .airport-marker.maplibregl-marker{z-index:12!important}
-.airport-marker.zm-tiny{min-height:22px;padding:1px 5px 1px 3px;gap:2px;font-size:9.5px;border-width:1px}
-.airport-marker.zm-tiny .airport-marker-ico{font-size:13px}
-.airport-marker.zm-full{min-height:38px;padding:4px 11px 4px 7px;font-size:13px}
-.airport-marker.zm-full .airport-marker-ico{font-size:22px}
+.airport-marker.zm-tiny{min-height:18px;height:18px;padding:1px 4px;gap:1px;font-size:9px;border-width:1px}
+.airport-marker.zm-tiny .airport-marker-ico{font-size:10px}
+.airport-marker.zm-tiny .airport-marker-lbl{font-size:9px}
+.airport-marker.zm-full{min-height:20px;height:20px;padding:2px 5px;font-size:10px}
+.airport-marker.zm-full .airport-marker-ico{font-size:11px}
 .afp-note-unassigned{color:#9fb8d6}
 .airport-flight-panel{
   position:absolute;left:8px;right:52px;z-index:38;

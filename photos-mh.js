@@ -102,6 +102,36 @@
   function prefLabel(p) { return (L[lang()].prefs && L[lang()].prefs[p]) || p; }
   // Phrase-level translation for pickup place / address / hours free text
   var PHRASE = [
+    ["※令和8年12月26日より配布開始します", { en: "Distribution starts December 26, 2026", "zh-TW": "※自2026年12月26日起開始發放", "zh-CN": "※自2026年12月26日起开始发放", ko: "※2026년 12월 26일부터 배포 시작" }],
+    ["より配布開始します", { en: " distribution starts", "zh-TW": "起開始發放", "zh-CN": "起开始发放", ko: "부터 배포 시작" }],
+    ["月曜日", { en: "Monday", "zh-TW": "週一", "zh-CN": "周一", ko: "월요일" }],
+    ["本庁舎", { en: "main building", "zh-TW": "本廳舍", "zh-CN": "本厅舍", ko: "본청사" }],
+    ["新宿区", { en: "Shinjuku Ward", "zh-TW": "新宿區", "zh-CN": "新宿区", ko: "신주쿠구" }],
+    ["都庁点検日は休業", { en: "closed on TMG inspection days", "zh-TW": "都廳檢查日休息", "zh-CN": "都厅检查日休息", ko: "도청 점검일 휴무" }],
+    ["都庁点検日", { en: "TMG inspection days", "zh-TW": "都廳檢查日", "zh-CN": "都厅检查日", ko: "도청 점검일" }],
+    ["都庁", { en: "Tokyo Metropolitan Government Building", "zh-TW": "東京都廳", "zh-CN": "东京都厅", ko: "도쿄도청" }],
+    ["西ケ原", { en: "Nishigahara", "zh-TW": "西原", "zh-CN": "西原", ko: "니시가하라" }],
+    ["飛鳥山公園管理事務所内", { en: "inside Asukayama Park management office", "zh-TW": "飛鳥山公園管理事務所內", "zh-CN": "飞鸟山公园管理事务所内", ko: "아스카야마 공원 관리사무소 내" }],
+    ["管理事務所内", { en: "inside the management office", "zh-TW": "管理事務所內", "zh-CN": "管理事务所内", ko: "관리사무소 내" }],
+    ["（祝日の場合は翌平日）", { en: " (the next weekday if it is a holiday)", "zh-TW": "（若為國定假日則順延至下一個平日）", "zh-CN": "（如遇节假日则顺延至下一个平日）", ko: "(공휴일이면 다음 평일)" }],
+    ["祝日の場合は翌平日", { en: "next weekday if holiday", "zh-TW": "若為國定假日則順延至下一個平日", "zh-CN": "如遇节假日则顺延至下一个平日", ko: "공휴일이면 다음 평일" }],
+    ["月曜日", { en: "Monday", "zh-TW": "週一", "zh-CN": "周一", ko: "월요일" }],
+    ["【平日】", { en: "[Weekdays]", "zh-TW": "【平日】", "zh-CN": "【平日】", ko: "【평일】" }],
+    ["【休日】", { en: "[Holidays]", "zh-TW": "【假日】", "zh-CN": "【假日】", ko: "【휴일】" }],
+    ["休日", { en: "holidays", "zh-TW": "假日", "zh-CN": "假日", ko: "휴일" }],
+    ["高輪二丁目", { en: "Takanawa 2-chome", "zh-TW": "高輪二丁目", "zh-CN": "高轮二丁目", ko: "다카나와 2초메" }],
+    ["港区", { en: "Minato Ward", "zh-TW": "港區", "zh-CN": "港区", ko: "미나토구" }],
+    ["北区", { en: "Kita Ward", "zh-TW": "北區", "zh-CN": "北区", ko: "기타구" }],
+    ["番", { en: "-", "zh-TW": "番", "zh-CN": "番", ko: "번" }],
+    ["号", { en: "", "zh-TW": "號", "zh-CN": "号", ko: "호" }],
+    ["渋沢×北区 飛鳥山おみやげ館", { en: "Shibusawa x Kita Ward Asukayama Souvenir Shop", "zh-TW": "澀澤×北區 飛鳥山伴手禮館", "zh-CN": "涩泽×北区 飞鸟山伴手礼馆", ko: "시부사와×기타구 아스카야마 기념품관" }],
+    ["全国観光PRコーナー", { en: "National Tourism PR Corner", "zh-TW": "全國觀光PR專區", "zh-CN": "全国旅游PR专区", ko: "전국 관광 PR 코너" }],
+    ["※令和8年12月26日より配布開始します", { en: "Distribution starts December 26, 2026", "zh-TW": "※自2026年12月26日起開始發放", "zh-CN": "※自2026年12月26日起开始发放", ko: "※2026년 12월 26일부터 배포 시작" }],
+    ["閉館日", { en: "closing days", "zh-TW": "閉館日", "zh-CN": "闭馆日", ko: "휴관일" }],
+    ["飛鳥山おみやげ館", { en: "Asukayama Souvenir Shop", "zh-TW": "飛鳥山伴手禮館", "zh-CN": "飞鸟山伴手礼馆", ko: "아스카야마 기념품관" }],
+    ["渋沢", { en: "Shibusawa", "zh-TW": "澀澤", "zh-CN": "涩泽", ko: "시부사와" }],
+    ["令和8年", { en: "2026", "zh-TW": "2026年", "zh-CN": "2026年", ko: "2026년" }],
+    ["配布開始します", { en: "distribution starts", "zh-TW": "開始發放", "zh-CN": "开始发放", ko: "배포 시작" }],
     ["観光案内所", { en: "Tourist Information Center", "zh-TW": "觀光服務處", "zh-CN": "旅游咨询处", ko: "관광안내소" }],
     ["案内所", { en: "Information Center", "zh-TW": "服務處", "zh-CN": "咨询处", ko: "안내소" }],
     ["ねりま", { en: "Nerima ", "zh-TW": "練馬", "zh-CN": "练马", ko: "네리마 " }],
@@ -138,7 +168,11 @@
     ["駅", { en: " Sta.", "zh-TW": "站", "zh-CN": "站", ko: "역" }],
     ["区", { en: " Ward", "zh-TW": "區", "zh-CN": "区", ko: "구" }],
     ["市", { en: " City", "zh-TW": "市", "zh-CN": "市", ko: "시" }],
-    ["町", { en: "-cho", "zh-TW": "町", "zh-CN": "町", ko: "초" }]
+    ["町", { en: "-cho", "zh-TW": "町", "zh-CN": "町", ko: "초" }],
+    ["日", { en: "", "zh-TW": "日", "zh-CN": "日", ko: "일" }],
+    ["西新宿", { en: "Nishi-Shinjuku ", "zh-TW": "西新宿", "zh-CN": "西新宿", ko: "니시신주쿠 " }],
+    ["第一", { en: " No. 1 ", "zh-TW": "第一", "zh-CN": "第一", ko: " 제1" }],
+    ["東京", { en: "Tokyo", "zh-TW": "東京", "zh-CN": "东京", ko: "도쿄" }]
   ];
   function phrase(text) {
     var out = String(text || ""), l = lang();
@@ -322,7 +356,7 @@
   function cardTitle(c) {
     var mu = muniLabel(c);
     var se = seriesLabel(c.s);
-    return [prefLabel(c.p), mu && mu !== c.p ? mu : "", se].filter(Boolean).join(" ・ ");
+    return [prefLabel(c.p), mu && mu !== c.p ? mu : "", se].filter(Boolean).join(lang() === "ja" ? " ・ " : " · ");
   }
   function cardDetailHtml(c, match) {
     var nearby = match && match.mt && match.mt !== "same_facility";
