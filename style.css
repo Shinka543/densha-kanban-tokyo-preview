@@ -2077,3 +2077,69 @@ body.walk-mode .od-lbl{display:none}
   /* keep the desktop walking sheet left of the right-side map tools */
   .walk-card.walk-sheet{right:64px}
 }
+
+/* T-58: Haneda / Narita airport markers + live flight board */
+.airport-marker{
+  display:inline-flex;align-items:center;gap:4px;
+  min-height:36px;padding:3px 9px 3px 6px;border-radius:999px;
+  border:1.5px solid rgba(125,225,255,.95);
+  background:linear-gradient(180deg,rgba(10,30,64,.96),rgba(4,12,30,.96));
+  color:#eaf9ff;font-size:12px;font-weight:800;line-height:1;white-space:nowrap;
+  box-shadow:0 0 0 2px rgba(56,189,248,.25),0 0 16px rgba(56,217,255,.55),0 4px 12px rgba(0,0,0,.6);
+  cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;
+}
+.airport-marker .airport-marker-ico{font-size:20px;line-height:1;filter:drop-shadow(0 0 4px rgba(125,225,255,.8))}
+.airport-marker .airport-marker-lbl{letter-spacing:.02em}
+.airport-marker.on{border-color:#ffd166;box-shadow:0 0 0 2px rgba(255,209,102,.35),0 0 18px rgba(255,209,102,.6),0 4px 12px rgba(0,0,0,.6)}
+.airport-marker.maplibregl-marker{z-index:12!important}
+.airport-marker.zm-tiny{min-height:22px;padding:1px 5px 1px 3px;gap:2px;font-size:9.5px;border-width:1px}
+.airport-marker.zm-tiny .airport-marker-ico{font-size:13px}
+.airport-marker.zm-full{min-height:38px;padding:4px 11px 4px 7px;font-size:13px}
+.airport-marker.zm-full .airport-marker-ico{font-size:22px}
+.afp-note-unassigned{color:#9fb8d6}
+.airport-flight-panel{
+  position:absolute;left:8px;right:52px;z-index:38;
+  display:flex;flex-direction:column;overflow:hidden;
+  max-width:460px;
+  border-radius:14px;border:1px solid rgba(125,225,255,.6);
+  background:linear-gradient(180deg,rgba(10,20,42,.97),rgba(4,10,24,.98));
+  box-shadow:0 14px 36px rgba(0,0,0,.7),0 0 22px rgba(56,189,248,.22);
+  color:#e6f4ff;backdrop-filter:blur(12px);
+}
+.airport-flight-panel[hidden]{display:none!important}
+@media (min-width:760px){.airport-flight-panel{left:16px;right:auto;width:420px}}
+.afp-head{display:flex;align-items:center;gap:8px;padding:8px 8px 6px 12px;flex:0 0 auto;border-bottom:1px solid rgba(125,225,255,.18)}
+.afp-head-txt{flex:1 1 auto;min-width:0}
+.afp-title{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.afp-sub{font-size:11px;color:#9fd8f5;margin-top:2px}
+.afp-close{
+  flex:0 0 auto;width:40px;height:40px;min-width:40px;min-height:40px;border-radius:50%;
+  border:1px solid rgba(148,200,255,.55);background:rgba(8,20,44,.9);color:#dff4ff;
+  font-size:24px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 0 2px;
+}
+.afp-actions{flex:0 0 auto;padding:8px 12px 0}
+.afp-actions .pop-act-row{display:flex;gap:8px}
+.afp-actions .walk-btn,.afp-actions .copy-coord-btn{flex:1 1 0;min-width:0;min-height:36px}
+.afp-counts{flex:0 0 auto;padding:6px 12px 0;font-size:12px;color:#7dffc4;font-weight:700}
+.afp-tabs{flex:0 0 auto;display:flex;gap:6px;padding:6px 12px 4px}
+.afp-tab{
+  flex:1 1 0;min-height:36px;border-radius:999px;border:1px solid rgba(125,225,255,.4);
+  background:rgba(8,20,44,.8);color:#cfeeff;font-size:13px;font-weight:700;cursor:pointer;
+}
+.afp-tab.on{background:rgba(14,90,140,.95);border-color:#7de1ff;color:#fff}
+.afp-tab b{font-family:var(--mono);font-weight:700;margin-left:2px}
+.afp-note{flex:0 0 auto;padding:2px 12px 4px;font-size:11px;color:#ffd98a}
+.afp-list{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;list-style:none;margin:0;padding:2px 12px 10px}
+.afp-row{padding:6px 0;border-bottom:1px dashed rgba(90,150,210,.28)}
+.afp-row-top{display:flex;align-items:baseline;gap:8px;min-width:0}
+.afp-fn{font-family:var(--mono);font-weight:800;font-size:14px;color:#fff}
+.afp-al{font-size:11.5px;color:#b9dcf5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;min-width:0}
+.afp-term{font-size:11px;color:#9fb8d6;margin-left:auto;flex:0 0 auto}
+.afp-route{font-size:13px;margin-top:1px;color:#e6f4ff;overflow-wrap:anywhere}
+.afp-row-bot{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:2px;font-size:12px;align-items:center}
+.afp-time{font-family:var(--mono);color:#f1f7ff}
+.afp-tl{font-family:inherit;font-size:10.5px;color:#9fb8d6}
+.afp-act{color:#ffe08a}
+.afp-status{margin-left:auto;font-size:11.5px;padding:1px 7px;border-radius:999px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.35);color:#bff4ff}
+.afp-row.cancelled .afp-status{background:rgba(248,113,113,.18);border-color:rgba(248,113,113,.5);color:#fecaca}
+.afp-empty{padding:14px 0;text-align:center;color:#9fb8d6;font-size:13px}

@@ -26,7 +26,7 @@
       modeFastest: "最速", modeFewest: "乗換少", modeLesswalk: "徒歩少",
       btnSpots: "★ 観光", btnTics: "ℹ 案内所",
       questLabel: "観光回遊", questClassic: "🗼 王道ハイライト", questShrine: "🌿 神社・公園",
-      questNeon: "⚡ サブカル＆夜景", questHaneda: "✈️ 羽田極限観光",
+      questNeon: "⚡ サブカル＆夜景",
       originLbl: "出発地", destLbl: "目的地", btnBoard: "駅看板情報", btnAlt: "代替移動",
       details: "詳細 ▴", statusNormal: "平常運転", statusChecking: "確認中", statusDelay: "遅延あり", statusDelayMin: "約{m}分遅れ",
       panelTag: "ルート詳細",
@@ -83,7 +83,7 @@
       modeFastest: "Fastest", modeFewest: "Few Xfers", modeLesswalk: "Less Walk",
       btnSpots: "★ Spots", btnTics: "ℹ Info",
       questLabel: "Loops", questClassic: "🗼 Highlights", questShrine: "🌿 Shrines",
-      questNeon: "⚡ Neon & Subculture", questHaneda: "✈️ Haneda Sprint",
+      questNeon: "⚡ Neon & Subculture",
       originLbl: "Origin", destLbl: "Destination", btnBoard: "Station Board", btnAlt: "Alt Transit",
       details: "Details ▴", statusNormal: "On Time", statusChecking: "Checking", statusDelay: "Delays", statusDelayMin: "~{m}m delay",
       panelTag: "Route details",
@@ -140,7 +140,7 @@
       modeFastest: "最速", modeFewest: "少轉乘", modeLesswalk: "少步行",
       btnSpots: "★ 觀光", btnTics: "ℹ 觀光諮詢",
       questLabel: "觀光回遊", questClassic: "🗼 經典必去", questShrine: "🌿 神社・公園",
-      questNeon: "⚡ 次文化＆夜景", questHaneda: "✈️ 羽田極限觀光",
+      questNeon: "⚡ 次文化＆夜景",
       originLbl: "出發地", destLbl: "目的地", btnBoard: "車站看板", btnAlt: "替代移動",
       details: "詳情 ▴", statusNormal: "正常行駛", statusChecking: "確認中", statusDelay: "有延誤", statusDelayMin: "誤點約{m}分",
       panelTag: "路線詳情",
@@ -197,7 +197,7 @@
       modeFastest: "最快", modeFewest: "少换乘", modeLesswalk: "少步行",
       btnSpots: "★ 观光", btnTics: "ℹ 咨询处",
       questLabel: "观光环游", questClassic: "🗼 经典必去", questShrine: "🌿 神社・公园",
-      questNeon: "⚡ 次文化＆夜景", questHaneda: "✈️ 羽田极限观光",
+      questNeon: "⚡ 次文化＆夜景",
       originLbl: "出发地", destLbl: "目的地", btnBoard: "车站看板", btnAlt: "替代出行",
       details: "详情 ▴", statusNormal: "正常运行", statusChecking: "确认中", statusDelay: "有延误", statusDelayMin: "晚点约{m}分",
       panelTag: "路线详情",
@@ -254,7 +254,7 @@
       modeFastest: "최단", modeFewest: "최소환승", modeLesswalk: "최소도보",
       btnSpots: "★ 관광", btnTics: "ℹ 안내소",
       questLabel: "관광 코스", questClassic: "🗼 대표 명소", questShrine: "🌿 신사·공원",
-      questNeon: "⚡ 서브컬처·야경", questHaneda: "✈️ 하네다 레이오버",
+      questNeon: "⚡ 서브컬처·야경",
       originLbl: "출발지", destLbl: "목적지", btnBoard: "역 전광판", btnAlt: "대체 이동",
       details: "상세 ▴", statusNormal: "정상 운행", statusChecking: "확인 중", statusDelay: "지연 있음", statusDelayMin: "약 {m}분 지연",
       panelTag: "경로 상세",
@@ -353,6 +353,7 @@
       waitMeta: "現在駅から約{d}（徒歩目安 約{m}分）",
       hndHead: "✈ 羽田空港リアルタイム便（ODPT）", hndLoading: "ODPT取得中…",
       hndCounts: "到着 {a}便 ・ 出発 {d}便", hndArr: "到着", hndDep: "出発",
+      afpHnd: "羽田空港", afpNrt: "成田空港", afpLive: "リアルタイム発着便", afpUpdated: "更新 {t}", afpClose: "閉じる", afpEmpty: "表示できる便はありません", afpFail: "フライト情報を取得できませんでした", afpSched: "定刻", afpEst: "見込", afpHndShort: "羽田", afpNrtShort: "成田", afpTerm1: "第1ターミナル", afpTerm2: "第2ターミナル", afpTerm3: "第3ターミナル", afpNoTerminal: "このターミナルの便は、現在フィードに掲載されていません", afpUnassigned: "ターミナル未記載の便：到着 {a}・出発 {d}（各ターミナルには含めていません）",
       pathwaysBadge: "♿ GTFS-Pathways 対象駅（{hubs}）",
     pathwaysReal: "♿ GTFS-Pathways 実測（{st}）：通常 {sm}m（約{stMin}分）／エレベーター無段差 {bm}m（約{btMin}分）・EV {ev}基・改札{gt}箇所",
     pathwaysRealNoBf: "♿ GTFS-Pathways 実測（{st}）：ホーム間 {sm}m（約{stMin}分）・EV {ev}基・改札{gt}箇所",
@@ -387,6 +388,7 @@
       waitMeta: "~{d} from station (~{m} min walk)",
       hndHead: "✈ Haneda Airport Live Flights (ODPT)", hndLoading: "Loading ODPT…",
       hndCounts: "{a} arrivals · {d} departures", hndArr: "Arrivals", hndDep: "Departures",
+      afpHnd: "Haneda Airport", afpNrt: "Narita Airport", afpLive: "Live flights", afpUpdated: "Updated {t}", afpClose: "Close", afpEmpty: "No flights to show", afpFail: "Could not load flight info", afpSched: "Sched", afpEst: "Est", afpHndShort: "HND ", afpNrtShort: "NRT ", afpTerm1: "Terminal 1", afpTerm2: "Terminal 2", afpTerm3: "Terminal 3", afpNoTerminal: "No flights are currently listed for this terminal in the feed", afpUnassigned: "Flights with no terminal listed: {a} arrivals, {d} departures (not assigned to any terminal)",
       pathwaysBadge: "♿ GTFS-Pathways Hub ({hubs})",
     pathwaysReal: "♿ GTFS-Pathways ({st}): Standard {sm}m (~{stMin} min) / Elevator barrier-free {bm}m (~{btMin} min) · {ev} elevators · {gt} gates",
     pathwaysRealNoBf: "♿ GTFS-Pathways ({st}): Platform walk {sm}m (~{stMin} min) · {ev} elevators · {gt} gates",
@@ -421,6 +423,7 @@
       waitMeta: "距目前車站約{d}（步行約{m}分）",
       hndHead: "✈ 羽田機場即時航班（ODPT）", hndLoading: "正在取得 ODPT…",
       hndCounts: "抵達 {a}班・出發 {d}班", hndArr: "抵達", hndDep: "出發",
+      afpHnd: "羽田機場", afpNrt: "成田機場", afpLive: "即時航班", afpUpdated: "更新於 {t}", afpClose: "關閉", afpEmpty: "目前沒有可顯示的航班", afpFail: "無法取得航班資訊", afpSched: "表定", afpEst: "預估", afpHndShort: "羽田", afpNrtShort: "成田", afpTerm1: "第1航廈", afpTerm2: "第2航廈", afpTerm3: "第3航廈", afpNoTerminal: "目前資料中沒有這個航廈的航班", afpUnassigned: "未標示航廈的航班：抵達 {a}・出發 {d}（不列入各航廈）",
       pathwaysBadge: "♿ GTFS-Pathways 支援樞紐（{hubs}）",
     pathwaysReal: "♿ GTFS-Pathways 實測（{st}）：一般 {sm}m（約{stMin}分）／無障礙電梯 {bm}m（約{btMin}分）· 電梯 {ev} 座・改札 {gt} 處",
     pathwaysRealNoBf: "♿ GTFS-Pathways 實測（{st}）：月台步行 {sm}m（約{stMin}分）· 電梯 {ev} 座・改札 {gt} 處",
@@ -455,6 +458,7 @@
       waitMeta: "距当前车站约{d}（步行约{m}分）",
       hndHead: "✈ 羽田机场实时航班（ODPT）", hndLoading: "正在获取 ODPT…",
       hndCounts: "到达 {a}班・出发 {d}班", hndArr: "到达", hndDep: "出发",
+      afpHnd: "羽田机场", afpNrt: "成田机场", afpLive: "实时航班", afpUpdated: "更新于 {t}", afpClose: "关闭", afpEmpty: "暂无可显示的航班", afpFail: "无法获取航班信息", afpSched: "计划", afpEst: "预计", afpHndShort: "羽田", afpNrtShort: "成田", afpTerm1: "1号航站楼", afpTerm2: "2号航站楼", afpTerm3: "3号航站楼", afpNoTerminal: "目前数据中没有这个航站楼的航班", afpUnassigned: "未标注航站楼的航班：到达 {a}・出发 {d}（不列入各航站楼）",
       pathwaysBadge: "♿ GTFS-Pathways 支持枢纽（{hubs}）",
     pathwaysReal: "♿ GTFS-Pathways 实测（{st}）：普通 {sm}m（约{stMin}分）／无障碍电梯 {bm}m（约{btMin}分）· 电梯 {ev} 座・闸机 {gt} 处",
     pathwaysRealNoBf: "♿ GTFS-Pathways 实测（{st}）：站台步行 {sm}m（约{stMin}分）· 电梯 {ev} 座・闸机 {gt} 处",
@@ -489,6 +493,7 @@
       waitMeta: "현재 역에서 약 {d} (도보 약 {m}분)",
       hndHead: "✈ 하네다 공항 실시간 항공편 (ODPT)", hndLoading: "ODPT 불러오는 중…",
       hndCounts: "도착 {a}편 · 출발 {d}편", hndArr: "도착", hndDep: "출발",
+      afpHnd: "하네다 공항", afpNrt: "나리타 공항", afpLive: "실시간 항공편", afpUpdated: "{t} 업데이트", afpClose: "닫기", afpEmpty: "표시할 항공편이 없습니다", afpFail: "항공편 정보를 불러오지 못했습니다", afpSched: "정시", afpEst: "예상", afpHndShort: "하네다", afpNrtShort: "나리타", afpTerm1: "제1터미널", afpTerm2: "제2터미널", afpTerm3: "제3터미널", afpNoTerminal: "현재 피드에 이 터미널의 항공편이 없습니다", afpUnassigned: "터미널 정보 없는 항공편: 도착 {a}·출발 {d} (각 터미널에 포함하지 않음)",
       pathwaysBadge: "♿ GTFS-Pathways 대상역 ({hubs})",
     pathwaysReal: "♿ GTFS-Pathways 실측 ({st}): 일반 {sm}m (약 {stMin}분) / 엘리베이터 배리어프리 {bm}m (약 {btMin}분) · EV {ev}대 · 개찰구 {gt}곳",
     pathwaysRealNoBf: "♿ GTFS-Pathways 실측 ({st}): 승강장 이동 {sm}m (약 {stMin}분) · EV {ev}대 · 개찰구 {gt}곳",
@@ -529,7 +534,7 @@
     if ($("btnTics")) $("btnTics").textContent = t("btnTics");
     refreshToiletsLanguage();
     var ql = document.querySelector(".qr-label"); if (ql) ql.textContent = t("questLabel");
-    var qMap = { classic: "questClassic", shrine: "questShrine", neon: "questNeon", haneda: "questHaneda" };
+    var qMap = { classic: "questClassic", shrine: "questShrine", neon: "questNeon" };
     Object.keys(qMap).forEach(function (k) {
       var el = document.querySelector('.quest-chip[data-quest="' + k + '"]');
       if (el) el.textContent = t(qMap[k]);
@@ -603,6 +608,11 @@
     renderDrawerLockers();
     if (typeof walkState !== "undefined" && walkState && walkState.active) { syncWalkOdLabels(); renderWalkBar(); }
     if (mapBoardStation) { updateMapBoardHeader(); renderMapBoardLines(); renderMapBoardBody(); }
+    // Guard: the initial applyLanguage() call can run before these vars are initialised.
+    if (airportMarkers && airportBoard) {
+      refreshAirportMarkers();
+      if (airportBoard.id) renderAirportBoard(false);
+    }
   }
   window.addEventListener("dkt-dict-ready", function () { applyLanguage(currentLang); });
 
@@ -1001,8 +1011,7 @@
   var QUEST_I18N = {
     classic: { "zh-TW": ["經典王道巡遊", "淺草・晴空塔・東京鐵塔一線巡遊的定番觀光路線。"], "zh-CN": ["经典王道巡游", "浅草・晴空塔・东京塔一线巡游的经典观光路线。"], ko: ["클래식 하이라이트 순회", "아사쿠사·스카이트리·도쿄타워를 잇는 정석 관광 루프."] },
     shrine: { "zh-TW": ["神社・公園巡遊", "都心神社庭園與美術館的療癒散步路線。"], "zh-CN": ["神社・公园巡游", "神社与绿意公园的治愈路线。"], ko: ["신사·공원 순회", "신사와 녹음 공원을 도는 힐링 루프."] },
-    neon: { "zh-TW": ["次文化＆夜景巡遊", "秋葉原到澀谷再到臨海副都心夜景的城市路線。"], "zh-CN": ["二次元＆夜景巡游", "动漫街区与东京夜景路线。"], ko: ["서브컬처＆야경 순회", "애니메이션 거리와 도쿄 야경 루프."] },
-    haneda: { "zh-TW": ["羽田極限觀光", "轉機數小時制霸羽田→東京站・皇居→淺草寺的彈丸路線。"], "zh-CN": ["羽田极限观光", "转机空档也能玩的羽田周边路线。"], ko: ["하네다 극한 관광", "환승 대기 시간에도 즐길 수 있는 하네다 주변 루프."] }
+    neon: { "zh-TW": ["次文化＆夜景巡遊", "秋葉原到澀谷再到臨海副都心夜景的城市路線。"], "zh-CN": ["二次元＆夜景巡游", "动漫街区与东京夜景路线。"], ko: ["서브컬처＆야경 순회", "애니메이션 거리와 도쿄 야경 루프."] }
   };
   function questTitle(q) { var m = QUEST_I18N[q.id]; return currentLang === "ja" ? q.title : (m && m[currentLang] ? m[currentLang][0] : (q.titleEn || q.title)); }
   function questSub(q) { var m = QUEST_I18N[q.id]; return currentLang === "ja" ? q.sub : (m && m[currentLang] ? m[currentLang][1] : (q.subEn || q.sub)); }
@@ -1038,15 +1047,6 @@
       sub: "秋葉原から渋谷、そして臨海副都心の夜景へ繋ぐ極限シティコース。",
       subEn: "Electric town, Shibuya Scramble, and Tokyo Bay waterfront night views.",
       spots: ["akiba", "shibuya", "odaiba"]
-    },
-    haneda: {
-      id: "haneda",
-      icon: "✈️",
-      title: "羽田トランジット極限観光",
-      titleEn: "Haneda Layover Sprint",
-      sub: "乗り継ぎの数時間で羽田空港→東京駅・皇居→浅草寺を制覇する弾丸ルート。",
-      subEn: "Maximize a Tokyo layover: Haneda Airport to Tokyo Station and Senso-ji.",
-      spots: ["haneda", "imperial", "sensoji"]
     }
   };
 
@@ -1762,6 +1762,7 @@
       loadKantoTics();
       recalcAndRender(true);
       setupHanedaRadarLayer(map);
+      setupAirportMarkers(map);
       if (window.DKT_LASTMILE && window.DKT_LASTMILE.init) {
         window.DKT_LASTMILE.init(map, function () {
           if (gps && gps.on && gps.pos) return { lat: gps.pos.lat, lng: gps.pos.lng, kind: "gps" };
@@ -3648,14 +3649,12 @@
       var totalMin = state.routes.reduce(function (acc, r) { return acc + r.estMin; }, 0);
       var totalWalk = state.routes.reduce(function (acc, r) { return acc + r.walkM; }, 0);
       if (qBanner) {
-        var hndHtml = (q.id === "haneda") ? buildHanedaFlightsHtml(3) : "";
         qBanner.innerHTML =
           '<div class="qb-top">' +
             '<div class="qb-title">' + q.icon + ' ' + escHtml(questTitle(q)) + '</div>' +
             '<button type="button" id="btnExitQuest" class="qb-clear">' + escHtml(t("questExit")) + '</button>' +
           '</div>' +
           '<div class="qb-sub">' + escHtml(questSub(q)) + '</div>' +
-          hndHtml +
           '<div class="qb-stats"><span>' + escHtml(t("totalApproxMin", { m: totalMin })) + '</span><span>' + escHtml(t("walkDist", { m: totalWalk })) + '</span></div>';
         qBanner.hidden = false;
         var exitBtn = $("btnExitQuest");
@@ -4475,55 +4474,13 @@
         state.odpt.flightsOk = true;
         renderOdptDataCards();
         updateHanedaRadarPlanes();
-        if (state.activeQuest && state.activeQuest.id === "haneda") renderRoutePanel();
+        if (airportBoard.id) renderAirportBoard(false);
       })
       .catch(function () {});
   }
 
   function shortAirport(ap) {
     return (ap || "---").replace(/^odpt.Airport:/, "");
-  }
-
-  function buildHanedaFlightsHtml(limit) {
-    var fl = state.odpt.flights;
-    if (!fl) {
-      return '<div class="hnd-flights-wrap"><div class="hnd-flights-head"><span>' + escHtml(t("hndHead")) + '</span><span class="hnd-flights-counts">' + escHtml(t("hndLoading")) + '</span></div></div>';
-    }
-    var n = limit || 3;
-    var hnd = trAp("HND");
-    var hndArr = (fl.arrivals || []).filter(function (f) { return f.airport !== "NRT"; });
-    var hndDep = (fl.departures || []).filter(function (f) { return f.airport !== "NRT"; });
-    var nrtArr = (fl.arrivals || []).filter(function (f) { return f.airport === "NRT"; });
-    var nrtDep = (fl.departures || []).filter(function (f) { return f.airport === "NRT"; });
-    var arrRows = hndArr.slice(0, n).map(function (f) {
-      var fn = (f.flights && f.flights[0]) || "---";
-      return '<div class="hnd-row"><span class="hnd-fn">' + escHtml(fn) + '</span><span class="hnd-ap">' + escHtml(trAp(shortAirport(f.origin))) + '→' + escHtml(hnd) + '</span><span class="hnd-tm">' + escHtml(f.actual || f.scheduled || "--:--") + '</span></div>';
-    }).join("");
-    var depRows = hndDep.slice(0, n).map(function (f) {
-      var fn = (f.flights && f.flights[0]) || "---";
-      return '<div class="hnd-row"><span class="hnd-fn">' + escHtml(fn) + '</span><span class="hnd-ap">' + escHtml(hnd) + '→' + escHtml(trAp(shortAirport(f.destination))) + '</span><span class="hnd-tm">' + escHtml(f.actual || f.scheduled || "--:--") + '</span></div>';
-    }).join("");
-    return (
-      '<div class="hnd-flights-wrap">' +
-        '<div class="hnd-flights-head">' +
-          '<span>' + escHtml(t("hndHead")) + '</span>' +
-          '<span class="hnd-flights-counts">' + escHtml(t("hndCounts", { a: hndArr.length, d: hndDep.length })) + '</span>' +
-        '</div>' +
-        '<div class="hnd-flights-grid">' +
-          '<div class="hnd-col"><div class="hnd-col-title">' + escHtml(t("hndArr")) + '</div>' + (arrRows || '<div class="hnd-row">—</div>') + '</div>' +
-          '<div class="hnd-col"><div class="hnd-col-title">' + escHtml(t("hndDep")) + '</div>' + (depRows || '<div class="hnd-row">—</div>') + '</div>' +
-        '</div>' +
-        (nrtArr.length || nrtDep.length ?
-          '<div class="hnd-flights-head"><span>' + escHtml(t("nrtHead")) + '</span>' +
-          '<span class="hnd-flights-counts">' + escHtml(t("hndCounts", { a: nrtArr.length, d: nrtDep.length })) + '</span></div>' +
-          '<div class="hnd-flights-grid">' +
-            '<div class="hnd-col"><div class="hnd-col-title">' + escHtml(t("hndArr")) + '</div>' +
-              (nrtArr.slice(0, n).map(function (f) { return '<div class="hnd-row"><span class="hnd-fn">' + escHtml((f.flights && f.flights[0]) || "---") + '</span><span class="hnd-ap">' + escHtml(trAp(shortAirport(f.origin))) + '→' + escHtml(trAp("NRT")) + '</span><span class="hnd-tm">' + escHtml(f.actual || f.scheduled || "--:--") + '</span></div>'; }).join("") || '<div class="hnd-row">—</div>') + '</div>' +
-            '<div class="hnd-col"><div class="hnd-col-title">' + escHtml(t("hndDep")) + '</div>' +
-              (nrtDep.slice(0, n).map(function (f) { return '<div class="hnd-row"><span class="hnd-fn">' + escHtml((f.flights && f.flights[0]) || "---") + '</span><span class="hnd-ap">' + escHtml(trAp("NRT")) + '→' + escHtml(trAp(shortAirport(f.destination))) + '</span><span class="hnd-tm">' + escHtml(f.actual || f.scheduled || "--:--") + '</span></div>'; }).join("") || '<div class="hnd-row">—</div>') + '</div>' +
-          '</div><div class="pp-note">' + escHtml(t("nrtNote")) + '</div>' : '') +
-      '</div>'
-    );
   }
 
   // T-45: classify ODPT train information: normal vs delay / suspension / notice
@@ -4671,7 +4628,7 @@
     ja: ["データの掛け合わせ構成（マルチモーダル観光回遊）", "鉄道・歩行空間・代替モビリティ・5言語観光データを3D地図上で統合し、「旅の回遊性向上」と「突発的な交通空白（遅延）の観光リカバリー」を同時に実現します。",
       "稼働中", "関東鉄道路線網・2,567駅ルート探索", "最速・乗換少・スーツケース徒歩少の3プロファイルと、複数スポット周遊クエスト・途中下車ルートをリアルタイム計算。",
       "リアルタイム駅看板情報・運行状況", "ODPT由来のリアルタイム運行情報から平常運転／遅延を15秒ごとに駅小看板へ反映。仮想遅延テストは実運行と明確に分離。",
-      "5言語観光スポット49選・JNTO観光案内所288拠点・マンホールカード366種", "関東49観光スポット（営業時間・公式サイト付）・4テーマ回遊ループ・途中下車提案に加え、JNTO認定観光案内所288拠点と関東マンホールカード366種を5言語で統合。",
+      "5言語観光スポット49選・JNTO観光案内所288拠点・マンホールカード366種", "関東49観光スポット（営業時間・公式サイト付）・3テーマ回遊ループ・途中下車提案に加え、JNTO認定観光案内所288拠点と関東マンホールカード366種を5言語で統合。",
       "LIVE / 6大駅統合済", "JR東日本6大駅 歩行空間ネットワーク・バリアフリー乗換", "ODPT Challenge 2026 公式 GTFS-Pathways（v20261208）を統合。東京・新宿・池袋・渋谷・品川・高輪ゲートウェイの64ホーム・6,989経路・エレベーター107基・改札61箇所から通常／車いす・スーツケース乗換距離と所要時間を実測算出。",
       "ODPT 接続中", "odpt:Train ＋ 実時刻表ハイブリッド", "リアルタイム在線列車 ＋ 時刻表ベース推定（全関東16社局）", "ODPT Challenge 2026 API（Cloudflare Worker プロキシ経由）から実在列車位置・運行状況を取得しています。",
       "羽田・成田空港リアルタイム発着便", "羽田（HND）・成田（NRT）空港の到着・出発フライト情報を取得しています。",
@@ -4682,7 +4639,7 @@
     en: ["Combined data architecture (multimodal sightseeing)", "Integrates rail, pedestrian space, alternative mobility and 5-language tourism data on a 3D map, improving trip circulation and helping recover sightseeing during sudden disruptions (delays).",
       "Active", "Kanto rail network · route search across 2,567 stations", "Computes routes in real time for 3 profiles (fastest, fewest transfers, least suitcase walking), multi-spot sightseeing quests and stopover routes.",
       "Live station board & service status", "Reflects normal service and delays from ODPT real-time feeds on the mini station board (refreshed every 15s). Simulated delay tests are clearly separated from real operations.",
-      "49 sightseeing spots · 288 JNTO TICs · 366 Kanto Manhole Cards", "Integrates 49 Kanto sightseeing spots (with opening hours & official links), 4 themed loops, stopover suggestions, 288 JNTO-certified Tourist Information Centers and 366 Kanto Manhole Cards across 5 languages.",
+      "49 sightseeing spots · 288 JNTO TICs · 366 Kanto Manhole Cards", "Integrates 49 Kanto sightseeing spots (with opening hours & official links), 3 themed loops, stopover suggestions, 288 JNTO-certified Tourist Information Centers and 366 Kanto Manhole Cards across 5 languages.",
       "LIVE / 6 Hubs Integrated", "JR East 6-Hub Pedestrian Network & Barrier-Free Transfers", "Powered by official ODPT Challenge 2026 JR East GTFS-Pathways (v20261208) covering Tokyo, Shinjuku, Ikebukuro, Shibuya, Shinagawa & Takanawa Gateway: 64 platforms, 6,989 pathways, 107 elevators & 61 fare gates for real standard vs. elevator barrier-free transfer distances and times.",
       "ODPT connecting", "odpt:Train + real timetable hybrid", "Live trains + timetable-based estimates (16 Kanto operators)", "Fetching live train positions and service status from the ODPT Challenge 2026 API (via Cloudflare Worker proxy).",
       "Haneda & Narita live airport flights", "Fetching arrival and departure flight info for Haneda (HND) & Narita (NRT).",
@@ -4693,7 +4650,7 @@
     "zh-TW": ["資料串接架構（多運具觀光回遊）", "在 3D 地圖上整合鐵路、站內步行空間、替代移動與五語觀光資料，同時實現「提升旅遊回遊性」與「突發延誤時的觀光備案」。",
       "運作中", "關東鐵路路網・2,567 站路線規劃", "即時計算最速、少轉乘、行李箱少步行三種模式，以及多景點主題回遊任務與順遊路線。",
       "即時車站小看板・運行狀況", "串接 ODPT 即時運行情報，每 15 秒更新車站小看板準點與延誤狀態；模擬延誤測試與實際運行明確區隔。",
-      "五語 49 景點・JNTO 觀光案內所 288 處・關東人孔蓋卡 366 款", "整合關東 49 個主要景點（含五語營業時間與官網）、4 大主題回遊與順遊推薦、288 處 JNTO 認證觀光案內所及 366 款關東人孔蓋卡。",
+      "五語 49 景點・JNTO 觀光案內所 288 處・關東人孔蓋卡 366 款", "整合關東 49 個主要景點（含五語營業時間與官網）、3 大主題回遊與順遊推薦、288 處 JNTO 認證觀光案內所及 366 款關東人孔蓋卡。",
       "LIVE / 6 大站實測已接入", "JR 東日本 6 大站步行空間網路・無障礙轉乘", "已接入 ODPT Challenge 2026 官方 JR 東日本 GTFS-Pathways（v20261208），涵蓋東京、新宿、池袋、澀谷、品川、高輪 Gateway 共 64 月台、6,989 條路徑、107 座電梯、61 處改札，實測計算一般與電梯無障礙轉乘距離與時間。",
       "ODPT 連線中", "odpt:Train ＋ 實際時刻表混合", "即時在線列車 ＋ 時刻表推算（關東全部 16 家業者）", "正從 ODPT Challenge 2026 API（經 Cloudflare Worker 代理）取得實際列車位置與營運狀況。",
       "羽田・成田機場即時起降航班", "正在取得羽田（HND）與成田（NRT）機場的即時抵達與出發航班資訊。",
@@ -4704,7 +4661,7 @@
     "zh-CN": ["数据串联架构（多运具观光回游）", "在 3D 地图上整合铁路、站内步行空间、替代出行与五语观光数据，同时实现「提升旅游回游性」与「突发延误时的观光恢复」。",
       "运行中", "关东铁路路网・2,567 站路线规划", "实时计算最快、少换乘、行李箱少步行三种模式，以及多景点主题回游任务与顺游路线。",
       "实时车站小看板・运行状况", "对接 ODPT 实时运行信息，每 15 秒更新车站小看板准点与延误状态；模拟延误测试与实际运行明确区隔。",
-      "五语 49 景点・JNTO 旅游咨询处 288 处・关东井盖卡 366 款", "整合关东 49 个主要景点（含五语营业时间与官网）、4 大主题回游与顺游推荐、288 处 JNTO 认证旅游咨询处及 366 款关东井盖卡。",
+      "五语 49 景点・JNTO 旅游咨询处 288 处・关东井盖卡 366 款", "整合关东 49 个主要景点（含五语营业时间与官网）、3 大主题回游与顺游推荐、288 处 JNTO 认证旅游咨询处及 366 款关东井盖卡。",
       "LIVE / 6 大站实测已接入", "JR 东日本 6 大站步行空间网络・无障碍换乘", "已接入 ODPT Challenge 2026 官方 JR 东日本 GTFS-Pathways（v20261208），覆盖东京、新宿、池袋、涩谷、品川、高轮 Gateway 共 64 站台、6,989 条路径、107 座电梯、61 处闸机，实测计算普通与电梯无障碍换乘距离及时间。",
       "ODPT 连接中", "odpt:Train ＋ 实际时刻表混合", "实时在线列车 ＋ 时刻表推算（关东全部 16 家运营商）", "正从 ODPT Challenge 2026 API（经 Cloudflare Worker 代理）获取实际列车位置与运营状况。",
       "羽田・成田机场实时起降航班", "正在获取羽田（HND）与成田（NRT）机场的实时抵达与出发航班信息。",
@@ -4715,7 +4672,7 @@
     ko: ["데이터 결합 구성(멀티모달 관광 순환)", "철도·역내 보행 공간·대체 모빌리티·5개 국어 관광 데이터를 3D 지도 위에 통합해 여행 순환성 향상과 돌발 지연 시 관광 복구를 동시에 구현합니다.",
       "가동 중", "간토 철도 노선망 · 2,567역 경로 탐색", "최단 시간·최소 환승·캐리어 최소 도보 3가지 모드와 다중 명소 순환 퀘스트·경유 경로를 실시간 계산합니다.",
       "실시간 역 전광판 · 운행 현황", "ODPT 실시간 운행 정보를 15초마다 미니 역 전광판에 반영합니다. 가상 지연 테스트는 실제 운행과 명확히 분리됩니다.",
-      "5개 국어 49개 명소 · JNTO 관광안내소 288곳 · 간토 맨홀카드 366종", "간토 49개 주요 명소(영업시간·공식 링크 포함), 4가지 테마 순환, 경유 추천에 더해 JNTO 인증 관광안내소 288곳과 간토 맨홀카드 366종을 5개 국어로 통합했습니다.",
+      "5개 국어 49개 명소 · JNTO 관광안내소 288곳 · 간토 맨홀카드 366종", "간토 49개 주요 명소(영업시간·공식 링크 포함), 3가지 테마 순환, 경유 추천에 더해 JNTO 인증 관광안내소 288곳과 간토 맨홀카드 366종을 5개 국어로 통합했습니다.",
       "LIVE / 6대 역 실측 연동 완료", "JR 동일본 6대 역 보행 공간 네트워크 · 배리어프리 환승", "ODPT Challenge 2026 공식 JR 동일본 GTFS-Pathways(v20261208) 연동 완료. 도쿄·신주쿠·이케부쿠로·시부야·시나가와·다카나와 게이트웨이 64개 승강장, 6,989개 경로, 엘리베이터 107대, 개찰구 61곳을 기반으로 일반 및 엘리베이터 배리어프리 환승 거리·시간을 실측 산출합니다.",
       "ODPT 연결 중", "odpt:Train ＋ 실제 시간표 하이브리드", "실시간 운행 열차 ＋ 시간표 기반 추정(간토 16개 사업자)", "ODPT Challenge 2026 API(Cloudflare Worker 프록시 경유)에서 실제 열차 위치와 운행 상황을 가져오고 있습니다.",
       "하네다·나리타 공항 실시간 도착·출발 항공편", "하네다(HND)·나리타(NRT) 공항의 도착·출발 항공편 정보를 가져오고 있습니다.",
@@ -6943,4 +6900,308 @@
       if (ev.detail && ev.detail.index) bootWithIndex(ev.detail.index);
     });
   }
+  // ---------- T-58: Haneda & Narita terminal markers with live flight board ----------
+  // Replaces the removed Haneda transit sightseeing loop. Each airport has one
+  // clickable marker per passenger terminal, placed on the OSM terminal
+  // building centre. The markers are DOM markers, so they always paint above
+  // the canvas rail / store / plane layers (and above route beacons).
+  var AIRPORT_MARKS = [
+    { id: "HND1", ap: "HND", term: "1", lat: 35.54919, lng: 139.78312 },
+    { id: "HND2", ap: "HND", term: "2", lat: 35.55219, lng: 139.78938 },
+    { id: "HND3", ap: "HND", term: "3", lat: 35.54627, lng: 139.76904 },
+    { id: "NRT1", ap: "NRT", term: "1", lat: 35.76309, lng: 140.38641 },
+    { id: "NRT2", ap: "NRT", term: "2", lat: 35.77291, lng: 140.38924 },
+    { id: "NRT3", ap: "NRT", term: "3", lat: 35.77836, lng: 140.38497 }
+  ];
+  var airportMarkers = [];
+  var airportBoard = { id: null, tab: "arr", closedByUser: false };
+
+  function airportMarkById(id) {
+    for (var i = 0; i < AIRPORT_MARKS.length; i++) if (AIRPORT_MARKS[i].id === id) return AIRPORT_MARKS[i];
+    return null;
+  }
+  function airportMarkName(ap) {
+    return t(ap === "NRT" ? "afpNrt" : "afpHnd");
+  }
+  function terminalShortName(m) {
+    return t(m.ap === "NRT" ? "afpNrtShort" : "afpHndShort") + "T" + m.term;
+  }
+  function terminalFullName(m) {
+    return airportMarkName(m.ap) + " " + t("afpTerm" + m.term);
+  }
+  function flightTerminalNo(f) {
+    var m = /Terminal\s*([123])/.exec(String(f.terminal || ""));
+    return m ? m[1] : "";
+  }
+  function flightHomeAirport(f) {
+    return f.airport === "NRT" ? "NRT" : "HND";
+  }
+
+  function setupAirportMarkers(map) {
+    if (airportMarkers.length || !map) return;
+    AIRPORT_MARKS.forEach(function (ap) {
+      var el = document.createElement("button");
+      el.type = "button";
+      el.className = "airport-marker";
+      el.setAttribute("data-airport", ap.ap);
+      el.setAttribute("data-terminal", ap.id);
+      el.innerHTML = '<span class="airport-marker-ico" aria-hidden="true">✈️</span><span class="airport-marker-lbl"></span>';
+      el.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        openAirportBoard(ap.id);
+      });
+      var m = new maplibregl.Marker({ element: el, anchor: "bottom" })
+        .setLngLat([ap.lng, ap.lat])
+        .addTo(map);
+      airportMarkers.push({ id: ap.id, el: el, marker: m });
+    });
+    map.on("zoom", updateAirportMarkerScale);
+    refreshAirportMarkers();
+  }
+
+  // Wide zoom: tiny icon + short label (羽田T1) so the three terminals of one
+  // airport stay distinguishable; zoomed in: larger icon + full terminal name.
+  function updateAirportMarkerScale() {
+    if (!state.map) return;
+    var z = state.map.getZoom();
+    var mode = z < 11.2 ? "tiny" : "short";
+    airportMarkers.forEach(function (a) {
+      a.el.classList.toggle("zm-tiny", mode === "tiny");
+      a.el.classList.toggle("zm-full", mode === "full");
+      var m = airportMarkById(a.id);
+      var lbl = a.el.querySelector(".airport-marker-lbl");
+      if (lbl && m) lbl.textContent = terminalShortName(m);
+      // Wide zoom: the three terminals of one airport collapse onto a few
+      // pixels, so fan the chips out vertically (screen space only) to keep
+      // each one visible and tappable. From zoom 12 the offset eases back to
+      // zero and every chip sits exactly on its terminal building.
+      var spread = z >= 12 ? 0 : Math.min(1, (12 - z) / 1.5);
+      var k = ({ "1": -1, "2": 0, "3": 1 })[m.term] || 0;
+      a.marker.setOffset([0, Math.round(k * 25 * spread)]);
+    });
+  }
+
+  function refreshAirportMarkers() {
+    airportMarkers.forEach(function (a) {
+      var m = airportMarkById(a.id);
+      if (!m) return;
+      var name = terminalFullName(m);
+      a.el.setAttribute("aria-label", name + " · " + t("afpLive"));
+      a.el.setAttribute("title", name);
+      a.el.classList.toggle("on", airportBoard.id === a.id);
+    });
+    updateAirportMarkerScale();
+  }
+
+  function ensureAirportPanel() {
+    var el = $("airportFlightPanel");
+    if (el) return el;
+    el = document.createElement("section");
+    el.id = "airportFlightPanel";
+    el.className = "airport-flight-panel";
+    el.hidden = true;
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "false");
+    (document.getElementById("map") && document.getElementById("map").parentNode || document.body).appendChild(el);
+    el.addEventListener("click", function (ev) {
+      var c = ev.target && ev.target.closest ? ev.target.closest(".afp-close") : null;
+      if (c) {
+        ev.stopPropagation();
+        closeAirportBoard();
+        return;
+      }
+      var tab = ev.target && ev.target.closest ? ev.target.closest("[data-afp-tab]") : null;
+      if (tab) {
+        ev.stopPropagation();
+        airportBoard.tab = tab.getAttribute("data-afp-tab") === "dep" ? "dep" : "arr";
+        renderAirportBoard(true);
+      }
+    });
+    return el;
+  }
+
+  function positionAirportPanel(el) {
+    var top = 8;
+    var heads = [document.querySelector(".hud-top")];
+    heads.forEach(function (h) {
+      if (!h) return;
+      Array.prototype.forEach.call(h.children, function (ch) {
+        if (ch.hidden) return;
+        var r = ch.getBoundingClientRect();
+        if (r.height > 0 && r.bottom > top) top = r.bottom;
+      });
+    });
+    var bottomEl = document.querySelector(".hud-bottom");
+    var bottom = 8;
+    if (bottomEl) {
+      var br = bottomEl.getBoundingClientRect();
+      if (br.height > 0) bottom = Math.max(8, window.innerHeight - br.top + 8);
+    }
+    var walk = $("walkCard");
+    if (walk && !walk.hidden) {
+      var wr = walk.getBoundingClientRect();
+      if (wr.height > 0) bottom = Math.max(bottom, window.innerHeight - wr.top + 8);
+    }
+    el.style.top = Math.round(top + 8) + "px";
+    el.style.bottom = Math.round(bottom) + "px";
+  }
+
+  function openAirportBoard(id) {
+    if (!airportMarkById(id)) return;
+    airportBoard.id = id;
+    airportBoard.tab = "arr";
+    airportBoard.closedByUser = false;
+    var el = ensureAirportPanel();
+    el.hidden = false;
+    renderAirportBoard(true);
+    refreshAirportMarkers();
+    if (!state.odpt.flights) fetchOdptFlights();
+  }
+
+  function closeAirportBoard() {
+    airportBoard.id = null;
+    airportBoard.closedByUser = true;
+    var el = $("airportFlightPanel");
+    if (el) el.hidden = true;
+    refreshAirportMarkers();
+  }
+
+  function airportFlightMinutes(f) {
+    var m = parseHHMM(f.scheduled || f.actual);
+    return m === null ? 9999 : m;
+  }
+
+  // Only flights whose feed terminal matches this terminal. Flights with no
+  // terminal in the feed are never guessed onto a terminal.
+  function airportBoardRows(mark, kind) {
+    var fl = state.odpt.flights;
+    if (!fl) return [];
+    var list = (kind === "dep" ? fl.departures : fl.arrivals) || [];
+    var seen = {};
+    return list.filter(function (f) {
+      if (!(flightHomeAirport(f) === mark.ap && flightTerminalNo(f) === mark.term)) return false;
+      var key = [((f.flights && f.flights[0]) || ""), f.scheduled || "", f.origin || "", f.destination || "", f.terminal || ""].join("|");
+      if (seen[key]) return false;
+      seen[key] = true;
+      return true;
+    }).slice().sort(function (a, b) { return airportFlightMinutes(a) - airportFlightMinutes(b); });
+  }
+
+  function airportUnassignedCount(mark, kind) {
+    var fl = state.odpt.flights;
+    if (!fl) return 0;
+    var list = (kind === "dep" ? fl.departures : fl.arrivals) || [];
+    return list.filter(function (f) {
+      return flightHomeAirport(f) === mark.ap && !flightTerminalNo(f);
+    }).length;
+  }
+
+  var AFP_AP_KO = { NGO: "나고야(주부)", NGS: "나가사키" };
+  function afpAirportName(code) {
+    if (currentLang === "ko" && AFP_AP_KO[code]) return AFP_AP_KO[code];
+    return trAp(code);
+  }
+
+  function airportRowHtml(f, mark, kind) {
+    var home = airportMarkName(mark.ap);
+    var other = afpAirportName(shortAirport(kind === "dep" ? f.destination : f.origin)) || "---";
+    var route = kind === "dep" ? (home + " → " + other) : (other + " → " + home);
+    var fn = (f.flights && f.flights[0]) || "---";
+    var airline = f.airline ? trAl(String(f.airline).replace(/^odpt\.Operator:/, "")) : "";
+    var status = f.status ? trFs(String(f.status).replace(/^odpt\.FlightStatus:/, "")) : "";
+    var sched = f.scheduled || "--:--";
+    var actual = f.actual && f.actual !== f.scheduled ? f.actual : "";
+    var cancelled = /Cancelled/.test(String(f.status || ""));
+    return '<li class="afp-row' + (cancelled ? " cancelled" : "") + '">' +
+      '<div class="afp-row-top">' +
+        '<span class="afp-fn">' + escHtml(fn) + '</span>' +
+        (airline ? '<span class="afp-al">' + escHtml(airline) + '</span>' : '') +
+      '</div>' +
+      '<div class="afp-route">' + escHtml(route) + '</div>' +
+      '<div class="afp-row-bot">' +
+        '<span class="afp-time"><span class="afp-tl">' + escHtml(t("afpSched")) + '</span> ' + escHtml(sched) + '</span>' +
+        (actual ? '<span class="afp-time afp-act"><span class="afp-tl">' + escHtml(t("afpEst")) + '</span> ' + escHtml(actual) + '</span>' : '') +
+        (status ? '<span class="afp-status">' + escHtml(status) + '</span>' : '') +
+      '</div>' +
+    '</li>';
+  }
+
+  function renderAirportBoard(scrollToNow) {
+    var mark = airportMarkById(airportBoard.id);
+    if (!mark || airportBoard.closedByUser) return;
+    var el = ensureAirportPanel();
+    if (el.hidden) return;
+    var prevList = el.querySelector(".afp-list");
+    var prevScroll = prevList ? prevList.scrollTop : 0;
+    var kind = airportBoard.tab;
+    var arr = airportBoardRows(mark, "arr");
+    var dep = airportBoardRows(mark, "dep");
+    var rows = kind === "dep" ? dep : arr;
+    var unA = airportUnassignedCount(mark, "arr");
+    var unD = airportUnassignedCount(mark, "dep");
+    var fl = state.odpt.flights;
+    var upd = "";
+    if (fl && fl.updatedAt) {
+      var d = new Date(fl.updatedAt);
+      if (!isNaN(d.getTime())) {
+        var j = new Date(d.getTime() + 9 * 3600000);
+        upd = t("afpUpdated", { t: ("0" + j.getUTCHours()).slice(-2) + ":" + ("0" + j.getUTCMinutes()).slice(-2) });
+      }
+    }
+    var name = terminalFullName(mark);
+    el.setAttribute("data-terminal", mark.id);
+    el.setAttribute("aria-label", name + " " + t("afpLive"));
+    el.innerHTML =
+      '<div class="afp-head">' +
+        '<div class="afp-head-txt">' +
+          '<div class="afp-title"><span aria-hidden="true">✈️</span> ' + escHtml(name) + '</div>' +
+          '<div class="afp-sub">' + escHtml(t("afpLive")) + (upd ? ' · ' + escHtml(upd) : '') + '</div>' +
+        '</div>' +
+        '<button type="button" class="afp-close" aria-label="' + escHtml(t("afpClose")) + '">×</button>' +
+      '</div>' +
+      '<div class="afp-actions">' + walkBtnHtml(mark.lat, mark.lng, name) + '</div>' +
+      '<div class="afp-counts">' + escHtml(t("hndCounts", { a: arr.length, d: dep.length })) + '</div>' +
+      '<div class="afp-tabs" role="tablist">' +
+        '<button type="button" role="tab" class="afp-tab' + (kind === "arr" ? " on" : "") + '" data-afp-tab="arr" aria-selected="' + (kind === "arr") + '">' + escHtml(t("hndArr")) + ' <b>' + arr.length + '</b></button>' +
+        '<button type="button" role="tab" class="afp-tab' + (kind === "dep" ? " on" : "") + '" data-afp-tab="dep" aria-selected="' + (kind === "dep") + '">' + escHtml(t("hndDep")) + ' <b>' + dep.length + '</b></button>' +
+      '</div>' +
+      (mark.ap === "NRT" ? '<div class="afp-note">' + escHtml(t("nrtNote")) + '</div>' : '') +
+      (fl && (unA || unD) ? '<div class="afp-note afp-note-unassigned">' + escHtml(t("afpUnassigned", { a: unA, d: unD })) + '</div>' : '') +
+      '<ul class="afp-list">' +
+        (!fl ? '<li class="afp-empty">' + escHtml(t("hndLoading")) + '</li>'
+          : (rows.length ? rows.map(function (f) { return airportRowHtml(f, mark, kind); }).join("")
+            : '<li class="afp-empty">' + escHtml(t("afpNoTerminal")) + '</li>')) +
+      '</ul>';
+    positionAirportPanel(el);
+    var listEl = el.querySelector(".afp-list");
+    if (listEl) {
+      if (scrollToNow && rows.length) {
+        var nowJ = new Date(Date.now() + 9 * 3600000);
+        var nowMin = nowJ.getUTCHours() * 60 + nowJ.getUTCMinutes();
+        var idx = 0;
+        for (var i = 0; i < rows.length; i++) {
+          if (airportFlightMinutes(rows[i]) >= nowMin - 30) { idx = i; break; }
+        }
+        var target = listEl.children[idx];
+        if (target) listEl.scrollTop = Math.max(0, target.offsetTop - listEl.offsetTop);
+      } else {
+        listEl.scrollTop = prevScroll;
+      }
+    }
+  }
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && airportBoard.id) closeAirportBoard();
+  });
+  // Starting a walking route from the board closes it so the walk card is visible.
+  document.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("#airportFlightPanel .walk-btn") : null;
+    if (b && airportBoard.id) closeAirportBoard();
+  });
+  window.addEventListener("resize", function () {
+    var el = $("airportFlightPanel");
+    if (el && !el.hidden) positionAirportPanel(el);
+  });
+
 })();
