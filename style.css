@@ -2145,3 +2145,31 @@ body.walk-mode .od-lbl{display:none}
   -webkit-tap-highlight-color:transparent;appearance:none;-webkit-appearance:none;
 }
 .airport-hit.maplibregl-marker{z-index:13!important}
+
+/* T-63: map fallback actions, suspended-route notice, layer feedback */
+.map-error-overlay{z-index:38}
+.meo-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.meo-board{min-width:120px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,209,102,.65);background:rgba(255,190,60,.2);color:#fff;font:800 14px/1.2 inherit;cursor:pointer}
+.route-susp-notice{margin:6px 0 8px;padding:9px 11px;border-radius:10px;font-size:12.5px;line-height:1.45}
+.route-susp-notice.bad{border:1px solid rgba(255,90,95,.75);background:rgba(120,20,30,.55);color:#ffe3e3}
+.route-susp-notice.alt{border:1px solid rgba(0,255,157,.55);background:rgba(0,90,60,.4);color:#d9ffef}
+.route-susp-notice .rsn-title{font-weight:800}
+.route-susp-notice .rsn-sub{margin-top:3px;font-size:11.5px;opacity:.92}
+.route-susp-notice .rsn-btn{margin-top:7px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,209,102,.7);background:rgba(255,190,60,.22);color:#fff;font:800 12.5px/1.2 inherit;cursor:pointer}
+.rcard.suspended{border-color:rgba(255,90,95,.8)!important}
+.rcard-susp-badge{margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;color:#fff;background:#d7263d;white-space:nowrap}
+#mobileRouteBar.susp{border-color:rgba(255,90,95,.85)!important}
+#mobileRouteBar.susp .route-note{color:#ffb3b5;font-weight:800}
+.layer-feedback{position:absolute;z-index:33;left:50%;transform:translateX(-50%);top:calc(150px + env(safe-area-inset-top,0px));max-width:calc(100vw - 20px);display:flex;align-items:center;gap:8px;padding:7px 8px 7px 13px;border-radius:999px;font-size:12.5px;font-weight:800;color:#eafffb;background:rgba(4,20,30,.94);border:1px solid rgba(94,234,212,.6);box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.layer-feedback[hidden]{display:none}
+.layer-feedback .lf-text{white-space:normal;line-height:1.35}
+.layer-feedback .lf-list{flex:none;padding:4px 10px;border-radius:999px;border:1px solid rgba(0,240,255,.6);background:rgba(0,160,200,.28);color:#fff;font:800 12px/1.2 inherit;cursor:pointer}
+.layer-feedback .lf-close{flex:none;width:24px;height:24px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#dbeafe;font-size:13px;cursor:pointer}
+.layer-list-drawer{position:absolute;z-index:34;left:10px;right:10px;bottom:calc(var(--hud-bottom-h, 150px) + 8px);max-height:46dvh;display:flex;flex-direction:column;border-radius:14px;background:rgba(6,14,34,.97);border:1px solid rgba(0,240,255,.4);box-shadow:0 10px 30px rgba(0,0,0,.55);color:#e2e8f0}
+.layer-list-drawer[hidden]{display:none}
+.layer-list-drawer .lld-head{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.08);font-weight:800;font-size:13.5px}
+.layer-list-drawer .lld-close{width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:14px;cursor:pointer}
+.layer-list-drawer .lld-body{overflow:auto;padding:4px 6px 8px}
+.layer-list-drawer .lld-item{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;padding:9px 8px;border:0;border-bottom:1px solid rgba(255,255,255,.06);background:transparent;color:#e2e8f0;font:600 13px/1.3 inherit;text-align:left;cursor:pointer}
+.layer-list-drawer .lld-dist{flex:none;color:#8fd3ff;font-size:12px}
+.layer-list-drawer .lld-empty{padding:12px;color:#8aa8c8;font-size:12.5px}

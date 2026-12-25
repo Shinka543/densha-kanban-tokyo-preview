@@ -2,11 +2,11 @@
 // T-45: map failure fallback (WebGL / base map tiles) + always-visible OSM attribution.
 (function () {
   var L = {
-    ja: { webglT: "地図を表示できません", webglD: "このブラウザでは WebGL（地図の描画機能）が使えないか、無効になっています。", tilesT: "地図の読み込みに失敗しました", tilesD: "ベースマップのタイルを読み込めませんでした。通信環境をご確認ください。", retry: "再試行", note: "駅看板情報とルート検索は引き続き利用できます。", osm: "© OpenStreetMap contributors" },
-    en: { webglT: "Map cannot be displayed", webglD: "WebGL (map rendering) is unavailable or disabled in this browser.", tilesT: "Map failed to load", tilesD: "The base map tiles could not be loaded. Please check your connection.", retry: "Retry", note: "Station Board and route search still work.", osm: "© OpenStreetMap contributors" },
-    "zh-TW": { webglT: "無法顯示地圖", webglD: "此瀏覽器無法使用或已停用 WebGL（地圖繪製功能）。", tilesT: "地圖載入失敗", tilesD: "無法載入底圖圖磚，請確認網路連線。", retry: "重試", note: "車站看板與路線搜尋仍可正常使用。", osm: "© OpenStreetMap contributors" },
-    "zh-CN": { webglT: "无法显示地图", webglD: "此浏览器无法使用或已禁用 WebGL（地图绘制功能）。", tilesT: "地图加载失败", tilesD: "无法加载底图瓦片，请检查网络连接。", retry: "重试", note: "车站看板与路线搜索仍可正常使用。", osm: "© OpenStreetMap contributors" },
-    ko: { webglT: "지도를 표시할 수 없습니다", webglD: "이 브라우저에서는 WebGL(지도 렌더링 기능)을 사용할 수 없거나 비활성화되어 있습니다.", tilesT: "지도를 불러오지 못했습니다", tilesD: "배경 지도 타일을 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.", retry: "다시 시도", note: "역 전광판과 경로 검색은 계속 사용할 수 있습니다.", osm: "© OpenStreetMap contributors" }
+    ja: { webglT: "地図を表示できません", webglD: "このブラウザでは WebGL（地図の描画機能）が使えないか、無効になっています。", tilesT: "地図の読み込みに失敗しました", tilesD: "ベースマップのタイルを読み込めませんでした。通信環境をご確認ください。", retry: "再試行", reload: "地図を再読み込み", board: "🚉 駅看板情報を開く", note: "駅看板情報とルート検索は引き続き利用できます。", osm: "© OpenStreetMap contributors" },
+    en: { webglT: "Map cannot be displayed", webglD: "WebGL (map rendering) is unavailable or disabled in this browser.", tilesT: "Map failed to load", tilesD: "The base map tiles could not be loaded. Please check your connection.", retry: "Retry", reload: "Reload map", board: "🚉 Open station board", note: "Station Board and route search still work.", osm: "© OpenStreetMap contributors" },
+    "zh-TW": { webglT: "無法顯示地圖", webglD: "此瀏覽器無法使用或已停用 WebGL（地圖繪製功能）。", tilesT: "地圖載入失敗", tilesD: "無法載入底圖圖磚，請確認網路連線。", retry: "重試", reload: "重新載入地圖", board: "🚉 開啟車站看板", note: "車站看板與路線搜尋仍可正常使用。", osm: "© OpenStreetMap contributors" },
+    "zh-CN": { webglT: "无法显示地图", webglD: "此浏览器无法使用或已禁用 WebGL（地图绘制功能）。", tilesT: "地图加载失败", tilesD: "无法加载底图瓦片，请检查网络连接。", retry: "重试", reload: "重新加载地图", board: "🚉 打开车站看板", note: "车站看板与路线搜索仍可正常使用。", osm: "© OpenStreetMap contributors" },
+    ko: { webglT: "지도를 표시할 수 없습니다", webglD: "이 브라우저에서는 WebGL(지도 렌더링 기능)을 사용할 수 없거나 비활성화되어 있습니다.", tilesT: "지도를 불러오지 못했습니다", tilesD: "배경 지도 타일을 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.", retry: "다시 시도", reload: "지도 다시 불러오기", board: "🚉 역 전광판 열기", note: "역 전광판과 경로 검색은 계속 사용할 수 있습니다.", osm: "© OpenStreetMap contributors" }
   };
   function lang() {
     var l = (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : (document.documentElement.lang || "ja");
@@ -22,12 +22,17 @@
     overlay.className = "map-error-overlay";
     overlay.hidden = true;
     overlay.setAttribute("role", "alert");
-    overlay.innerHTML = '<div class="meo-card"><div class="meo-icon" aria-hidden="true">🗺️</div><h2 class="meo-title"></h2><p class="meo-desc"></p><button type="button" class="meo-retry"></button><p class="meo-note"></p></div>';
+    overlay.innerHTML = '<div class="meo-card"><div class="meo-icon" aria-hidden="true">🗺️</div><h2 class="meo-title"></h2><p class="meo-desc"></p><div class="meo-actions"><button type="button" class="meo-retry"></button><button type="button" class="meo-board"></button></div><p class="meo-note"></p></div>';
     var host = document.getElementById("appShell") || document.body;
     host.appendChild(overlay);
     overlay.querySelector(".meo-retry").addEventListener("click", function () {
       try { sessionStorage.setItem("dkt_map_retry", "1"); } catch (e) {}
       location.reload();
+    });
+    overlay.querySelector(".meo-board").addEventListener("click", function () {
+      if (window.DKT_HUD && window.DKT_HUD.openBoard) { window.DKT_HUD.openBoard(); return; }
+      var b = document.getElementById("btnBoard");
+      if (b) b.click();
     });
     return overlay;
   }
@@ -36,7 +41,8 @@
     var webgl = reason === "webgl";
     overlay.querySelector(".meo-title").textContent = t(webgl ? "webglT" : "tilesT");
     overlay.querySelector(".meo-desc").textContent = t(webgl ? "webglD" : "tilesD");
-    overlay.querySelector(".meo-retry").textContent = t("retry");
+    overlay.querySelector(".meo-retry").textContent = t("reload");
+    overlay.querySelector(".meo-board").textContent = t("board");
     overlay.querySelector(".meo-note").textContent = t("note");
   }
   function showOverlay(r) {
@@ -113,7 +119,19 @@
   function attach(map) {
     if (!map || attached === map) return;
     attached = map;
-    map.on("load", function () { loaded = true; hideOverlay(); });
+    map.on("load", function () { loaded = true; if (tilesOk > 0 || !styleFailed) hideOverlay(); });
+    // T-63: GPU/WebGL context lost after start (black canvas) -> explain + offer retry / board
+    try {
+      var cv = map.getCanvas && map.getCanvas();
+      if (cv) {
+        cv.addEventListener("webglcontextlost", function () { showOverlay("webgl"); });
+        cv.addEventListener("webglcontextrestored", function () { if (reason === "webgl") { reason = null; if (overlay) overlay.hidden = true; } });
+      }
+    } catch (e) {}
+    // T-63: style loaded but no base-map tile ever arrived (black map) -> show fallback
+    setTimeout(function () {
+      if (tilesOk === 0 && reason !== "webgl") showOverlay("tiles");
+    }, 10000);
     // Count successfully loaded base tiles: "load" can fire while every tile
     // request fails (black map with no message), so errors alone are not enough.
     map.on("data", function (e) {
@@ -132,7 +150,7 @@
     });
     setTimeout(function () {
       if (!loaded && !map.loaded()) showOverlay("tiles");
-    }, 12000);
+    }, 9000);
   }
   function watch() {
     if (window.DKT_MAP_FAIL === "webgl") { showOverlay("webgl"); return; }

@@ -180,6 +180,24 @@
     PHRASE.forEach(function (pair) { var v = pair[1][l]; if (v != null) out = out.split(pair[0]).join(v); });
     return out;
   }
+  // T-63: English / Korean addresses need separators ("TokyoMinato WardTakanawa 2-chome21-2" -> "Tokyo, Minato Ward, Takanawa 2-chome 21-2")
+  function addrPhrase(ad) {
+    var out = phrase(ad), l = lang();
+    if (l !== "en" && l !== "ko") return out;
+    out = out.replace(/([a-z\u00C0-\u024F])([A-Z])/g, "$1, $2");
+    if (l === "en") {
+      out = out.replace(/([A-Za-z])(\d)/g, "$1 $2");
+      out = out.replace(/(\d)(inside|F\b)/g, "$1 $2");
+      out = out.replace(/([a-z])(inside)/g, "$1 $2");
+      out = out.replace(/　/g, ", ");
+    } else {
+      out = out.replace(/(초메|구|시|도)(\d)/g, "$1 $2");
+    }
+    out = out.replace(/([가-힣])(\d)/g, "$1 $2");
+    out = out.replace(/(\d)([가-힣])/g, "$1$2");
+    return out.replace(/\s{2,}/g, " ").trim();
+  }
+
   function seriesLabel(s) {
     var m = /第\s*(\d+)\s*弾/.exec(s || "");
     if (!m) return s || "";
@@ -366,7 +384,7 @@
     return (
       '<div class="mh-meta">' +
         (c.pl ? '<div>📍 <b>' + esc(t("pickup")) + ':</b> ' + esc(phrase(c.pl)) + '</div>' : '') +
-        (c.ad ? '<div class="mh-addr">' + esc(phrase(c.ad)) + '</div>' : '') +
+        (c.ad ? '<div class="mh-addr">' + esc(addrPhrase(c.ad)) + '</div>' : '') +
         (nearby && match.pn && match.pn !== c.pl ? '<div class="mh-near">' + esc(t("nearbyNote", { p: phrase(match.pn) })) + '</div>' : '') +
         (c.h ? '<div>🕒 <b>' + esc(t("hours")) + ':</b> ' + esc(phrase(c.h)) + '</div>' : '') +
         (links.length ? '<div class="mh-links">' + links.join(" · ") + '</div>' : '') +

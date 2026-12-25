@@ -1430,12 +1430,12 @@ function busStopLabel(ja, en) {
     var bBus = $("btnBus");
     if (bBus && !bBus._lmBound) {
       bBus._lmBound = true;
-      bBus.addEventListener("click", function () { setBusLayer(!busState.on); });
+      bBus.addEventListener("click", function () { setBusLayer(!busState.on); if (window.DKT_LAYER_FEEDBACK) window.DKT_LAYER_FEEDBACK.show("bus", busState.on); });
     }
     var bBike = $("btnBikes");
     if (bBike && !bBike._lmBound) {
       bBike._lmBound = true;
-      bBike.addEventListener("click", function () { setBikeLayer(!bikeState.on); });
+      bBike.addEventListener("click", function () { setBikeLayer(!bikeState.on); if (window.DKT_LAYER_FEEDBACK) window.DKT_LAYER_FEEDBACK.show("bike", bikeState.on); });
     }
   }
 
@@ -1464,6 +1464,39 @@ function busStopLabel(ja, en) {
     refreshBuses: refreshBusesForeground,
     setBusLayer: setBusLayer,
     setBikeLayer: setBikeLayer,
+    // T-63: items for the layer feedback nearby list
+    layerItems: function (layer) {
+      if (layer === "bike") {
+        var bl = currentStationLang();
+        return (bikeState.ports || []).map(function (p) {
+          var nm = p.name || "";
+          // T-63: GBFS port names are Japanese; keep non-Japanese UI single-language
+          if (bl !== "ja" && /[぀-ヿ一-鿿]/.test(nm)) nm = lt("btnBike") + " " + String(nm).split(".")[0];
+          return { name: nm, lng: p.lng, lat: p.lat, raw: p };
+        });
+      }
+      if (layer === "bus") {
+        var out = [];
+        var bsl = currentStationLang();
+        var busName = function (ja, en) {
+          var nm = busStopLabel(ja, en) || "";
+          if (bsl !== "ja" && /[぀-ヿ一-鿿]/.test(nm)) nm = lt("btnBus");
+          return nm;
+        };
+        (busState.stopsArr || []).forEach(function (st) { out.push({ name: busName(st.ja, st.en), lng: st.lng, lat: st.lat, ja: st.ja, en: st.en, kind: "toei", key: st.key }); });
+        (busState.kantoStops || []).forEach(function (k) { if (Array.isArray(k)) out.push({ name: busName(k[1], ""), lng: k[2], lat: k[3], kind: "kanto", key: k[0] }); });
+        return out;
+      }
+      return [];
+    },
+    openBike: function (p) { if (p) openBikePopup(p); },
+    openBusStop: function (it) {
+      if (!mapRef || !it) return;
+      try {
+        var html = '<div class="lm-pop bus-pop"><div class="lmp-title">' + escHtml(it.name || "") + '</div></div>';
+        new maplibregl.Popup({ closeButton: true, maxWidth: "280px", className: "lm-popup" }).setLngLat([it.lng, it.lat]).setHTML(html).addTo(mapRef);
+      } catch (e) {}
+    },
     onAltOpened: onAltOpened,
     renderAltLastMile: renderAltLastMile,
     refreshLanguage: function () {

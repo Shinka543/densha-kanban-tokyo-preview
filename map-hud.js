@@ -332,7 +332,7 @@
       pickerOriginTitle: "現在地・出発駅を選択", pickerDestTitle: "目的地を選択",
       pqFav: "常用駅", pqHist: "入力履歴", pqHubs: "主要ターミナル",
       roleXfer: "乗換駅", roleVia: "経由駅", roleDest: "目的地", roleOrigin: "出発駅",
-      altRef: "基準：{st}", altNormalHead: "● 現在の路線は平常運転です（実運行情報）",
+      suspWarn: "⚠️ 運転見合わせ区間あり：{line}", suspBadge: "⚠️ 運転見合わせ", suspAllAffected: "ほかの候補ルートも運転見合わせの影響を受けています。代替移動をご利用ください。", suspOpenAlt: "⚡ 代替移動を見る", suspAltNotice: "✅ 運転見合わせ（{line}）を避けた代替ルートをおすすめしています", suspAltBadge: "迂回ルート", altRef: "基準：{st}", altNormalHead: "● 現在の路線は平常運転です（実運行情報）",
       altNormalSub: "万が一の遅延時にすぐ切り替えられる周辺1.5km以内の別路線・他社駅を表示しています。",
       altWarnHead: "⚠ {line}：{label}（実運行情報）",
       altWarnSub: "迂回ルート・待ち時間で寄れる周辺スポット・別路線候補を表示しています。",
@@ -367,7 +367,7 @@
       pickerOriginTitle: "Select Origin Station", pickerDestTitle: "Select Destination",
       pqFav: "Favorites", pqHist: "Recent", pqHubs: "Major Terminals",
       roleXfer: "Transfer", roleVia: "Via", roleDest: "Destination", roleOrigin: "Origin",
-      altRef: "Base: {st}", altNormalHead: "● Current line is operating normally (Live)",
+      suspWarn: "⚠️ Includes suspended line: {line}", suspBadge: "⚠️ Suspended", suspAllAffected: "Other candidate routes are also affected by the suspension. Please use alternative transit.", suspOpenAlt: "⚡ See alternative transit", suspAltNotice: "✅ Recommended alternative that avoids the suspended line ({line})", suspAltBadge: "Detour route", altRef: "Base: {st}", altNormalHead: "● Current line is operating normally (Live)",
       altNormalSub: "Showing alternative lines and stations within 1.5km in case of service disruptions.",
       altWarnHead: "⚠ {line}: {label} (Live)",
       altWarnSub: "Showing bypass routes, nearby waiting spots, and alternative lines.",
@@ -402,7 +402,7 @@
       pickerOriginTitle: "選擇出發車站", pickerDestTitle: "選擇目的地",
       pqFav: "常用車站", pqHist: "搜尋紀錄", pqHubs: "主要轉乘樞紐",
       roleXfer: "轉乘站", roleVia: "途經站", roleDest: "目的地", roleOrigin: "出發站",
-      altRef: "基準：{st}", altNormalHead: "● 目前路線正常行駛（即時運行資訊）",
+      suspWarn: "⚠️ 含停駛路線：{line}", suspBadge: "⚠️ 停駛", suspAllAffected: "其他候選路線也受到停駛影響，請改用替代移動。", suspOpenAlt: "⚡ 查看替代移動", suspAltNotice: "✅ 已為你推薦避開停駛路線（{line}）的替代路線", suspAltBadge: "繞道路線", altRef: "基準：{st}", altNormalHead: "● 目前路線正常行駛（即時運行資訊）",
       altNormalSub: "以下顯示半徑 1.5km 內可立即改搭的替代路線與他社車站。",
       altWarnHead: "⚠ {line}：{label}（即時運行資訊）",
       altWarnSub: "以下顯示繞道建議、候車可順遊景點與周邊替代路線。",
@@ -437,7 +437,7 @@
       pickerOriginTitle: "选择出发车站", pickerDestTitle: "选择目的地",
       pqFav: "常用车站", pqHist: "搜索记录", pqHubs: "主要换乘枢纽",
       roleXfer: "换乘站", roleVia: "途经站", roleDest: "目的地", roleOrigin: "出发站",
-      altRef: "基准：{st}", altNormalHead: "● 当前线路正常运行（实时运行信息）",
+      suspWarn: "⚠️ 含停运线路：{line}", suspBadge: "⚠️ 停运", suspAllAffected: "其他候选路线也受到停运影响，请改用替代出行。", suspOpenAlt: "⚡ 查看替代出行", suspAltNotice: "✅ 已为你推荐避开停运线路（{line}）的替代路线", suspAltBadge: "绕行路线", altRef: "基准：{st}", altNormalHead: "● 当前线路正常运行（实时运行信息）",
       altNormalSub: "以下显示半径 1.5km 内可随时改乘的替代线路与他社车站。",
       altWarnHead: "⚠ {line}：{label}（实时运行信息）",
       altWarnSub: "以下显示绕行方案、候车可逛景点与周边替代线路。",
@@ -472,7 +472,7 @@
       pickerOriginTitle: "출발역 선택", pickerDestTitle: "도착역 선택",
       pqFav: "즐겨찾는 역", pqHist: "최근 기록", pqHubs: "주요 터미널",
       roleXfer: "환승역", roleVia: "경유역", roleDest: "도착역", roleOrigin: "출발역",
-      altRef: "기준: {st}", altNormalHead: "● 현재 노선은 정상 운행 중입니다 (실시간)",
+      suspWarn: "⚠️ 운행 중지 노선 포함: {line}", suspBadge: "⚠️ 운행 중지", suspAllAffected: "다른 후보 경로도 운행 중지의 영향을 받고 있습니다. 대체 이동을 이용해 주세요.", suspOpenAlt: "⚡ 대체 이동 보기", suspAltNotice: "✅ 운행 중지 노선({line})을 피하는 대체 경로를 추천합니다", suspAltBadge: "우회 경로", altRef: "기준: {st}", altNormalHead: "● 현재 노선은 정상 운행 중입니다 (실시간)",
       altNormalSub: "지연 시 바로 갈아탈 수 있는 반경 1.5km 이내 대체 노선 및 타사 역을 표시합니다.",
       altWarnHead: "⚠ {line}: {label} (실시간)",
       altWarnSub: "우회 경로, 대기 중 들를 수 있는 주변 명소, 대체 노선을 표시합니다.",
@@ -966,7 +966,8 @@
     var d = document.createElement("div");
     d.className = "locker-tip";
     d.dataset.lk = Object.keys(LUGGAGE_STORAGE).filter(function (k) { return LUGGAGE_STORAGE[k] === info; })[0] || info.st;
-    var roleKey = roleEn === "Transfer" ? "roleXfer" : roleEn === "Via" ? "roleVia" : roleEn === "Destination" ? "roleDest" : "roleOrigin";
+    // T-63: "Arrival" (到着駅) was falling through to roleOrigin, so the destination locker was labelled as the origin.
+    var roleKey = roleEn === "Transfer" ? "roleXfer" : roleEn === "Via" ? "roleVia" : (roleEn === "Destination" || roleEn === "Arrival") ? "roleDest" : "roleOrigin";
     var roleLbl = t(roleKey) || roleJa;
     d.innerHTML =
       '<div class="lk-head"><span class="lk-title">🧳 ' + escHtml(t("lockerTitle")) + '</span><span class="lk-role">' + escHtml(roleLbl) + '・' + escHtml(trSt(stationName, info.stEn)) + '</span></div>' +
@@ -1021,7 +1022,10 @@
       if (isLast && eIdx >= 0 && eIdx < passed.length - 1) within = within.concat(passed.slice(eIdx + 1));
       within.forEach(function (nm, k) {
         var atEnd = k === within.length - 1;
+        // T-63: the first station of the trip is the origin (出発駅), not a via station.
+        var atOrigin = i === 0 && k === 0 && !(atEnd && isLast) && state.origin && nm === state.origin.name;
         if (atEnd && isLast) emit(nm, "到着駅", "Arrival");
+        else if (atOrigin) emit(nm, "出発駅", "Origin");
         else if (atEnd && next) emit(nm, next.type === "xfer" || next.line !== seg.line ? "乗換駅" : "経由駅", next.type === "xfer" || next.line !== seg.line ? "Transfer" : "Via");
         else if (k === 0 && i > 0) emit(nm, "乗換駅", "Transfer");
         else emit(nm, "経由駅", "Via");
@@ -1616,6 +1620,84 @@
     });
   }
 
+  // ---------- T-63: suspended-line awareness for route recommendations ----------
+  function isSuspendedStatusText(st, txt) {
+    var c = (st || "") + " " + (txt || "");
+    if (!c.trim() || isNormalStatusText(st, txt)) return false;
+    if (/運転(を)?見合|運行(を)?見合|運休|見合わせ|suspend/i.test(c)) {
+      // "一部列車に運休" = a few cancelled trains, the line itself is running
+      if (/一部(の)?列車[^。]{0,12}運休|運休[^。]{0,6}一部/.test(c) && !/運転(を)?見合|運行(を)?見合|見合わせ|suspend/i.test(c)) return false;
+      return true;
+    }
+    return false;
+  }
+  function suspendedLinesForRoute(r) {
+    var out = [], seen = {};
+    if (!r || !r.railLegs) return out;
+    var items = (state.odpt && state.odpt.statusItems) || [];
+    r.railLegs.forEach(function (leg) {
+      var key = leg.op + "|" + leg.line;
+      if (seen[key]) return;
+      var hit = false;
+      if (state.simDelayLine && state.simDelayLine.op === leg.op && state.simDelayLine.line === leg.line) hit = true;
+      var rws = leg.rws || [];
+      if (!hit) {
+        for (var j = 0; j < items.length && !hit; j++) {
+          var o = items[j];
+          if (!o || !o.rw) continue;
+          var rwKey = String(o.rw).replace("odpt.Railway:", "");
+          if (rws.indexOf(rwKey) < 0) continue;
+          var st = (o.status && (o.status.ja || o.status.en)) || (typeof o.status === "string" ? o.status : "");
+          var txt = (o.text && (o.text.ja || o.text.en)) || (typeof o.text === "string" ? o.text : "");
+          if (isSuspendedStatusText(st, txt)) hit = true;
+        }
+      }
+      if (!hit) {
+        var live = window.DKT && window.DKT.getLive ? window.DKT.getLive() : null;
+        if (live && live.info) {
+          for (var i = 0; i < live.info.length && !hit; i++) {
+            var x = live.info[i];
+            if (!x || !x.railway || rws.indexOf(x.railway) < 0) continue;
+            var lst = (x.status && x.status.ja) || x.label || "";
+            var ltxt = (x.text && x.text.ja) || "";
+            if (isSuspendedStatusText(lst, ltxt)) hit = true;
+          }
+        }
+      }
+      if (hit) { seen[key] = true; out.push({ op: leg.op, line: leg.line }); }
+    });
+    return out;
+  }
+  function annotateSuspensions(list) {
+    (list || []).forEach(function (r) { r.suspendedLines = suspendedLinesForRoute(r); });
+  }
+  // Prefer an unaffected candidate when the selected profile's route uses a suspended line.
+  function preferUnaffectedRoute(found, selected) {
+    annotateSuspensions(found);
+    state.suspAlt = null;
+    if (!selected || !selected.suspendedLines || !selected.suspendedLines.length) return selected;
+    var alt = null;
+    for (var i = 0; i < found.length; i++) {
+      var c = found[i];
+      if (c !== selected && (!c.suspendedLines || !c.suspendedLines.length)) { alt = c; break; }
+    }
+    if (!alt) {
+      // try a bypass avoiding the first suspended line
+      var sl = selected.suspendedLines[0];
+      var byp = computeBypassRoute(sl.op, sl.line);
+      if (byp) {
+        annotateSuspensions([byp]);
+        if (!byp.suspendedLines.length) { byp.badge = t("suspAltBadge"); alt = byp; }
+      }
+    }
+    if (alt) {
+      alt.suspReplaced = selected.suspendedLines;
+      state.suspAlt = alt;
+      return alt;
+    }
+    return selected;
+  }
+
   function computeCandidateRoutes() {
     if (state.activeQuest) {
       return computeQuestRoutes(state.activeQuest);
@@ -1679,6 +1761,7 @@
     for (var si = 0; si < found.length; si++) {
       if (found[si].profile === state.mode) { selected = found[si]; break; }
     }
+    selected = preferUnaffectedRoute(found, selected || found[0] || null);
     found = selected ? [selected] : found.slice(0, 1);
 
     // Pick well-separated callout points on each route so floating HUD cards never collide
@@ -2713,6 +2796,8 @@
     }
     toilets.error = false;
     loadToilets().then(function () {
+      // T-63: update the layer feedback count once toilet data arrives
+      if (lfPill && !lfPill.hidden && lfLayer === "toilet") lfPill.querySelector(".lf-text").textContent = lfMessage("toilet", true);
       if (!state.map) return;
       setupToiletLayers();
       refreshToiletSource();
@@ -2723,7 +2808,7 @@
 
   function bindToiletUi() {
     var nb = $("btnNearToilet");
-    if (nb) nb.addEventListener("click", function () { setToiletsOn(!toilets.on); });
+    if (nb) nb.addEventListener("click", function () { setToiletsOn(!toilets.on); if (window.DKT_LAYER_FEEDBACK) window.DKT_LAYER_FEEDBACK.show("toilet", toilets.on); });
     updateToiletButton();
   }
 
@@ -2930,6 +3015,7 @@
     if (!btn) return;
     btn.addEventListener("click", function () {
       conv.on = !conv.on;
+      if (window.DKT_LAYER_FEEDBACK) setTimeout(function () { window.DKT_LAYER_FEEDBACK.show("conv", conv.on); }, 0);
       btn.classList.toggle("on", conv.on);
       btn.setAttribute("aria-pressed", conv.on ? "true" : "false");
       if (conv.on && state.map && state.map.getZoom() < 14) btn.title = t("convZoom");
@@ -3923,6 +4009,36 @@
       cardsEl.appendChild(btn);
     });
 
+    // T-63: suspended-line warning + alternative notice
+    (function () {
+      var shown = state.routes[state.activeIdx] || state.routes[0];
+      if (!shown) return;
+      if (!shown.suspendedLines) annotateSuspensions([shown]);
+      var box = document.createElement("div");
+      box.id = "routeSuspNotice";
+      if (shown.suspendedLines && shown.suspendedLines.length) {
+        var names = shown.suspendedLines.map(function (l) { return trLn(l.line, null, l.op); }).join("・");
+        box.className = "route-susp-notice bad";
+        box.innerHTML = '<div class="rsn-title">' + escHtml(t("suspWarn", { line: names })) + '</div>' +
+          '<div class="rsn-sub">' + escHtml(t("suspAllAffected")) + '</div>' +
+          '<button type="button" class="rsn-btn" id="btnSuspAltTransit">' + escHtml(t("suspOpenAlt")) + '</button>';
+        cardsEl.appendChild(box);
+        var b = box.querySelector("#btnSuspAltTransit");
+        if (b) b.onclick = function () { openDrawer("alt"); };
+        var card = cardsEl.querySelector(".rcard");
+        if (card) {
+          card.classList.add("suspended");
+          var top = card.querySelector(".rcard-top");
+          if (top) { var bd = document.createElement("span"); bd.className = "rcard-susp-badge"; bd.textContent = t("suspBadge"); top.appendChild(bd); }
+        }
+      } else if (shown.suspReplaced && shown.suspReplaced.length) {
+        var names2 = shown.suspReplaced.map(function (l) { return trLn(l.line, null, l.op); }).join("・");
+        box.className = "route-susp-notice alt";
+        box.innerHTML = '<div class="rsn-title">' + escHtml(t("suspAltNotice", { line: names2 })) + '</div>';
+        cardsEl.appendChild(box);
+      }
+    })();
+
     var act = state.routes[state.activeIdx] || state.routes[0];
     appendSegmentsWithLockers(stepsEl, act);
 
@@ -3961,6 +4077,18 @@
     $("mobileRouteMain").textContent = t("mobileMain", { m: act.estMin, n: act.transfers, lines: lineSummary });
     $("mobileRouteFare").textContent = t("walkDist", { m: act.walkM });
     setMobileRouteNote(t("timeNote"));
+    // T-63: surface suspension warning / alternative notice on the mobile route bar
+    if (!act.suspendedLines) annotateSuspensions([act]);
+    var mrb = $("mobileRouteBar");
+    if (act.suspendedLines && act.suspendedLines.length) {
+      $("mobileRouteBadge").textContent = t("suspBadge");
+      $("mobileRouteBadge").style.borderColor = "#ff5a5f";
+      setMobileRouteNote(t("suspWarn", { line: act.suspendedLines.map(function (l) { return trLn(l.line, null, l.op); }).join("・") }));
+      if (mrb) mrb.classList.add("susp");
+    } else {
+      if (mrb) mrb.classList.remove("susp");
+      if (act.suspReplaced && act.suspReplaced.length) setMobileRouteNote(t("suspAltNotice", { line: act.suspReplaced.map(function (l) { return trLn(l.line, null, l.op); }).join("・") }));
+    }
   }
 
   function setMobileRouteNote(text) {
@@ -4364,6 +4492,16 @@
         renderOdptDataCards();
         renderOdptStatusSummary();
         if (!$("drawer").hidden && !$("paneAlt").hidden) renderAltMobility();
+        // T-63: re-evaluate route recommendations when live service status changes
+        var suspSig = (state.odpt.statusItems || []).filter(function (o) {
+          var st = (o.status && (o.status.ja || o.status.en)) || (typeof o.status === "string" ? o.status : "");
+          var tx = (o.text && (o.text.ja || o.text.en)) || (typeof o.text === "string" ? o.text : "");
+          return isSuspendedStatusText(st, tx);
+        }).map(function (o) { return o.rw; }).sort().join(",");
+        if (suspSig !== state.suspSig) {
+          state.suspSig = suspSig;
+          if (state.graph && !state.activeQuest && !state.stopover) recalcAndRender(false);
+        }
       })
       .catch(function () {});
   }
@@ -5178,6 +5316,8 @@
         } else if (firstLeg) {
           state.simDelayLine = { op: firstLeg.op, line: firstLeg.line, opName: firstLeg.opName };
         }
+        // T-63: simulated disruption also re-ranks route recommendations
+        if (state.graph && !state.activeQuest && !state.stopover) recalcAndRender(false);
         renderAltMobility();
       };
     }
@@ -6838,6 +6978,7 @@
       if (!state.showSpots) $("spotCard").hidden = true;
       if ($("questRibbon")) $("questRibbon").hidden = !state.showSpots;
       renderTouristSpots();
+      if (window.DKT_LAYER_FEEDBACK) window.DKT_LAYER_FEEDBACK.show("spots", state.showSpots);
     });
     if ($("btnTics")) {
       $("btnTics").addEventListener("click", function () {
@@ -6845,6 +6986,7 @@
         $("btnTics").classList.toggle("on", state.showTics);
         $("btnTics").setAttribute("aria-pressed", state.showTics ? "true" : "false");
         renderTicMarkers();
+        if (window.DKT_LAYER_FEEDBACK) window.DKT_LAYER_FEEDBACK.show("tics", state.showTics);
       });
     }
     $("spotClose").addEventListener("click", function () { $("spotCard").hidden = true; });
@@ -7500,4 +7642,226 @@
     if (el && !el.hidden) positionAirportPanel(el);
   });
 
+
+  // ---------- T-63: layer toggle feedback pill + nearby list drawer ----------
+  var LF = {
+    ja: { list: "一覧", close: "閉じる", empty: "近くに該当する場所がありません", loading: "読み込み中…",
+      convOn: "🏪 コンビニ：近くに{n}件表示（アイコンをタップで詳細）", convZoom: "🏪 コンビニ：オン（ズーム14以上で表示）", convOff: "🏪 コンビニ：オフにしました",
+      toiletOn: "🚻 トイレ：オン（関東{n}か所）", toiletOff: "🚻 トイレ：オフにしました",
+      busOn: "🚌 バス：リアルタイムバスと停留所を表示", busOff: "🚌 バス：オフにしました",
+      bikeOn: "🚲 シェアサイクル：近くに{n}か所", bikeOff: "🚲 シェアサイクル：オフにしました",
+      spotsOn: "★ 観光スポット：{n}か所を表示", spotsOff: "★ 観光スポット：オフにしました",
+      ticsOn: "ℹ 観光案内所：{n}か所を表示", ticsOff: "ℹ 観光案内所：オフにしました",
+      convTitle: "近くのコンビニ", toiletTitle: "近くのトイレ", busTitle: "近くのバス停", bikeTitle: "近くのシェアサイクル", spotsTitle: "近くの観光スポット", ticsTitle: "近くの観光案内所",
+      toiletGeneric: "トイレ", convGeneric: "コンビニ", busGeneric: "バス停", bikeGeneric: "シェアサイクルポート" },
+    en: { list: "List", close: "Close", empty: "No matching places nearby", loading: "Loading…",
+      convOn: "🏪 Convenience stores: {n} nearby shown (tap an icon for details)", convZoom: "🏪 Convenience stores: on (shown at zoom 14+)", convOff: "🏪 Convenience stores: turned off",
+      toiletOn: "🚻 Toilets: on ({n} across Kanto)", toiletOff: "🚻 Toilets: turned off",
+      busOn: "🚌 Buses: showing live buses and stops", busOff: "🚌 Buses: turned off",
+      bikeOn: "🚲 Bike share: {n} ports nearby", bikeOff: "🚲 Bike share: turned off",
+      spotsOn: "★ Sightseeing spots: showing {n} spots", spotsOff: "★ Sightseeing spots: turned off",
+      ticsOn: "ℹ Tourist information centers: showing {n}", ticsOff: "ℹ Tourist information centers: turned off",
+      convTitle: "Nearby convenience stores", toiletTitle: "Nearby toilets", busTitle: "Nearby bus stops", bikeTitle: "Nearby bike share ports", spotsTitle: "Nearby sightseeing spots", ticsTitle: "Nearby tourist information centers",
+      toiletGeneric: "Toilet", convGeneric: "Convenience store", busGeneric: "Bus stop", bikeGeneric: "Bike share port" },
+    "zh-TW": { list: "清單", close: "關閉", empty: "附近沒有符合的地點", loading: "載入中…",
+      convOn: "🏪 便利商店：附近顯示 {n} 家（點圖示看詳情）", convZoom: "🏪 便利商店：已開啟（放大到 14 以上顯示）", convOff: "🏪 便利商店：已關閉",
+      toiletOn: "🚻 廁所：已開啟（關東 {n} 處）", toiletOff: "🚻 廁所：已關閉",
+      busOn: "🚌 公車：顯示即時公車與站牌", busOff: "🚌 公車：已關閉",
+      bikeOn: "🚲 共享單車：附近 {n} 個借還站", bikeOff: "🚲 共享單車：已關閉",
+      spotsOn: "★ 觀光景點：已顯示 {n} 個景點", spotsOff: "★ 觀光景點：已關閉",
+      ticsOn: "ℹ 觀光服務處：已顯示 {n} 處", ticsOff: "ℹ 觀光服務處：已關閉",
+      convTitle: "附近的便利商店", toiletTitle: "附近的廁所", busTitle: "附近的公車站", bikeTitle: "附近的共享單車借還站", spotsTitle: "附近的觀光景點", ticsTitle: "附近的觀光服務處",
+      toiletGeneric: "廁所", convGeneric: "便利商店", busGeneric: "公車站", bikeGeneric: "共享單車借還站" },
+    "zh-CN": { list: "列表", close: "关闭", empty: "附近没有符合的地点", loading: "加载中…",
+      convOn: "🏪 便利店：附近显示 {n} 家（点击图标查看详情）", convZoom: "🏪 便利店：已开启（放大到 14 以上显示）", convOff: "🏪 便利店：已关闭",
+      toiletOn: "🚻 厕所：已开启（关东 {n} 处）", toiletOff: "🚻 厕所：已关闭",
+      busOn: "🚌 公交：显示实时公交与站点", busOff: "🚌 公交：已关闭",
+      bikeOn: "🚲 共享单车：附近 {n} 个站点", bikeOff: "🚲 共享单车：已关闭",
+      spotsOn: "★ 观光景点：已显示 {n} 个景点", spotsOff: "★ 观光景点：已关闭",
+      ticsOn: "ℹ 旅游咨询处：已显示 {n} 处", ticsOff: "ℹ 旅游咨询处：已关闭",
+      convTitle: "附近的便利店", toiletTitle: "附近的厕所", busTitle: "附近的公交站", bikeTitle: "附近的共享单车站点", spotsTitle: "附近的观光景点", ticsTitle: "附近的旅游咨询处",
+      toiletGeneric: "厕所", convGeneric: "便利店", busGeneric: "公交站", bikeGeneric: "共享单车站点" },
+    ko: { list: "목록", close: "닫기", empty: "근처에 해당하는 장소가 없습니다", loading: "불러오는 중…",
+      convOn: "🏪 편의점: 근처 {n}곳 표시(아이콘을 누르면 상세 정보)", convZoom: "🏪 편의점: 켜짐(줌 14 이상에서 표시)", convOff: "🏪 편의점: 껐습니다",
+      toiletOn: "🚻 화장실: 켜짐(간토 {n}곳)", toiletOff: "🚻 화장실: 껐습니다",
+      busOn: "🚌 버스: 실시간 버스와 정류장 표시", busOff: "🚌 버스: 껐습니다",
+      bikeOn: "🚲 공유 자전거: 근처 {n}곳", bikeOff: "🚲 공유 자전거: 껐습니다",
+      spotsOn: "★ 관광 명소: {n}곳 표시", spotsOff: "★ 관광 명소: 껐습니다",
+      ticsOn: "ℹ 관광안내소: {n}곳 표시", ticsOff: "ℹ 관광안내소: 껐습니다",
+      convTitle: "근처 편의점", toiletTitle: "근처 화장실", busTitle: "근처 버스 정류장", bikeTitle: "근처 공유 자전거", spotsTitle: "근처 관광 명소", ticsTitle: "근처 관광안내소",
+      toiletGeneric: "화장실", convGeneric: "편의점", busGeneric: "버스 정류장", bikeGeneric: "공유 자전거 대여소" }
+  };
+  function lfT(k, params) {
+    var d = LF[currentLang] || LF.ja;
+    var s = d[k] !== undefined ? d[k] : LF.ja[k];
+    if (params) Object.keys(params).forEach(function (p) { s = s.split("{" + p + "}").join(params[p]); });
+    return s;
+  }
+  var lfPill = null, lfTimer = null, lfLayer = null, lfDrawer = null;
+  function lfEnsurePill() {
+    if (lfPill) return lfPill;
+    lfPill = document.createElement("div");
+    lfPill.id = "layerFeedback";
+    lfPill.className = "layer-feedback";
+    lfPill.hidden = true;
+    lfPill.setAttribute("role", "status");
+    lfPill.innerHTML = '<span class="lf-text"></span><button type="button" class="lf-list"></button><button type="button" class="lf-close">✕</button>';
+    ($("appShell") || document.body).appendChild(lfPill);
+    lfPill.querySelector(".lf-close").addEventListener("click", function () { lfPill.hidden = true; });
+    lfPill.querySelector(".lf-list").addEventListener("click", function () { if (lfLayer) lfOpenList(lfLayer); });
+    return lfPill;
+  }
+  function lfCenter() {
+    if (state.map) { var c = state.map.getCenter(); return { lat: c.lat, lng: c.lng }; }
+    return { lat: 35.698, lng: 139.705 };
+  }
+  function lfFmtDist(m) { return m >= 1000 ? (m / 1000).toFixed(1) + " km" : Math.round(m) + " m"; }
+  function lfNearest(items, n) {
+    var c = lfCenter();
+    return items.map(function (it) { it.d = hav(c.lat, c.lng, it.lat, it.lng); return it; })
+      .sort(function (a, b) { return a.d - b.d; }).slice(0, n || 10);
+  }
+  function lfBrandLabel(key) {
+    for (var j = 0; j < CONV_BRANDS.length; j++) if (CONV_BRANDS[j].key === key && CONV_BRANDS[j].label) return CONV_BRANDS[j].label;
+    return "";
+  }
+  // returns {items:[{name,lat,lng,open}], total, pending}
+  function lfCollect(layer) {
+    var out = { items: [], total: 0, pending: false };
+    if (layer === "conv") {
+      if (!conv.items) { out.pending = true; loadConvStores(); return out; }
+      conv.items.forEach(function (s) {
+        if (s[2] === 1) return; // supermarkets listed separately on map; keep list to convenience stores
+        var nm = currentLang === "ja" && s[4] ? s[4] : (lfBrandLabel(s[3]) || (currentLang === "ja" ? s[4] : "") || lfT("convGeneric"));
+        if (currentLang !== "ja" && !lfBrandLabel(s[3]) && s[4] && /^[\x20-\x7e]+$/.test(s[4])) nm = s[4];
+        out.items.push({ name: nm, lng: s[0], lat: s[1], raw: s });
+      });
+      out.total = out.items.length;
+    } else if (layer === "toilet") {
+      if (!toilets.items) { out.pending = true; loadToilets().catch(function () {}); return out; }
+      toilets.items.forEach(function (tl, idx) {
+        var nm = tl.name || "";
+        if (currentLang !== "ja" && nm && /[\u3040-\u30ff\u4e00-\u9fff]/.test(nm)) nm = "";
+        out.items.push({ name: nm || lfT("toiletGeneric"), lng: tl.lng, lat: tl.lat, idx: idx });
+      });
+      out.total = toilets.items.length;
+    } else if (layer === "spots") {
+      TOURIST_SPOTS.forEach(function (sp) { out.items.push({ name: spotName(sp), lng: sp.lng, lat: sp.lat, spot: sp }); });
+      out.total = TOURIST_SPOTS.length;
+    } else if (layer === "tics") {
+      var tl2 = ticList() || [];
+      tl2.forEach(function (tc) { out.items.push({ name: ticName(tc), lng: tc.lng, lat: tc.lat, tic: tc }); });
+      out.total = tl2.length;
+      if (!tl2.length) out.pending = true;
+    } else if (layer === "bike" || layer === "bus") {
+      var lm = window.DKT_LASTMILE && window.DKT_LASTMILE.layerItems ? window.DKT_LASTMILE.layerItems(layer) : null;
+      if (!lm) { out.pending = true; return out; }
+      out.items = lm; out.total = lm.length;
+      if (!lm.length) out.pending = true;
+    }
+    return out;
+  }
+  function lfMessage(layer, on) {
+    if (!on) return lfT(layer + "Off");
+    var c = lfCollect(layer);
+    if (layer === "conv") {
+      if (state.map && state.map.getZoom() < 14) return lfT("convZoom");
+      if (c.pending) return lfT("convOn", { n: "…" });
+      return lfT("convOn", { n: lfNearest(c.items.slice(), 1e9).filter(function (x) { return x.d <= 1500; }).length });
+    }
+    if (layer === "toilet") return lfT("toiletOn", { n: c.pending ? "…" : c.total.toLocaleString() });
+    if (layer === "bus") return lfT("busOn");
+    if (layer === "bike") {
+      if (c.pending) return lfT("bikeOn", { n: "…" });
+      return lfT("bikeOn", { n: lfNearest(c.items.slice(), 1e9).filter(function (x) { return x.d <= 1500; }).length });
+    }
+    if (layer === "spots") return lfT("spotsOn", { n: TOURIST_SPOTS.length });
+    if (layer === "tics") return lfT("ticsOn", { n: c.total || 288 });
+    return "";
+  }
+  function lfShow(layer, on) {
+    lfEnsurePill();
+    lfLayer = on ? layer : null;
+    lfPill.dataset.layer = layer;
+    lfPill.dataset.on = on ? "1" : "0";
+    lfPill.querySelector(".lf-text").textContent = lfMessage(layer, on);
+    var lb = lfPill.querySelector(".lf-list");
+    lb.textContent = lfT("list");
+    lb.hidden = !on;
+    lfPill.querySelector(".lf-close").setAttribute("aria-label", lfT("close"));
+    lfPill.hidden = false;
+    if (lfTimer) clearTimeout(lfTimer);
+    lfTimer = setTimeout(function () { if (lfPill) lfPill.hidden = true; }, 3500);
+    if (!on && lfDrawer && !lfDrawer.hidden && lfDrawer.dataset.layer === layer) lfDrawer.hidden = true;
+    if (on) {
+      // refresh counts once async data arrives
+      var tries = 0;
+      var iv = setInterval(function () {
+        tries++;
+        if (!lfPill || lfPill.hidden || lfLayer !== layer || tries > 20) { clearInterval(iv); return; }
+        var c = lfCollect(layer);
+        if (!c.pending) { lfPill.querySelector(".lf-text").textContent = lfMessage(layer, true); clearInterval(iv); }
+      }, 500);
+    }
+  }
+  function lfEnsureDrawer() {
+    if (lfDrawer) return lfDrawer;
+    lfDrawer = document.createElement("div");
+    lfDrawer.id = "layerListDrawer";
+    lfDrawer.className = "layer-list-drawer";
+    lfDrawer.hidden = true;
+    lfDrawer.innerHTML = '<div class="lld-head"><span class="lld-title"></span><button type="button" class="lld-close">✕</button></div><div class="lld-body"></div>';
+    ($("appShell") || document.body).appendChild(lfDrawer);
+    lfDrawer.querySelector(".lld-close").addEventListener("click", function () { lfDrawer.hidden = true; });
+    return lfDrawer;
+  }
+  function lfOpenItem(layer, it) {
+    if (!state.map) return;
+    var z = Math.max(state.map.getZoom(), layer === "spots" || layer === "tics" ? 14 : 15.5);
+    state.map.flyTo({ center: [it.lng, it.lat], zoom: z, speed: 1.6 });
+    setTimeout(function () {
+      try {
+        if (layer === "toilet" && it.idx != null) openToiletPopup(it.idx);
+        else if (layer === "spots" && it.spot) openSpotCard(it.spot);
+        else if (layer === "tics" && it.tic) openTicCard(it.tic, it.tic.existingKey || null);
+        else if (layer === "bike" && window.DKT_LASTMILE && window.DKT_LASTMILE.openBike) window.DKT_LASTMILE.openBike(it.raw);
+        else if (layer === "bus" && window.DKT_LASTMILE && window.DKT_LASTMILE.openBusStop) window.DKT_LASTMILE.openBusStop(it);
+        else if (layer === "conv") {
+          var s = it.raw;
+          var html = '<div class="toilet-pop"><div class="tl-name">🏪 ' + escHtml(it.name) + '</div><div class="tl-src">© OpenStreetMap contributors (ODbL)</div></div>';
+          if (conv.popup) conv.popup.remove();
+          conv.popup = new maplibregl.Popup({ closeButton: true, maxWidth: "280px", className: "toilet-popup" }).setLngLat([s[0], s[1]]).setHTML(html).addTo(state.map);
+        }
+      } catch (e) {}
+    }, 900);
+  }
+  function lfOpenList(layer) {
+    lfEnsureDrawer();
+    lfDrawer.dataset.layer = layer;
+    lfDrawer.querySelector(".lld-title").textContent = lfT(layer + "Title");
+    lfDrawer.querySelector(".lld-close").setAttribute("aria-label", lfT("close"));
+    var body = lfDrawer.querySelector(".lld-body");
+    var c = lfCollect(layer);
+    body.innerHTML = "";
+    if (c.pending) body.innerHTML = '<div class="lld-empty">' + escHtml(lfT("loading")) + '</div>';
+    else {
+      var near = lfNearest(c.items, 10);
+      if (!near.length) body.innerHTML = '<div class="lld-empty">' + escHtml(lfT("empty")) + '</div>';
+      near.forEach(function (it) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "lld-item";
+        b.innerHTML = '<span class="lld-name">' + escHtml(it.name) + '</span><span class="lld-dist">' + escHtml(lfFmtDist(it.d)) + '</span>';
+        b.addEventListener("click", function () { lfDrawer.hidden = true; lfOpenItem(layer, it); });
+        body.appendChild(b);
+      });
+    }
+    lfDrawer.hidden = false;
+    if (lfTimer) clearTimeout(lfTimer);
+    if (c.pending) setTimeout(function () { if (lfDrawer && !lfDrawer.hidden && lfDrawer.dataset.layer === layer) lfOpenList(layer); }, 800);
+  }
+  window.DKT_LAYER_FEEDBACK = { show: lfShow };
+  window.DKT_HUD = {
+    openBoard: function () { openBoardingBoard(state.origin.name, state.origin.op, state.origin.line); }
+  };
 })();

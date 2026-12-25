@@ -581,6 +581,215 @@
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
+  // T-63: kanji variant folding — Traditional / Simplified / Japanese variants -> one canonical form
+  var KANJI_VARIANTS = {
+    "浅": "淺濵", "渋": "澀澁濇涩", "浜": "濱濵滨", "横": "橫", "広": "廣广", "桜": "櫻樱", "関": "關関关關", "亀": "龜亀龟",
+    "両": "兩两", "沢": "澤泽", "駅": "驛驿", "国": "國囯国", "台": "臺颱檯", "竜": "龍竜龙", "黒": "黑", "塩": "鹽盐",
+    "豊": "豐丰", "万": "萬万", "学": "學斈学", "会": "會会", "円": "圓圆", "芸": "藝蓺艺", "鉄": "鐵銕铁", "気": "氣気气",
+    "仏": "佛仏", "弁": "辨瓣辯辯", "辺": "邊邉边", "蔵": "藏蔵", "巣": "巢", "滝": "瀧滝", "県": "縣县", "恵": "惠",
+    "穂": "穗", "桧": "檜桧", "岳": "嶽", "条": "條条", "寿": "壽夀寿", "尽": "盡儘尽", "昼": "晝昼", "当": "當当",
+    "党": "黨党", "灯": "燈灯", "独": "獨独", "売": "賣卖", "麦": "麥麦", "蛮": "蠻蛮", "宝": "寶寳宝", "払": "拂",
+    "変": "變变", "弁": "辨", "舗": "舖鋪", "穂": "穗", "毎": "每", "黙": "默", "訳": "譯译", "薬": "藥葯药",
+    "与": "與与", "余": "餘余", "誉": "譽誉", "予": "豫", "揺": "搖摇", "来": "來来", "頼": "賴赖", "乱": "亂乱",
+    "覧": "覽览", "両": "兩", "猟": "獵猎", "緑": "綠绿", "塁": "壘垒", "礼": "禮礼", "霊": "靈灵", "恋": "戀恋",
+    "炉": "爐炉", "労": "勞劳", "楼": "樓楼", "湾": "灣湾", "欧": "歐欧", "殴": "毆殴", "応": "應应", "奥": "奧奥",
+    "価": "價价", "画": "畫畵画", "壊": "壞坏", "懐": "懷怀", "楽": "樂乐", "渇": "渴", "巻": "卷捲", "陥": "陷",
+    "勧": "勸劝", "歓": "歡欢", "観": "觀观", "顔": "顏颜", "帰": "歸归", "亀": "龜", "旧": "舊旧", "拠": "據据",
+    "挙": "舉举", "虚": "虛虚", "峡": "峽峡", "挟": "挾挟", "狭": "狹狭", "郷": "鄉鄕乡", "暁": "曉晓", "区": "區区",
+    "駆": "驅駈驱", "勲": "勳勛", "径": "徑径", "茎": "莖茎", "渓": "溪谿", "経": "經经", "継": "繼继", "撃": "擊击",
+    "県": "縣", "倹": "儉俭", "剣": "劍劒剑", "圏": "圈", "検": "檢检", "献": "獻献", "権": "權权", "顕": "顯显",
+    "験": "驗验", "厳": "嚴严", "戸": "戶戸", "呉": "吳呉", "娯": "娛娱", "効": "效", "幸": "倖", "恒": "恆",
+    "荒": "荒", "号": "號号", "砕": "碎", "済": "濟济", "斎": "齋斎斋", "剤": "劑剂", "咲": "咲", "冊": "册",
+    "雑": "雜襍杂", "参": "參叅参", "惨": "慘惨", "蚕": "蠶蚕", "賛": "贊讚赞", "残": "殘残", "祉": "祉", "糸": "絲丝",
+    "歯": "齒齿", "児": "兒儿", "辞": "辭辞", "湿": "濕溼湿", "実": "實実实", "写": "寫写", "釈": "釋释", "収": "收",
+    "従": "從从", "渋": "澀", "獣": "獸兽", "縦": "縱纵", "粛": "肅肃", "処": "處処处", "暑": "暑", "緒": "緒緖",
+    "署": "署", "諸": "諸诸", "叙": "敘敍", "奨": "獎奬奖", "将": "將将", "渉": "涉", "焼": "燒烧", "称": "稱称",
+    "証": "證证", "乗": "乘乗", "剰": "剩", "畳": "疊疉叠", "嬢": "孃", "譲": "讓让", "醸": "釀酿", "触": "觸触",
+    "嘱": "囑嘱", "寝": "寢寝", "慎": "愼", "진": "", "図": "圖图", "粋": "粹", "酔": "醉", "随": "隨随", "髄": "髓",
+    "数": "數数", "枢": "樞枢", "瀬": "瀨瀬濑", "声": "聲声", "窃": "竊窃", "摂": "攝摄", "専": "專专", "戦": "戰战",
+    "践": "踐践", "銭": "錢钱", "潜": "潛濳", "繊": "纖纎纤", "禅": "禪禅", "双": "雙双", "壮": "壯壮", "荘": "莊庄",
+    "捜": "搜", "挿": "插插", "争": "爭争", "総": "總総总", "聡": "聰聪", "荘": "莊", "装": "裝装", "騒": "騷騒骚",
+    "増": "增増", "憎": "憎", "臓": "臟臓脏", "即": "卽", "続": "續续", "堕": "墮堕", "体": "體軆体", "対": "對对",
+    "帯": "帶帯带", "滞": "滯滞", "台": "臺", "滝": "瀧", "択": "擇择", "沢": "澤", "単": "單单", "担": "擔担",
+    "胆": "膽胆", "団": "團団团", "弾": "彈弹", "断": "斷断", "痴": "癡", "遅": "遲迟", "虫": "蟲", "鋳": "鑄铸",
+    "庁": "廳庁厅", "聴": "聽听", "勅": "敕", "鎮": "鎮镇", "逓": "遞递", "鉄": "鐵", "転": "轉转", "点": "點点",
+    "伝": "傳传", "都": "都", "嶋": "島岛", "嶌": "島", "岛": "島", "稲": "稻稲", "読": "讀读", "突": "突", "届": "屆届",
+    "縄": "繩绳", "弐": "貳贰", "悩": "惱恼", "脳": "腦脑", "覇": "霸", "廃": "廢废", "拝": "拜", "杯": "盃",
+    "梅": "楳槑", "売": "賣", "陪": "陪", "伯": "伯", "髪": "髮髮发", "抜": "拔", "蛮": "蠻", "卑": "卑", "碑": "碑",
+    "秘": "祕", "浜": "濱", "敏": "敏", "瓶": "瓶", "冨": "富", "侮": "侮", "歩": "步", "舗": "鋪", "宝": "寶",
+    "没": "沒", "翻": "飜", "摩": "摩", "毎": "每", "万": "萬", "満": "滿满", "免": "免", "麺": "麵麪面", "黙": "默",
+    "弥": "彌彌弥", "薮": "藪薮", "柳": "柳", "誉": "譽", "遥": "遙遥", "謡": "謠谣", "様": "樣样", "謡": "謠",
+    "来": "來", "頼": "賴", "乱": "亂", "覧": "覽", "欄": "欄", "竜": "龍", "隆": "隆", "旅": "旅", "虜": "虜",
+    "両": "兩", "猟": "獵", "緑": "綠", "涙": "淚涙", "塁": "壘", "励": "勵励", "礼": "禮", "霊": "靈",
+    "齢": "齡龄", "暦": "曆暦历", "歴": "歷历", "恋": "戀", "練": "練练", "錬": "鍊煉炼", "炉": "爐", "労": "勞",
+    "郎": "郞", "朗": "朗", "楼": "樓", "録": "錄录", "湾": "灣", "丼": "丼", "曾": "曽", "檜": "桧", "渕": "淵渊",
+    "藪": "薮", "冨": "富", "嶋": "島", "龍": "竜", "櫻": "桜", "驛": "駅", "國": "国", "學": "学", "鐵": "鉄",
+    "东": "東", "车": "車", "银": "銀", "门": "門", "桥": "橋", "场": "場", "园": "園", "叶": "葉", "马": "馬",
+    "鸟": "鳥", "云": "雲", "电": "電", "线": "線", "岛": "島", "铁": "鉄", "广": "広", "龙": "竜", "龟": "亀",
+    "涩": "渋", "滨": "浜", "泽": "沢", "樱": "桜", "关": "関", "两": "両", "驿": "駅", "盐": "塩", "丰": "豊",
+    "万": "万", "学": "学", "会": "会", "艺": "芸", "气": "気", "边": "辺", "县": "県", "条": "条", "当": "当",
+    "乐": "楽", "观": "観", "区": "区", "经": "経", "见": "見", "贝": "貝", "页": "頁", "风": "風", "飞": "飛",
+    "长": "長", "冈": "岡", "内": "内", "团": "団", "图": "図", "圆": "円", "国": "国", "圣": "聖", "压": "圧",
+    "卖": "売", "变": "変", "处": "処", "实": "実", "写": "写", "宝": "宝", "对": "対", "导": "導", "层": "層",
+    "岁": "歳", "币": "幣", "师": "師", "带": "帯", "广": "広", "库": "庫", "应": "応", "开": "開", "异": "異",
+    "张": "張", "弹": "弾", "归": "帰", "录": "録", "径": "径", "总": "総", "恋": "恋", "户": "戸", "择": "択",
+    "换": "換", "摇": "揺", "数": "数", "无": "無", "时": "時", "显": "顕", "晓": "暁", "术": "術", "机": "機",
+    "杂": "雑", "权": "権", "条": "条", "来": "来", "极": "極", "构": "構", "样": "様", "桥": "橋", "检": "検",
+    "楼": "楼", "欢": "歓", "步": "歩", "气": "気", "汤": "湯", "沟": "溝", "河": "河", "泉": "泉", "泽": "沢",
+    "浅": "浅", "济": "済", "滨": "浜", "濑": "瀬", "灯": "灯", "点": "点", "烧": "焼", "爱": "愛", "爷": "爺",
+    "独": "独", "现": "現", "环": "環", "产": "産", "画": "画", "疗": "療", "发": "発", "盐": "塩", "础": "礎",
+    "礼": "礼", "神": "神", "禅": "禅", "种": "種", "称": "称", "稻": "稲", "穗": "穂", "穷": "窮", "竞": "競",
+    "筑": "築", "简": "簡", "类": "類", "红": "紅", "约": "約", "级": "級", "纪": "紀", "纳": "納", "纸": "紙",
+    "细": "細", "终": "終", "经": "経", "结": "結", "给": "給", "络": "絡", "绝": "絶", "统": "統", "继": "継",
+    "续": "続", "绳": "縄", "绿": "緑", "网": "網", "罗": "羅", "义": "義", "习": "習", "联": "聯", "胁": "脇",
+    "胜": "勝", "脑": "脳", "舆": "輿", "舍": "舎", "舰": "艦", "艺": "芸", "芦": "芦", "苍": "蒼", "苏": "蘇",
+    "药": "薬", "莲": "蓮", "萤": "蛍", "虫": "虫", "补": "補", "装": "装", "见": "見", "观": "観", "览": "覧",
+    "觉": "覚", "触": "触", "计": "計", "订": "訂", "认": "認", "让": "譲", "议": "議", "记": "記", "讲": "講",
+    "许": "許", "论": "論", "设": "設", "证": "証", "评": "評", "识": "識", "译": "訳", "试": "試", "诗": "詩",
+    "话": "話", "语": "語", "说": "説", "请": "請", "读": "読", "调": "調", "谈": "談", "贝": "貝", "负": "負",
+    "财": "財", "责": "責", "贤": "賢", "货": "貨", "质": "質", "贵": "貴", "贺": "賀", "资": "資", "赏": "賞",
+    "赖": "頼", "赛": "賽", "赞": "賛", "车": "車", "轨": "軌", "转": "転", "轮": "輪", "轻": "軽", "载": "載",
+    "较": "較", "辆": "輛", "辉": "輝", "输": "輸", "辞": "辞", "边": "辺", "达": "達", "迁": "遷", "过": "過",
+    "迈": "邁", "运": "運", "近": "近", "还": "還", "进": "進", "远": "遠", "连": "連", "迟": "遅", "适": "適",
+    "选": "選", "递": "逓", "邮": "郵", "邻": "隣", "郑": "鄭", "部": "部", "都": "都", "乡": "郷", "酱": "醤",
+    "释": "釈", "里": "里", "针": "針", "钟": "鐘", "钢": "鋼", "钱": "銭", "铁": "鉄", "铃": "鈴", "银": "銀",
+    "铺": "舗", "链": "鎖", "锁": "鎖", "锅": "鍋", "镇": "鎮", "长": "長", "门": "門", "闪": "閃", "闭": "閉",
+    "问": "問", "间": "間", "闲": "閑", "闻": "聞", "阁": "閣", "阅": "閲", "队": "隊", "阳": "陽", "阴": "陰",
+    "阵": "陣", "阶": "階", "际": "際", "陆": "陸", "陈": "陳", "险": "険", "随": "随", "隐": "隠", "难": "難",
+    "雾": "霧", "静": "静", "韩": "韓", "页": "頁", "顶": "頂", "顺": "順", "须": "須", "顾": "顧", "顿": "頓",
+    "预": "預", "领": "領", "频": "頻", "题": "題", "颜": "顔", "风": "風", "飞": "飛", "饭": "飯", "饮": "飲",
+    "馆": "館", "马": "馬", "驻": "駐", "驾": "駕", "骑": "騎", "验": "験", "鱼": "魚", "鸟": "鳥", "鹤": "鶴",
+    "鹰": "鷹", "麦": "麦", "黄": "黄", "黑": "黒", "齐": "斉", "齿": "歯", "龙": "竜", "龟": "亀"
+  };
+  var KANJI_FOLD = {};
+  Object.keys(KANJI_VARIANTS).forEach(function (canon) {
+    var vs = KANJI_VARIANTS[canon];
+    for (var i = 0; i < vs.length; i++) { var v = vs.charAt(i); if (!KANJI_FOLD[v]) KANJI_FOLD[v] = canon; }
+  });
+  // canonical overrides (later duplicates above are harmless; force key mappings)
+  KANJI_FOLD["淺"] = "浅";
+  KANJI_FOLD["涩"] = "渋"; KANJI_FOLD["澀"] = "渋"; KANJI_FOLD["澁"] = "渋";
+  KANJI_FOLD["濱"] = "浜"; KANJI_FOLD["滨"] = "浜"; KANJI_FOLD["曾"] = "曽"; KANJI_FOLD["筑"] = "筑";
+  function foldKanji(s) {
+    return String(s || "").replace(/[^\x00-\x7f]/g, function (c) { return KANJI_FOLD[c] || c; });
+  }
+
+  // T-63: Hiragana / Katakana -> Romaji (Hepburn + Kunrei variants, long-vowel variants)
+  var KANA_ROMA = {
+    "あ": "a", "い": "i", "う": "u", "え": "e", "お": "o",
+    "か": "ka", "き": "ki", "く": "ku", "け": "ke", "こ": "ko", "が": "ga", "ぎ": "gi", "ぐ": "gu", "げ": "ge", "ご": "go",
+    "さ": "sa", "し": "shi", "す": "su", "せ": "se", "そ": "so", "ざ": "za", "じ": "ji", "ず": "zu", "ぜ": "ze", "ぞ": "zo",
+    "た": "ta", "ち": "chi", "つ": "tsu", "て": "te", "と": "to", "だ": "da", "ぢ": "ji", "づ": "zu", "で": "de", "ど": "do",
+    "な": "na", "に": "ni", "ぬ": "nu", "ね": "ne", "の": "no",
+    "は": "ha", "ひ": "hi", "ふ": "fu", "へ": "he", "ほ": "ho", "ば": "ba", "び": "bi", "ぶ": "bu", "べ": "be", "ぼ": "bo",
+    "ぱ": "pa", "ぴ": "pi", "ぷ": "pu", "ぺ": "pe", "ぽ": "po",
+    "ま": "ma", "み": "mi", "む": "mu", "め": "me", "も": "mo",
+    "や": "ya", "ゆ": "yu", "よ": "yo", "ら": "ra", "り": "ri", "る": "ru", "れ": "re", "ろ": "ro",
+    "わ": "wa", "ゐ": "i", "ゑ": "e", "を": "o", "ん": "n",
+    "ゔ": "vu", "ぁ": "a", "ぃ": "i", "ぅ": "u", "ぇ": "e", "ぉ": "o", "ゎ": "wa"
+  };
+  var KANA_YOON = {
+    "きゃ": "kya", "きゅ": "kyu", "きょ": "kyo", "ぎゃ": "gya", "ぎゅ": "gyu", "ぎょ": "gyo",
+    "しゃ": "sha", "しゅ": "shu", "しょ": "sho", "じゃ": "ja", "じゅ": "ju", "じょ": "jo",
+    "ちゃ": "cha", "ちゅ": "chu", "ちょ": "cho", "ぢゃ": "ja", "ぢゅ": "ju", "ぢょ": "jo",
+    "にゃ": "nya", "にゅ": "nyu", "にょ": "nyo", "ひゃ": "hya", "ひゅ": "hyu", "ひょ": "hyo",
+    "びゃ": "bya", "びゅ": "byu", "びょ": "byo", "ぴゃ": "pya", "ぴゅ": "pyu", "ぴょ": "pyo",
+    "みゃ": "mya", "みゅ": "myu", "みょ": "myo", "りゃ": "rya", "りゅ": "ryu", "りょ": "ryo",
+    "ふぁ": "fa", "ふぃ": "fi", "ふぇ": "fe", "ふぉ": "fo", "てぃ": "ti", "でぃ": "di", "うぃ": "wi", "うぇ": "we", "うぉ": "wo",
+    "しぇ": "she", "ちぇ": "che", "じぇ": "je", "ゔぁ": "va"
+  };
+  function hiraOf(s) {
+    return String(s || "").normalize("NFKC").replace(/[\u30a1-\u30f6]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0x60); }).replace(/ー/g, "ー");
+  }
+  function isKanaQuery(s) { return /^[\u3041-\u3096\u30a1-\u30faー\s　]+$/.test(String(s || "").trim()); }
+  function kanaToRomajiList(q) {
+    var s = hiraOf(q).replace(/[\s　]/g, "");
+    if (!s) return [];
+    var units = []; // each: array of alternatives
+    for (var i = 0; i < s.length; i++) {
+      var two = s.substr(i, 2), c = s.charAt(i);
+      if (two.length === 2 && KANA_YOON[two]) {
+        var y = KANA_YOON[two], alts = [y];
+        if (y === "sha") alts.push("sya"); if (y === "shu") alts.push("syu"); if (y === "sho") alts.push("syo");
+        if (y === "cha") alts.push("tya"); if (y === "chu") alts.push("tyu"); if (y === "cho") alts.push("tyo");
+        if (y === "ja") alts.push("zya", "jya"); if (y === "ju") alts.push("zyu", "jyu"); if (y === "jo") alts.push("zyo", "jyo");
+        units.push({ a: alts }); i++; continue;
+      }
+      if (c === "っ") { units.push({ soku: true }); continue; }
+      if (c === "ー") { units.push({ long: true }); continue; }
+      var r = KANA_ROMA[c];
+      if (!r) return [];
+      var a2 = [r];
+      if (r === "shi") a2.push("si"); if (r === "chi") a2.push("ti"); if (r === "tsu") a2.push("tu"); if (r === "fu") a2.push("hu");
+      if (r === "ji") a2.push("zi"); if (c === "ぢ") a2.push("di"); if (c === "づ") a2.push("du"); if (c === "を") a2.push("wo");
+      units.push({ a: a2, kana: c });
+    }
+    // resolve sokuon + ん
+    var seqs = [[]];
+    units.forEach(function (u, idx) {
+      var next = [];
+      seqs.forEach(function (seq) {
+        if (u.soku) { next.push(seq.concat([{ soku: true }])); return; }
+        if (u.long) { next.push(seq.concat([{ long: true }])); return; }
+        u.a.forEach(function (r) {
+          var rr = r;
+          if (u.kana === "ん") {
+            var nx = units[idx + 1];
+            rr = "n";
+            var opts = ["n"];
+            if (nx && nx.a && /^[bmp]/.test(nx.a[0])) opts = ["n", "m"];
+            else if (!nx) opts = ["n"];
+            else opts = ["n", "nn"];
+            opts.forEach(function (o) { next.push(seq.concat([o])); });
+            return;
+          }
+          next.push(seq.concat([rr]));
+        });
+      });
+      seqs = next.slice(0, 64);
+    });
+    var out = {};
+    seqs.forEach(function (seq) {
+      var str = "", pendingSoku = false, prevVowel = "";
+      var longs = [];
+      for (var k = 0; k < seq.length; k++) {
+        var tk = seq[k];
+        if (tk && tk.soku) { pendingSoku = true; continue; }
+        if (tk && tk.long) { longs.push(str.length); str += prevVowel || ""; continue; }
+        if (pendingSoku) { str += tk.charAt(0) === "c" ? "t" : tk.charAt(0); pendingSoku = false; }
+        str += tk;
+        prevVowel = /[aeiou]$/.test(tk) ? tk.charAt(tk.length - 1) : "";
+      }
+      out[str] = true;
+      // long vowel variants: おう/おお -> o, うう -> u, ええ -> e, ああ -> a, いい -> i
+      var v1 = str.replace(/ou/g, "o").replace(/oo/g, "o").replace(/uu/g, "u").replace(/ee/g, "e").replace(/aa/g, "a");
+      out[v1] = true;
+      var v2 = str.replace(/ou/g, "o");
+      out[v2] = true;
+      out[str.replace(/oo/g, "o")] = true;
+    });
+    return Object.keys(out).filter(Boolean);
+  }
+
+  // T-63: curated landmark / nickname aliases -> station names (substring match on station name)
+  var SEARCH_ALIASES = [
+    { keys: ["晴空塔", "晴空塔前", "天空树", "スカイツリー", "skytree", "tokyo skytree", "스카이트리"], targets: ["押上"] },
+    { keys: ["雷門", "雷门", "かみなりもん", "カミナリモン", "kaminarimon", "淺草寺", "浅草寺", "센소지", "sensoji", "senso-ji"], targets: ["浅草"] },
+    { keys: ["羽田", "羽田機場", "羽田机场", "羽田空港", "はねだ", "ハネダ", "haneda", "하네다", "하네다공항", "羽田空港第3ターミナル"], targets: ["羽田空港"] },
+    { keys: ["成田", "成田機場", "成田机场", "成田空港", "なりた", "ナリタ", "narita", "나리타", "나리타공항"], targets: ["成田空港", "空港第２ビル"] },
+    { keys: ["迪士尼", "迪斯尼", "ディズニー", "でぃずにー", "disney", "disneyland", "disneysea", "디즈니", "東京迪士尼", "東京ディズニーランド"], targets: ["舞浜"] },
+    { keys: ["台場", "台场", "お台場", "おだいば", "だいば", "ダイバ", "odaiba", "다이바", "오다이바"], targets: ["台場", "東京テレポート", "お台場海浜公園"] },
+    { keys: ["築地", "筑地", "つきじ", "ツキジ", "tsukiji", "츠키지"], targets: ["築地"] },
+    { keys: ["鎌倉大仏", "鎌倉大佛", "镰仓大佛", "高徳院"], targets: ["長谷", "鎌倉"] },
+    { keys: ["江之島", "江の島", "江之岛", "えのしま", "enoshima", "에노시마"], targets: ["江ノ島", "片瀬江ノ島", "湘南江の島"] },
+    { keys: ["橫濱中華街", "横浜中華街", "横滨中华街", "中華街", "中华街"], targets: ["元町・中華街", "石川町", "日本大通り"] },
+    { keys: ["秋葉原電器街", "秋叶原", "あきはばら", "akihabara"], targets: ["秋葉原"] },
+    { keys: ["新宿御苑", "しんじゅくぎょえん"], targets: ["新宿御苑前"] },
+    { keys: ["明治神宮", "めいじじんぐう"], targets: ["明治神宮前", "原宿"] },
+    { keys: ["上野公園", "うえのこうえん"], targets: ["上野"] },
+    { keys: ["東京鐵塔", "東京鉄塔", "东京铁塔", "とうきょうたわー"], targets: ["赤羽橋", "御成門", "神谷町"] },
+    { keys: ["皇居", "こうきょ"], targets: ["東京", "大手町", "二重橋前"] }
+  ];
   // ---------- 駅名検索 ----------
   var SIDX = null;
   function norm(s) {
@@ -588,30 +797,115 @@
     s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC");
     // カタカナ → ひらがな
     s = s.replace(/[\u30a1-\u30f6]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0x60); });
-    return s.replace(/[\s\-・'’.]/g, "");
+    return s.replace(/[\s\-・'’.,〈〉()（）\/]/g, "");
+  }
+  function dictStationNames(ja) {
+    var dict = window.DKT_TR && window.DKT_TR.stationDict ? window.DKT_TR.stationDict() : null;
+    if (!dict) return null;
+    var arr = dict[ja];
+    if (!arr) {
+      var stripped = String(ja).replace(/[〈(（][^〉)）]*[〉)）]/g, "").trim();
+      if (stripped && stripped !== ja) arr = dict[stripped];
+    }
+    return arr || null;
   }
   function buildSearchIndex() {
     SIDX = [];
+    var haveDict = !!(window.DKT_TR && window.DKT_TR.stationDict && window.DKT_TR.stationDict());
     INDEX.operators.forEach(function (o) {
       o.lines.forEach(function (l) {
         l.stations.forEach(function (s) {
-          SIDX.push({ op: o.id, opName: o.name.replace(/（.*）/, ""), line: l.name, color: l.color, st: s.n, en: s.en || "", k: norm(s.n), ke: norm(s.en), ids: s.ids, ok: norm(o.name), oe: norm(o.id), lk: norm(l.name), le: norm(l.en) });
+          var names = [s.n, s.en || ""];
+          var arr = dictStationNames(s.n);
+          if (arr) {
+            if (arr[0]) names.push(arr[0]);
+            if (arr[1]) names.push(arr[1]);
+            if (arr[2] && arr[2] !== "=") names.push(arr[2]);
+            else if (arr[2] === "=" && arr[1]) names.push(arr[1]);
+            if (arr[3]) names.push(arr[3]);
+          }
+          var keys = [], seen = {};
+          names.forEach(function (nm) {
+            if (!nm) return;
+            [norm(nm), foldKanji(norm(nm))].forEach(function (k) { if (k && !seen[k]) { seen[k] = true; keys.push(k); } });
+          });
+          SIDX.push({ op: o.id, opName: o.name.replace(/（.*）/, ""), line: l.name, color: l.color, st: s.n, en: s.en || "", k: norm(s.n), ke: norm(s.en), keys: keys, kf: foldKanji(norm(s.n)), ids: s.ids, ok: foldKanji(norm(o.name)), oe: norm(o.id), lk: foldKanji(norm(l.name)), le: norm(l.en), dict: haveDict });
         });
       });
     });
+    SIDX._dict = haveDict;
   }
   function tokens(q) { return String(q || "").split(/[\s\u3000]+/).map(norm).filter(Boolean); }
+  // variants of one query token: itself, kanji-folded, kana->romaji, alias targets
+  function tokenVariants(tk) {
+    var vs = [{ v: tk, alias: false }, { v: foldKanji(tk), alias: false }];
+    if (isKanaQuery(tk)) {
+      kanaToRomajiList(tk).forEach(function (r) { if (r.length >= 2) vs.push({ v: r, alias: false, roma: true }); });
+    }
+    var qf = foldKanji(tk);
+    SEARCH_ALIASES.forEach(function (al) {
+      var hit = al.keys.some(function (key) {
+        var kn = foldKanji(norm(key));
+        if (!kn) return false;
+        if (kn === qf || kn === tk) return true;
+        // kana alias typed in kana / romaji
+        if (isKanaQuery(tk) && isKanaQuery(key)) return norm(key) === tk;
+        return false;
+      });
+      if (!hit && isKanaQuery(tk)) {
+        var romas = kanaToRomajiList(tk);
+        hit = al.keys.some(function (key) { var kn = norm(key); return /^[a-z]+$/.test(kn) && romas.indexOf(kn) >= 0; });
+      }
+      if (hit) al.targets.forEach(function (tg) { vs.push({ v: foldKanji(norm(tg)), alias: true }); });
+    });
+    var seen = {}, out = [];
+    vs.forEach(function (x) { if (x.v && !seen[x.v + (x.alias ? "!" : "")]) { seen[x.v + (x.alias ? "!" : "")] = true; out.push(x); } });
+    return out;
+  }
+  function tokenMatchesEntry(e, variants) {
+    var nameHit = false, otherHit = false;
+    variants.forEach(function (x) {
+      var v = x.v;
+      for (var i = 0; i < e.keys.length; i++) {
+        var k = e.keys[i];
+        if (x.alias) { if (k.indexOf(v) >= 0) { nameHit = true; return; } }
+        else if (k.indexOf(v) >= 0) { nameHit = true; return; }
+      }
+      if (!x.alias && (e.ok.indexOf(v) >= 0 || e.oe.indexOf(v) >= 0 || e.lk.indexOf(v) >= 0 || e.le.indexOf(v) >= 0)) otherHit = true;
+    });
+    return nameHit ? 2 : otherHit ? 1 : 0;
+  }
   // 検索欄1：会社・路線・駅（空白区切りは AND）／ 検索欄2：駅名で絞り込み。両方入力した場合は AND。
+  // T-63: 5言語の駅名（英語・繁中・簡中・韓国語）＋漢字異体字＋ひらがな／カタカナ読み＋別名に対応
   function searchStations(q1) {
     var t1 = tokens(q1);
     if (!t1.length) return [];
-    if (!SIDX) buildSearchIndex();
+    var dictReady = !!(window.DKT_TR && window.DKT_TR.stationDict && window.DKT_TR.stationDict());
+    if (!SIDX || (!SIDX._dict && dictReady)) buildSearchIndex();
     var key = t1[t1.length - 1], out = [];
+    var vars = t1.map(tokenVariants);
+    var keyVars = vars[vars.length - 1];
     var majorOf = {}; INDEX.operators.forEach(function (o) { majorOf[o.id] = o.major ? 0 : 1; });
     SIDX.forEach(function (e) {
-      var ok = t1.every(function (t) { return e.k.indexOf(t) >= 0 || e.ke.indexOf(t) >= 0 || e.ok.indexOf(t) >= 0 || e.oe.indexOf(t) >= 0 || e.lk.indexOf(t) >= 0 || e.le.indexOf(t) >= 0; });
+      var nameAll = true, ok = true;
+      for (var i = 0; i < vars.length; i++) {
+        var m = tokenMatchesEntry(e, vars[i]);
+        if (!m) { ok = false; break; }
+        if (m !== 2) nameAll = false;
+      }
       if (!ok) return;
-      var score = (e.k === key || e.ke === key) ? 0 : (e.k.indexOf(key) === 0 || e.ke.indexOf(key) === 0) ? 1 : (e.k.indexOf(key) > 0 || e.ke.indexOf(key) > 0) ? 2 : 3;
+      var score = 3;
+      if (nameAll) {
+        score = 2;
+        for (var j = 0; j < e.keys.length; j++) {
+          var k = e.keys[j];
+          for (var q = 0; q < keyVars.length; q++) {
+            var v = keyVars[q].v;
+            if (k === v) score = Math.min(score, 0);
+            else if (k.indexOf(v) === 0) score = Math.min(score, 1);
+          }
+        }
+      }
       out.push({ e: e, score: score, major: majorOf[e.op] });
     });
     out.sort(function (a, b) { return a.score - b.score || a.major - b.major || a.e.st.length - b.e.st.length || (a.e.st < b.e.st ? -1 : a.e.st > b.e.st ? 1 : 0); });

@@ -588,6 +588,7 @@
       if (["ja", "en", "zh-TW", "zh-CN", "ko"].indexOf(l) >= 0) lang = l;
     },
     isReady: function () { return !!(DICT && AIRPORTS); },
+    stationDict: function () { return DICT && DICT.stations ? DICT.stations : null; },
     registerIndexStations: registerIndexStations,
     trStation: trStation,
     trLine: trLine,
