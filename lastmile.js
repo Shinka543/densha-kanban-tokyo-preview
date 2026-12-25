@@ -588,9 +588,11 @@ function busStopLabel(ja, en) {
     if (l === "ja") return ja || en || "";
     if (window.DKT_TR && window.DKT_TR.trStation && ja) {
       var tr = window.DKT_TR.trStation(ja, en);
-      if (tr && tr !== ja) return tr;
+      if (tr && tr !== ja && !(l !== "en" && en && tr === en)) return tr;
     }
-    if (en) return en;
+    // #47: only English UI falls back to the English name; zh/ko keep the
+    // Japanese name instead of showing English.
+    if (l === "en" && en) return en;
     return ja || "";
   }
   function busDestLabel(dest) {
@@ -1475,11 +1477,11 @@ function busStopLabel(ja, en) {
         var best = null;
         (parts[0] || []).forEach(function (st) {
           var d = havM([lng, lat], [st.lng, st.lat]);
-          if (!best || d < best.dist) best = { name: busStopLabel(st.ja, st.en), lat: st.lat, lng: st.lng, dist: d, kind: "toei", key: st.key };
+          if (!best || d < best.dist) best = { name: busStopLabel(st.ja, st.en), ja: st.ja, en: st.en, lat: st.lat, lng: st.lng, dist: d, kind: "toei", key: st.key };
         });
         (parts[1] || []).forEach(function (st) {
           var d = havM([lng, lat], [st[2], st[3]]);
-          if (!best || d < best.dist) best = { name: busStopLabel(st[1], ""), lat: st[3], lng: st[2], dist: d, kind: "kanto", key: st[0] };
+          if (!best || d < best.dist) best = { name: busStopLabel(st[1], ""), ja: st[1], en: "", lat: st[3], lng: st[2], dist: d, kind: "kanto", key: st[0] };
         });
         return best;
       });
@@ -1491,8 +1493,8 @@ function busStopLabel(ja, en) {
     busLeg: function (oLat, oLng, dLat, dLng) {
       function near(lat, lng, toei, kanto) {
         var out = [];
-        (toei || []).forEach(function (st) { var d = havM([lng, lat], [st.lng, st.lat]); if (d <= 800) out.push({ kind: "toei", key: st.key, name: busStopLabel(st.ja, st.en), lat: st.lat, lng: st.lng, dist: d }); });
-        (kanto || []).forEach(function (st) { var d = havM([lng, lat], [st[2], st[3]]); if (d <= 800) out.push({ kind: "kanto", key: st[0], name: busStopLabel(st[1], ""), lat: st[3], lng: st[2], dist: d }); });
+        (toei || []).forEach(function (st) { var d = havM([lng, lat], [st.lng, st.lat]); if (d <= 800) out.push({ kind: "toei", key: st.key, name: busStopLabel(st.ja, st.en), ja: st.ja, en: st.en, lat: st.lat, lng: st.lng, dist: d }); });
+        (kanto || []).forEach(function (st) { var d = havM([lng, lat], [st[2], st[3]]); if (d <= 800) out.push({ kind: "kanto", key: st[0], name: busStopLabel(st[1], ""), ja: st[1], en: "", lat: st[3], lng: st[2], dist: d }); });
         return out.sort(function (a, b) { return a.dist - b.dist; }).slice(0, 3);
       }
       function deps(stop) {
@@ -1535,9 +1537,9 @@ function busStopLabel(ja, en) {
                 if (wait < Math.ceil(walkA / 70) || wait > 60) return;
                 var total = Math.ceil(walkA / 70) + wait + rideMin + Math.ceil(walkB / 70);
                 if (!best || total < best.total) best = {
-                  op: fr.stop.kind === "toei" ? "都営バス" : "関東バス", route: x.route,
+                  op: fr.stop.kind === "toei" ? "toei" : "kanto", route: x.route,
                   dest: busDestLabel(x.dest), time: x.time, rideMin: rideMin, total: total,
-                  fromName: fr.stop.name, toName: tr.stop.name,
+                  fromName: fr.stop.name, toName: tr.stop.name, fromJa: fr.stop.ja, fromEn: fr.stop.en, toJa: tr.stop.ja, toEn: tr.stop.en,
                   fromLat: fr.stop.lat, fromLng: fr.stop.lng, toLat: tr.stop.lat, toLng: tr.stop.lng,
                   walkA: walkA, walkB: walkB
                 };

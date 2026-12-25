@@ -8,11 +8,11 @@
   var YAHOO_MAX_AGE = 60 * 60000; // status.json の Yahoo!路線情報がこれより古いときは使わない
   var ROWS = 2; // 先発 + 次発のみ表示
   var BOARD_UI = {
-    ja: { searchNone: "一致する駅がありません", searchMore: "ほか {n} 件。駅名や会社名を追加して絞り込んでください。", searchLines: "路線をタップして選択", cdMin: "あと {n} 分", cdDue: "まもなく", majorGrp: "首都圏の主要会社", otherGrp: "その他", colType: "種別", colDest: "行先", colTime: "時分", colNote: "お知らせ", ended: "本日の運転は終了しました", noData: "この駅の時刻表データがありません", loadErr: "時刻表データを読み込めませんでした", nextDay: "翌", normal: "平常運転", wd: "平日ダイヤ", sat: "土休日ダイヤ（土曜）", hol: "土休日ダイヤ", manual: "（手動切替）", late: "（前日ダイヤの深夜列車）", schedNote: "発車時刻は遅れを加えた見込み時刻", delayMin: "約{m}分遅れ", toCut: "{s}まで", histEmpty: "まだ履歴がありません", favEmpty: "よく使う駅を登録すると、ここに表示されます（最大4件）", favAdd: "よく使う登録", favAdded: "登録済み", moreLines: "　ほか{n}路線" },
-    en: { searchNone: "No matching stations", searchMore: "{n} more. Add a station or operator name to narrow results.", searchLines: "Tap a line to choose", cdMin: "in {n} min", cdDue: "Due", majorGrp: "Major Kanto Operators", otherGrp: "Others", colType: "Type", colDest: "Destination", colTime: "Time", colNote: "Notice", ended: "Service has ended for today", noData: "No timetable data for this station", loadErr: "Failed to load timetable data", nextDay: "+1 ", normal: "Normal Service", wd: "Weekday Timetable", sat: "Weekend Timetable (Sat)", hol: "Weekend/Holiday Timetable", manual: " (Manual)", late: " (Late-night service)", schedNote: "Times include delay (expected)", delayMin: "~{m}m delay", toCut: "To {s}", histEmpty: "No history yet", favEmpty: "Register favorite stations to show them here (max 4)", favAdd: "Add favorite", favAdded: "Registered", moreLines: " +{n} lines" },
-    "zh-TW": { searchNone: "找不到符合的車站", searchMore: "還有 {n} 筆，請加上站名或公司名稱縮小範圍。", searchLines: "點選路線以切換", cdMin: "還有 {n} 分", cdDue: "即將發車", majorGrp: "首都圈主要鐵道", otherGrp: "其他", colType: "車種", colDest: "開往", colTime: "時間", colNote: "備註", ended: "本日班次已結束", noData: "此站無時刻表資料", loadErr: "無法載入時刻表資料", nextDay: "次日 ", normal: "正常行駛", wd: "平日時刻表", sat: "假日時刻表（週六）", hol: "假日時刻表", manual: "（手動切換）", late: "（前日深夜班次）", schedNote: "發車時間為含延誤之預計時間", delayMin: "誤點約{m}分", toCut: "僅至{s}", histEmpty: "尚無歷史紀錄", favEmpty: "登錄常用車站後會顯示在這裡（最多4個）", favAdd: "登錄常用", favAdded: "已登錄", moreLines: "　另有{n}條路線" },
-    "zh-CN": { searchNone: "未找到匹配的车站", searchMore: "还有 {n} 条，请加上站名或公司名称缩小范围。", searchLines: "点击线路以切换", cdMin: "还有 {n} 分", cdDue: "即将发车", majorGrp: "首都圈主要铁道", otherGrp: "其他", colType: "车种", colDest: "开往", colTime: "时间", colNote: "备注", ended: "本日班次已结束", noData: "此站无时刻表数据", loadErr: "无法加载时刻表数据", nextDay: "次日 ", normal: "正常运行", wd: "平日时刻表", sat: "节假日时刻表（周六）", hol: "节假日时刻表", manual: "（手动切换）", late: "（前日深夜班次）", schedNote: "发车时间为含晚点之预计时间", delayMin: "晚点约{m}分", toCut: "仅至{s}", histEmpty: "暂无历史记录", favEmpty: "登录常用车站后会显示在这里（最多4个）", favAdd: "登录常用", favAdded: "已登录", moreLines: "　另有{n}条线路" },
-    ko: { searchNone: "일치하는 역이 없습니다", searchMore: "외 {n}건. 역명이나 회사명을 추가해 좁혀 주세요.", searchLines: "노선을 탭하여 선택", cdMin: "{n}분 후", cdDue: "곧 출발", majorGrp: "수도권 주요 철도", otherGrp: "기타", colType: "종별", colDest: "행선지", colTime: "시각", colNote: "안내", ended: "오늘 운행이 종료되었습니다", noData: "이 역의 시간표 데이터가 없습니다", loadErr: "시간표 데이터를 불러올 수 없습니다", nextDay: "익일 ", normal: "정상 운행", wd: "평일 시간표", sat: "주말·휴일 시간표(토)", hol: "주말·휴일 시간표", manual: " (수동)", late: " (심야 열차)", schedNote: "출발 시각은 지연을 더한 예상 시각입니다", delayMin: "약 {m}분 지연", toCut: "{s}까지", histEmpty: "아직 기록이 없습니다", favEmpty: "자주 쓰는 역을 등록하면 여기에 표시됩니다(최대 4개)", favAdd: "자주 쓰는 역 등록", favAdded: "등록됨", moreLines: " 외 {n}개 노선" }
+    ja: { searchNone: "一致する駅がありません", searchMore: "ほか {n} 件。駅名や会社名を追加して絞り込んでください。", searchLines: "路線をタップして選択", cdMin: "あと {n} 分", cdDue: "まもなく", majorGrp: "首都圏の主要会社", otherGrp: "その他", colType: "種別", colDest: "行先", colTime: "時分", colNote: "お知らせ", ended: "本日の運転は終了しました", noData: "この駅の時刻表データがありません", loadErr: "時刻表データを読み込めませんでした", nextDay: "翌", normal: "平常運転", wd: "平日ダイヤ", sat: "土休日ダイヤ（土曜）", hol: "土休日ダイヤ", manual: "（手動切替）", late: "（前日ダイヤの深夜列車）", schedNote: "発車時刻は遅れを加えた見込み時刻", delayData: "遅延データ {t}・{src}", delayOld: "古いため列車ごとの遅れは表示していません", delayErr: "リアルタイムデータを一時的に取得できません・遅れ情報なし・時刻表の予定時刻で表示", srcDirect: "リアルタイム運行情報・直接取得", srcDirectNone: "リアルタイム運行情報・直接取得・運行情報なし", srcActions: "GitHub Actions 経由・5分ごと", delayMin: "約{m}分遅れ", toCut: "{s}まで", histEmpty: "まだ履歴がありません", favEmpty: "よく使う駅を登録すると、ここに表示されます（最大4件）", favAdd: "よく使う登録", favAdded: "登録済み", moreLines: "　ほか{n}路線" },
+    en: { searchNone: "No matching stations", searchMore: "{n} more. Add a station or operator name to narrow results.", searchLines: "Tap a line to choose", cdMin: "in {n} min", cdDue: "Due", majorGrp: "Major Kanto Operators", otherGrp: "Others", colType: "Type", colDest: "Destination", colTime: "Time", colNote: "Notice", ended: "Service has ended for today", noData: "No timetable data for this station", loadErr: "Failed to load timetable data", nextDay: "+1 ", normal: "Normal Service", wd: "Weekday Timetable", sat: "Weekend Timetable (Sat)", hol: "Weekend/Holiday Timetable", manual: " (Manual)", late: " (Late-night service)", schedNote: "Times include delay (expected)", delayData: "Delay data {t} · {src}", delayOld: "Per-train delays hidden because the data is old", delayErr: "Real-time data temporarily unavailable · no delay info · showing scheduled times", srcDirect: "Real-time service info, direct", srcDirectNone: "Real-time service info, direct, no notices", srcActions: "Via GitHub Actions, every 5 min", delayMin: "~{m}m delay", toCut: "To {s}", histEmpty: "No history yet", favEmpty: "Register favorite stations to show them here (max 4)", favAdd: "Add favorite", favAdded: "Registered", moreLines: " +{n} lines" },
+    "zh-TW": { searchNone: "找不到符合的車站", searchMore: "還有 {n} 筆，請加上站名或公司名稱縮小範圍。", searchLines: "點選路線以切換", cdMin: "還有 {n} 分", cdDue: "即將發車", majorGrp: "首都圈主要鐵道", otherGrp: "其他", colType: "車種", colDest: "開往", colTime: "時間", colNote: "備註", ended: "本日班次已結束", noData: "此站無時刻表資料", loadErr: "無法載入時刻表資料", nextDay: "次日 ", normal: "正常行駛", wd: "平日時刻表", sat: "假日時刻表（週六）", hol: "假日時刻表", manual: "（手動切換）", late: "（前日深夜班次）", schedNote: "發車時間為含延誤之預計時間", delayData: "延誤資料 {t}・{src}", delayOld: "資料過舊，未顯示各列車延誤", delayErr: "暫時無法取得即時資料・無延誤資訊・以時刻表預定時間顯示", srcDirect: "即時運行資訊・直接取得", srcDirectNone: "即時運行資訊・直接取得・無運行資訊", srcActions: "經 GitHub Actions・每5分鐘", delayMin: "誤點約{m}分", toCut: "僅至{s}", histEmpty: "尚無歷史紀錄", favEmpty: "登錄常用車站後會顯示在這裡（最多4個）", favAdd: "登錄常用", favAdded: "已登錄", moreLines: "　另有{n}條路線" },
+    "zh-CN": { searchNone: "未找到匹配的车站", searchMore: "还有 {n} 条，请加上站名或公司名称缩小范围。", searchLines: "点击线路以切换", cdMin: "还有 {n} 分", cdDue: "即将发车", majorGrp: "首都圈主要铁道", otherGrp: "其他", colType: "车种", colDest: "开往", colTime: "时间", colNote: "备注", ended: "本日班次已结束", noData: "此站无时刻表数据", loadErr: "无法加载时刻表数据", nextDay: "次日 ", normal: "正常运行", wd: "平日时刻表", sat: "节假日时刻表（周六）", hol: "节假日时刻表", manual: "（手动切换）", late: "（前日深夜班次）", schedNote: "发车时间为含晚点之预计时间", delayData: "晚点数据 {t}・{src}", delayOld: "数据过旧，未显示各列车晚点", delayErr: "暂时无法获取实时数据・无晚点信息・按时刻表计划时间显示", srcDirect: "实时运行信息・直接获取", srcDirectNone: "实时运行信息・直接获取・无运行信息", srcActions: "经 GitHub Actions・每5分钟", delayMin: "晚点约{m}分", toCut: "仅至{s}", histEmpty: "暂无历史记录", favEmpty: "登录常用车站后会显示在这里（最多4个）", favAdd: "登录常用", favAdded: "已登录", moreLines: "　另有{n}条线路" },
+    ko: { searchNone: "일치하는 역이 없습니다", searchMore: "외 {n}건. 역명이나 회사명을 추가해 좁혀 주세요.", searchLines: "노선을 탭하여 선택", cdMin: "{n}분 후", cdDue: "곧 출발", majorGrp: "수도권 주요 철도", otherGrp: "기타", colType: "종별", colDest: "행선지", colTime: "시각", colNote: "안내", ended: "오늘 운행이 종료되었습니다", noData: "이 역의 시간표 데이터가 없습니다", loadErr: "시간표 데이터를 불러올 수 없습니다", nextDay: "익일 ", normal: "정상 운행", wd: "평일 시간표", sat: "주말·휴일 시간표(토)", hol: "주말·휴일 시간표", manual: " (수동)", late: " (심야 열차)", schedNote: "출발 시각은 지연을 더한 예상 시각입니다", delayData: "지연 데이터 {t} · {src}", delayOld: "데이터가 오래되어 열차 운행 지연을 표시하지 않습니다", delayErr: "실시간 데이터를 일시적으로 가져올 수 없음 · 지연 정보 없음 · 시간표 예정 시각으로 표시", srcDirect: "실시간 운행 정보 · 직접 취득", srcDirectNone: "실시간 운행 정보 · 직접 취득 · 운행 정보 없음", srcActions: "GitHub Actions 경유 · 5분마다", delayMin: "약 {m}분 지연", toCut: "{s}까지", histEmpty: "아직 기록이 없습니다", favEmpty: "자주 쓰는 역을 등록하면 여기에 표시됩니다(최대 4개)", favAdd: "자주 쓰는 역 등록", favAdded: "등록됨", moreLines: " 외 {n}개 노선" }
   };
   function bLang() { return (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : "ja"; }
   function bt(k, p) { var d = BOARD_UI[bLang()] || BOARD_UI.ja; var s = d[k] || BOARD_UI.ja[k] || k; if (p) Object.keys(p).forEach(function (x) { s = s.split("{" + x + "}").join(String(p[x])); }); return s; }
@@ -23,6 +23,29 @@
   function bTrDir(n, id) { return (window.DKT_TR && window.DKT_TR.trDirection) ? window.DKT_TR.trDirection(n, id) : n; }
   var JST = 9 * 3600000;
   var DOW = ["日", "月", "火", "水", "木", "金", "土"];
+  // #47: board date follows the selected language (single-language UI).
+  var DOW_I18N = {
+    en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "zh-TW": ["週日", "週一", "週二", "週三", "週四", "週五", "週六"],
+    "zh-CN": ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
+    ko: ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"]
+  };
+  var MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function boardDateText(d) {
+    var y = d.getUTCFullYear(), mo = d.getUTCMonth() + 1, da = d.getUTCDate(), w = d.getUTCDay();
+    var l = bLang();
+    if (l === "en") return DOW_I18N.en[w] + ", " + MON_EN[mo - 1] + " " + da + ", " + y;
+    if (l === "ko") return y + "년 " + mo + "월 " + da + "일 " + DOW_I18N.ko[w];
+    if (l === "zh-TW" || l === "zh-CN") return y + "年" + mo + "月" + da + "日（" + DOW_I18N[l][w] + "）";
+    return y + "年" + mo + "月" + da + "日（" + DOW[w] + "）";
+  }
+  function liveSrcText(src) {
+    src = String(src || "");
+    if (src.indexOf("GitHub Actions") >= 0) return bt("srcActions");
+    if (src.indexOf("運行情報なし") >= 0) return bt("srcDirectNone");
+    if (src) return bt("srcDirect");
+    return "";
+  }
   var HOLIDAYS = {
     "2026-01-01": "元日", "2026-01-12": "成人の日", "2026-02-11": "建国記念の日", "2026-02-23": "天皇誕生日",
     "2026-03-20": "春分の日", "2026-04-29": "昭和の日", "2026-05-03": "憲法記念日", "2026-05-04": "みどりの日",
@@ -231,7 +254,7 @@
     var now = Date.now();
     var local = now + JST;
     var d = new Date(local);
-    $("clock").textContent = d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日（" + DOW[d.getUTCDay()] + "） " +
+    $("clock").textContent = boardDateText(d) + " " +
       p2(d.getUTCHours()) + ":" + p2(d.getUTCMinutes()) + ":" + p2(d.getUTCSeconds()) + " JST";
     var sig = sel.op + sel.line + sel.st + mode + Math.floor(now / 15000) + live.at + live.err;
     if (!force && sig === lastSig) return;
@@ -527,8 +550,8 @@
     var lateNight = new Date(local).getUTCHours() < 3;
     var foot = [calText + (mode === "auto" && holiday && bLang() === "ja" ? "（" + holiday + "）" : "") + (mode !== "auto" ? bt("manual") : "") +
       (mode === "auto" && lateNight ? bt("late") : "") + " · " + bt("schedNote")];
-    if (live.at) foot.push("遅延データ " + hm(live.at) + "（" + live.src + "）" + (delaysOld ? " ・ 古いため列車ごとの遅れは表示していません" : ""));
-    if (live.err) foot.push(live.err + "（遅れ情報なし・時刻表の予定時刻で表示）");
+    if (live.at) foot.push("· " + bt("delayData", { t: hm(live.at), src: liveSrcText(live.src) }) + (delaysOld ? " ・ " + bt("delayOld") : ""));
+    if (live.err) foot.push("· " + bt("delayErr"));
     var fh = foot.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("");
     if (fh !== lastFoot) { $("foot").innerHTML = fh; lastFoot = fh; }
     // T-51: publish board delay state (null = unknown: no live data or stale >20min)

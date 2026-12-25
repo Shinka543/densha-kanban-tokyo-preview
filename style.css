@@ -1981,3 +1981,22 @@ body.walk-mode .od-lbl{display:none}
 .walk-detail-head{margin-top:8px;font-weight:700;color:#7dd3fc}
 .walk-leg-rail{border-left:3px solid #38bdf8;padding-left:8px}
 .walk-leg-op{color:#94a3b8;font-size:12px}
+
+/* ===== #43: mobile legend button sits above the bottom HUD (route summary card) ===== */
+@media (max-width:899px){
+  .legend-btn{bottom:calc(var(--hud-bottom-h, 240px) + 8px);z-index:21}
+  .map-legend{bottom:calc(var(--hud-bottom-h, 240px) + 44px)}
+}
+
+/* ===== #49: mini board per-train status, Option C (right column stacked, no parentheses) ===== */
+.mlb-row{align-items:center}
+.mlb-right-stack{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;line-height:1.1;min-width:0}
+.mlb-right-stack .mlb-time{font-variant-numeric:tabular-nums;font-weight:800;color:#f8fafc;white-space:nowrap}
+.mlb-right-stack .mlb-time.is-delay{color:#fbbf24}
+.mlb-right-stack .mlb-time.is-cancel{color:#94a3b8;text-decoration:line-through;text-shadow:none}
+.mlb-right-stack .mlb-time.is-info{color:#7dd3fc}
+.mlb-stat{display:block;margin-top:1px;font-size:10.5px;font-weight:800;line-height:1.1;white-space:nowrap;text-shadow:none}
+.mlb-stat.is-delay{color:#fbbf24}
+.mlb-stat.is-cancel{color:#f87171}
+.mlb-stat.is-info{color:#38bdf8}
+.mlb-dest.is-cancel{color:#94a3b8;text-decoration:line-through;text-shadow:none}

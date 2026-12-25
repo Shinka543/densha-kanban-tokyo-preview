@@ -47,7 +47,7 @@
       xferBf: "🧳 スーツケース・バリアフリー目安 約{m}分（概算）",
       stopoverTitle: "✨ 途中下車・寄り道チャンス", stopoverAdd: "+ 寄り道",
       stopoverNear: "最寄：{st} ・ 経路から約{d}",
-      beaconOrigin: "現在地：{st}", beaconDest: "目的地：{st}", beaconVia: "★ 寄り道：{st}",
+      beaconOrigin: "出発地：{st}", beaconDest: "目的地：{st}", beaconVia: "★ 寄り道：{st}",
       calloutMeta: "約{m}分・乗換{n}回",
       mobileMain: "約{m}分（概算）・乗換{n}回 ｜ {lines}",
       waiting: "待機中", pickOriginDest: "出発地と目的地を選択",
@@ -74,7 +74,7 @@
       planeArr: "ARR 到着", planeDep: "DEP 出発", planeSched: "定刻", planeAct: "実績/見込",
       planeAircraft: "機材", planeStatus: "状況",
       planeNote: "※ 羽田・成田 ODPT 時刻表に基づく推定航跡",
-      btnToilets: "トイレ", toiletAll: "すべて", toiletW: "多機能・車いす", toiletB: "おむつ交換台", toiletF: "無料", toiletH: "24時間", toiletNearTitle: "近くのトイレ3件", toiletRefGps: "現在地から", toiletRefMap: "地図の中心から", toiletFallback: "公衆トイレ", toiletDist: "約{d}・徒歩約{n}分（目安）", toiletPaid: "有料", toiletNone: "条件に合うトイレが見つかりません", toiletLoading: "読み込み中…", toiletError: "トイレ情報を読み込めませんでした", nearToilet: "近くのトイレ", convStore: "コンビニ・スーパー", supermarket: "スーパー", convHours: "営業時間", convHoursUnknown: "営業時間不明", spotHours: "営業・開放時間", spotOfficial: "公式サイト", convZoom: "拡大するとコンビニを表示", convLoading: "コンビニ読み込み中…", convError: "コンビニ情報を読み込めませんでした", nrtHead: "✈ 成田空港リアルタイム便（JAL・ANAのみ）", nrtNote: "※ 成田はJAL・ANA便のみ表示", airportBus: "空港バス（リムジン）", airportBusNote: "共同運行事業者のGTFS時刻表", walkBtn: "🚶 ここまでいく", setDestBtn: "目的地に設定", walkTitle: "徒歩ルート", walkSummary: "約{d}・徒歩約{n}分", walkLoading: "徒歩ルート計算中…", walkFail: "ルートを取得できませんでした（直線の目安を表示）", walkEst: "直線距離の目安（実際の徒歩ルートではありません）", walkRetry: "ルートを再取得", walkNoGps: "GPSがオフのため出発駅から表示しています。現在地から見るにはGPSをオンにしてください", walkFromStation: "出発駅（{st}）から", walkBusHint: "🚌 近くのバス停: {name}（目的地から約{d}）バスも利用できます", walkBusBtn: "バス停と時刻表を見る", walkSrc: "徒歩ルート: OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n}分・{d}", walkMinLabel: "{n}分", walkArrive: "到着 {time}", walkCurrent: "現在位置", walkUnitM: "{m}m", walkUnitKm: "{km}km", convHoursRef: "営業時間（参考・ブランドの一般的な時間）: {h}", walkCombo: "🚃 交通機関を使う場合（目安）", walkPure: "徒歩のみ", walkComboNote: "※ 乗車時間は時刻表ベースの目安。バスは都営・関東の時刻表で検索", walkComboLeg: "🚶{a}駅 → 🚃{lines} → 🚶目的地", walkDetail: "ルート詳細", walkBusOpt: "🚌 バス", walkBusLeg: "🚌 {op} {route}（{dest}ゆき）{from} {time}発 → {to}下車", walkBusEst: "※ バス乗車時間は距離ベースの目安、発車は時刻表", walkBoardBtn: "乗車準備・駅看板", walkXfers: "乗換 {n}回",
+      btnToilets: "トイレ", toiletAll: "すべて", toiletW: "多機能・車いす", toiletB: "おむつ交換台", toiletF: "無料", toiletH: "24時間", toiletNearTitle: "近くのトイレ3件", toiletRefGps: "現在地から", toiletRefMap: "地図の中心から", toiletFallback: "公衆トイレ", toiletDist: "約{d}・徒歩約{n}分（目安）", toiletPaid: "有料", toiletNone: "条件に合うトイレが見つかりません", toiletLoading: "読み込み中…", toiletError: "トイレ情報を読み込めませんでした", nearToilet: "近くのトイレ", convStore: "コンビニ・スーパー", supermarket: "スーパー", convHours: "営業時間", convHoursUnknown: "営業時間不明", spotHours: "営業・開放時間", spotOfficial: "公式サイト", convZoom: "拡大するとコンビニ・スーパーを表示", convLoading: "コンビニ・スーパー読み込み中…", convError: "コンビニ・スーパー情報を読み込めませんでした", nrtHead: "✈ 成田空港リアルタイム便（JAL・ANAのみ）", nrtNote: "※ 成田はJAL・ANA便のみ表示", airportBus: "空港バス（リムジン）", airportBusNote: "共同運行事業者のGTFS時刻表", walkBtn: "🚶 ここまでいく", setDestBtn: "目的地に設定", busOpToei: "都営バス", busOpKanto: "関東バス", mlbDelayMin: "遅延 +{m}分", mlbDelayed: "遅延", mlbCanceled: "運休", mlbInfo: "運行情報", convGeneric: "コンビニ", superGeneric: "スーパー", walkTitle: "徒歩ルート", walkSummary: "約{d}・徒歩約{n}分", walkLoading: "徒歩ルート計算中…", walkFail: "ルートを取得できませんでした（直線の目安を表示）", walkEst: "直線距離の目安（実際の徒歩ルートではありません）", walkRetry: "ルートを再取得", walkNoGps: "GPSがオフのため出発駅から表示しています。現在地から見るにはGPSをオンにしてください", walkFromStation: "出発駅（{st}）から", walkBusHint: "🚌 近くのバス停: {name}（目的地から約{d}）バスも利用できます", walkBusBtn: "バス停と時刻表を見る", walkSrc: "徒歩ルート: OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n}分・{d}", walkMinLabel: "{n}分", walkArrive: "到着 {time}", walkCurrent: "現在位置", walkUnitM: "{m}m", walkUnitKm: "{km}km", convHoursRef: "営業時間（参考・ブランドの一般的な時間）: {h}", walkCombo: "🚃 交通機関を使う場合（目安）", walkPure: "徒歩のみ", walkComboNote: "※ 乗車時間は時刻表ベースの目安。バスは都営・関東の時刻表で検索", walkComboLeg: "🚶{a}駅 → 🚃{lines} → 🚶目的地", walkDetail: "ルート詳細", walkBusOpt: "🚌 バス", walkBusLeg: "🚌 {op} {route}（{dest}ゆき）{from} {time}発 → {to}下車", walkBusEst: "※ バス乗車時間は距離ベースの目安、発車は時刻表", walkBoardBtn: "乗車準備・駅看板", walkXfers: "乗換 {n}回",
       spotNearest: "最寄り駅",
       ticNearest: "最寄り観光案内所", ticHours: "営業時間", ticAccess: "アクセス", ticAddr: "住所", ticStraight: "スポットから直線 約{d}", ticClosed: "休業日", srcLabel: "出典", lockerTitle: "最寄り大型ロッカー・手荷物", lockerSuitcase: "スーツケース対応", lockerStaffed: "有人預かり", lockerAvail: "空き状況は現地・公式案内で確認", lockerFallback: "最寄り駅 新宿御苑前の最寄り確認済み拠点：新宿駅・バスタ新宿", pathwaysHub: "GTFS-Pathways 対象駅", ticCat1: "JNTO認定 カテゴリー1", ticCat2: "JNTO認定 カテゴリー2", ticCat3: "JNTO認定 カテゴリー3", ticCatP: "JNTO認定パートナー施設", spotGo: "ここへ行く", spotVia: "+ 寄り道", spotNearby: "周辺回遊スポット", spotWalk: "徒歩約{n}分", questNear: "最寄：{st}",
     },
@@ -131,7 +131,7 @@
       planeArr: "ARRIVAL", planeDep: "DEPARTURE", planeSched: "Sched", planeAct: "Actual/Est",
       planeAircraft: "Aircraft", planeStatus: "Status",
       planeNote: "* Estimated trajectory from Haneda/Narita ODPT timetable",
-      btnToilets: "Toilets", toiletAll: "All", toiletW: "Wheelchair", toiletB: "Baby", toiletF: "Free", toiletH: "24h", toiletNearTitle: "3 nearest toilets", toiletRefGps: "from your location", toiletRefMap: "from map center", toiletFallback: "Public Restroom", toiletDist: "~{d} · ~{n} min walk (estimate)", toiletPaid: "Paid", toiletNone: "No toilets match this filter", toiletLoading: "Loading…", toiletError: "Could not load toilet data", nearToilet: "Nearest toilets", convStore: "Convenience stores & supermarkets", supermarket: "Supermarket", convHours: "Hours", convHoursUnknown: "Hours unknown", spotHours: "Hours", spotOfficial: "Official site", convZoom: "Zoom in to show convenience stores", convLoading: "Loading stores…", convError: "Could not load store data", nrtHead: "✈ Narita Airport Live Flights (JAL/ANA only)", nrtNote: "* Narita shows JAL/ANA flights only", airportBus: "Airport bus (Limousine)", airportBusNote: "GTFS timetable from joint operators", walkBtn: "🚶 Go here", setDestBtn: "Set Destination", walkTitle: "Walking route", walkSummary: "~{d} · ~{n} min walk", walkLoading: "Calculating walking route…", walkFail: "Could not get route (showing straight-line estimate)", walkEst: "Straight-line estimate (not a walkable route)", walkRetry: "Retry route", walkNoGps: "GPS is off, so this starts from your origin station. Turn GPS on for your current location", walkFromStation: "From origin station ({st})", walkBusHint: "🚌 Nearby bus stop: {name} (~{d} from destination) — bus is an option too", walkBusBtn: "See bus stop & timetable", walkSrc: "Walking route: OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n} min · {d}", walkMinLabel: "{n} min", walkArrive: "Arrive {time}", walkCurrent: "Current location", walkUnitM: "{m} m", walkUnitKm: "{km} km", convHoursRef: "Hours (reference, typical for this chain): {h}", walkCombo: "🚃 With transit (estimate)", walkPure: "Walk only", walkComboNote: "* Ride time is a timetable-based estimate. Bus combinations are not searched yet (nearby stop hint only)", walkComboLeg: "🚶{a} Stn → 🚃{lines} → 🚶destination", walkDetail: "Route Detail", walkBusOpt: "🚌 Bus", walkBusLeg: "🚌 {op} {route} (to {dest}) {from} dep {time} → alight {to}", walkBusEst: "※ Bus ride time estimated by distance; departure from timetable", walkBoardBtn: "Station Board", walkXfers: "{n} transfers",
+      btnToilets: "Toilets", toiletAll: "All", toiletW: "Wheelchair", toiletB: "Baby", toiletF: "Free", toiletH: "24h", toiletNearTitle: "3 nearest toilets", toiletRefGps: "from your location", toiletRefMap: "from map center", toiletFallback: "Public Restroom", toiletDist: "~{d} · ~{n} min walk (estimate)", toiletPaid: "Paid", toiletNone: "No toilets match this filter", toiletLoading: "Loading…", toiletError: "Could not load toilet data", nearToilet: "Nearest toilets", convStore: "Convenience stores & supermarkets", supermarket: "Supermarket", convHours: "Hours", convHoursUnknown: "Hours unknown", spotHours: "Hours", spotOfficial: "Official site", convZoom: "Zoom in to show convenience stores & supermarkets", convLoading: "Loading convenience stores & supermarkets…", convError: "Could not load convenience store & supermarket data", nrtHead: "✈ Narita Airport Live Flights (JAL/ANA only)", nrtNote: "* Narita shows JAL/ANA flights only", airportBus: "Airport bus (Limousine)", airportBusNote: "GTFS timetable from joint operators", walkBtn: "🚶 Go here", setDestBtn: "Set Destination", busOpToei: "Toei Bus", busOpKanto: "Kanto Bus", mlbDelayMin: "+{m}m delay", mlbDelayed: "Delayed", mlbCanceled: "Canceled", mlbInfo: "Service info", convGeneric: "Convenience store", superGeneric: "Supermarket", walkTitle: "Walking route", walkSummary: "~{d} · ~{n} min walk", walkLoading: "Calculating walking route…", walkFail: "Could not get route (showing straight-line estimate)", walkEst: "Straight-line estimate (not a walkable route)", walkRetry: "Retry route", walkNoGps: "GPS is off, so this starts from your origin station. Turn GPS on for your current location", walkFromStation: "From origin station ({st})", walkBusHint: "🚌 Nearby bus stop: {name} (~{d} from destination) — bus is an option too", walkBusBtn: "See bus stop & timetable", walkSrc: "Walking route: OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n} min · {d}", walkMinLabel: "{n} min", walkArrive: "Arrive {time}", walkCurrent: "Current location", walkUnitM: "{m} m", walkUnitKm: "{km} km", convHoursRef: "Hours (reference, typical for this chain): {h}", walkCombo: "🚃 With transit (estimate)", walkPure: "Walk only", walkComboNote: "* Ride time is a timetable-based estimate. Buses are searched using Toei Bus and Kanto Bus timetables", walkComboLeg: "🚶{a} Stn → 🚃{lines} → 🚶destination", walkDetail: "Route Detail", walkBusOpt: "🚌 Bus", walkBusLeg: "🚌 {op} {route} (to {dest}) {from} dep {time} → alight {to}", walkBusEst: "※ Bus ride time estimated by distance; departure from timetable", walkBoardBtn: "Station Board", walkXfers: "{n} transfers",
       spotNearest: "Nearest station",
       ticNearest: "Nearest Tourist Info", ticHours: "Hours", ticAccess: "Access", ticAddr: "Address", ticStraight: "Approx. {d} straight-line from spot", ticClosed: "Closed", srcLabel: "Source", lockerTitle: "Nearest Suitcase Lockers & Storage", lockerSuitcase: "Suitcase OK", lockerStaffed: "Staffed", lockerAvail: "Check availability on-site or via official info", lockerFallback: "Nearest verified storage hub to Shinjuku-gyoemmae: Shinjuku Sta. / Busta Shinjuku", pathwaysHub: "GTFS-Pathways station", ticCat1: "JNTO Certified Category 1", ticCat2: "JNTO Certified Category 2", ticCat3: "JNTO Certified Category 3", ticCatP: "JNTO Certified Partner Facility", spotGo: "Go here", spotVia: "+ Stopover", spotNearby: "Nearby spots", spotWalk: "about {n} min walk", questNear: "Nearest: {st}",
     },
@@ -161,7 +161,7 @@
       xferBf: "🧳 行李箱・無障礙 預估約{m}分（概算）",
       stopoverTitle: "✨ 沿途順遊・下車推薦", stopoverAdd: "+ 順遊",
       stopoverNear: "最近：{st} ・ 距路線約{d}",
-      beaconOrigin: "現在地：{st}", beaconDest: "目的地：{st}", beaconVia: "★ 順遊：{st}",
+      beaconOrigin: "出發地：{st}", beaconDest: "目的地：{st}", beaconVia: "★ 順遊：{st}",
       calloutMeta: "約{m}分・轉乘{n}次",
       mobileMain: "約{m}分（概算）・轉乘{n}次 ｜ {lines}",
       waiting: "待機中", pickOriginDest: "請選擇出發站與目的地",
@@ -188,7 +188,7 @@
       planeArr: "ARR 抵達", planeDep: "DEP 起飛", planeSched: "表定", planeAct: "實際/預估",
       planeAircraft: "機型", planeStatus: "狀態",
       planeNote: "※ 依羽田・成田 ODPT 時刻表推估之航跡",
-      btnToilets: "公廁", toiletAll: "全部", toiletW: "無障礙", toiletB: "尿布台", toiletF: "免費", toiletH: "24小時", toiletNearTitle: "最近的3間公廁", toiletRefGps: "從目前位置", toiletRefMap: "從地圖中心", toiletFallback: "公共廁所", toiletDist: "約{d}・步行約{n}分（估算）", toiletPaid: "付費", toiletNone: "找不到符合條件的公廁", toiletLoading: "載入中…", toiletError: "無法載入公廁資料", nearToilet: "最近廁所", convStore: "便利商店・超市", supermarket: "超市", convHours: "營業時間", convHoursUnknown: "營業時間不明", spotHours: "營業・開放時間", spotOfficial: "官方網站", convZoom: "放大地圖顯示便利商店", convLoading: "便利商店載入中…", convError: "無法載入便利商店資料", nrtHead: "✈ 成田機場即時航班（僅JAL・ANA）", nrtNote: "※ 成田僅顯示JAL・ANA航班", airportBus: "機場巴士（利木津）", airportBusNote: "共同運行業者GTFS時刻表", walkBtn: "🚶 去這裡", setDestBtn: "設為目的地", walkTitle: "步行路線", walkSummary: "約{d}・步行約{n}分", walkLoading: "步行路線計算中…", walkFail: "無法取得路線（顯示直線估算）", walkEst: "直線距離估算（不是可走的路線）", walkRetry: "重新取得路線", walkNoGps: "GPS 未開啟，先從出發站顯示；要從現在地看請開啟 GPS", walkFromStation: "從出發站（{st}）", walkBusHint: "🚌 附近巴士站：{name}（離目的地約{d}），也可以利用巴士", walkBusBtn: "看巴士站與時刻表", walkSrc: "步行路線：OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n} 分鐘・{d}", walkMinLabel: "{n} 分鐘", walkArrive: "抵達 {time}", walkCurrent: "現在位置", walkUnitM: "{m} 公尺", walkUnitKm: "{km} 公里", convHoursRef: "營業時間（參考・品牌常見時間）：{h}", walkCombo: "🚃 搭交通工具（估算）", walkPure: "只步行", walkComboNote: "※ 乘車時間為時刻表估算。巴士以都營・関東時刻表搜尋", walkComboLeg: "🚶{a}站 → 🚃{lines} → 🚶目的地", walkDetail: "路線詳細", walkBusOpt: "🚌 巴士", walkBusLeg: "🚌 {op} {route}（往{dest}）{from} {time}發 → {to}下車", walkBusEst: "※ 巴士乘車時間為距離估算，發車依時刻表", walkBoardBtn: "乘車準備・車站看板", walkXfers: "轉乘 {n} 次",
+      btnToilets: "公廁", toiletAll: "全部", toiletW: "無障礙", toiletB: "尿布台", toiletF: "免費", toiletH: "24小時", toiletNearTitle: "最近的3間公廁", toiletRefGps: "從目前位置", toiletRefMap: "從地圖中心", toiletFallback: "公共廁所", toiletDist: "約{d}・步行約{n}分（估算）", toiletPaid: "付費", toiletNone: "找不到符合條件的公廁", toiletLoading: "載入中…", toiletError: "無法載入公廁資料", nearToilet: "最近廁所", convStore: "便利商店・超市", supermarket: "超市", convHours: "營業時間", convHoursUnknown: "營業時間不明", spotHours: "營業・開放時間", spotOfficial: "官方網站", convZoom: "放大地圖顯示便利商店與超市", convLoading: "便利商店與超市載入中…", convError: "無法載入便利商店與超市資料", nrtHead: "✈ 成田機場即時航班（僅JAL・ANA）", nrtNote: "※ 成田僅顯示JAL・ANA航班", airportBus: "機場巴士（利木津）", airportBusNote: "共同運行業者GTFS時刻表", walkBtn: "🚶 去這裡", setDestBtn: "設為目的地", busOpToei: "都營公車", busOpKanto: "關東巴士", mlbDelayMin: "延遲 +{m}分", mlbDelayed: "延遲", mlbCanceled: "運休", mlbInfo: "運行情報", convGeneric: "便利商店", superGeneric: "超市", walkTitle: "步行路線", walkSummary: "約{d}・步行約{n}分", walkLoading: "步行路線計算中…", walkFail: "無法取得路線（顯示直線估算）", walkEst: "直線距離估算（不是可走的路線）", walkRetry: "重新取得路線", walkNoGps: "GPS 未開啟，先從出發站顯示；要從現在地看請開啟 GPS", walkFromStation: "從出發站（{st}）", walkBusHint: "🚌 附近巴士站：{name}（離目的地約{d}），也可以利用巴士", walkBusBtn: "看巴士站與時刻表", walkSrc: "步行路線：OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n} 分鐘・{d}", walkMinLabel: "{n} 分鐘", walkArrive: "抵達 {time}", walkCurrent: "現在位置", walkUnitM: "{m} 公尺", walkUnitKm: "{km} 公里", convHoursRef: "營業時間（參考・品牌常見時間）：{h}", walkCombo: "🚃 搭交通工具（估算）", walkPure: "只步行", walkComboNote: "※ 乘車時間為時刻表估算。巴士以都營・關東時刻表搜尋", walkComboLeg: "🚶{a}站 → 🚃{lines} → 🚶目的地", walkDetail: "路線詳細", walkBusOpt: "🚌 巴士", walkBusLeg: "🚌 {op} {route}（往{dest}）{from} {time}發 → {to}下車", walkBusEst: "※ 巴士乘車時間為距離估算，發車依時刻表", walkBoardBtn: "乘車準備・車站看板", walkXfers: "轉乘 {n} 次",
       spotNearest: "最近車站",
       ticNearest: "最近觀光服務處", ticHours: "營業時間", ticAccess: "交通方式", ticAddr: "地址", ticStraight: "距景點直線約{d}", ticClosed: "休息日", srcLabel: "資料來源", lockerTitle: "最近大型置物櫃・行李寄放", lockerSuitcase: "可放行李箱", lockerStaffed: "人工寄放", lockerAvail: "空位狀況請於現場或官方資訊確認", lockerFallback: "距最近車站新宿御苑前最近的已確認寄放據點：新宿站・Busta新宿", pathwaysHub: "GTFS-Pathways 對象車站", ticCat1: "JNTO認證 第1類", ticCat2: "JNTO認證 第2類", ticCat3: "JNTO認證 第3類", ticCatP: "JNTO認證合作設施", spotGo: "前往這裡", spotVia: "+ 順遊", spotNearby: "周邊順遊景點", spotWalk: "步行約{n}分", questNear: "最近：{st}",
     },
@@ -218,7 +218,7 @@
       xferBf: "🧳 行李箱・无障碍 预估约{m}分（估算）",
       stopoverTitle: "✨ 沿途顺游・下车推荐", stopoverAdd: "+ 顺游",
       stopoverNear: "最近：{st} ・ 距路线约{d}",
-      beaconOrigin: "当前：{st}", beaconDest: "目的地：{st}", beaconVia: "★ 顺游：{st}",
+      beaconOrigin: "出发地：{st}", beaconDest: "目的地：{st}", beaconVia: "★ 顺游：{st}",
       calloutMeta: "约{m}分・换乘{n}次",
       mobileMain: "约{m}分（估算）・换乘{n}次 ｜ {lines}",
       waiting: "待机中", pickOriginDest: "请选择出发站与目的地",
@@ -245,7 +245,7 @@
       planeArr: "ARR 到达", planeDep: "DEP 起飞", planeSched: "计划", planeAct: "实际/预计",
       planeAircraft: "机型", planeStatus: "状态",
       planeNote: "※ 依据羽田・成田 ODPT 时刻表推算的航迹",
-      btnToilets: "公厕", toiletAll: "全部", toiletW: "无障碍", toiletB: "尿布台", toiletF: "免费", toiletH: "24小时", toiletNearTitle: "最近的3间公厕", toiletRefGps: "从当前位置", toiletRefMap: "从地图中心", toiletFallback: "公共厕所", toiletDist: "约{d}・步行约{n}分钟（估算）", toiletPaid: "收费", toiletNone: "找不到符合条件的公厕", toiletLoading: "加载中…", toiletError: "无法加载公厕数据", nearToilet: "最近厕所", convStore: "便利店・超市", supermarket: "超市", convHours: "营业时间", convHoursUnknown: "营业时间不明", spotHours: "营业・开放时间", spotOfficial: "官方网站", convZoom: "放大地图显示便利店", convLoading: "便利店加载中…", convError: "无法加载便利店数据", nrtHead: "✈ 成田机场实时航班（仅JAL・ANA）", nrtNote: "※ 成田仅显示JAL・ANA航班", airportBus: "机场巴士（利木津）", airportBusNote: "共同运营业者GTFS时刻表", walkBtn: "🚶 去这里", setDestBtn: "设为目的地", walkTitle: "步行路线", walkSummary: "约{d}・步行约{n}分钟", walkLoading: "步行路线计算中…", walkFail: "无法取得路线（显示直线估算）", walkEst: "直线距离估算（不是可走的路线）", walkRetry: "重新获取路线", walkNoGps: "GPS 未开启，先从出发站显示；要从当前位置看请开启 GPS", walkFromStation: "从出发站（{st}）", walkBusHint: "🚌 附近公交站：{name}（离目的地约{d}），也可以利用公交", walkBusBtn: "看公交站与时刻表", walkSrc: "步行路线：OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n} 分钟・{d}", walkMinLabel: "{n} 分钟", walkArrive: "抵达 {time}", walkCurrent: "当前位置", walkUnitM: "{m} 米", walkUnitKm: "{km} 公里", convHoursRef: "营业时间（参考・品牌常见时间）：{h}", walkCombo: "🚃 乘交通工具（估算）", walkPure: "只步行", walkComboNote: "※ 乘车时间为时刻表估算。公交组合搜索尚未支持（只有附近公交站提示）", walkComboLeg: "🚶{a}站 → 🚃{lines} → 🚶目的地", walkDetail: "路线详细", walkBusOpt: "🚌 巴士", walkBusLeg: "🚌 {op} {route}（往{dest}）{from} {time}发 → {to}下车", walkBusEst: "※ 巴士乘车时间为距离估算，发车依时刻表", walkBoardBtn: "乘车准备・车站看板", walkXfers: "换乘 {n} 次",
+      btnToilets: "公厕", toiletAll: "全部", toiletW: "无障碍", toiletB: "尿布台", toiletF: "免费", toiletH: "24小时", toiletNearTitle: "最近的3间公厕", toiletRefGps: "从当前位置", toiletRefMap: "从地图中心", toiletFallback: "公共厕所", toiletDist: "约{d}・步行约{n}分钟（估算）", toiletPaid: "收费", toiletNone: "找不到符合条件的公厕", toiletLoading: "加载中…", toiletError: "无法加载公厕数据", nearToilet: "最近厕所", convStore: "便利店・超市", supermarket: "超市", convHours: "营业时间", convHoursUnknown: "营业时间不明", spotHours: "营业・开放时间", spotOfficial: "官方网站", convZoom: "放大地图显示便利店与超市", convLoading: "便利店与超市加载中…", convError: "无法加载便利店与超市数据", nrtHead: "✈ 成田机场实时航班（仅JAL・ANA）", nrtNote: "※ 成田仅显示JAL・ANA航班", airportBus: "机场巴士（利木津）", airportBusNote: "共同运营业者GTFS时刻表", walkBtn: "🚶 去这里", setDestBtn: "设为目的地", busOpToei: "都营公交", busOpKanto: "关东巴士", mlbDelayMin: "延误 +{m}分", mlbDelayed: "延误", mlbCanceled: "停运", mlbInfo: "运行信息", convGeneric: "便利店", superGeneric: "超市", walkTitle: "步行路线", walkSummary: "约{d}・步行约{n}分钟", walkLoading: "步行路线计算中…", walkFail: "无法取得路线（显示直线估算）", walkEst: "直线距离估算（不是可走的路线）", walkRetry: "重新获取路线", walkNoGps: "GPS 未开启，先从出发站显示；要从当前位置看请开启 GPS", walkFromStation: "从出发站（{st}）", walkBusHint: "🚌 附近公交站：{name}（离目的地约{d}），也可以利用公交", walkBusBtn: "看公交站与时刻表", walkSrc: "步行路线：OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n} 分钟・{d}", walkMinLabel: "{n} 分钟", walkArrive: "抵达 {time}", walkCurrent: "当前位置", walkUnitM: "{m} 米", walkUnitKm: "{km} 公里", convHoursRef: "营业时间（参考・品牌常见时间）：{h}", walkCombo: "🚃 乘交通工具（估算）", walkPure: "只步行", walkComboNote: "※ 乘车时间为时刻表估算。公交以都营・关东时刻表搜索", walkComboLeg: "🚶{a}站 → 🚃{lines} → 🚶目的地", walkDetail: "路线详细", walkBusOpt: "🚌 巴士", walkBusLeg: "🚌 {op} {route}（往{dest}）{from} {time}发 → {to}下车", walkBusEst: "※ 巴士乘车时间为距离估算，发车依时刻表", walkBoardBtn: "乘车准备・车站看板", walkXfers: "换乘 {n} 次",
       spotNearest: "最近车站",
       ticNearest: "最近旅游咨询处", ticHours: "营业时间", ticAccess: "交通方式", ticAddr: "地址", ticStraight: "距景点直线约{d}", ticClosed: "休息日", srcLabel: "资料来源", lockerTitle: "最近大型储物柜・行李寄存", lockerSuitcase: "可放行李箱", lockerStaffed: "人工寄存", lockerAvail: "空位情况请在现场或官方信息确认", lockerFallback: "距最近车站新宿御苑前最近的已确认寄存点：新宿站・Busta新宿", pathwaysHub: "GTFS-Pathways 对象车站", ticCat1: "JNTO认证 第1类", ticCat2: "JNTO认证 第2类", ticCat3: "JNTO认证 第3类", ticCatP: "JNTO认证合作设施", spotGo: "前往这里", spotVia: "+ 顺游", spotNearby: "周边顺游景点", spotWalk: "步行约{n}分钟", questNear: "最近：{st}",
     },
@@ -275,7 +275,7 @@
       xferBf: "🧳 캐리어·배리어프리 약 {m}분 (추정)",
       stopoverTitle: "✨ 경유지·중간 하차 추천", stopoverAdd: "+ 경유",
       stopoverNear: "인근: {st} · 경로에서 약 {d}",
-      beaconOrigin: "출발: {st}", beaconDest: "목적지: {st}", beaconVia: "★ 경유: {st}",
+      beaconOrigin: "출발지: {st}", beaconDest: "목적지: {st}", beaconVia: "★ 경유: {st}",
       calloutMeta: "약 {m}분·환승 {n}회",
       mobileMain: "약 {m}분 (추정)·환승 {n}회 ｜ {lines}",
       waiting: "대기 중", pickOriginDest: "출발역과 목적지를 선택하세요",
@@ -302,7 +302,7 @@
       planeArr: "ARR 도착", planeDep: "DEP 출발", planeSched: "정시", planeAct: "실제/예상",
       planeAircraft: "기종", planeStatus: "상태",
       planeNote: "※ 하네다·나리타 ODPT 시간표 기반 추정 항적",
-      btnToilets: "화장실", toiletAll: "전체", toiletW: "휠체어", toiletB: "기저귀", toiletF: "무료", toiletH: "24시간", toiletNearTitle: "가까운 화장실 3곳", toiletRefGps: "현재 위치 기준", toiletRefMap: "지도 중심 기준", toiletFallback: "공중화장실", toiletDist: "약 {d}・도보 약 {n}분(예상)", toiletPaid: "유료", toiletNone: "조건에 맞는 화장실이 없습니다", toiletLoading: "불러오는 중…", toiletError: "화장실 정보를 불러오지 못했습니다", nearToilet: "가까운 화장실", convStore: "편의점·슈퍼", supermarket: "슈퍼마켓", convHours: "영업시간", convHoursUnknown: "영업시간 불명", spotHours: "영업·개방 시간", spotOfficial: "공식 사이트", convZoom: "확대하면 편의점 표시", convLoading: "편의점 불러오는 중…", convError: "편의점 정보를 불러오지 못했습니다", nrtHead: "✈ 나리타 공항 실시간 항공편 (JAL·ANA만)", nrtNote: "※ 나리타는 JAL·ANA 항공편만 표시", airportBus: "공항버스 (리무진)", airportBusNote: "공동 운행 사업자 GTFS 시간표", walkBtn: "🚶 여기로 가기", setDestBtn: "목적지 설정", walkTitle: "도보 경로", walkSummary: "약 {d}・도보 약 {n}분", walkLoading: "도보 경로 계산 중…", walkFail: "경로를 가져오지 못했습니다(직선 추정 표시)", walkEst: "직선 거리 추정(걸을 수 있는 경로 아님)", walkRetry: "경로 다시 가져오기", walkNoGps: "GPS가 꺼져 있어 출발역부터 표시합니다. 현재 위치에서 보려면 GPS를 켜세요", walkFromStation: "출발역({st})부터", walkBusHint: "🚌 가까운 버스 정류장: {name}(목적지에서 약 {d}) 버스도 이용할 수 있습니다", walkBusBtn: "정류장과 시간표 보기", walkSrc: "도보 경로: OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n}분・{d}", walkMinLabel: "{n}분", walkArrive: "도착 {time}", walkCurrent: "현재 위치", walkUnitM: "{m}m", walkUnitKm: "{km}km", convHoursRef: "영업시간(참고·브랜드 일반 시간): {h}", walkCombo: "🚃 대중교통 이용 시(예상)", walkPure: "도보만", walkComboNote: "※ 승차 시간은 시간표 기반 예상. 버스 조합 검색은 미지원(가까운 정류장 안내만)", walkComboLeg: "🚶{a}역 → 🚃{lines} → 🚶목적지", walkDetail: "루트 상세", walkBusOpt: "🚌 버스", walkBusLeg: "🚌 {op} {route} ({dest}행) {from} {time} 출발 → {to} 하차", walkBusEst: "※ 버스 승차 시간은 거리 기반 추정, 출발은 시간표", walkBoardBtn: "승차 준비·역 전광판", walkXfers: "환승 {n}회",
+      btnToilets: "화장실", toiletAll: "전체", toiletW: "휠체어", toiletB: "기저귀", toiletF: "무료", toiletH: "24시간", toiletNearTitle: "가까운 화장실 3곳", toiletRefGps: "현재 위치 기준", toiletRefMap: "지도 중심 기준", toiletFallback: "공중화장실", toiletDist: "약 {d}・도보 약 {n}분(예상)", toiletPaid: "유료", toiletNone: "조건에 맞는 화장실이 없습니다", toiletLoading: "불러오는 중…", toiletError: "화장실 정보를 불러오지 못했습니다", nearToilet: "가까운 화장실", convStore: "편의점·슈퍼", supermarket: "슈퍼마켓", convHours: "영업시간", convHoursUnknown: "영업시간 불명", spotHours: "영업·개방 시간", spotOfficial: "공식 사이트", convZoom: "확대하면 편의점·슈퍼마켓 표시", convLoading: "편의점·슈퍼마켓 불러오는 중…", convError: "편의점·슈퍼마켓 정보를 불러오지 못했습니다", nrtHead: "✈ 나리타 공항 실시간 항공편 (JAL·ANA만)", nrtNote: "※ 나리타는 JAL·ANA 항공편만 표시", airportBus: "공항버스 (리무진)", airportBusNote: "공동 운행 사업자 GTFS 시간표", walkBtn: "🚶 여기로 가기", setDestBtn: "목적지 설정", busOpToei: "도에이 버스", busOpKanto: "간토 버스", mlbDelayMin: "지연 +{m}분", mlbDelayed: "지연", mlbCanceled: "운휴", mlbInfo: "운행 정보", convGeneric: "편의점", superGeneric: "슈퍼마켓", walkTitle: "도보 경로", walkSummary: "약 {d}・도보 약 {n}분", walkLoading: "도보 경로 계산 중…", walkFail: "경로를 가져오지 못했습니다(직선 추정 표시)", walkEst: "직선 거리 추정(걸을 수 있는 경로 아님)", walkRetry: "경로 다시 가져오기", walkNoGps: "GPS가 꺼져 있어 출발역부터 표시합니다. 현재 위치에서 보려면 GPS를 켜세요", walkFromStation: "출발역({st})부터", walkBusHint: "🚌 가까운 버스 정류장: {name}(목적지에서 약 {d}) 버스도 이용할 수 있습니다", walkBusBtn: "정류장과 시간표 보기", walkSrc: "도보 경로: OSRM / OpenStreetMap (ODbL)", walkBar: "🚶 {n}분・{d}", walkMinLabel: "{n}분", walkArrive: "도착 {time}", walkCurrent: "현재 위치", walkUnitM: "{m}m", walkUnitKm: "{km}km", convHoursRef: "영업시간(참고·브랜드 일반 시간): {h}", walkCombo: "🚃 대중교통 이용 시(예상)", walkPure: "도보만", walkComboNote: "※ 승차 시간은 시간표 기반 예상. 버스는 도에이·간토 버스 시간표로 검색", walkComboLeg: "🚶{a}역 → 🚃{lines} → 🚶목적지", walkDetail: "루트 상세", walkBusOpt: "🚌 버스", walkBusLeg: "🚌 {op} {route} ({dest}행) {from} {time} 출발 → {to} 하차", walkBusEst: "※ 버스 승차 시간은 거리 기반 추정, 출발은 시간표", walkBoardBtn: "승차 준비·역 전광판", walkXfers: "환승 {n}회",
       spotNearest: "가장 가까운 역",
       ticNearest: "가장 가까운 관광안내소", ticHours: "영업시간", ticAccess: "교통편", ticAddr: "주소", ticStraight: "명소에서 직선 약 {d}", ticClosed: "휴무일", srcLabel: "출처", lockerTitle: "가장 가까운 대형 물품보관함·수하물", lockerSuitcase: "캐리어 보관 가능", lockerStaffed: "유인 보관", lockerAvail: "빈 공간은 현장·공식 안내에서 확인", lockerFallback: "가장 가까운 역 신주쿠교엔마에에서 가장 가까운 확인된 보관 거점: 신주쿠역·버스타 신주쿠", pathwaysHub: "GTFS-Pathways 대상 역", ticCat1: "JNTO 인정 카테고리 1", ticCat2: "JNTO 인정 카테고리 2", ticCat3: "JNTO 인정 카테고리 3", ticCatP: "JNTO 인정 파트너 시설", spotGo: "여기로 가기", spotVia: "+ 경유", spotNearby: "주변 관광 명소", spotWalk: "도보 약 {n}분", questNear: "가까운 역: {st}",
     }
@@ -593,7 +593,7 @@
 
 
   // Curated Tokyo tourist spots with accurate coordinates & nearest station
-  var SPOT_META = {"akiba": {"hours": "店舖各自（多為10:00/11:00–20:00左右）；週日中央通步行者天國13:00–17:00（10–3月）／18:00（4–9月）", "url": "https://akiba.or.jp/"}, "ameyoko": {"hours": "店舖各自，多數約10:00–19:00/20:00，飲食店較晚", "url": "http://www.ameyoko.net/"}, "azabudai_hills": {"hours": "商店11:00–20:00、餐廳11:00–23:00、Market 10:00–20:00；teamLab Borderless通常8:30–21:00（最終入館20:30，依日異動）；店舖各自", "url": "https://www.azabudai-hills.com/"}, "edotokyo_museum": {"hours": "9:30–17:30（週六至19:30），最終入館閉館前30分；週一休（祝日順延翌平日）、年末年始休", "url": "https://www.edo-tokyo-museum.or.jp/"}, "ghibli_inokashira": {"hours": "吉卜力美術館10:00–18:00，指定入場10:00–16:00每小時一梯；週二休（另有長期休館）；井之頭公園常時開放", "url": "https://www.ghibli-museum.jp/"}, "ginza": {"hours": "店舖各自；中央通步行者天國週六日・祝日12:00–17:00（10–3月）／18:00（4–9月）", "url": "https://www.ginza.jp/"}, "gyoen": {"hours": "9:00–16:30（10/1–3/14）、9:00–18:00（3/15–9/30，6/11–7/31至19:00），最終入園閉園前30分；週一休（祝日順延翌平日）、12/29–1/3休", "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/"}, "haneda": {"hours": "展望台：第1・第2航廈6:30–22:00，第3航廈24小時", "url": "https://tokyo-haneda.com/"}, "imperial": {"hours": "皇居東御苑9:00開園，閉園依季節16:00–18:00（最終入園閉園前30分）；週一・週五休（祝日等例外）、12/28–1/3休", "url": "https://www.kunaicho.go.jp/visit/higashigyoen/index.html"}, "kabukicho": {"hours": "店舖各自，許多餐飲・娛樂店營業至深夜", "url": "https://www.kabukicho.or.jp/"}, "kabukiza": {"hours": "公演依月而定：二部制11:00・16:30開演，或三部制11:00・14:30・18:00開演；每月休演約2日", "url": "https://www.kabuki-bito.jp/theaters/kabukiza"}, "kappabashi": {"hours": "店舖各自，多數約9:00/10:00–17:00；週日・祝日約七成店家休息", "url": "https://www.kappabashi.or.jp/"}, "meiji": {"hours": "日出開門・日落閉門，依月約5:00–6:40開、16:00–18:30閉；全年無休", "url": "https://www.meijijingu.or.jp/"}, "mt_takao": {"hours": "登山道常時可入；纜車8:00起，末班依月17:15–18:30；吊椅9:00–16:00/16:30", "url": "https://www.takaotozan.co.jp/timeprice/"}, "nact": {"hours": "10:00–18:00（最終入館17:30），企劃展期週五・六至20:00（最終19:30）；週二休（祝日順延翌平日）、年末年始休", "url": "https://www.nact.jp/"}, "odaiba": {"hours": "東京國際展示場8:00–22:00，展覽・活動時間依主辦單位；不定休", "url": "https://www.bigsight.jp/"}, "odaiba_marine_park": {"hours": "常時開放（24小時）", "url": "https://www.tptc.co.jp/park/01_02"}, "omotesando": {"hours": "店舖各自", "url": "https://omotesando.or.jp/"}, "pokepark_kanto": {"hours": "2026/10–2027/1 11:00–19:00，2027/2起10:00–18:00（7–9月12:00–20:00）；不定休，事先購票", "url": "https://www.pokepark-kanto.co.jp/"}, "roppongi_hills": {"hours": "Tokyo City View 10:00–22:00（最終入館21:30）", "url": "https://www.roppongihills.com/"}, "senkyaku_banrai": {"hours": "餐飲多為10:00–22:00、物販10:00–18:00、足湯9:00–22:00、溫浴24小時；全年無休（店舖各自）", "url": "https://www.toyosu-senkyakubanrai.jp/"}, "sensoji": {"hours": "本堂6:00–17:00（10–3月6:30開堂）；境內常時可入，仲見世店舖各自", "url": "https://www.senso-ji.jp/"}, "shibuya": {"hours": "常時開放（公道）", "url": "https://www.gotokyo.org/jp/spot/78/index.html"}, "shibuya_sky": {"hours": "10:00–22:30（最終入場21:20）；1/1休（年末年始時間異動）", "url": "https://www.shibuya-scramble-square.com/sky/"}, "skytree": {"hours": "展望台：週一至五10:00–22:00，週六日・祝日9:00–22:00（最終入場21:00）", "url": "https://www.tokyo-skytree.jp/"}, "sunshine_city": {"hours": "專門店10:00–20:00、餐廳11:00–22:00、展望台11:00–21:00；水族館等設施各自", "url": "https://sunshinecity.jp/"}, "takanawa_gateway_city": {"hours": "NEWoMan高輪基準11:00–20:00、MIMURE 10:00–22:00；店舖・設施各自", "url": "https://www.takanawagateway-city.com/"}, "takeshita": {"hours": "店舖各自；步行者天國每日11:00–18:00", "url": "https://www.takeshita-street.com/"}, "teamlab_planets": {"hours": "8:00–22:00（最終入館21:00）；不定休", "url": "https://www.teamlab.art/jp/e/planets/"}, "tocho_observatory": {"hours": "南展望室9:30–22:00（最終入室21:30，第1・3週二休）；北展望室9:30–17:30（最終入室17:00，第2・4週一休）；12/29–31、1/2–3休", "url": "https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou"}, "tokyo_dome_city": {"hours": "遊樂園依日約10:00/11:00–19:00/20:00/21:00；LaQua商店11:00–21:00、餐廳11:00–22:00；Spa LaQua 11:00–翌9:00", "url": "https://www.tokyo-dome.co.jp/"}, "tokyotower": {"hours": "主展望台9:00–23:00（最終入場22:30）；Top Deck Tour至22:45（最終22:15）", "url": "https://www.tokyotower.co.jp/"}, "tsukiji_outer": {"hours": "通常販售9:00–14:00，14:00後店舖各自；週日・祝日及部分週三多數店家休息", "url": "https://www.tsukiji.or.jp/"}, "ueno": {"hours": "常時開園；園內博物館・動物園等設施各自", "url": "https://www.tokyo-park.or.jp/park/ueno/"}, "ueno_zoo": {"hours": "9:30–17:00（最終入園16:00）；週一休（祝日順延翌日）、12/29–1/1休", "url": "https://www.tokyo-zoo.net/zoo/ueno/"}, "wb_studio_tour": {"hours": "依日而定：開館約8:30–10:30、閉館17:30–21:00，指定時間入場；不定休", "url": "https://www.wbstudiotour.jp/"}, "yanaka_ginza": {"hours": "店舖各自", "url": "https://www.yanakaginza.com/"}};
+  var SPOT_META = {"akiba": {"hours": {"ja": "店舗により異なる（多くは10:00/11:00–20:00頃）。日曜の中央通り歩行者天国13:00–17:00（10–3月）／18:00（4–9月）", "en": "Varies by shop (mostly around 10:00/11:00–20:00). Sunday pedestrian zone on Chuo-dori 13:00–17:00 (Oct–Mar) / 18:00 (Apr–Sep)", "zh-TW": "店舖各自（多為10:00/11:00–20:00左右）；週日中央通步行者天國13:00–17:00（10–3月）／18:00（4–9月）", "zh-CN": "店铺各自（多为10:00/11:00–20:00左右）；周日中央通步行街13:00–17:00（10–3月）／18:00（4–9月）", "ko": "점포마다 다름(대부분 10:00/11:00–20:00경). 일요일 주오도리 보행자 천국 13:00–17:00(10–3월) / 18:00(4–9월)"}, "url": "https://akiba.or.jp/"}, "ameyoko": {"hours": {"ja": "店舗により異なる。多くは10:00–19:00/20:00頃、飲食店は遅め", "en": "Varies by shop; most around 10:00–19:00/20:00, restaurants later", "zh-TW": "店舖各自，多數約10:00–19:00/20:00，飲食店較晚", "zh-CN": "店铺各自，多数约10:00–19:00/20:00，餐饮店较晚", "ko": "점포마다 다름. 대부분 10:00–19:00/20:00경, 음식점은 더 늦게까지"}, "url": "http://www.ameyoko.net/"}, "azabudai_hills": {"hours": {"ja": "ショップ11:00–20:00、レストラン11:00–23:00、Market 10:00–20:00。teamLab Borderlessは通常8:30–21:00（最終入館20:30、日により変動）。店舗により異なる", "en": "Shops 11:00–20:00, restaurants 11:00–23:00, Market 10:00–20:00. teamLab Borderless usually 8:30–21:00 (last entry 20:30, varies by day). Varies by shop", "zh-TW": "商店11:00–20:00、餐廳11:00–23:00、Market 10:00–20:00；teamLab Borderless通常8:30–21:00（最終入館20:30，依日異動）；店舖各自", "zh-CN": "商店11:00–20:00、餐厅11:00–23:00、Market 10:00–20:00；teamLab Borderless通常8:30–21:00（最后入馆20:30，依日期变动）；店铺各自", "ko": "상점 11:00–20:00, 레스토랑 11:00–23:00, Market 10:00–20:00. teamLab Borderless 보통 8:30–21:00(최종 입장 20:30, 날짜별 변동). 점포마다 다름"}, "url": "https://www.azabudai-hills.com/"}, "edotokyo_museum": {"hours": {"ja": "9:30–17:30（土曜は19:30まで）、最終入館は閉館30分前。月曜休館（祝日の場合は翌平日）、年末年始休館", "en": "9:30–17:30 (until 19:30 on Saturdays), last entry 30 min before closing. Closed Mondays (following weekday if Monday is a holiday) and New Year holidays", "zh-TW": "9:30–17:30（週六至19:30），最終入館閉館前30分；週一休（祝日順延翌平日）、年末年始休", "zh-CN": "9:30–17:30（周六至19:30），最后入馆为闭馆前30分钟；周一闭馆（节假日顺延至下一个工作日）、年末年初闭馆", "ko": "9:30–17:30(토요일은 19:30까지), 최종 입관은 폐관 30분 전. 월요일 휴관(공휴일이면 다음 평일), 연말연시 휴관"}, "url": "https://www.edo-tokyo-museum.or.jp/"}, "ghibli_inokashira": {"hours": {"ja": "ジブリ美術館10:00–18:00、指定入場10:00–16:00の毎時。火曜休館（長期休館あり）。井の頭公園は常時開放", "en": "Ghibli Museum 10:00–18:00, timed entry hourly 10:00–16:00. Closed Tuesdays (plus longer closures). Inokashira Park is always open", "zh-TW": "吉卜力美術館10:00–18:00，指定入場10:00–16:00每小時一梯；週二休（另有長期休館）；井之頭公園常時開放", "zh-CN": "吉卜力美术馆10:00–18:00，指定入场10:00–16:00每小时一场；周二闭馆（另有长期闭馆）；井之头公园全天开放", "ko": "지브리 미술관 10:00–18:00, 지정 입장 10:00–16:00 매시 정각. 화요일 휴관(장기 휴관 있음). 이노카시라 공원은 상시 개방"}, "url": "https://www.ghibli-museum.jp/"}, "ginza": {"hours": {"ja": "店舗により異なる。中央通り歩行者天国は土日・祝日12:00–17:00（10–3月）／18:00（4–9月）", "en": "Varies by shop. Chuo-dori pedestrian zone on weekends and holidays 12:00–17:00 (Oct–Mar) / 18:00 (Apr–Sep)", "zh-TW": "店舖各自；中央通步行者天國週六日・祝日12:00–17:00（10–3月）／18:00（4–9月）", "zh-CN": "店铺各自；中央通步行街周六日・节假日12:00–17:00（10–3月）／18:00（4–9月）", "ko": "점포마다 다름. 주오도리 보행자 천국은 주말·공휴일 12:00–17:00(10–3월) / 18:00(4–9월)"}, "url": "https://www.ginza.jp/"}, "gyoen": {"hours": {"ja": "9:00–16:30（10/1–3/14）、9:00–18:00（3/15–9/30、6/11–7/31は19:00まで）、最終入園は閉園30分前。月曜休園（祝日の場合は翌平日）、12/29–1/3休園", "en": "9:00–16:30 (Oct 1–Mar 14), 9:00–18:00 (Mar 15–Sep 30; until 19:00 Jun 11–Jul 31), last entry 30 min before closing. Closed Mondays (following weekday if a holiday) and Dec 29–Jan 3", "zh-TW": "9:00–16:30（10/1–3/14）、9:00–18:00（3/15–9/30，6/11–7/31至19:00），最終入園閉園前30分；週一休（祝日順延翌平日）、12/29–1/3休", "zh-CN": "9:00–16:30（10/1–3/14）、9:00–18:00（3/15–9/30，6/11–7/31至19:00），最后入园为闭园前30分钟；周一闭园（节假日顺延至下一个工作日）、12/29–1/3闭园", "ko": "9:00–16:30(10/1–3/14), 9:00–18:00(3/15–9/30, 6/11–7/31은 19:00까지), 최종 입장은 폐원 30분 전. 월요일 휴원(공휴일이면 다음 평일), 12/29–1/3 휴원"}, "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/"}, "haneda": {"hours": {"ja": "展望デッキ：第1・第2ターミナル6:30–22:00、第3ターミナル24時間", "en": "Observation decks: Terminals 1 and 2 6:30–22:00, Terminal 3 open 24 hours", "zh-TW": "展望台：第1・第2航廈6:30–22:00，第3航廈24小時", "zh-CN": "观景台：第1・第2航站楼6:30–22:00，第3航站楼24小时", "ko": "전망대: 제1·제2터미널 6:30–22:00, 제3터미널 24시간"}, "url": "https://tokyo-haneda.com/"}, "imperial": {"hours": {"ja": "皇居東御苑は9:00開園、閉園は季節により16:00–18:00（最終入園は閉園30分前）。月曜・金曜休園（祝日などは例外）、12/28–1/3休園", "en": "Imperial Palace East Gardens open 9:00; closing 16:00–18:00 by season (last entry 30 min before closing). Closed Mondays and Fridays (exceptions such as holidays) and Dec 28–Jan 3", "zh-TW": "皇居東御苑9:00開園，閉園依季節16:00–18:00（最終入園閉園前30分）；週一・週五休（祝日等例外）、12/28–1/3休", "zh-CN": "皇居东御苑9:00开园，闭园依季节16:00–18:00（最后入园为闭园前30分钟）；周一・周五闭园（节假日等例外）、12/28–1/3闭园", "ko": "고쿄 히가시교엔 9:00 개원, 폐원은 계절에 따라 16:00–18:00(최종 입장은 폐원 30분 전). 월요일·금요일 휴원(공휴일 등 예외), 12/28–1/3 휴원"}, "url": "https://www.kunaicho.go.jp/visit/higashigyoen/index.html"}, "kabukicho": {"hours": {"ja": "店舗により異なる。飲食・娯楽店の多くは深夜まで営業", "en": "Varies by shop; many restaurants and entertainment venues stay open late", "zh-TW": "店舖各自，許多餐飲・娛樂店營業至深夜", "zh-CN": "店铺各自，许多餐饮・娱乐店营业至深夜", "ko": "점포마다 다름. 많은 음식점·오락 시설이 심야까지 영업"}, "url": "https://www.kabukicho.or.jp/"}, "kabukiza": {"hours": {"ja": "公演は月により異なる：二部制は11:00・16:30開演、三部制は11:00・14:30・18:00開演。毎月約2日休演", "en": "Performances vary by month: two-part days start 11:00 and 16:30, three-part days start 11:00, 14:30 and 18:00. About 2 days off each month", "zh-TW": "公演依月而定：二部制11:00・16:30開演，或三部制11:00・14:30・18:00開演；每月休演約2日", "zh-CN": "公演依月份而定：两部制11:00・16:30开演，或三部制11:00・14:30・18:00开演；每月约2天休演", "ko": "공연은 월별로 다름: 2부제는 11:00·16:30 개연, 3부제는 11:00·14:30·18:00 개연. 매월 약 2일 휴연"}, "url": "https://www.kabuki-bito.jp/theaters/kabukiza"}, "kappabashi": {"hours": {"ja": "店舗により異なる。多くは9:00/10:00–17:00頃。日曜・祝日は約7割の店が休み", "en": "Varies by shop; most around 9:00/10:00–17:00. About 70% of shops close on Sundays and holidays", "zh-TW": "店舖各自，多數約9:00/10:00–17:00；週日・祝日約七成店家休息", "zh-CN": "店铺各自，多数约9:00/10:00–17:00；周日・节假日约七成店铺休息", "ko": "점포마다 다름. 대부분 9:00/10:00–17:00경. 일요일·공휴일에는 약 70%의 점포가 휴무"}, "url": "https://www.kappabashi.or.jp/"}, "meiji": {"hours": {"ja": "日の出に開門、日の入りに閉門。月により約5:00–6:40開門、16:00–18:30閉門。年中無休", "en": "Opens at sunrise and closes at sunset, roughly 5:00–6:40 opening and 16:00–18:30 closing depending on the month. Open daily", "zh-TW": "日出開門・日落閉門，依月約5:00–6:40開、16:00–18:30閉；全年無休", "zh-CN": "日出开门・日落关门，依月份约5:00–6:40开、16:00–18:30关；全年无休", "ko": "일출에 개문, 일몰에 폐문. 월에 따라 약 5:00–6:40 개문, 16:00–18:30 폐문. 연중무휴"}, "url": "https://www.meijijingu.or.jp/"}, "mt_takao": {"hours": {"ja": "登山道は常時通行可。ケーブルカーは8:00から、最終便は月により17:15–18:30。リフト9:00–16:00/16:30", "en": "Trails always accessible. Cable car from 8:00, last departure 17:15–18:30 depending on the month. Chair lift 9:00–16:00/16:30", "zh-TW": "登山道常時可入；纜車8:00起，末班依月17:15–18:30；吊椅9:00–16:00/16:30", "zh-CN": "登山道全天可进入；缆车8:00起，末班依月份17:15–18:30；吊椅9:00–16:00/16:30", "ko": "등산로는 상시 이용 가능. 케이블카 8:00부터, 막차는 월에 따라 17:15–18:30. 리프트 9:00–16:00/16:30"}, "url": "https://www.takaotozan.co.jp/timeprice/"}, "nact": {"hours": {"ja": "10:00–18:00（最終入館17:30）、企画展開催中の金曜・土曜は20:00まで（最終19:30）。火曜休館（祝日の場合は翌平日）、年末年始休館", "en": "10:00–18:00 (last entry 17:30); until 20:00 on Fridays and Saturdays during special exhibitions (last entry 19:30). Closed Tuesdays (following weekday if a holiday) and New Year holidays", "zh-TW": "10:00–18:00（最終入館17:30），企劃展期週五・六至20:00（最終19:30）；週二休（祝日順延翌平日）、年末年始休", "zh-CN": "10:00–18:00（最后入馆17:30），企划展期间周五・周六至20:00（最后入馆19:30）；周二闭馆（节假日顺延至下一个工作日）、年末年初闭馆", "ko": "10:00–18:00(최종 입관 17:30), 기획전 기간 금요일·토요일은 20:00까지(최종 19:30). 화요일 휴관(공휴일이면 다음 평일), 연말연시 휴관"}, "url": "https://www.nact.jp/"}, "odaiba": {"hours": {"ja": "東京ビッグサイト8:00–22:00、展示会・イベントの時間は主催者により異なる。不定休", "en": "Tokyo Big Sight 8:00–22:00; exhibition and event hours vary by organizer. Irregular closing days", "zh-TW": "東京國際展示場8:00–22:00，展覽・活動時間依主辦單位；不定休", "zh-CN": "东京国际展示场8:00–22:00，展览・活动时间依主办方而定；不定期休息", "ko": "도쿄 빅사이트 8:00–22:00, 전시회·이벤트 시간은 주최자에 따라 다름. 부정기 휴무"}, "url": "https://www.bigsight.jp/"}, "odaiba_marine_park": {"hours": {"ja": "常時開放（24時間）", "en": "Always open (24 hours)", "zh-TW": "常時開放（24小時）", "zh-CN": "全天开放（24小时）", "ko": "상시 개방(24시간)"}, "url": "https://www.tptc.co.jp/park/01_02"}, "omotesando": {"hours": {"ja": "店舗により異なる", "en": "Varies by shop", "zh-TW": "店舖各自", "zh-CN": "店铺各自", "ko": "점포마다 다름"}, "url": "https://omotesando.or.jp/"}, "pokepark_kanto": {"hours": {"ja": "2026/10–2027/1は11:00–19:00、2027/2以降は10:00–18:00（7–9月は12:00–20:00）。不定休、事前チケット購入制", "en": "Oct 2026–Jan 2027 11:00–19:00; from Feb 2027 10:00–18:00 (Jul–Sep 12:00–20:00). Irregular closing days; advance tickets required", "zh-TW": "2026/10–2027/1 11:00–19:00，2027/2起10:00–18:00（7–9月12:00–20:00）；不定休，事先購票", "zh-CN": "2026/10–2027/1 11:00–19:00，2027/2起10:00–18:00（7–9月12:00–20:00）；不定期休息，需提前购票", "ko": "2026/10–2027/1 11:00–19:00, 2027/2부터 10:00–18:00(7–9월 12:00–20:00). 부정기 휴무, 사전 티켓 구매 필요"}, "url": "https://www.pokepark-kanto.co.jp/"}, "roppongi_hills": {"hours": {"ja": "Tokyo City View 10:00–22:00（最終入館21:30）", "en": "Tokyo City View 10:00–22:00 (last entry 21:30)", "zh-TW": "Tokyo City View 10:00–22:00（最終入館21:30）", "zh-CN": "Tokyo City View 10:00–22:00（最后入馆21:30）", "ko": "Tokyo City View 10:00–22:00(최종 입장 21:30)"}, "url": "https://www.roppongihills.com/"}, "senkyaku_banrai": {"hours": {"ja": "飲食は多くが10:00–22:00、物販10:00–18:00、足湯9:00–22:00、温浴24時間。年中無休（店舗により異なる）", "en": "Most restaurants 10:00–22:00, shops 10:00–18:00, foot bath 9:00–22:00, baths 24 hours. Open daily (varies by shop)", "zh-TW": "餐飲多為10:00–22:00、物販10:00–18:00、足湯9:00–22:00、溫浴24小時；全年無休（店舖各自）", "zh-CN": "餐饮多为10:00–22:00、商品销售10:00–18:00、足汤9:00–22:00、温泉浴池24小时；全年无休（店铺各自）", "ko": "음식점은 대부분 10:00–22:00, 상점 10:00–18:00, 족욕 9:00–22:00, 목욕 시설 24시간. 연중무휴(점포마다 다름)"}, "url": "https://www.toyosu-senkyakubanrai.jp/"}, "sensoji": {"hours": {"ja": "本堂6:00–17:00（10–3月は6:30開門）。境内は常時参拝可、仲見世は店舗により異なる", "en": "Main hall 6:00–17:00 (opens 6:30 Oct–Mar). Grounds always accessible; Nakamise shops vary", "zh-TW": "本堂6:00–17:00（10–3月6:30開堂）；境內常時可入，仲見世店舖各自", "zh-CN": "正殿6:00–17:00（10–3月6:30开门）；院内全天可进入，仲见世店铺各自", "ko": "본당 6:00–17:00(10–3월은 6:30 개당). 경내는 상시 참배 가능, 나카미세는 점포마다 다름"}, "url": "https://www.senso-ji.jp/"}, "shibuya": {"hours": {"ja": "常時開放（公道）", "en": "Always open (public street)", "zh-TW": "常時開放（公道）", "zh-CN": "全天开放（公共道路）", "ko": "상시 개방(공공 도로)"}, "url": "https://www.gotokyo.org/jp/spot/78/index.html"}, "shibuya_sky": {"hours": {"ja": "10:00–22:30（最終入場21:20）。1/1休業（年末年始は時間変更あり）", "en": "10:00–22:30 (last entry 21:20). Closed Jan 1 (hours change over New Year)", "zh-TW": "10:00–22:30（最終入場21:20）；1/1休（年末年始時間異動）", "zh-CN": "10:00–22:30（最后入场21:20）；1/1休息（年末年初时间有变动）", "ko": "10:00–22:30(최종 입장 21:20). 1/1 휴무(연말연시 시간 변경 있음)"}, "url": "https://www.shibuya-scramble-square.com/sky/"}, "skytree": {"hours": {"ja": "展望台：月–金10:00–22:00、土日・祝日9:00–22:00（最終入場21:00）", "en": "Observation decks: Mon–Fri 10:00–22:00, weekends and holidays 9:00–22:00 (last entry 21:00)", "zh-TW": "展望台：週一至五10:00–22:00，週六日・祝日9:00–22:00（最終入場21:00）", "zh-CN": "观景台：周一至周五10:00–22:00，周六日・节假日9:00–22:00（最后入场21:00）", "ko": "전망대: 월–금 10:00–22:00, 주말·공휴일 9:00–22:00(최종 입장 21:00)"}, "url": "https://www.tokyo-skytree.jp/"}, "sunshine_city": {"hours": {"ja": "専門店10:00–20:00、レストラン11:00–22:00、展望台11:00–21:00。水族館など施設により異なる", "en": "Shops 10:00–20:00, restaurants 11:00–22:00, observatory 11:00–21:00. Aquarium and other facilities vary", "zh-TW": "專門店10:00–20:00、餐廳11:00–22:00、展望台11:00–21:00；水族館等設施各自", "zh-CN": "专卖店10:00–20:00、餐厅11:00–22:00、观景台11:00–21:00；水族馆等设施各自", "ko": "전문점 10:00–20:00, 레스토랑 11:00–22:00, 전망대 11:00–21:00. 수족관 등 시설마다 다름"}, "url": "https://sunshinecity.jp/"}, "takanawa_gateway_city": {"hours": {"ja": "NEWoMan高輪は基本11:00–20:00、MIMURE 10:00–22:00。店舗・施設により異なる", "en": "NEWoMan Takanawa generally 11:00–20:00, MIMURE 10:00–22:00. Varies by shop and facility", "zh-TW": "NEWoMan高輪基準11:00–20:00、MIMURE 10:00–22:00；店舖・設施各自", "zh-CN": "NEWoMan高轮基本11:00–20:00、MIMURE 10:00–22:00；店铺・设施各自", "ko": "NEWoMan 다카나와 기본 11:00–20:00, MIMURE 10:00–22:00. 점포·시설마다 다름"}, "url": "https://www.takanawagateway-city.com/"}, "takeshita": {"hours": {"ja": "店舗により異なる。歩行者天国は毎日11:00–18:00", "en": "Varies by shop. Pedestrian zone daily 11:00–18:00", "zh-TW": "店舖各自；步行者天國每日11:00–18:00", "zh-CN": "店铺各自；步行街每天11:00–18:00", "ko": "점포마다 다름. 보행자 천국은 매일 11:00–18:00"}, "url": "https://www.takeshita-street.com/"}, "teamlab_planets": {"hours": {"ja": "8:00–22:00（最終入館21:00）。不定休", "en": "8:00–22:00 (last entry 21:00). Irregular closing days", "zh-TW": "8:00–22:00（最終入館21:00）；不定休", "zh-CN": "8:00–22:00（最后入馆21:00）；不定期休息", "ko": "8:00–22:00(최종 입장 21:00). 부정기 휴관"}, "url": "https://www.teamlab.art/jp/e/planets/"}, "tocho_observatory": {"hours": {"ja": "南展望室9:30–22:00（最終入室21:30、第1・3火曜休室）。北展望室9:30–17:30（最終入室17:00、第2・4月曜休室）。12/29–31、1/2–3休室", "en": "South observatory 9:30–22:00 (last entry 21:30; closed 1st and 3rd Tuesdays). North observatory 9:30–17:30 (last entry 17:00; closed 2nd and 4th Mondays). Closed Dec 29–31 and Jan 2–3", "zh-TW": "南展望室9:30–22:00（最終入室21:30，第1・3週二休）；北展望室9:30–17:30（最終入室17:00，第2・4週一休）；12/29–31、1/2–3休", "zh-CN": "南展望室9:30–22:00（最后入室21:30，第1・3周二休息）；北展望室9:30–17:30（最后入室17:00，第2・4周一休息）；12/29–31、1/2–3休息", "ko": "남쪽 전망실 9:30–22:00(최종 입장 21:30, 첫째·셋째 화요일 휴실). 북쪽 전망실 9:30–17:30(최종 입장 17:00, 둘째·넷째 월요일 휴실). 12/29–31, 1/2–3 휴실"}, "url": "https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou"}, "tokyo_dome_city": {"hours": {"ja": "遊園地は日により約10:00/11:00–19:00/20:00/21:00。LaQuaショップ11:00–21:00、レストラン11:00–22:00。Spa LaQua 11:00–翌9:00", "en": "Amusement area roughly 10:00/11:00–19:00/20:00/21:00 depending on the day. LaQua shops 11:00–21:00, restaurants 11:00–22:00. Spa LaQua 11:00–9:00 next day", "zh-TW": "遊樂園依日約10:00/11:00–19:00/20:00/21:00；LaQua商店11:00–21:00、餐廳11:00–22:00；Spa LaQua 11:00–翌9:00", "zh-CN": "游乐园依日期约10:00/11:00–19:00/20:00/21:00；LaQua商店11:00–21:00、餐厅11:00–22:00；Spa LaQua 11:00–次日9:00", "ko": "놀이공원은 날짜에 따라 약 10:00/11:00–19:00/20:00/21:00. LaQua 상점 11:00–21:00, 레스토랑 11:00–22:00. Spa LaQua 11:00–다음 날 9:00"}, "url": "https://www.tokyo-dome.co.jp/"}, "tokyotower": {"hours": {"ja": "メインデッキ9:00–23:00（最終入場22:30）。トップデッキツアーは22:45まで（最終22:15）", "en": "Main Deck 9:00–23:00 (last entry 22:30). Top Deck Tour until 22:45 (last entry 22:15)", "zh-TW": "主展望台9:00–23:00（最終入場22:30）；Top Deck Tour至22:45（最終22:15）", "zh-CN": "主展望台9:00–23:00（最后入场22:30）；Top Deck Tour至22:45（最后入场22:15）", "ko": "메인 데크 9:00–23:00(최종 입장 22:30). Top Deck Tour 22:45까지(최종 22:15)"}, "url": "https://www.tokyotower.co.jp/"}, "tsukiji_outer": {"hours": {"ja": "通常の販売は9:00–14:00、14:00以降は店舗により異なる。日曜・祝日と一部の水曜は多くの店が休み", "en": "Main sales 9:00–14:00; after 14:00 varies by shop. Most shops close on Sundays, holidays and some Wednesdays", "zh-TW": "通常販售9:00–14:00，14:00後店舖各自；週日・祝日及部分週三多數店家休息", "zh-CN": "通常销售9:00–14:00，14:00后店铺各自；周日・节假日及部分周三多数店铺休息", "ko": "일반 판매 9:00–14:00, 14:00 이후는 점포마다 다름. 일요일·공휴일과 일부 수요일은 대부분 휴무"}, "url": "https://www.tsukiji.or.jp/"}, "ueno": {"hours": {"ja": "常時開園。園内の博物館・動物園など施設により異なる", "en": "Always open. Museums, the zoo and other facilities inside vary", "zh-TW": "常時開園；園內博物館・動物園等設施各自", "zh-CN": "全天开园；园内博物馆・动物园等设施各自", "ko": "상시 개원. 원내 박물관·동물원 등 시설마다 다름"}, "url": "https://www.tokyo-park.or.jp/park/ueno/"}, "ueno_zoo": {"hours": {"ja": "9:30–17:00（最終入園16:00）。月曜休園（祝日の場合は翌日）、12/29–1/1休園", "en": "9:30–17:00 (last entry 16:00). Closed Mondays (next day if Monday is a holiday) and Dec 29–Jan 1", "zh-TW": "9:30–17:00（最終入園16:00）；週一休（祝日順延翌日）、12/29–1/1休", "zh-CN": "9:30–17:00（最后入园16:00）；周一闭园（节假日顺延至次日）、12/29–1/1闭园", "ko": "9:30–17:00(최종 입장 16:00). 월요일 휴원(공휴일이면 다음 날), 12/29–1/1 휴원"}, "url": "https://www.tokyo-zoo.net/zoo/ueno/"}, "wb_studio_tour": {"hours": {"ja": "日により異なる：開館は約8:30–10:30、閉館は17:30–21:00、指定時間入場。不定休", "en": "Varies by day: opens around 8:30–10:30, closes 17:30–21:00, timed entry. Irregular closing days", "zh-TW": "依日而定：開館約8:30–10:30、閉館17:30–21:00，指定時間入場；不定休", "zh-CN": "依日期而定：开馆约8:30–10:30、闭馆17:30–21:00，指定时间入场；不定期休息", "ko": "날짜에 따라 다름: 개관 약 8:30–10:30, 폐관 17:30–21:00, 지정 시간 입장. 부정기 휴관"}, "url": "https://www.wbstudiotour.jp/"}, "yanaka_ginza": {"hours": {"ja": "店舗により異なる", "en": "Varies by shop", "zh-TW": "店舖各自", "zh-CN": "店铺各自", "ko": "점포마다 다름"}, "url": "https://www.yanakaginza.com/"}, "meguro_river": {"hours": {"ja": "川沿いの遊歩道は常時開放。桜の開花から15日間、ぼんぼり点灯17:00–20:00", "en": "Riverside promenade always open. Lanterns lit 17:00–20:00 for 15 days from the cherry blossoms opening", "zh-TW": "河川沿岸步道常時開放；櫻花開花起15天內，燈籠點燈17:00–20:00", "zh-CN": "河川沿岸步道全天开放；樱花开花起15天内，灯笼点灯17:00–20:00", "ko": "강변 산책로는 상시 개방. 벚꽃 개화 후 15일간 등불 점등 17:00–20:00"}, "url": "https://www.meguro-kanko.com/"}, "gotokuji": {"hours": {"ja": "拝観時間6:00–17:00、寺務所受付8:00–15:00", "en": "Visiting hours 6:00–17:00; temple office 8:00–15:00", "zh-TW": "參觀時間6:00–17:00，寺務處受理8:00–15:00", "zh-CN": "参观时间6:00–17:00，寺务处受理8:00–15:00", "ko": "참배 시간 6:00–17:00, 사무소 접수 8:00–15:00"}, "url": "https://gotokuji.jp/"}, "shinagawa_shrine": {"hours": {"ja": "9:00–17:00、年中無休", "en": "9:00–17:00, open daily", "zh-TW": "9:00–17:00，全年無休", "zh-CN": "9:00–17:00，全年无休", "ko": "9:00–17:00, 연중무휴"}, "url": "https://shinagawajinja.tokyo/"}, "nakano_broadway": {"hours": {"ja": "目安10:00–20:00（店舗により異なる）。2月の第3水曜は全館休業", "en": "Generally 10:00–20:00 (varies by shop). Entire building closed on the 3rd Wednesday of February", "zh-TW": "約10:00–20:00（依店舖而定），2月第3個週三全館休息", "zh-CN": "约10:00–20:00（依店铺而定），2月第3个周三全馆休息", "ko": "대략 10:00–20:00(점포마다 다름). 2월 셋째 수요일은 전관 휴무"}, "url": "https://nakano-broadway.com/"}, "koenji_junjo": {"hours": {"ja": "店舗により異なる", "en": "Varies by shop", "zh-TW": "依店舖而定", "zh-CN": "依店铺而定", "ko": "점포마다 다름"}, "url": "https://www.kouenji.or.jp/"}, "asukayama_park": {"hours": {"ja": "終日開放（一部閉鎖区域あり）。旧渋沢庭園は3/1–11/30 9:00–16:30、12/1–2月末 9:00–16:00", "en": "Open all day (some areas closed). Former Shibusawa Garden: Mar 1–Nov 30 9:00–16:30, Dec 1–end of Feb 9:00–16:00", "zh-TW": "全日開放（部分區域關閉）；舊澀澤庭園3/1–11/30 9:00–16:30，12/1–2月底 9:00–16:00", "zh-CN": "全天开放（部分区域关闭）；旧涩泽庭园3/1–11/30 9:00–16:30，12/1–2月底 9:00–16:00", "ko": "종일 개방(일부 폐쇄 구역 있음). 옛 시부사와 정원은 3/1–11/30 9:00–16:30, 12/1–2월 말 9:00–16:00"}, "url": "https://www.city.kita.lg.jp/parks/asukayamapark/index.html"}, "arakawa_yuen": {"hours": {"ja": "9:00–17:00（夜間開園日は20:00まで）。火曜休園（祝日の場合は翌日）、12/29–1/1休園", "en": "9:00–17:00 (until 20:00 on night-opening days). Closed Tuesdays (next day if Tuesday is a holiday) and Dec 29–Jan 1", "zh-TW": "9:00–17:00（夜間開園日到20:00）；週二休園（遇祝日則隔日休）、12/29–1/1休園", "zh-CN": "9:00–17:00（夜间开园日到20:00）；周二闭园（遇节假日则次日闭园）、12/29–1/1闭园", "ko": "9:00–17:00(야간 개원일은 20:00까지). 화요일 휴원(공휴일이면 다음 날), 12/29–1/1 휴원"}, "url": "https://www.city.arakawa.tokyo.jp/a022/shisetsuannai/kankouspot/ogu001.html"}, "tokyo_daibutsu": {"hours": {"ja": "開門9:00、最終入門15:45、閉門16:00。正月など行事の際は変更の場合あり", "en": "Opens 9:00, last entry 15:45, closes 16:00. Hours may change for New Year and other events", "zh-TW": "9:00開門、15:45最後入門、16:00閉門；新年等活動期間可能變更", "zh-CN": "9:00开门、15:45最后入门、16:00关门；新年等活动期间可能变更", "ko": "9:00 개문, 최종 입장 15:45, 16:00 폐문. 정월 등 행사 때는 변경될 수 있음"}, "url": "https://www.tokyo-daibutsu.com/"}, "nishiarai_daishi": {"hours": {"ja": "境内開門6:00–20:00、本堂8:00–18:00。年末年始は特別時間", "en": "Grounds 6:00–20:00, main hall 8:00–18:00. Special hours over the New Year period", "zh-TW": "境內開門6:00–20:00、本堂8:00–18:00；年末年初為特別時間", "zh-CN": "院内开门6:00–20:00、正殿8:00–18:00；年末年初为特别时间", "ko": "경내 개문 6:00–20:00, 본당 8:00–18:00. 연말연시는 특별 시간"}, "url": "https://www.nishiaraidaishi.or.jp/"}, "shibamata_taishakuten": {"hours": {"ja": "開門5:00–20:00。彫刻ギャラリー・邃渓園9:00–16:00（16:30閉館）", "en": "Gates 5:00–20:00. Sculpture Gallery and Suikeien Garden 9:00–16:00 (close 16:30)", "zh-TW": "開門5:00–20:00；雕刻藝廊・邃溪園9:00–16:00（16:30閉館）", "zh-CN": "开门5:00–20:00；雕刻艺廊・邃溪园9:00–16:00（16:30闭馆）", "ko": "개문 5:00–20:00. 조각 갤러리·스이케이엔 정원 9:00–16:00(16:30 폐관)"}, "url": "https://www.taishakuten.com/"}, "kasai_rinkai_park": {"hours": {"ja": "常時開園（園内施設は定休日あり）", "en": "Always open (facilities inside have closing days)", "zh-TW": "常時開園（園內設施有休息日）", "zh-CN": "全天开园（园内设施有休息日）", "ko": "상시 개원(원내 시설은 휴무일 있음)"}, "url": "https://www.tokyo-park.or.jp/park/kasairinkai/index.html"}, "shakujii_park": {"hours": {"ja": "常時開園（サービスセンターなどは年末年始休業）", "en": "Always open (service center and some facilities close over New Year)", "zh-TW": "常時開園（服務中心等年末年初休息）", "zh-CN": "全天开园（服务中心等年末年初休息）", "ko": "상시 개원(서비스 센터 등은 연말연시 휴무)"}, "url": "https://www.tokyo-park.or.jp/park/shakujii/index.html"}};
   var TOURIST_SPOTS = [
     { id: "skytree", name: "東京スカイツリー", nameEn: "Tokyo Skytree", cat: "ランドマーク / Landmark", lat: 35.71006, lng: 139.81070, near: "押上", nearEn: "Oshiage", desc: "高さ634mの電波塔。展望デッキから関東一円を一望できる東京東部のシンボル。", descEn: "634m broadcasting tower with panoramic decks overlooking Tokyo and Kanto.", showMobile: true , names: {"ja": "東京スカイツリー（東京ソラマチ）", "en": "TOKYO SKYTREE & TOKYO Solamachi", "zh-TW": "東京晴空塔（東京晴空街道）", "zh-CN": "东京晴空塔（东京晴空街道）", "ko": "도쿄 스카이트리(도쿄 소라마치)"}, descs: {"ja": "高さ634m、自立式電波塔として世界一。天望デッキ350m・天望回廊450mから富士山まで望める。", "en": "World's tallest freestanding broadcasting tower (634m) with decks at 350m and 450m; Mt. Fuji visible on clear days.", "zh-TW": "高634m，世界最高的自立式電波塔，可從350m展望台與450m迴廊遠眺富士山。", "zh-CN": "高634米，世界最高的自立式电视塔，可从350米展望台与450米回廊远眺富士山。", "ko": "높이 634m, 자립식 전파탑으로는 세계 최고. 350m·450m 전망대에서 후지산까지 보인다."} },
     { id: "sensoji", name: "浅草寺", nameEn: "Senso-ji Temple", cat: "歴史・文化 / Heritage", lat: 35.71476, lng: 139.79665, near: "浅草", nearEn: "Asakusa", desc: "雷門と仲見世通りで知られる都内最古の寺院。下町散策と水上バスの拠点。", descEn: "Tokyo's oldest Buddhist temple, famous for Kaminarimon Gate and Nakamise Street.", showMobile: false , names: {"ja": "浅草寺・仲見世通り", "en": "Senso-ji Temple & Nakamise", "zh-TW": "淺草寺、仲見世商店街", "zh-CN": "浅草寺、仲见世商店街", "ko": "센소지 · 나카미세도리"}, descs: {"ja": "雷門と約250mの仲見世通りが続く、628年創建と伝わる東京最古の寺院。", "en": "Tokyo's oldest temple (founded 628), fronted by the Kaminarimon gate and 250m Nakamise shopping street.", "zh-TW": "東京最古老的寺院（相傳建於628年），雷門與約250m的仲見世商店街相連。", "zh-CN": "东京最古老的寺院（相传建于628年），雷门与约250米的仲见世商店街相连。", "ko": "가미나리몬과 약 250m의 나카미세 거리가 이어지는, 628년 창건으로 전해지는 도쿄에서 가장 오래된 절."} },
@@ -2029,7 +2029,8 @@
   }
   function ticAccess(tic) {
     if (!tic) return "";
-    return currentLang === "en" && tic.accessEn ? tic.accessEn : phraseI18n(tic.access || "");
+    if (currentLang === "en") return tic.accessEn || ticLocalizeAccessJa(tic.access || "");
+    return ticLocalizeAccessJa(tic.access || tic.accessEn || "");
   }
   function ticServices(tic) {
     if (!tic) return "";
@@ -2037,6 +2038,125 @@
     return trSvc(tic.services || "");
   }
   // Hours contain "（休業日 / Closed: ...）"; keep one language and localize the closed label.
+  // #47: TIC hours/access are stored in mixed English/Japanese. Convert the
+  // common vocabulary so each language shows a single-language text.
+  var TIC_HOURS_WORDS = [
+    ["year-end and new year holidays", { ja: "年末年始", "zh-TW": "年末年初", "zh-CN": "年末年初", ko: "연말연시" }],
+    ["year-end & new year season", { ja: "年末年始", "zh-TW": "年末年初", "zh-CN": "年末年初", ko: "연말연시" }],
+    ["year-end/ new year holidays", { ja: "年末年始", "zh-TW": "年末年初", "zh-CN": "年末年初", ko: "연말연시" }],
+    ["year end holidays", { ja: "年末休暇", "zh-TW": "年末假期", "zh-CN": "年末假期", ko: "연말 휴일" }],
+    ["new year's holidays", { ja: "正月休み", "zh-TW": "新年假期", "zh-CN": "新年假期", ko: "새해 휴일" }],
+    ["new year holidays", { ja: "正月休み", "zh-TW": "新年假期", "zh-CN": "新年假期", ko: "새해 휴일" }],
+    ["new year's day", { ja: "元日", "zh-TW": "元旦", "zh-CN": "元旦", ko: "1월 1일" }],
+    ["new years day", { ja: "元日", "zh-TW": "元旦", "zh-CN": "元旦", ko: "1월 1일" }],
+    ["new year season", { ja: "正月期間", "zh-TW": "新年期間", "zh-CN": "新年期间", ko: "새해 기간" }],
+    ["saturdays, sundays and public holidays", { ja: "土日・祝日", "zh-TW": "週六、週日及祝日", "zh-CN": "周六、周日及节假日", ko: "토·일요일 및 공휴일" }],
+    ["saturday, sunday and public holidays", { ja: "土日・祝日", "zh-TW": "週六、週日及祝日", "zh-CN": "周六、周日及节假日", ko: "토·일요일 및 공휴일" }],
+    ["weekends and public holidays", { ja: "土日・祝日", "zh-TW": "週末及祝日", "zh-CN": "周末及节假日", ko: "주말 및 공휴일" }],
+    ["open all year round", { ja: "年中無休", "zh-TW": "全年無休", "zh-CN": "全年无休", ko: "연중무휴" }],
+    ["seven days a week", { ja: "毎日", "zh-TW": "每天", "zh-CN": "每天", ko: "매일" }],
+    ["open 24 hours", { ja: "24時間", "zh-TW": "24小時", "zh-CN": "24小时", ko: "24시간" }],
+    ["24 hours", { ja: "24時間", "zh-TW": "24小時", "zh-CN": "24小时", ko: "24시간" }],
+    ["24hours", { ja: "24時間", "zh-TW": "24小時", "zh-CN": "24小时", ko: "24시간" }],
+    ["24h", { ja: "24時間", "zh-TW": "24小時", "zh-CN": "24小时", ko: "24시간" }],
+    ["every day", { ja: "毎日", "zh-TW": "每天", "zh-CN": "每天", ko: "매일" }],
+    ["public holidays", { ja: "祝日", "zh-TW": "祝日", "zh-CN": "节假日", ko: "공휴일" }],
+    ["national holidays", { ja: "祝日", "zh-TW": "祝日", "zh-CN": "节假日", ko: "공휴일" }],
+    ["national holiday", { ja: "祝日", "zh-TW": "祝日", "zh-CN": "节假日", ko: "공휴일" }],
+    ["public holiday", { ja: "祝日", "zh-TW": "祝日", "zh-CN": "节假日", ko: "공휴일" }],
+    ["tourist information", { ja: "観光案内", "zh-TW": "旅遊服務", "zh-CN": "旅游咨询", ko: "관광 안내" }],
+    ["irregular holidays", { ja: "不定休", "zh-TW": "不定休", "zh-CN": "不定期休息", ko: "부정기 휴무" }],
+    ["irregular", { ja: "不定休", "zh-TW": "不定休", "zh-CN": "不定期", ko: "부정기" }],
+    ["weekdays", { ja: "平日", "zh-TW": "平日", "zh-CN": "平日", ko: "평일" }],
+    ["weekday", { ja: "平日", "zh-TW": "平日", "zh-CN": "平日", ko: "평일" }],
+    ["weekends", { ja: "週末", "zh-TW": "週末", "zh-CN": "周末", ko: "주말" }],
+    ["weekend", { ja: "週末", "zh-TW": "週末", "zh-CN": "周末", ko: "주말" }],
+    ["saturdays", { ja: "土曜", "zh-TW": "週六", "zh-CN": "周六", ko: "토요일" }],
+    ["saturday", { ja: "土曜", "zh-TW": "週六", "zh-CN": "周六", ko: "토요일" }],
+    ["sundays", { ja: "日曜", "zh-TW": "週日", "zh-CN": "周日", ko: "일요일" }],
+    ["sunday", { ja: "日曜", "zh-TW": "週日", "zh-CN": "周日", ko: "일요일" }],
+    ["mondays", { ja: "月曜", "zh-TW": "週一", "zh-CN": "周一", ko: "월요일" }],
+    ["monday", { ja: "月曜", "zh-TW": "週一", "zh-CN": "周一", ko: "월요일" }],
+    ["tuesdays", { ja: "火曜", "zh-TW": "週二", "zh-CN": "周二", ko: "화요일" }],
+    ["tuesday", { ja: "火曜", "zh-TW": "週二", "zh-CN": "周二", ko: "화요일" }],
+    ["wednesdays", { ja: "水曜", "zh-TW": "週三", "zh-CN": "周三", ko: "수요일" }],
+    ["wednesday", { ja: "水曜", "zh-TW": "週三", "zh-CN": "周三", ko: "수요일" }],
+    ["thursdays", { ja: "木曜", "zh-TW": "週四", "zh-CN": "周四", ko: "목요일" }],
+    ["thursday", { ja: "木曜", "zh-TW": "週四", "zh-CN": "周四", ko: "목요일" }],
+    ["fridays", { ja: "金曜", "zh-TW": "週五", "zh-CN": "周五", ko: "금요일" }],
+    ["friday", { ja: "金曜", "zh-TW": "週五", "zh-CN": "周五", ko: "금요일" }],
+    ["holidays", { ja: "祝日", "zh-TW": "假日", "zh-CN": "节假日", ko: "공휴일" }],
+    ["holiday", { ja: "祝日", "zh-TW": "假日", "zh-CN": "节假日", ko: "공휴일" }],
+    ["january", { ja: "1月", "zh-TW": "1月", "zh-CN": "1月", ko: "1월" }],
+    ["february", { ja: "2月", "zh-TW": "2月", "zh-CN": "2月", ko: "2월" }],
+    ["march", { ja: "3月", "zh-TW": "3月", "zh-CN": "3月", ko: "3월" }],
+    ["april", { ja: "4月", "zh-TW": "4月", "zh-CN": "4月", ko: "4월" }],
+    ["june", { ja: "6月", "zh-TW": "6月", "zh-CN": "6月", ko: "6월" }],
+    ["july", { ja: "7月", "zh-TW": "7月", "zh-CN": "7月", ko: "7월" }],
+    ["september", { ja: "9月", "zh-TW": "9月", "zh-CN": "9月", ko: "9월" }],
+    ["october", { ja: "10月", "zh-TW": "10月", "zh-CN": "10月", ko: "10월" }],
+    ["november", { ja: "11月", "zh-TW": "11月", "zh-CN": "11月", ko: "11월" }],
+    ["december", { ja: "12月", "zh-TW": "12月", "zh-CN": "12月", ko: "12월" }],
+    ["closed", { ja: "休み", "zh-TW": "休息", "zh-CN": "休息", ko: "휴무" }],
+    ["except", { ja: "を除く", "zh-TW": "除外", "zh-CN": "除外", ko: "제외" }],
+    ["during", { ja: "期間中", "zh-TW": "期間", "zh-CN": "期间", ko: "기간 중" }],
+    ["from", { ja: "から", "zh-TW": "起", "zh-CN": "起", ko: "부터" }],
+    ["and", { ja: "・", "zh-TW": "及", "zh-CN": "及", ko: "및" }],
+    ["the", { ja: "", "zh-TW": "", "zh-CN": "", ko: "" }]
+  ];
+  var TIC_MONTH_ABBR = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  var TIC_DOW_ABBR = { mon: "monday", tue: "tuesday", wed: "wednesday", thu: "thursday", fri: "friday", sat: "saturday", sun: "sunday" };
+  function ticLocalizeEnglish(text) {
+    var l = currentLang;
+    if (l === "en" || !text) return text;
+    var out = String(text);
+    out = out.replace(/\b(\d{1,2})(st|nd|rd|th)\b/gi, "$1");
+    out = out.replace(/(\d{1,2})\s?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b\.?/gi, function (m0, d, m) {
+      var n = TIC_MONTH_ABBR[m.toLowerCase()];
+      return l === "ko" ? n + "월 " + d + "일" : n + "月" + d + "日";
+    });
+    out = out.replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?=\s*\d)/gi, function (m0, m) {
+      var n = TIC_MONTH_ABBR[m.toLowerCase()];
+      return l === "ko" ? n + "월 " : n + "月";
+    });
+    out = out.replace(/\b(mon|tue|wed|thu|fri|sat|sun)\b/gi, function (m0, m) { return TIC_DOW_ABBR[m.toLowerCase()]; });
+    TIC_HOURS_WORDS.forEach(function (pair) {
+      var re = new RegExp("(^|[^A-Za-z])" + pair[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![A-Za-z])", "gi");
+      var v = pair[1][l];
+      if (v == null) return;
+      out = out.replace(re, function (m0, pre) { return pre + v; });
+    });
+    return out.replace(/\s{2,}/g, " ").trim();
+  }
+  var TIC_ACCESS_WORDS = [
+    ["徒歩約", { "zh-TW": "步行約", "zh-CN": "步行约", ko: "도보 약 ", en: "about " }],
+    ["徒歩", { "zh-TW": "步行", "zh-CN": "步行", ko: "도보 ", en: "walk " }],
+    ["直結", { "zh-TW": "直通", "zh-CN": "直通", ko: "직결", en: "directly connected" }],
+    ["改札", { "zh-TW": "剪票口", "zh-CN": "检票口", ko: "개찰구", en: "ticket gate" }],
+    ["出口", { "zh-TW": "出口", "zh-CN": "出口", ko: "출구", en: "exit" }],
+    ["下車", { "zh-TW": "下車", "zh-CN": "下车", ko: "하차", en: "get off" }],
+    ["構内", { "zh-TW": "站內", "zh-CN": "站内", ko: "구내", en: "inside the station" }],
+    ["地下鉄", { "zh-TW": "地下鐵", "zh-CN": "地铁", ko: "지하철", en: "subway" }],
+    ["東京メトロ", { "zh-TW": "東京Metro", "zh-CN": "东京Metro", ko: "도쿄메트로", en: "Tokyo Metro" }],
+    ["から", { "zh-TW": "起", "zh-CN": "起", ko: "에서 ", en: "from " }],
+    ["より", { "zh-TW": "起", "zh-CN": "起", ko: "에서 ", en: "from " }],
+    ["または", { "zh-TW": "或", "zh-CN": "或", ko: "또는", en: "or" }],
+    ["すぐに", { "zh-TW": "即達", "zh-CN": "即达", ko: "바로", en: "right away" }],
+    ["すぐ", { "zh-TW": "即達", "zh-CN": "即达", ko: "바로", en: "right by" }],
+    ["にあります", { "zh-TW": "內", "zh-CN": "内", ko: "에 있음", en: "located" }],
+    ["分", { ko: "분" }],
+    ["ともに", { "zh-TW": "皆", "zh-CN": "均", ko: "모두", en: "both" }]
+  ];
+  function ticLocalizeAccessJa(text) {
+    var l = currentLang;
+    if (l === "ja" || !text) return text;
+    var out = String(text);
+    TIC_ACCESS_WORDS.forEach(function (pair) {
+      var v = pair[1][l];
+      if (v != null) out = out.split(pair[0]).join(v);
+    });
+    return phraseI18n(out);
+  }
   function ticHours(tic) {
     var h = (tic && tic.hours) || "";
     if (currentLang === "en") {
@@ -2045,7 +2165,8 @@
       h = h.replace(/（\s*休業日\s*\/\s*Closed\s*[:：]?\s*/g, "（" + t("ticClosed") + "：");
       h = h.replace(/休業日\s*\/\s*Closed\s*[:：]?/g, t("ticClosed") + "：");
     }
-    return phraseI18n(h);
+    h = phraseI18n(h);
+    return currentLang === "en" ? h : ticLocalizeEnglish(h);
   }
   function lockerItemText(it) {
     return trLk(it.ja, it.en);
@@ -2464,7 +2585,7 @@
     { key: "lawson", re: /lawson|ローソン/i, letter: "L", bg: "#0068b7", fg: "#ffffff", label: "LAWSON" },
     { key: "ministop", re: /ministop|ミニストップ/i, letter: "M", bg: "#f5c400", fg: "#003399", label: "MINISTOP" },
     { key: "daily", re: /daily ?yamazaki|デイリーヤマザキ|ヤマザキ/i, letter: "D", bg: "#d22630", fg: "#ffffff", label: "Daily Yamazaki" },
-    { key: "other", re: /./, letter: "店", bg: "#5b6b82", fg: "#ffffff", label: "" }
+    { key: "other", re: /./, letter: "", bg: "#5b6b82", fg: "#ffffff", label: "" }
   ];
   // T-73 (problem 26): typical chain hours when OSM has none, shown as
   // reference only (derived from the chain's recorded hours in stores.json
@@ -2497,8 +2618,17 @@
     if (ctx.roundRect) ctx.roundRect(6, 6, 52, 52, 12); else ctx.rect(6, 6, 52, 52);
     ctx.fillStyle = b.bg; ctx.fill();
     ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.stroke();
-    ctx.font = "bold 34px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillStyle = b.fg; ctx.fillText(b.letter, 32, 35);
+    ctx.fillStyle = b.fg;
+    if (b.letter) {
+      ctx.font = "bold 34px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(b.letter, 32, 35);
+    } else {
+      // #48: language-neutral storefront glyph for non-chain shops (no kanji)
+      ctx.fillRect(17, 20, 30, 5);
+      ctx.beginPath(); ctx.moveTo(15, 25); ctx.lineTo(49, 25); ctx.lineTo(46, 31); ctx.lineTo(18, 31); ctx.closePath(); ctx.fill();
+      ctx.fillRect(19, 33, 26, 13);
+      ctx.fillStyle = b.bg; ctx.fillRect(29, 37, 7, 9);
+    }
     return ctx.getImageData(0, 0, size, size);
   }
   function setupConvLayers() {
@@ -2551,7 +2681,7 @@
     if (conv.loaded || conv.loading) return;
     conv.loading = true; conv.error = false;
     if (conv.on) convToast(t("convLoading"));
-    fetch("data/stores.json")
+    fetch("data/stores.json?v=20261225a")
       .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
       .then(function (d) {
         conv.loading = false; conv.loaded = true;
@@ -2563,6 +2693,14 @@
         conv.loading = false; conv.error = true;
         if (conv.on) convToast(t("convError"));
       });
+  }
+  // #48: unnamed OSM entries fall back to the chain name, else the category.
+  function storeFallbackName(it) {
+    var key = it[3] || "other";
+    if (it[2] !== 1 && key !== "other") {
+      for (var j = 0; j < CONV_BRANDS.length; j++) if (CONV_BRANDS[j].key === key && CONV_BRANDS[j].label) return CONV_BRANDS[j].label;
+    }
+    return it[2] === 1 ? t("superGeneric") : t("convGeneric");
   }
   function renderConvStores() {
     var map = state.map;
@@ -2600,7 +2738,7 @@
       for (var j = 0; j < CONV_BRANDS.length; j++) if (CONV_BRANDS[j].key === it[3]) { br = CONV_BRANDS[j]; break; }
       feats.push({ type: "Feature", geometry: { type: "Point", coordinates: [it[0], it[1]] },
         properties: { kind: isSuper ? "supermarket" : "convenience", brand: it[3] || "other",
-          brandLabel: isSuper ? "" : (br ? br.label : ""), name: it[4] || "", hours: it[5] || "" } });
+          brandLabel: isSuper ? "" : (br ? br.label : ""), name: it[4] || storeFallbackName(it), hours: it[5] || "" } });
     }
     src.setData({ type: "FeatureCollection", features: feats });
   }
@@ -2632,9 +2770,9 @@
       return fetch(url, { headers: { Accept: "application/json" } })
         .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); });
     };
-    var loadStops = fetchJson("data/airport-bus.json")
-      .then(function (d) { return (d && d.stops) || []; })
-      .catch(function () { return []; })
+    // #46: data/airport-bus.json is not shipped; go straight to the proxy
+    // (one operator at a time) so page load has no 404.
+    var loadStops = Promise.resolve([])
       .then(function (stops) {
         if (stops.length || !state.odpt || !state.odpt.proxy) return stops;
         var ops = ["keio", "kanto", "seibu"], all = [];
@@ -2961,7 +3099,9 @@
     $("spotName").textContent = spotName(spot);
     $("spotDesc").textContent = spotDesc(spot);
     var sm = SPOT_META[spot.id] || {};
-    var sHours = spot.hours || sm.hours || "", sUrl = spot.url || sm.url || "";
+    var sHoursRaw = sm.hours || spot.hours || "";
+    var sHours = (sHoursRaw && typeof sHoursRaw === "object") ? (sHoursRaw[currentLang] || sHoursRaw.ja || "") : sHoursRaw;
+    var sUrl = sm.url || spot.url || "";
     var metaEl = $("spotMeta");
     if (metaEl) {
       metaEl.innerHTML = (sHours ? '<div>🕒 ' + escHtml(t("spotHours")) + ': ' + escHtml(phraseI18n(sHours)) + '</div>' : '') +
@@ -3432,7 +3572,7 @@
 
       $("mobileRouteBadge").textContent = q.icon + t("questLoopBadge");
       $("mobileRouteBadge").style.borderColor = "#ffd166";
-      $("mobileRouteMain").textContent = t("questLoopMain", { title: currentLang === "ja" ? q.title : (q.titleEn || q.title), m: totalMin });
+      $("mobileRouteMain").textContent = t("questLoopMain", { title: questTitle(q), m: totalMin });
       $("mobileRouteFare").textContent = t("questLoopFare");
       setMobileRouteNote("");
       return;
@@ -5201,10 +5341,17 @@
     $("mlbSetDest").addEventListener("click", function () {
       if (!mapBoardStation) return;
       var rawSt = mapBoardStation.boardSt || mapBoardStation.name;
+      // #42: destination only — fill the destination field and recalc the train
+      // route. Never jumps into walking mode.
+      state.activeQuest = null;
+      state.stopover = null;
+      state.simDelayLine = null;
+      syncQuestChips();
       state.dest = { name: rawSt, op: mapBoardStation.op, line: mapBoardStation.line };
-      if ($("destLabel")) $("destLabel").textContent = trSt(rawSt);
-      var c = stationCoordByName(rawSt);
-      if (c) showWalkingRoute(c.lat, c.lng, trSt(rawSt), function () { return trSt(rawSt); });
+      markRouteCustom();
+      if (typeof walkState !== "undefined" && walkState && walkState.active) clearWalkingRoute();
+      hideMapBoard();
+      recalcAndRender(true);
     });
     $("mlbDetail").addEventListener("click", function () {
       if (!mapBoardStation) return;
@@ -5359,7 +5506,7 @@
     renderMapBoardLines();
     renderMapBoardBody();
     if (mapBoardTimer) clearInterval(mapBoardTimer);
-    mapBoardTimer = setInterval(renderMapBoardBody, 30000);
+    mapBoardTimer = setInterval(renderMapBoardBody, 15000);
   }
 
   function jstParts() {
@@ -5381,6 +5528,48 @@
     var v = (live.delays || {})[r.t];
     if (v === undefined && r.pt) v = (live.delays || {})[r.pt];
     return v ? Math.floor(v / 60000) : 0;
+  }
+
+  // #49: service information for the mini board's line (same live source and
+  // staleness rule as the delay minutes).
+  function mlbLineInfos(m) {
+    var live = window.DKT && window.DKT.getLive && window.DKT.getLive();
+    if (!live || !live.at || live.err || Date.now() - live.at > 20 * 60000 || !live.info || !live.info.length) return [];
+    var idx = state.index || (window.DKT && window.DKT.getIndex && window.DKT.getIndex());
+    var rws = [];
+    if (idx) idx.operators.forEach(function (o) {
+      if (o.id !== m.op) return;
+      o.lines.forEach(function (ln) { if (ln.name === m.line) rws = ln.rws || []; });
+    });
+    if (!rws.length) return [];
+    return live.info.filter(function (x) { return x && rws.indexOf(x.railway) >= 0; });
+  }
+  // Per-train status when there is no per-train delay in minutes:
+  //  - cancel: the line (or a section) is suspended / cancelled, and the notice
+  //    is not about only some trains (一部) — same idea as the big board.
+  //  - delay: the notice reports delays but no minute figure is known.
+  //  - info: other notices (e.g. through-service suspended).
+  function mlbServiceStatus(r, infos) {
+    if (!infos || !infos.length) return null;
+    var delay = false, info = false;
+    for (var i = 0; i < infos.length; i++) {
+      var x = infos[i];
+      var st = (x.status && x.status.ja) || "";
+      var tx = (x.text && x.text.ja) || "";
+      var all = st + " " + tx;
+      var ranges = x.ranges || [];
+      var suspRange = ranges.some(function (q) { return q && q.kind === "suspended"; });
+      var partial = !!x.partial || /一部/.test(tx);
+      if (x.src === "yahoo") {
+        if (!x.partial && (x.label === "運転見合わせ" || x.label === "運休")) return { kind: "cancel", text: t("mlbCanceled") };
+      } else if (!partial && (x.suspended || suspRange || /運転見合わせ|運休/.test(st) || (/運転を見合わせ|運休/.test(tx) && !/場合|可能性|恐れ|おそれ/.test(tx)))) {
+        return { kind: "cancel", text: t("mlbCanceled") };
+      }
+      if (/遅延|遅れ/.test(all)) delay = true; else info = true;
+    }
+    if (delay) return { kind: "delay", text: t("mlbDelayed") };
+    if (info) return { kind: "info", text: t("mlbInfo") };
+    return null;
   }
 
   function upcomingFromFiles(files) {
@@ -5450,16 +5639,21 @@
         g.rows.forEach(function (r) { counts[r.dest] = (counts[r.dest] || 0) + 1; });
         var head = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0] || g.dir;
         var nowMins = jstParts().mins;
+        var lineInfos = mlbLineInfos(m);
         var rows = g.rows.length ? g.rows.map(function (r, i) {
-          // T-59: time column shows delay-adjusted expected time; when
-          // delayed, note the delay and the scheduled time in small text.
-          // T-76 (problems 40+41): small board shows scheduled time only;
-          // delay/status note appears only when there is one. No あと, no 予定.
-          // (Big board keeps あと.)
+          // #49 Option C: right column stacks the time (top) and, only when this
+          // train has a status, a short status line (bottom). No parentheses.
+          // Delayed trains show the delay-adjusted expected time (same as the big board).
           var dm = mlbDelayOf(r, nowMins);
-          var delayNote = dm >= 1 ? ' <span class="mlb-delay">(' + escHtml(t("statusDelayMin", { m: dm })) + ')</span>' : '';
-          return '<div class="mlb-row"><span class="mlb-seq">' + escHtml(i === 0 ? t("mlbFirst") : t("mlbSecond")) + '</span><span class="mlb-type">' + escHtml(trTy(r.name || r.type || "")) +
-            '</span><span class="mlb-dest">' + escHtml(trSt(r.dest)) + '</span><span class="mlb-time">' + fmtHM(r.m) + delayNote + '</span></div>';
+          var st = dm >= 1 ? { kind: "delay", text: t("mlbDelayMin", { m: dm }) } : mlbServiceStatus(r, lineInfos);
+          var kind = st ? st.kind : "";
+          var timeTxt = fmtHM(kind === "delay" && dm >= 1 ? r.m + dm : r.m);
+          var timeCls = "mlb-time" + (kind === "delay" ? " is-delay" : kind === "cancel" ? " is-cancel" : kind === "info" ? " is-info" : "");
+          return '<div class="mlb-row' + (kind ? " has-status st-" + kind : "") + '"><span class="mlb-seq">' + escHtml(i === 0 ? t("mlbFirst") : t("mlbSecond")) + '</span><span class="mlb-type">' + escHtml(trTy(r.name || r.type || "")) +
+            '</span><span class="mlb-dest' + (kind === "cancel" ? " is-cancel" : "") + '">' + escHtml(trSt(r.dest)) + '</span>' +
+            '<span class="mlb-right-stack"><span class="' + timeCls + '">' + escHtml(timeTxt) + '</span>' +
+            (st ? '<span class="mlb-stat is-' + kind + '">' + escHtml(st.text) + '</span>' : '') +
+            '</span></div>';
         }).join("") : '<div class="mlb-empty">' + escHtml(t("mlbEnded")) + '</div>';
         var dirTitle = trDir(head);
         if (dirTitle === head && !/(方面|ゆき|bound|方向|방면)$/.test(head)) dirTitle = trSt(head) + t("mlbDirSuffix");
@@ -5862,11 +6056,27 @@
     if (walkState.timeEl && res && !walkState.combo) walkState.timeEl.textContent = t("walkMinLabel", { n: res.minutes });
     if (res && walkState.busStop) fillWalkBusHint();
   }
+  // #47: bus stop names follow the active language (no English fallback in zh/ko).
+  function walkBusStopName(ja, en, fallback) {
+    if (!ja && !en) return fallback || "";
+    if (currentLang === "ja") return ja || en || fallback || "";
+    if (window.DKT_TR && window.DKT_TR.trStation && ja) {
+      var tr = window.DKT_TR.trStation(ja, en || "");
+      if (tr && tr !== ja && !(currentLang !== "en" && en && tr === en)) return tr;
+    }
+    if (currentLang === "en") return en || ja || fallback || "";
+    return ja || fallback || "";
+  }
+  function walkBusOpName(op) {
+    if (op === "toei" || op === "都営バス") return t("busOpToei");
+    if (op === "kanto" || op === "関東バス") return t("busOpKanto");
+    return op || "";
+  }
   function fillWalkBusHint() {
     var bs = walkState.busStop;
     var el = $("walkCard"), slot = el && el.querySelector(".walk-bus");
     if (!bs || !slot) return;
-    slot.innerHTML = escHtml(t("walkBusHint", { name: bs.name, d: fmtDist(bs.dist) })) +
+    slot.innerHTML = escHtml(t("walkBusHint", { name: walkBusStopName(bs.ja, bs.en, bs.name), d: fmtDist(bs.dist) })) +
       ' <button type="button" class="walk-bus-btn">' + escHtml(t("walkBusBtn")) + '</button>';
     slot.hidden = false;
     slot.querySelector(".walk-bus-btn").addEventListener("click", function () {
@@ -5980,7 +6190,7 @@
       var bl = walkState.busLeg;
       html += '<div class="walk-combo-legs">' +
         '<div class="walk-combo-leg">🚶 ' + escHtml(walkOriginName() + " → " + bl.fromName + " · " + fmtWalkDist(bl.walkA) + " · " + t("walkMinLabel", { n: walkMinutes(bl.walkA) })) + '</div>' +
-        '<div class="walk-combo-leg">' + escHtml(t("walkBusLeg", { op: bl.op, route: bl.route, dest: bl.dest, from: bl.fromName, time: bl.time, to: bl.toName })) +
+        '<div class="walk-combo-leg">' + escHtml(t("walkBusLeg", { op: walkBusOpName(bl.op), route: bl.route, dest: bl.dest, from: walkBusStopName(bl.fromJa, bl.fromEn, bl.fromName), time: bl.time, to: walkBusStopName(bl.toJa, bl.toEn, bl.toName) })) +
         " · " + escHtml(t("walkMinLabel", { n: bl.rideMin })) + '</div>' +
         '<div class="walk-combo-leg">🚶 ' + escHtml(bl.toName + " → " + walkDestName() + " · " + fmtWalkDist(bl.walkB) + " · " + t("walkMinLabel", { n: walkMinutes(bl.walkB) })) + '</div></div>' +
         '<div class="walk-note">' + escHtml(t("walkBusEst")) + '</div>';

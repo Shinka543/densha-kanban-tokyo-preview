@@ -10,7 +10,7 @@
       plane: "羽田空港の飛行機", planeD: "ODPTの時刻表から推定した飛行位置",
       bike: "シェアサイクルポート", bikeD: "docomo と HELLO CYCLING のリアルタイムの空き状況。自転車表示をオンにしたとき",
       station: "駅", stationD: "ズーム12.8以上で表示、駅名つき",
-      busstop: "都営バス停", busstopD: "ズーム14.0以上、バス表示をオンにしたとき",
+      busstop: "都営バス・関東バスのバス停", busstopD: "ズーム13.5以上、バス表示をオンにしたとき",
       spot: "観光スポット", spotD: "名前をタップすると写真を表示",
       toilet: "公衆トイレ", toiletD: "トイレ表示をオンにしたとき",
       tic: "観光案内所", ticD: "金色のリング／金色の点＝マンホールカード配布場所（案内所はリング、その他は点）"
@@ -23,7 +23,7 @@
       plane: "Haneda Airport flight", planeD: "Position estimated from the ODPT timetable",
       bike: "Bike-share port", bikeD: "Live availability from docomo and HELLO CYCLING (when the bike layer is on)",
       station: "Station", stationD: "Shown from zoom 12.8, with station name",
-      busstop: "Toei bus stop", busstopD: "From zoom 14.0, when the bus layer is on",
+      busstop: "Toei Bus & Kanto Bus stop", busstopD: "From zoom 13.5, when the bus layer is on",
       spot: "Tourist spot", spotD: "Tap the name to see a photo",
       toilet: "Public toilet", toiletD: "When the toilet layer is on",
       tic: "Tourist information center", ticD: "Gold ring/dot = manhole card pickup (ring at info centers, dot elsewhere)"
@@ -36,7 +36,7 @@
       plane: "羽田機場航班", planeD: "依 ODPT 時刻表推估的飛行位置",
       bike: "共享單車站點", bikeD: "docomo、HELLO CYCLING 即時空位（開啟單車圖層時）",
       station: "車站", stationD: "縮放 12.8 以上顯示，附站名",
-      busstop: "都營公車站", busstopD: "縮放 14.0 以上，開啟公車圖層時",
+      busstop: "都營公車・關東巴士站牌", busstopD: "縮放 13.5 以上，開啟公車圖層時",
       spot: "觀光景點", spotD: "點擊名稱可看照片",
       toilet: "公共廁所", toiletD: "開啟廁所圖層時",
       tic: "旅客服務中心", ticD: "金色圓環／金色圓點＝人孔蓋卡領取地點（案內所為圓環、其他地點為圓點）"
@@ -49,7 +49,7 @@
       plane: "羽田机场航班", planeD: "按 ODPT 时刻表推算的飞行位置",
       bike: "共享单车站点", bikeD: "docomo、HELLO CYCLING 实时空位（开启单车图层时）",
       station: "车站", stationD: "缩放 12.8 以上显示，附站名",
-      busstop: "都营公交站", busstopD: "缩放 14.0 以上，开启公交图层时",
+      busstop: "都营公交・关东巴士站牌", busstopD: "缩放 13.5 以上，开启公交图层时",
       spot: "旅游景点", spotD: "点击名称可查看照片",
       toilet: "公共厕所", toiletD: "开启厕所图层时",
       tic: "旅游咨询处", ticD: "金色圆环／金色圆点＝井盖卡领取地点（咨询处为圆环、其他地点为圆点）"
@@ -62,7 +62,7 @@
       plane: "하네다 공항 항공기", planeD: "ODPT 시간표로 추정한 비행 위치",
       bike: "공유 자전거 포트", bikeD: "docomo·HELLO CYCLING 실시간 현황 (자전거 표시를 켰을 때)",
       station: "역", stationD: "줌 12.8 이상에서 역 이름과 함께 표시",
-      busstop: "도에이 버스 정류장", busstopD: "줌 14.0 이상, 버스 표시를 켰을 때",
+      busstop: "도에이·간토 버스 정류장", busstopD: "줌 13.5 이상, 버스 표시를 켰을 때",
       spot: "관광 명소", spotD: "이름을 누르면 사진 표시",
       toilet: "공중화장실", toiletD: "화장실 표시를 켰을 때",
       tic: "관광안내소", ticD: "금색 링/점 = 맨홀 카드 배포 장소 (안내소는 링, 그 외는 점)"
