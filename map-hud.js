@@ -7805,6 +7805,8 @@
     if (ref) bottom = ref.getBoundingClientRect().bottom;
     if (!bottom) { var ht = document.querySelector(".hud-top"); if (ht) bottom = ht.getBoundingClientRect().bottom; }
     lfPill.style.top = Math.round(bottom + 6) + "px";
+    // T-65: unified top stack decides the final row (below the manhole row, above GPS)
+    if (window.DKT_TOP_LAYOUT) window.DKT_TOP_LAYOUT();
     var reserve = 8;
     var tools = document.querySelector(".map-tools");
     if (tools && getComputedStyle(tools).display !== "none") {
@@ -7899,6 +7901,80 @@
   }
   window.addEventListener("resize", function () { if (lfPill && !lfPill.hidden) lfPlace(); });
   window.DKT_LAYER_FEEDBACK = { show: lfShow, place: lfPlace };
+
+  // T-65: stack every top floating bar vertically with no overlap.
+  // Order below .hud-top (title / modes / tourism ribbon / manhole row):
+  //   layer feedback pill -> GPS tracking panel -> store toast.
+  // Each visible bar sits 6px under the previous visible bar.
+  (function setupTopHudLayout() {
+    var GAP = 6;
+    var busy = false;
+    function shown(el) {
+      if (!el || el.hidden) return false;
+      var cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden") return false;
+      var r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    }
+    function setTop(el, v) {
+      var px = Math.round(v) + "px";
+      if (el.style.getPropertyValue("top") !== px || el.style.getPropertyPriority("top") !== "important") {
+        el.style.setProperty("top", px, "important");
+      }
+    }
+    function layoutTopHud() {
+      if (busy) return;
+      busy = true;
+      try {
+        var top = document.querySelector(".hud-top");
+        if (!top) return;
+        var cursor = top.getBoundingClientRect().bottom;
+        var lf = document.getElementById("layerFeedback");
+        var gps = document.getElementById("gpsLivePill");
+        var toast = document.getElementById("convToast");
+        if (shown(lf)) {
+          setTop(lf, cursor + GAP);
+          cursor = lf.getBoundingClientRect().bottom;
+        }
+        if (shown(gps)) {
+          setTop(gps, cursor + GAP);
+          cursor = gps.getBoundingClientRect().bottom;
+        } else if (gps && gps.style.getPropertyPriority("top") === "important") {
+          gps.style.removeProperty("top");
+        }
+        if (shown(toast)) {
+          setTop(toast, cursor + GAP);
+        }
+        // Right-side tools follow the GPS panel top when it is shown, else the HUD bottom.
+        var tools = document.querySelector(".map-tools");
+        if (tools) {
+          var toolsTop = shown(gps) ? gps.getBoundingClientRect().top : top.getBoundingClientRect().bottom + 7;
+          setTop(tools, toolsTop);
+        }
+      } finally { busy = false; }
+    }
+    window.DKT_TOP_LAYOUT = layoutTopHud;
+    var scheduled = false;
+    function schedule() {
+      if (scheduled) return;
+      scheduled = true;
+      var run = function () { if (!scheduled) return; scheduled = false; layoutTopHud(); };
+      requestAnimationFrame(run);
+      setTimeout(run, 80);
+    }
+    if (window.MutationObserver) {
+      new MutationObserver(schedule).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class"] });
+    }
+    if (window.ResizeObserver) {
+      var ht = document.querySelector(".hud-top");
+      if (ht) new ResizeObserver(schedule).observe(ht);
+    }
+    window.addEventListener("resize", schedule);
+    window.addEventListener("orientationchange", schedule);
+    schedule();
+    setTimeout(layoutTopHud, 600);
+    setTimeout(layoutTopHud, 1600);
+  })();
   window.DKT_HUD = {
     openBoard: function () { openBoardingBoard(state.origin.name, state.origin.op, state.origin.line); }
   };
