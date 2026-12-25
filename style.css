@@ -2037,3 +2037,41 @@ body.walk-mode .od-lbl{display:none}
 .spot-actions{grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:6px}
 .spot-actions .spot-via-btn,.spot-actions .spot-copy-btn{min-width:0;padding:8px 4px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .spot-actions .spot-copy-btn{border-radius:8px}
+
+
+/* T-54: walking card = thin default summary bar + expandable ~40% scrollable detail drawer */
+.walk-card.walk-sheet{display:flex;flex-direction:column;padding:7px 10px 8px;overflow:hidden;box-sizing:border-box;transition:height .18s ease}
+.walk-card.walk-sheet .walk-grab{display:none;width:38px;height:4px;border-radius:99px;background:rgba(148,163,184,.75);margin:0 auto 5px;flex:0 0 auto;cursor:pointer}
+.walk-card.walk-sheet.is-expanded .walk-grab{display:block}
+.walk-card.walk-sheet .walk-head{display:flex;align-items:center;gap:6px;flex:0 0 auto;cursor:pointer}
+.walk-card.walk-sheet .walk-head-txt{flex:1 1 auto;min-width:0}
+.walk-card.walk-sheet .walk-main{font-size:18px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.walk-card.walk-sheet .walk-sub{font-size:12px;line-height:1.35}
+.walk-card.walk-sheet .walk-sheet-toggle{flex:0 0 auto;padding:5px 10px;border-radius:999px;border:1px solid rgba(56,189,248,.8);background:rgba(8,47,73,.9);color:#e0f2fe;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;line-height:1.2}
+.walk-card.walk-sheet.is-expanded .walk-sheet-toggle{border-color:rgba(147,197,253,.9);background:#1d4ed8;color:#fff}
+.walk-card.walk-sheet .walk-close{position:static;flex:0 0 auto;width:28px;height:28px;padding:0;border-radius:50%;font-size:17px;line-height:28px;text-align:center}
+.walk-card.walk-sheet .walk-combo-btns{flex:0 0 auto;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-top:6px;padding-bottom:1px}
+.walk-card.walk-sheet .walk-combo-btns::-webkit-scrollbar{display:none}
+.walk-card.walk-sheet .walk-combo-btn{flex:0 0 auto;white-space:nowrap;padding:4px 10px}
+.walk-card.walk-sheet .walk-brief{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-top:6px;font-size:12px;color:#e0f2fe;min-width:0}
+.walk-card.walk-sheet .walk-brief-txt{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.walk-card.walk-sheet .walk-brief-bus{flex:0 0 auto;color:#bae6fd;white-space:nowrap;font-size:11.5px}
+.walk-card.walk-sheet .walk-brief-bus[hidden]{display:none}
+.walk-card.walk-sheet .walk-detail-body{display:none}
+.walk-card.walk-sheet.is-expanded .walk-brief{display:none}
+.walk-card.walk-sheet.is-expanded .walk-detail-body{display:block;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-top:4px;padding-right:2px}
+.walk-card.walk-sheet .walk-detail-body .walk-combo{margin-top:2px}
+.walk-card.walk-sheet .walk-detail-body .walk-combo-legs{max-height:none;overflow:visible}
+.walk-card.walk-sheet .walk-detail-body .walk-note{margin-top:4px}
+@media (max-width:767px){
+  .walk-card.walk-sheet.is-expanded{height:min(41vh, 346px);max-height:min(41vh, 346px)}
+}
+@media (min-width:768px){
+  .walk-card.walk-sheet{max-height:calc(100dvh - var(--hud-bottom-h, 120px) - 170px)}
+  .walk-card.walk-sheet.is-expanded{height:min(52vh, 440px);max-height:min(52vh, 440px)}
+  .walk-card.walk-sheet .walk-detail-body{overflow-y:auto}
+}
+@media (min-width:900px){
+  /* keep the desktop walking sheet left of the right-side map tools */
+  .walk-card.walk-sheet{right:64px}
+}
