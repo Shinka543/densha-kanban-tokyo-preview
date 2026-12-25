@@ -346,8 +346,12 @@
       creditText: t("credit"),
       creditUrl: c.gp || "https://www.gk-p.jp/mhcard/",
       extraHtml: '<div class="mh-lb"><span class="mh-status st-' + esc(c.st) + '">' + esc(statusLabel(c.st)) + '</span>' + cardDetailHtml(c, match) +
-        ((c.la && c.lo) ? '<button type="button" class="walk-btn" data-walk-lat="' + c.la + '" data-walk-lng="' + c.lo +
-          '" data-walk-name="' + esc(phrase(c.pl) || cardTitle(c)) + '">' + esc(t("goBtn")) + '</button>' : '') + '</div>'
+        ((c.la && c.lo) ? (function () {
+          var walk = '<button type="button" class="walk-btn" data-walk-lat="' + c.la + '" data-walk-lng="' + c.lo +
+            '" data-walk-name="' + esc(phrase(c.pl) || cardTitle(c)) + '">' + esc(t("goBtn")) + '</button>';
+          // T-53: side-by-side copy-coordinates button (shared map-hud helper).
+          return (window.DKT_COPY && window.DKT_COPY.rowHtml) ? window.DKT_COPY.rowHtml(walk, c.la, c.lo) : walk;
+        })() : '') + '</div>' 
     });
   }
   function decorateTic(ticId) {

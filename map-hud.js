@@ -326,6 +326,7 @@
 
   var EXTRA_I18N = {
     ja: {
+      copyCoord: "📋 座標をコピー", copyCoordDone: "✓ コピー済",
       odptLive: "LIVE ODPT · {live} ＋ 時刻表 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}列車", odptHybOnly: "時刻表 · {hyb}列車", odptOffline: "ODPT 再接続待機中", liveRT: "リアルタイム {n}列車・{t}更新", liveRTHyb: "リアルタイム {n}列車＋時刻表推算 {h}列車・{t}更新", liveHyb: "時刻表推算 {h}列車・{t}更新", liveStale: "1分以上更新なし", timeNote: "乗換徒歩の目安を含み、待ち時間は含みません", calcRoute: "ルート計算中…", sampleTag: "サンプル経路・タップで変更", searchNone: "一致する駅がありません", searchLines: "タップで路線を選択", odptLoading: "ODPT 接続中…",
       lblOp: "鉄道会社", lblLine: "路線", lblSt: "駅", modeHint: "平日・土休日の時刻表を確認したいときは、手動で切り替えてください。",
       pickerOriginTitle: "現在地・出発駅を選択", pickerDestTitle: "目的地を選択",
@@ -359,6 +360,7 @@
       approachNote: "📍 駅接近（{st}・約{d}）", nextDayPrefix: "翌", roleBoard: "駅看板情報の駅", lockerNone: "この駅の公式確認済みロッカー情報は未登録です", odptStatusHead: "📡 ODPT リアルタイム運行情報（実データ）", odptStatusWarn: "遅延・変更 {n}件 / 全{tot}路線", odptStatusOk: "全{tot}路線 平常運転", odptStatusOkSub: "ODPT公式運行情報を受信中。現在、大きな運転見合わせはありません。", odptKindSuspend: "運休・見合わせ", odptKindDelay: "遅延", odptKindNotice: "お知らせ", odptStatusNormalCount: "ほか{n}路線は平常運転", altDetailsSummary: "詳細情報（運行情報・バス・自転車）", altOtherLines: "その他の路線の運行情報 {n}件", altRouteLinesOk: "現在のルートの路線に遅延・変更はありません"
     },
     en: {
+      copyCoord: "📋 Copy coords", copyCoordDone: "✓ Copied",
       odptLive: "LIVE ODPT · {live} + Timetable · {hyb}", odptLiveOnly: "LIVE ODPT · {live} trains", odptHybOnly: "Timetable · {hyb} trains", odptOffline: "ODPT reconnecting", liveRT: "Live trains: {n} · Updated {t}", liveRTHyb: "Live trains: {n} + timetable est. {h} · Updated {t}", liveHyb: "Timetable estimate: {h} trains · Updated {t}", liveStale: ">1m stale", timeNote: "Incl. est. transfer walking, excl. waiting time", calcRoute: "Calculating route…", sampleTag: "Sample route · tap to change", searchNone: "No matching stations", searchLines: "Tap a line to choose", odptLoading: "Connecting to ODPT…",
       lblOp: "Operator", lblLine: "Line", lblSt: "Station", modeHint: "Switch manually to view weekday or weekend/holiday timetables.",
       pickerOriginTitle: "Select Origin Station", pickerDestTitle: "Select Destination",
@@ -392,6 +394,7 @@
       approachNote: "📍 Approaching {st} (~{d})", nextDayPrefix: "+1 ", roleBoard: "Board station", lockerNone: "No verified locker info registered for this station", odptStatusHead: "📡 ODPT Live Service Status", odptStatusWarn: "{n} delays/notices / {tot} lines", odptStatusOk: "All {tot} lines normal", odptStatusOkSub: "Receiving official ODPT live service status. No major suspensions.", odptKindSuspend: "Suspended", odptKindDelay: "Delay", odptKindNotice: "Notice", odptStatusNormalCount: "{n} other lines operating normally", altDetailsSummary: "Details (service status, buses, bikes)", altOtherLines: "Service notices on other lines: {n}", altRouteLinesOk: "No delays or changes on your current route lines"
     },
     "zh-TW": {
+      copyCoord: "📋 複製座標", copyCoordDone: "✓ 已複製",
       odptLive: "LIVE ODPT · {live} ＋ 時刻表 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}班列車", odptHybOnly: "時刻表 · {hyb}班列車", odptOffline: "ODPT 等待重新連線", liveRT: "即時列車 {n} 班・更新於 {t}", liveRTHyb: "即時列車 {n} 班＋時刻表推算 {h} 班・更新於 {t}", liveHyb: "時刻表推算 {h} 班・更新於 {t}", liveStale: "超過1分未更新", timeNote: "含轉乘步行估計，不含候車時間", calcRoute: "路線計算中…", sampleTag: "範例路線，點此更改", searchNone: "找不到符合的車站", searchLines: "點選路線以切換", odptLoading: "ODPT 連線中…",
       lblOp: "鐵道公司", lblLine: "路線", lblSt: "車站", modeHint: "如需查詢平日或假日時刻表，請手動切換。",
       pickerOriginTitle: "選擇出發車站", pickerDestTitle: "選擇目的地",
@@ -425,6 +428,7 @@
       approachNote: "📍 接近車站（{st}・約{d}）", nextDayPrefix: "次日 ", roleBoard: "目前看板車站", lockerNone: "此站尚無官方已驗證的置物櫃資料", odptStatusHead: "📡 ODPT 即時運行狀態（實際資料）", odptStatusWarn: "誤點・異動 {n}件／共 {tot} 條路線", odptStatusOk: "全 {tot} 條路線正常行駛", odptStatusOkSub: "正在接收 ODPT 官方即時運行狀態，目前無重大停駛。", odptKindSuspend: "停駛", odptKindDelay: "誤點", odptKindNotice: "運行通知", odptStatusNormalCount: "其他 {n} 條路線正常行駛", altDetailsSummary: "詳細資訊（運行狀態・公車・單車）", altOtherLines: "其他路線另有 {n} 件運行資訊", altRouteLinesOk: "目前路線所經路線無誤點・異動"
     },
     "zh-CN": {
+      copyCoord: "📋 复制坐标", copyCoordDone: "✓ 已复制",
       odptLive: "LIVE ODPT · {live} ＋ 时刻表 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}班列车", odptHybOnly: "时刻表 · {hyb}班列车", odptOffline: "ODPT 等待重连", liveRT: "实时列车 {n} 班・更新于 {t}", liveRTHyb: "实时列车 {n} 班＋时刻表推算 {h} 班・更新于 {t}", liveHyb: "时刻表推算 {h} 班・更新于 {t}", liveStale: "超过1分钟未更新", timeNote: "含换乘步行估算，不含候车时间", calcRoute: "路线计算中…", sampleTag: "示例路线，点击更改", searchNone: "未找到匹配的车站", searchLines: "点击线路以切换", odptLoading: "ODPT 连接中…",
       lblOp: "铁道公司", lblLine: "线路", lblSt: "车站", modeHint: "如需查看平日或节假日时刻表，请手动切换。",
       pickerOriginTitle: "选择出发车站", pickerDestTitle: "选择目的地",
@@ -458,6 +462,7 @@
       approachNote: "📍 接近车站（{st}・约{d}）", nextDayPrefix: "次日 ", roleBoard: "当前看板车站", lockerNone: "此站尚无官方已验证的储物柜信息", odptStatusHead: "📡 ODPT 实时运行状态（实际数据）", odptStatusWarn: "晚点・变更 {n}条／共 {tot} 条线路", odptStatusOk: "全 {tot} 条线路正常运行", odptStatusOkSub: "正在接收 ODPT 官方实时运行状态，目前无重大停运。", odptKindSuspend: "停运", odptKindDelay: "晚点", odptKindNotice: "运行通知", odptStatusNormalCount: "其他 {n} 条线路正常运行", altDetailsSummary: "详细信息（运行状态・公交・单车）", altOtherLines: "其他线路另有 {n} 条运行信息", altRouteLinesOk: "当前路线所经线路无晚点・变更"
     },
     ko: {
+      copyCoord: "📋 좌표 복사", copyCoordDone: "✓ 복사됨",
       odptLive: "LIVE ODPT · {live} + 시간표 · {hyb}", odptLiveOnly: "LIVE ODPT · {live}편", odptHybOnly: "시간표 · {hyb}편", odptOffline: "ODPT 재연결 대기 중", liveRT: "실시간 열차 {n}편 · {t} 업데이트", liveRTHyb: "실시간 열차 {n}편 + 시간표 추정 {h}편 · {t} 업데이트", liveHyb: "시간표 추정 {h}편 · {t} 업데이트", liveStale: "1분 이상 업데이트 없음", timeNote: "환승 도보 추정치 포함, 대기 시간 제외", calcRoute: "경로 계산 중…", sampleTag: "예시 경로 · 탭하여 변경", searchNone: "일치하는 역이 없습니다", searchLines: "노선을 탭하여 선택", odptLoading: "ODPT 연결 중…",
       lblOp: "철도 회사", lblLine: "노선", lblSt: "역", modeHint: "평일·주말 시간표를 확인하려면 수동으로 전환하세요.",
       pickerOriginTitle: "출발역 선택", pickerDestTitle: "도착역 선택",
@@ -2642,6 +2647,26 @@
     }
     return ctx.getImageData(0, 0, size, size);
   }
+  // Hank: convenience store / supermarket icons must never cover bus stop
+  // icons or names (Toei, Kanto, Airport) or train station icons/labels.
+  // All are WebGL symbol layers inserted before station-mini-labels, so the
+  // one added last ends up on top; keep conv-points below the lowest of them.
+  function keepConvBelowTransit() {
+    var map = state.map || window._dktMap;
+    if (!map || !map.getLayer || !map.getLayer("conv-points")) return;
+    try {
+      var order = map.getStyle().layers.map(function (l) { return l.id; });
+      var convIdx = order.indexOf("conv-points");
+      var lowest = null, lowestIdx = Infinity;
+      ["toei-busstop-icons", "kanto-busstop-icons", "airport-bus-stops", "toei-buses-squares", "station-mini-icons", "station-mini-labels"].forEach(function (id) {
+        var i = order.indexOf(id);
+        if (i >= 0 && i < lowestIdx) { lowestIdx = i; lowest = id; }
+      });
+      if (lowest && convIdx > lowestIdx) map.moveLayer("conv-points", lowest);
+    } catch (e) {}
+  }
+  window.DKT_LAYER_ORDER = { keepConvBelowTransit: keepConvBelowTransit };
+
   function setupConvLayers() {
     var map = state.map;
     if (!map || conv.bound) return;
@@ -2664,6 +2689,7 @@
           "icon-allow-overlap": false, "icon-padding": 3, visibility: "none"
         }
       }, beforeLbl);
+      keepConvBelowTransit();
       map.on("click", "conv-points", function (e) {
         var f = e.features && e.features[0]; if (!f) return;
         var pr = f.properties || {};
@@ -2764,6 +2790,7 @@
       setupConvLayers();
       var map = state.map;
       if (map && map.getLayer("conv-points")) map.setLayoutProperty("conv-points", "visibility", conv.on ? "visible" : "none");
+      keepConvBelowTransit();
       if (conv.on) { loadConvStores(); renderConvStores(); }
       else { convToast(""); if (conv.popup) { conv.popup.remove(); conv.popup = null; } }
     });
@@ -2824,6 +2851,7 @@
               layout: { "icon-image": "airport-bus-icon",
                 "icon-size": ["interpolate", ["linear"], ["zoom"], 11, 0.55, 14, 0.78, 16, 1.0],
                 "icon-allow-overlap": false, "icon-padding": 3 } }, beforeLbl);
+            keepConvBelowTransit();
             map.on("click", "airport-bus-stops", function (e) {
               var f = e.features && e.features[0]; if (!f) return;
               var pr = f.properties || {}, deps = [];
@@ -5967,15 +5995,84 @@
   // ---------- T-72 Walking mode (example layout: blue dots, red pin,
   // white origin, time label, small bottom bar; OSRM foot / OSM) ----------
   var walkState = { seq: 0, active: false, origin: null, dest: null, result: null, busStop: null, markers: [], timeEl: null, combo: null, comboMode: "pure" };
+  // T-53: every ここまでいく button gets a side-by-side 📋 copy-coordinates
+  // button (button only; the coordinate digits are never shown in the popup).
+  function copyCoordBtnHtml(lat, lng) {
+    return '<button type="button" class="copy-coord-btn" data-copy-lat="' + lat + '" data-copy-lng="' + lng +
+      '" aria-label="' + escHtml(t("copyCoord")) + '">' + escHtml(t("copyCoord")) + '</button>';
+  }
+  function copyTextSafe(str) {
+    function fallback() {
+      var ok = false;
+      var ta = document.createElement("textarea");
+      ta.value = str;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      try {
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        ok = document.execCommand("copy");
+      } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
+      return navigator.clipboard.writeText(str).then(function () { return true; }, function () { return fallback(); });
+    }
+    return Promise.resolve(fallback());
+  }
+  function flashCopied(b) {
+    b.classList.add("copied");
+    b.textContent = t("copyCoordDone");
+    clearTimeout(b._copyTimer);
+    b._copyTimer = setTimeout(function () {
+      b.classList.remove("copied");
+      b.textContent = t("copyCoord");
+    }, 1800);
+  }
+  function copyCoordsFromBtn(b) {
+    var lat = parseFloat(b.getAttribute("data-copy-lat"));
+    var lng = parseFloat(b.getAttribute("data-copy-lng"));
+    if (!isFinite(lat) || !isFinite(lng)) return;
+    var str = lat.toFixed(5) + ", " + lng.toFixed(5);
+    Promise.resolve(copyTextSafe(str)).then(function (ok) { if (ok !== false) flashCopied(b); });
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest(".copy-coord-btn") : null;
+    if (!b) return;
+    ev.stopPropagation();
+    ev.preventDefault();
+    copyCoordsFromBtn(b);
+  }, true);
+  window.DKT_COPY = {
+    btnHtml: copyCoordBtnHtml,
+    rowHtml: function (walkHtml, lat, lng) {
+      return '<div class="pop-act-row">' + walkHtml + copyCoordBtnHtml(lat, lng) + '</div>';
+    }
+  };
+
   function walkBtnHtml(lat, lng, name) {
-    return '<button type="button" class="walk-btn" data-walk-lat="' + lat + '" data-walk-lng="' + lng +
-      '" data-walk-name="' + escHtml(name || "") + '">' + escHtml(t("walkBtn")) + '</button>';
+    return '<div class="pop-act-row"><button type="button" class="walk-btn" data-walk-lat="' + lat + '" data-walk-lng="' + lng +
+      '" data-walk-name="' + escHtml(name || "") + '">' + escHtml(t("walkBtn")) + '</button>' +
+      copyCoordBtnHtml(lat, lng) + '</div>';
   }
   function setSpotWalkBtn(lat, lng, name, nameFn) {
     var b = $("spotWalkBtn");
     if (!b) return;
     b.textContent = t("walkBtn");
     b.onclick = function () { showWalkingRoute(lat, lng, name, nameFn); };
+    var cb = $("spotCopyBtn");
+    if (cb) {
+      cb.setAttribute("data-copy-lat", lat);
+      cb.setAttribute("data-copy-lng", lng);
+      if (!cb.classList.contains("copied")) cb.textContent = t("copyCoord");
+      cb.setAttribute("aria-label", t("copyCoord"));
+    }
   }
   function ensureWalkCard() {
     var el = $("walkCard");

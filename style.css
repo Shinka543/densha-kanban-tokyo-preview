@@ -2027,3 +2027,13 @@ body.walk-mode .od-lbl{display:none}
   display:block;margin-top:3px;font-size:11px;line-height:1.4;
   color:#a7f3d0;
 }
+
+/* Copy-coordinates button beside every go-here button (button only, no coordinate digits) */
+.pop-act-row{display:flex;gap:6px;margin:8px 0 2px;align-items:stretch}
+.pop-act-row > .walk-btn{flex:1 1 0;min-width:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:7px 8px}
+.copy-coord-btn{flex:1 1 0;min-width:0;padding:7px 8px;border-radius:999px;border:1px solid rgba(0,240,255,.55);background:rgba(8,20,44,.88);color:#bfefff;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:normal}
+.copy-coord-btn:hover{border-color:rgba(255,196,46,.8);color:#fff}
+.copy-coord-btn.copied{border-color:rgba(52,211,153,.95);background:rgba(6,78,46,.95);color:#d1fae5}
+.spot-actions{grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:6px}
+.spot-actions .spot-via-btn,.spot-actions .spot-copy-btn{min-width:0;padding:8px 4px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.spot-actions .spot-copy-btn{border-radius:8px}

@@ -579,9 +579,12 @@
     // T-74 (problem 32): bus-stop popups get ここまでいく too. The button
   // reuses map-hud's .walk-btn click handler (GPS auto + route calc).
   function goBtnHtml(lngLat, name) {
-    return '<button type="button" class="walk-btn" data-walk-lat="' + lngLat[1] +
+    var walk = '<button type="button" class="walk-btn" data-walk-lat="' + lngLat[1] +
       '" data-walk-lng="' + lngLat[0] + '" data-walk-name="' + escHtml(name || "") + '">' +
       escHtml(lt("goBtn")) + '</button>';
+    // T-53: side-by-side copy-coordinates button (shared map-hud helper).
+    if (window.DKT_COPY && window.DKT_COPY.rowHtml) return window.DKT_COPY.rowHtml(walk, lngLat[1], lngLat[0]);
+    return walk;
   }
 function busStopLabel(ja, en) {
     var l = currentStationLang();
@@ -973,6 +976,7 @@ function busStopLabel(ja, en) {
     setupBusLayers();
     var vis = busState.on ? "visible" : "none";
     setupKantoBusLayer();
+    if (window.DKT_LAYER_ORDER && window.DKT_LAYER_ORDER.keepConvBelowTransit) window.DKT_LAYER_ORDER.keepConvBelowTransit();
     ["toei-buses-squares", "toei-busstop-icons", "kanto-busstop-icons"].forEach(function (ly) {
       if (mapRef.getLayer(ly)) mapRef.setLayoutProperty(ly, "visibility", vis);
     });
