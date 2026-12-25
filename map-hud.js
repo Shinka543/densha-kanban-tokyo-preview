@@ -3830,7 +3830,37 @@
     "Yurikamome": "#a78bfa",
     "MIR": "#f97316",
     "TokyoMonorail": "#38bdf8",
-    "Minatomirai": "#06b6d4"
+    "Minatomirai": "#06b6d4",
+    // T-57: timetable-simulated operators (official MT3D/ODPT timetables)
+    "TamaMonorail": "#ff6633",
+    "SaitamaRailway": "#3b82f6",
+    "ToyoRapid": "#3fb036",
+    "Hokuso": "#00bdf2",
+    "Shibayama": "#00a650",
+    "JR-Central": "#f68b1e",
+    "ChibaMonorail": "#5b6ee1",
+    "ShonanMonorail": "#ff4d4d",
+    "YokohamaSeaside": "#f68b1e",
+    "SaitamaTransit": "#ffff00",
+    "Yamaman": "#2f9d66",
+    "KantoRailway": "#2c94b6",
+    "Ryutetsu": "#c64f24",
+    "Enoden": "#2e8b57",
+    "OdakyuHakone": "#f15a22",
+    "IzuHakone": "#4f86c6",
+    "Izukyu": "#00bfff",
+    "Fujikyu": "#3b85e0",
+    "Chichibu": "#3b7dd8",
+    "Kominato": "#d74f32",
+    "Isumi": "#ffd400",
+    "Choshi": "#d6336c",
+    "KashimaRinkai": "#e54848",
+    "Hitachinaka": "#e18831",
+    "Moka": "#468935",
+    "UtsunomiyaLightRail": "#fada00",
+    "Jomo": "#51ba97",
+    "Joshin": "#4f7fd6",
+    "WataraseKeikoku": "#c2556a"
   };
   var ODPT_STATION_ALIASES = {
     "JR-East.Keiyo.KasaiRinkaiPark": "JR-East.Keiyo.KasaiRinkaikoen"
@@ -4843,7 +4873,7 @@
 
   function loadHybridTimetables() {
     if (!state.coords) return;
-    fetch("data/hybrid-trains.json")
+    fetch("data/hybrid-trains.json?v=20261225g")
       .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
       .then(function (d) {
         if (!d || !Array.isArray(d.st) || !Array.isArray(d.p) || !d.c) return;
