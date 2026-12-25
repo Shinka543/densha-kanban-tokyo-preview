@@ -3363,6 +3363,7 @@
   }
 
   function openSpotCard(spot) {
+    if (lfDrawer && !lfDrawer.hidden) lfDrawer.hidden = true; // T-63b: keep list drawer from covering detail cards
     $("spotCard").dataset.kind = "spot";
     $("spotCard").dataset.spotId = spot.id || "";
     delete $("spotCard").dataset.ticId;
@@ -7646,7 +7647,7 @@
   // ---------- T-63: layer toggle feedback pill + nearby list drawer ----------
   var LF = {
     ja: { list: "一覧", close: "閉じる", empty: "近くに該当する場所がありません", loading: "読み込み中…",
-      convOn: "🏪 コンビニ：近くに{n}件表示（アイコンをタップで詳細）", convZoom: "🏪 コンビニ：オン（ズーム14以上で表示）", convOff: "🏪 コンビニ：オフにしました",
+      convOn: "🏪 コンビニ：近くに{n}件", convZoom: "🏪 コンビニ：オン（拡大で表示）", convOff: "🏪 コンビニ：オフにしました",
       toiletOn: "🚻 トイレ：オン（関東{n}か所）", toiletOff: "🚻 トイレ：オフにしました",
       busOn: "🚌 バス：リアルタイムバスと停留所を表示", busOff: "🚌 バス：オフにしました",
       bikeOn: "🚲 シェアサイクル：近くに{n}か所", bikeOff: "🚲 シェアサイクル：オフにしました",
@@ -7655,16 +7656,16 @@
       convTitle: "近くのコンビニ", toiletTitle: "近くのトイレ", busTitle: "近くのバス停", bikeTitle: "近くのシェアサイクル", spotsTitle: "近くの観光スポット", ticsTitle: "近くの観光案内所",
       toiletGeneric: "トイレ", convGeneric: "コンビニ", busGeneric: "バス停", bikeGeneric: "シェアサイクルポート" },
     en: { list: "List", close: "Close", empty: "No matching places nearby", loading: "Loading…",
-      convOn: "🏪 Convenience stores: {n} nearby shown (tap an icon for details)", convZoom: "🏪 Convenience stores: on (shown at zoom 14+)", convOff: "🏪 Convenience stores: turned off",
-      toiletOn: "🚻 Toilets: on ({n} across Kanto)", toiletOff: "🚻 Toilets: turned off",
-      busOn: "🚌 Buses: showing live buses and stops", busOff: "🚌 Buses: turned off",
+      convOn: "🏪 Stores: {n} nearby shown", convZoom: "🏪 Stores: on (zoom in to see)", convOff: "🏪 Stores: turned off",
+      toiletOn: "🚻 Toilets: on ({n} in Kanto)", toiletOff: "🚻 Toilets: turned off",
+      busOn: "🚌 Buses: live buses and stops shown", busOff: "🚌 Buses: turned off",
       bikeOn: "🚲 Bike share: {n} ports nearby", bikeOff: "🚲 Bike share: turned off",
       spotsOn: "★ Sightseeing spots: showing {n} spots", spotsOff: "★ Sightseeing spots: turned off",
-      ticsOn: "ℹ Tourist information centers: showing {n}", ticsOff: "ℹ Tourist information centers: turned off",
+      ticsOn: "ℹ Info centers: showing {n}", ticsOff: "ℹ Info centers: turned off",
       convTitle: "Nearby convenience stores", toiletTitle: "Nearby toilets", busTitle: "Nearby bus stops", bikeTitle: "Nearby bike share ports", spotsTitle: "Nearby sightseeing spots", ticsTitle: "Nearby tourist information centers",
       toiletGeneric: "Toilet", convGeneric: "Convenience store", busGeneric: "Bus stop", bikeGeneric: "Bike share port" },
     "zh-TW": { list: "清單", close: "關閉", empty: "附近沒有符合的地點", loading: "載入中…",
-      convOn: "🏪 便利商店：附近顯示 {n} 家（點圖示看詳情）", convZoom: "🏪 便利商店：已開啟（放大到 14 以上顯示）", convOff: "🏪 便利商店：已關閉",
+      convOn: "🏪 便利商店：附近顯示 {n} 家", convZoom: "🏪 便利商店：已開啟（放大到 14 以上顯示）", convOff: "🏪 便利商店：已關閉",
       toiletOn: "🚻 廁所：已開啟（關東 {n} 處）", toiletOff: "🚻 廁所：已關閉",
       busOn: "🚌 公車：顯示即時公車與站牌", busOff: "🚌 公車：已關閉",
       bikeOn: "🚲 共享單車：附近 {n} 個借還站", bikeOff: "🚲 共享單車：已關閉",
@@ -7673,7 +7674,7 @@
       convTitle: "附近的便利商店", toiletTitle: "附近的廁所", busTitle: "附近的公車站", bikeTitle: "附近的共享單車借還站", spotsTitle: "附近的觀光景點", ticsTitle: "附近的觀光服務處",
       toiletGeneric: "廁所", convGeneric: "便利商店", busGeneric: "公車站", bikeGeneric: "共享單車借還站" },
     "zh-CN": { list: "列表", close: "关闭", empty: "附近没有符合的地点", loading: "加载中…",
-      convOn: "🏪 便利店：附近显示 {n} 家（点击图标查看详情）", convZoom: "🏪 便利店：已开启（放大到 14 以上显示）", convOff: "🏪 便利店：已关闭",
+      convOn: "🏪 便利店：附近显示 {n} 家", convZoom: "🏪 便利店：已开启（放大到 14 以上显示）", convOff: "🏪 便利店：已关闭",
       toiletOn: "🚻 厕所：已开启（关东 {n} 处）", toiletOff: "🚻 厕所：已关闭",
       busOn: "🚌 公交：显示实时公交与站点", busOff: "🚌 公交：已关闭",
       bikeOn: "🚲 共享单车：附近 {n} 个站点", bikeOff: "🚲 共享单车：已关闭",
@@ -7682,7 +7683,7 @@
       convTitle: "附近的便利店", toiletTitle: "附近的厕所", busTitle: "附近的公交站", bikeTitle: "附近的共享单车站点", spotsTitle: "附近的观光景点", ticsTitle: "附近的旅游咨询处",
       toiletGeneric: "厕所", convGeneric: "便利店", busGeneric: "公交站", bikeGeneric: "共享单车站点" },
     ko: { list: "목록", close: "닫기", empty: "근처에 해당하는 장소가 없습니다", loading: "불러오는 중…",
-      convOn: "🏪 편의점: 근처 {n}곳 표시(아이콘을 누르면 상세 정보)", convZoom: "🏪 편의점: 켜짐(줌 14 이상에서 표시)", convOff: "🏪 편의점: 껐습니다",
+      convOn: "🏪 편의점: 근처 {n}곳 표시", convZoom: "🏪 편의점: 켜짐(줌 14 이상에서 표시)", convOff: "🏪 편의점: 껐습니다",
       toiletOn: "🚻 화장실: 켜짐(간토 {n}곳)", toiletOff: "🚻 화장실: 껐습니다",
       busOn: "🚌 버스: 실시간 버스와 정류장 표시", busOff: "🚌 버스: 껐습니다",
       bikeOn: "🚲 공유 자전거: 근처 {n}곳", bikeOff: "🚲 공유 자전거: 껐습니다",
@@ -7779,6 +7780,25 @@
     if (layer === "tics") return lfT("ticsOn", { n: c.total || 288 });
     return "";
   }
+  function lfPlace() {
+    if (!lfPill) return;
+    var bottom = 0;
+    var ribbon = document.getElementById("questRibbon");
+    var modes = document.getElementById("hudModesWrap") || document.getElementById("hudModes");
+    var ref = (ribbon && !ribbon.hidden && ribbon.getBoundingClientRect().height > 0) ? ribbon : modes;
+    if (ref) bottom = ref.getBoundingClientRect().bottom;
+    if (!bottom) { var ht = document.querySelector(".hud-top"); if (ht) bottom = ht.getBoundingClientRect().bottom; }
+    lfPill.style.top = Math.round(bottom + 6) + "px";
+    var reserve = 8;
+    var tools = document.querySelector(".map-tools");
+    if (tools && getComputedStyle(tools).display !== "none") {
+      var tr = tools.getBoundingClientRect();
+      if (tr.width > 0 && tr.left < window.innerWidth) reserve = Math.max(8, Math.round(window.innerWidth - tr.left + 6));
+    }
+    lfPill.style.right = reserve + "px";
+    lfPill.style.maxWidth = "calc(100vw - " + (reserve + 8) + "px)";
+  }
+
   function lfShow(layer, on) {
     lfEnsurePill();
     lfLayer = on ? layer : null;
@@ -7790,6 +7810,7 @@
     lb.hidden = !on;
     lfPill.querySelector(".lf-close").setAttribute("aria-label", lfT("close"));
     lfPill.hidden = false;
+    lfPlace();
     if (lfTimer) clearTimeout(lfTimer);
     lfTimer = setTimeout(function () { if (lfPill) lfPill.hidden = true; }, 3500);
     if (!on && lfDrawer && !lfDrawer.hidden && lfDrawer.dataset.layer === layer) lfDrawer.hidden = true;
@@ -7800,7 +7821,7 @@
         tries++;
         if (!lfPill || lfPill.hidden || lfLayer !== layer || tries > 20) { clearInterval(iv); return; }
         var c = lfCollect(layer);
-        if (!c.pending) { lfPill.querySelector(".lf-text").textContent = lfMessage(layer, true); clearInterval(iv); }
+        if (!c.pending) { lfPill.querySelector(".lf-text").textContent = lfMessage(layer, true); lfPlace(); clearInterval(iv); }
       }, 500);
     }
   }
@@ -7860,7 +7881,8 @@
     if (lfTimer) clearTimeout(lfTimer);
     if (c.pending) setTimeout(function () { if (lfDrawer && !lfDrawer.hidden && lfDrawer.dataset.layer === layer) lfOpenList(layer); }, 800);
   }
-  window.DKT_LAYER_FEEDBACK = { show: lfShow };
+  window.addEventListener("resize", function () { if (lfPill && !lfPill.hidden) lfPlace(); });
+  window.DKT_LAYER_FEEDBACK = { show: lfShow, place: lfPlace };
   window.DKT_HUD = {
     openBoard: function () { openBoardingBoard(state.origin.name, state.origin.op, state.origin.line); }
   };
