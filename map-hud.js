@@ -2037,7 +2037,8 @@
       var OTHER_LAYERS = ["toei-buses-squares", "toei-busstop-icons", "toilet-points",
         "toilet-clusters", "toilet-cluster-count", "tic-points", "tic-clusters",
         "tic-cluster-count", "bike-points", "bike-clusters", "bike-cluster-count",
-        "haneda-planes-layer", "conv-points", "airport-bus-stops"];
+        "haneda-planes-layer", "conv-points", "airport-bus-stops",
+        "airport-terminals-layer", "airport-terminals-labels"];
       var STATION_LAYERS = ["station-mini-labels", "station-mini-icons",
         "route-nodes-core", "station-bg-dots"];
       map.on("click", function (e) {
@@ -7104,56 +7105,189 @@
     return f.airport === "NRT" ? "NRT" : "HND";
   }
 
+  // T-62: the 6 terminal markers are native MapLibre symbol layers that reuse
+  // the station icon sprite style (32px canvas, rounded dark badge, sky-blue
+  // outline) and the exact station icon-size / label text-size zoom curves,
+  // so they grow and shrink in lockstep with station icons and stay pinned
+  // to the terminal coordinates at every zoom.
+  var airportLayerReady = false;
+  var airportHitTargets = [];
+  function airportIconPx(z) {
+    // Mirrors icon-size ["interpolate", linear, zoom, 11.5, 0.6, 12.8, 0.72, 15, 0.96]; sprite is 32px @2x = 16 CSS px.
+    var k;
+    if (z <= 11.5) k = 0.6;
+    else if (z <= 12.8) k = 0.6 + (z - 11.5) / 1.3 * 0.12;
+    else if (z <= 15) k = 0.72 + (z - 12.8) / 2.2 * 0.24;
+    else k = 0.96;
+    return 16 * k;
+  }
+  function syncAirportHitTargets(map) {
+    var z = map.getZoom();
+    var px = Math.max(22, Math.round(airportIconPx(z) + 8));
+    airportHitTargets.forEach(function (h) {
+      h.el.style.width = px + "px";
+      h.el.style.height = px + "px";
+      h.el.style.display = z < 11.5 ? "none" : "block";
+      var m = airportMarkById(h.id);
+      if (m) h.el.setAttribute("aria-label", terminalFullName(m) + " · " + t("afpLive"));
+    });
+  }
+  function createAirportTerminalIcon() {
+    var s = 32, c = document.createElement("canvas");
+    c.width = s; c.height = s;
+    var ctx = c.getContext("2d");
+    // Same badge as createMiniStationIcon (lastmile.js)
+    ctx.beginPath();
+    ctx.roundRect(4, 4, 24, 24, 6);
+    ctx.fillStyle = "rgba(8, 22, 42, 0.92)";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#38bdf8";
+    ctx.stroke();
+    // Airplane silhouette (top view, nose up) in the station glyph colours
+    ctx.fillStyle = "#e0f2fe";
+    ctx.beginPath();
+    ctx.moveTo(16, 7.2);
+    ctx.bezierCurveTo(17.3, 7.2, 17.6, 8.6, 17.6, 10.2);
+    ctx.lineTo(17.6, 13.1);
+    ctx.lineTo(24.6, 17.2);
+    ctx.lineTo(24.6, 18.9);
+    ctx.lineTo(17.6, 16.8);
+    ctx.lineTo(17.6, 20.6);
+    ctx.lineTo(20.3, 22.6);
+    ctx.lineTo(20.3, 23.8);
+    ctx.lineTo(16, 22.8);
+    ctx.lineTo(11.7, 23.8);
+    ctx.lineTo(11.7, 22.6);
+    ctx.lineTo(14.4, 20.6);
+    ctx.lineTo(14.4, 16.8);
+    ctx.lineTo(7.4, 18.9);
+    ctx.lineTo(7.4, 17.2);
+    ctx.lineTo(14.4, 13.1);
+    ctx.lineTo(14.4, 10.2);
+    ctx.bezierCurveTo(14.4, 8.6, 14.7, 7.2, 16, 7.2);
+    ctx.closePath();
+    ctx.fill();
+    return ctx.getImageData(0, 0, s, s);
+  }
+  function airportTerminalFeatures() {
+    return {
+      type: "FeatureCollection",
+      features: AIRPORT_MARKS.map(function (m) {
+        return { type: "Feature", properties: { id: m.id, label: terminalShortName(m), name: terminalFullName(m) },
+          geometry: { type: "Point", coordinates: [m.lng, m.lat] } };
+      })
+    };
+  }
+  function raiseAirportLayers(map) {
+    try {
+      var order = map.getStyle().layers.map(function (l) { return l.id; });
+      var n = order.length;
+      var ii = order.indexOf("airport-terminals-layer"), li = order.indexOf("airport-terminals-labels");
+      if (ii < 0 || li < 0) return;
+      if (ii === n - 2 && li === n - 1) return;
+      map.moveLayer("airport-terminals-layer");
+      map.moveLayer("airport-terminals-labels");
+    } catch (e) {}
+  }
   function setupAirportMarkers(map) {
-    if (airportMarkers.length || !map) return;
+    if (!map || airportLayerReady) return;
+    airportLayerReady = true;
+    if (!map.hasImage("airport-terminal-icon")) {
+      try { map.addImage("airport-terminal-icon", createAirportTerminalIcon(), { pixelRatio: 2 }); } catch (e) {}
+    }
+    if (!map.getSource("airport-terminals-src")) {
+      map.addSource("airport-terminals-src", { type: "geojson", data: airportTerminalFeatures() });
+    }
+    if (!map.getLayer("airport-terminals-layer")) {
+      map.addLayer({
+        id: "airport-terminals-layer",
+        type: "symbol",
+        source: "airport-terminals-src",
+        minzoom: 11.5,
+        layout: {
+          "icon-image": "airport-terminal-icon",
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 11.5, 0.6, 12.8, 0.72, 15, 0.96],
+          "icon-allow-overlap": true,
+          "icon-ignore-placement": true,
+          "icon-padding": 1
+        },
+        paint: {
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 11.5, 0.7, 14, 0.95]
+        }
+      });
+    }
+    if (!map.getLayer("airport-terminals-labels")) {
+      map.addLayer({
+        id: "airport-terminals-labels",
+        type: "symbol",
+        source: "airport-terminals-src",
+        minzoom: 12.2,
+        layout: {
+          "text-field": ["get", "label"],
+          "text-font": ["Noto Sans Regular"],
+          "text-size": ["interpolate", ["linear"], ["zoom"], 12.2, 10.5, 12.8, 11, 15, 12.5],
+          "text-anchor": "bottom",
+          "text-offset": [0, -0.9],
+          "text-allow-overlap": true,
+          "text-ignore-placement": true,
+          "text-padding": 2,
+          "text-max-width": 9,
+          "text-pitch-alignment": "viewport",
+          "text-rotation-alignment": "viewport"
+        },
+        paint: {
+          "text-color": "#e8f4ff",
+          "text-halo-color": "#050a18",
+          "text-halo-width": 1.8,
+          "text-halo-blur": 0.4
+        }
+      });
+    }
+    ["airport-terminals-layer", "airport-terminals-labels"].forEach(function (id) {
+      map.on("click", id, function (e) {
+        var f = e.features && e.features[0];
+        if (!f || !f.properties || !f.properties.id) return;
+        if (e.originalEvent) e.originalEvent._dktAirportTap = true;
+        openAirportBoard(f.properties.id);
+      });
+      map.on("mouseenter", id, function () { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", id, function () { map.getCanvas().style.cursor = ""; });
+    });
+    // DOM route beacons (e.g. the origin beacon at 羽田空港第3ターミナル) sit
+    // above the canvas and would swallow taps on a terminal underneath, so each
+    // terminal also gets an invisible DOM hit target pinned to the same
+    // coordinate, sized to the rendered icon and stacked above the beacons.
     AIRPORT_MARKS.forEach(function (ap) {
       var el = document.createElement("button");
       el.type = "button";
-      el.className = "airport-marker";
-      el.setAttribute("data-airport", ap.ap);
+      el.className = "airport-hit";
       el.setAttribute("data-terminal", ap.id);
-      el.innerHTML = '<span class="airport-marker-ico" aria-hidden="true">✈️</span><span class="airport-marker-lbl"></span>';
       el.addEventListener("click", function (ev) {
         ev.stopPropagation();
         ev.preventDefault();
         openAirportBoard(ap.id);
       });
-      var m = new maplibregl.Marker({ element: el, anchor: "bottom" })
-        .setLngLat([ap.lng, ap.lat])
-        .addTo(map);
-      airportMarkers.push({ id: ap.id, el: el, marker: m });
+      var mk = new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([ap.lng, ap.lat]).addTo(map);
+      airportHitTargets.push({ id: ap.id, el: el, marker: mk });
     });
-    map.on("zoom", updateAirportMarkerScale);
-    refreshAirportMarkers();
-  }
-
-  // Wide zoom: tiny icon + short label (羽田T1) so the three terminals of one
-  // airport stay distinguishable; zoomed in: larger icon + full terminal name.
-  function updateAirportMarkerScale() {
-    if (!state.map) return;
-    var z = state.map.getZoom();
-    var mode = z < 11.2 ? "tiny" : "short";
-    airportMarkers.forEach(function (a) {
-      a.el.classList.toggle("zm-tiny", mode === "tiny");
-      a.el.classList.toggle("zm-full", mode === "full");
-      var m = airportMarkById(a.id);
-      var lbl = a.el.querySelector(".airport-marker-lbl");
-      if (lbl && m) lbl.textContent = terminalShortName(m);
-      // Keep every terminal pinned to its real coordinate at every zoom.
-      a.marker.setOffset([0, 0]);
+    map.on("zoom", function () { syncAirportHitTargets(map); });
+    syncAirportHitTargets(map);
+    raiseAirportLayers(map);
+    // Layers added later (stations, bike share, buses) would otherwise cover
+    // the terminals; re-raise whenever the style changes or the view settles.
+    ["styledata", "idle", "moveend", "zoomend"].forEach(function (ev) {
+      map.on(ev, function () { raiseAirportLayers(map); });
     });
+    airportMarkers = AIRPORT_MARKS.slice();
   }
 
   function refreshAirportMarkers() {
-    airportMarkers.forEach(function (a) {
-      var m = airportMarkById(a.id);
-      if (!m) return;
-      var name = terminalFullName(m);
-      a.el.setAttribute("aria-label", name + " · " + t("afpLive"));
-      a.el.setAttribute("title", name);
-      a.el.classList.toggle("on", airportBoard.id === a.id);
-    });
-    updateAirportMarkerScale();
+    var map = state.map;
+    if (!map || !airportLayerReady) return;
+    var src = map.getSource("airport-terminals-src");
+    if (src) src.setData(airportTerminalFeatures());
+    syncAirportHitTargets(map);
   }
 
   function ensureAirportPanel() {

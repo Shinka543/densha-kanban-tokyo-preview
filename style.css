@@ -2079,25 +2079,6 @@ body.walk-mode .od-lbl{display:none}
 }
 
 /* T-58: Haneda / Narita airport markers + live flight board */
-.airport-marker{
-  display:inline-flex;align-items:center;gap:2px;
-  min-height:20px;height:20px;padding:2px 5px;border-radius:999px;
-  border:1px solid rgba(125,225,255,.95);
-  background:linear-gradient(180deg,rgba(10,30,64,.96),rgba(4,12,30,.96));
-  color:#eaf9ff;font-size:10px;font-weight:800;line-height:1;white-space:nowrap;
-  box-shadow:0 0 0 1px rgba(56,189,248,.25),0 1px 4px rgba(0,0,0,.55);
-  cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;
-  animation:none;transition:none;transform:none;
-}
-.airport-marker .airport-marker-ico{font-size:11px;line-height:1}
-.airport-marker .airport-marker-lbl{letter-spacing:.01em;font-size:10px}
-.airport-marker.on{border-color:#ffd166;box-shadow:0 0 0 1px rgba(255,209,102,.45),0 1px 4px rgba(0,0,0,.55)}
-.airport-marker.maplibregl-marker{z-index:12!important}
-.airport-marker.zm-tiny{min-height:18px;height:18px;padding:1px 4px;gap:1px;font-size:9px;border-width:1px}
-.airport-marker.zm-tiny .airport-marker-ico{font-size:10px}
-.airport-marker.zm-tiny .airport-marker-lbl{font-size:9px}
-.airport-marker.zm-full{min-height:20px;height:20px;padding:2px 5px;font-size:10px}
-.airport-marker.zm-full .airport-marker-ico{font-size:11px}
 .afp-note-unassigned{color:#9fb8d6}
 .airport-flight-panel{
   position:absolute;left:8px;right:52px;z-index:38;
@@ -2157,3 +2138,10 @@ body.walk-mode .od-lbl{display:none}
 
 .spot-card .spot-actions{position:sticky;bottom:-14px;z-index:3;margin:8px -15px -14px;padding:8px 15px 12px;background:linear-gradient(180deg,rgba(10,18,36,.92),#0a1224 40%);border-top:1px solid rgba(255,196,46,.22)}
 .spot-card .spot-photo-btn img{height:132px}
+
+/* T-62: invisible tap targets for the WebGL airport terminal icons (above DOM beacons) */
+.airport-hit{
+  padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;
+  -webkit-tap-highlight-color:transparent;appearance:none;-webkit-appearance:none;
+}
+.airport-hit.maplibregl-marker{z-index:13!important}
