@@ -353,6 +353,8 @@
       hndHead: "✈ 羽田空港リアルタイム便（ODPT）", hndLoading: "ODPT取得中…",
       hndCounts: "到着 {a}便 ・ 出発 {d}便", hndArr: "到着", hndDep: "出発",
       pathwaysBadge: "♿ GTFS-Pathways 対象駅（{hubs}）",
+    pathwaysReal: "♿ GTFS-Pathways 実測（{st}）：通常 {sm}m（約{stMin}分）／エレベーター無段差 {bm}m（約{btMin}分）・EV {ev}基・改札{gt}箇所",
+    pathwaysRealNoBf: "♿ GTFS-Pathways 実測（{st}）：ホーム間 {sm}m（約{stMin}分）・EV {ev}基・改札{gt}箇所",
       stopoverSub: "途中下車", questExit: "通常ルートへ", stopoverBadge: "★ 寄り道中", stopoverExit: "寄り道解除", approxMinParen: "（約{m}分）", walkApproxM: "徒歩約{w}m", questLoopBadge: " 観光回遊", questLoopFare: "3スポット周遊", questLoopMain: "{title} ｜ 移動計 約{m}分（概算）", totalApproxMin: "計 約{m}分（概算）",
       approachNote: "📍 駅接近（{st}・約{d}）", nextDayPrefix: "翌", roleBoard: "駅看板情報の駅", lockerNone: "この駅の公式確認済みロッカー情報は未登録です", odptStatusHead: "📡 ODPT リアルタイム運行情報（実データ）", odptStatusWarn: "遅延・変更 {n}件 / 全{tot}路線", odptStatusOk: "全{tot}路線 平常運転", odptStatusOkSub: "ODPT公式運行情報を受信中。現在、大きな運転見合わせはありません。", odptKindSuspend: "運休・見合わせ", odptKindDelay: "遅延", odptKindNotice: "お知らせ", odptStatusNormalCount: "ほか{n}路線は平常運転", altDetailsSummary: "詳細情報（運行情報・バス・自転車）", altOtherLines: "その他の路線の運行情報 {n}件", altRouteLinesOk: "現在のルートの路線に遅延・変更はありません"
     },
@@ -384,6 +386,8 @@
       hndHead: "✈ Haneda Airport Live Flights (ODPT)", hndLoading: "Loading ODPT…",
       hndCounts: "{a} arrivals · {d} departures", hndArr: "Arrivals", hndDep: "Departures",
       pathwaysBadge: "♿ GTFS-Pathways Hub ({hubs})",
+    pathwaysReal: "♿ GTFS-Pathways ({st}): Standard {sm}m (~{stMin} min) / Elevator barrier-free {bm}m (~{btMin} min) · {ev} elevators · {gt} gates",
+    pathwaysRealNoBf: "♿ GTFS-Pathways ({st}): Platform walk {sm}m (~{stMin} min) · {ev} elevators · {gt} gates",
       stopoverSub: "En-Route Stopover", questExit: "Back to normal route", stopoverBadge: "★ Stopover", stopoverExit: "Clear Stopover", approxMinParen: " (~{m} min)", walkApproxM: "Walk ~{w}m", questLoopBadge: " Sightseeing loop", questLoopFare: "3-spot loop", questLoopMain: "{title} | Travel ~{m} min (est.)", totalApproxMin: "Total ~{m} min (est.)",
       approachNote: "📍 Approaching {st} (~{d})", nextDayPrefix: "+1 ", roleBoard: "Board station", lockerNone: "No verified locker info registered for this station", odptStatusHead: "📡 ODPT Live Service Status", odptStatusWarn: "{n} delays/notices / {tot} lines", odptStatusOk: "All {tot} lines normal", odptStatusOkSub: "Receiving official ODPT live service status. No major suspensions.", odptKindSuspend: "Suspended", odptKindDelay: "Delay", odptKindNotice: "Notice", odptStatusNormalCount: "{n} other lines operating normally", altDetailsSummary: "Details (service status, buses, bikes)", altOtherLines: "Service notices on other lines: {n}", altRouteLinesOk: "No delays or changes on your current route lines"
     },
@@ -415,6 +419,8 @@
       hndHead: "✈ 羽田機場即時航班（ODPT）", hndLoading: "正在取得 ODPT…",
       hndCounts: "抵達 {a}班・出發 {d}班", hndArr: "抵達", hndDep: "出發",
       pathwaysBadge: "♿ GTFS-Pathways 支援樞紐（{hubs}）",
+    pathwaysReal: "♿ GTFS-Pathways 實測（{st}）：一般 {sm}m（約{stMin}分）／無障礙電梯 {bm}m（約{btMin}分）· 電梯 {ev} 座・改札 {gt} 處",
+    pathwaysRealNoBf: "♿ GTFS-Pathways 實測（{st}）：月台步行 {sm}m（約{stMin}分）· 電梯 {ev} 座・改札 {gt} 處",
       stopoverSub: "途中順遊", questExit: "回到一般路線", stopoverBadge: "★ 順遊中", stopoverExit: "取消順遊", approxMinParen: "（約{m}分）", walkApproxM: "步行約{w}m", questLoopBadge: " 觀光周遊", questLoopFare: "3景點周遊", questLoopMain: "{title} ｜ 移動共約{m}分（估算）", totalApproxMin: "共約{m}分（估算）",
       approachNote: "📍 接近車站（{st}・約{d}）", nextDayPrefix: "次日 ", roleBoard: "目前看板車站", lockerNone: "此站尚無官方已驗證的置物櫃資料", odptStatusHead: "📡 ODPT 即時運行狀態（實際資料）", odptStatusWarn: "誤點・異動 {n}件／共 {tot} 條路線", odptStatusOk: "全 {tot} 條路線正常行駛", odptStatusOkSub: "正在接收 ODPT 官方即時運行狀態，目前無重大停駛。", odptKindSuspend: "停駛", odptKindDelay: "誤點", odptKindNotice: "運行通知", odptStatusNormalCount: "其他 {n} 條路線正常行駛", altDetailsSummary: "詳細資訊（運行狀態・公車・單車）", altOtherLines: "其他路線另有 {n} 件運行資訊", altRouteLinesOk: "目前路線所經路線無誤點・異動"
     },
@@ -446,6 +452,8 @@
       hndHead: "✈ 羽田机场实时航班（ODPT）", hndLoading: "正在获取 ODPT…",
       hndCounts: "到达 {a}班・出发 {d}班", hndArr: "到达", hndDep: "出发",
       pathwaysBadge: "♿ GTFS-Pathways 支持枢纽（{hubs}）",
+    pathwaysReal: "♿ GTFS-Pathways 实测（{st}）：普通 {sm}m（约{stMin}分）／无障碍电梯 {bm}m（约{btMin}分）· 电梯 {ev} 座・闸机 {gt} 处",
+    pathwaysRealNoBf: "♿ GTFS-Pathways 实测（{st}）：站台步行 {sm}m（约{stMin}分）· 电梯 {ev} 座・闸机 {gt} 处",
       stopoverSub: "途中顺游", questExit: "回到一般路线", stopoverBadge: "★ 顺游中", stopoverExit: "取消顺游", approxMinParen: "（约{m}分）", walkApproxM: "步行约{w}m", questLoopBadge: " 观光周游", questLoopFare: "3景点周游", questLoopMain: "{title} ｜ 移动共约{m}分（估算）", totalApproxMin: "共约{m}分（估算）",
       approachNote: "📍 接近车站（{st}・约{d}）", nextDayPrefix: "次日 ", roleBoard: "当前看板车站", lockerNone: "此站尚无官方已验证的储物柜信息", odptStatusHead: "📡 ODPT 实时运行状态（实际数据）", odptStatusWarn: "晚点・变更 {n}条／共 {tot} 条线路", odptStatusOk: "全 {tot} 条线路正常运行", odptStatusOkSub: "正在接收 ODPT 官方实时运行状态，目前无重大停运。", odptKindSuspend: "停运", odptKindDelay: "晚点", odptKindNotice: "运行通知", odptStatusNormalCount: "其他 {n} 条线路正常运行", altDetailsSummary: "详细信息（运行状态・公交・单车）", altOtherLines: "其他线路另有 {n} 条运行信息", altRouteLinesOk: "当前路线所经线路无晚点・变更"
     },
@@ -477,6 +485,8 @@
       hndHead: "✈ 하네다 공항 실시간 항공편 (ODPT)", hndLoading: "ODPT 불러오는 중…",
       hndCounts: "도착 {a}편 · 출발 {d}편", hndArr: "도착", hndDep: "출발",
       pathwaysBadge: "♿ GTFS-Pathways 대상역 ({hubs})",
+    pathwaysReal: "♿ GTFS-Pathways 실측 ({st}): 일반 {sm}m (약 {stMin}분) / 엘리베이터 배리어프리 {bm}m (약 {btMin}분) · EV {ev}대 · 개찰구 {gt}곳",
+    pathwaysRealNoBf: "♿ GTFS-Pathways 실측 ({st}): 승강장 이동 {sm}m (약 {stMin}분) · EV {ev}대 · 개찰구 {gt}곳",
       stopoverSub: "경유 관광", questExit: "일반 경로로", stopoverBadge: "★ 경유 중", stopoverExit: "경유 해제", approxMinParen: " (약 {m}분)", walkApproxM: "도보 약 {w}m", questLoopBadge: " 관광 순회", questLoopFare: "3곳 순회", questLoopMain: "{title} | 이동 약 {m}분 (추정)", totalApproxMin: "합계 약 {m}분 (추정)",
       approachNote: "📍 역 접근 ({st} · 약 {d})", nextDayPrefix: "익일 ", roleBoard: "전광판 역", lockerNone: "이 역의 공식 확인된 보관함 정보가 등록되어 있지 않습니다", odptStatusHead: "📡 ODPT 실시간 운행 정보", odptStatusWarn: "지연·변경 {n}건 / 전체 {tot}개 노선", odptStatusOk: "전체 {tot}개 노선 정상 운행", odptStatusOkSub: "ODPT 공식 실시간 운행 정보를 수신 중입니다. 현재 큰 운행 중단은 없습니다.", odptKindSuspend: "운행 중지", odptKindDelay: "지연", odptKindNotice: "운행 안내", odptStatusNormalCount: "다른 {n}개 노선 정상 운행", altDetailsSummary: "상세 정보 (운행 정보・버스・자전거)", altOtherLines: "다른 노선 운행 정보 {n}건", altRouteLinesOk: "현재 경로 노선에 지연·변경이 없습니다"
     }
@@ -1074,6 +1084,7 @@
     spotMarkers: [],
     ticMarkers: [],
     kantoTics: null,
+    pathwaysData: null,
     ticLayersReady: false,
     ticHandlersBound: false,
     trainCorridors: [],
@@ -3003,7 +3014,7 @@
   }
 
   function loadKantoTics() {
-    fetch("data/kanto-tics.json")
+    loadPathwaysData(); fetch("data/kanto-tics.json")
       .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
       .then(function (d) {
         var list = d && Array.isArray(d.centers) ? d.centers : (Array.isArray(d) ? d : []);
@@ -3359,14 +3370,81 @@
     });
   }
 
-  // Transparent transfer-time estimates (目安 / 概算 only, not official transfer schedules)
+  function normalizeJrLineForPathways(lineName) {
+    var s = String(lineName || "").replace(/^JR/, "").replace(/[（(][^）)]*[）)]/g, "").trim();
+    if (/京浜東北|根岸/.test(s)) return "京浜東北線・根岸線";
+    if (/埼京|川越/.test(s)) return "埼京線・川越線";
+    if (/中央.*総武|総武.*各駅/.test(s)) return "中央・総武各駅停車";
+    if (/中央線|中央快速/.test(s)) return "中央線快速";
+    if (/総武快速/.test(s)) return "総武快速線";
+    if (/常磐.*快速/.test(s)) return "常磐線快速";
+    if (/湘南新宿/.test(s)) return "湘南新宿ライン";
+    if (/山手/.test(s)) return "山手線";
+    if (/東海道/.test(s)) return "東海道線";
+    if (/横須賀/.test(s)) return "横須賀線";
+    if (/京葉/.test(s)) return "京葉線";
+    if (/宇都宮/.test(s)) return "宇都宮線";
+    if (/高崎/.test(s)) return "高崎線";
+    return s;
+  }
+
+  function lookupPathwaysTransfer(stName, prevRail, nextRail) {
+    var pd = state.pathwaysData && state.pathwaysData.stations;
+    if (!pd || !stName || !pd[stName]) return null;
+    var st = pd[stName];
+    var pair = null;
+    if (prevRail && nextRail && st.pairs) {
+      var la = normalizeJrLineForPathways(prevRail.line);
+      var lb = normalizeJrLineForPathways(nextRail.line);
+      if (la && lb && la !== lb) {
+        var key = la < lb ? la + "|" + lb : lb + "|" + la;
+        if (st.pairs[key]) pair = st.pairs[key];
+      }
+    }
+    if (pair) {
+      return {
+        stName: stName, exact: true,
+        sM: pair.sM != null ? pair.sM : st.stdAvgM,
+        sT: pair.sT != null ? pair.sT : st.stdAvgMin,
+        bM: pair.bM, bT: pair.bT,
+        elevators: st.elevators, gates: st.gates, pathways: st.pathways
+      };
+    }
+    return {
+      stName: stName, exact: false,
+      sM: st.stdAvgM, sT: st.stdAvgMin,
+      bM: st.bfAvgM, bT: st.bfAvgMin,
+      elevators: st.elevators, gates: st.gates, pathways: st.pathways
+    };
+  }
+
+  function loadPathwaysData() {
+    fetch("data/gtfs-pathways-6sta.json?v=20261225c")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.stations) return;
+        state.pathwaysData = d;
+        if (state.routes && state.routes.length) renderRoutePanel();
+        localizeDataPane();
+      })
+      .catch(function () {});
+  }
+
+  // Transparent transfer-time estimates (uses real ODPT GTFS-Pathways data for JR East 6 hubs when available)
   function transferEstimates(xfer, prevRail, nextRail) {
     var dist = Math.max(0, xfer.dist || 0);
     var sameStation = xfer.fromName === xfer.toName;
     var opChange = !!(prevRail && nextRail && prevRail.op !== nextRail.op);
+    var hubName = GTFS_PATHWAYS_HUBS[xfer.fromName] ? xfer.fromName : (GTFS_PATHWAYS_HUBS[xfer.toName] ? xfer.toName : null);
+    var pw = hubName ? lookupPathwaysTransfer(hubName, prevRail, nextRail) : null;
+    if (pw && sameStation && !opChange) {
+      var nMin = Math.max(1, pw.sT);
+      var bMin = pw.bT != null ? Math.max(nMin, pw.bT) : (nMin + 2);
+      return { normal: nMin, bf: bMin, pw: pw };
+    }
     var normal = Math.max(1, Math.ceil(dist / 80)) + (sameStation ? 1 : 2) + (opChange ? 1 : 0);
     var bf = Math.max(normal + 2, Math.ceil(dist / 45) + (sameStation ? 3 : 5) + (opChange ? 1 : 0));
-    return { normal: normal, bf: bf };
+    return { normal: normal, bf: bf, pw: pw };
   }
   function routeTransferMinutes(route) {
     var segs = (route && route.segments) || [];
@@ -3479,14 +3557,24 @@
       stepsEl.appendChild(div);
     } else {
       var est = transferEstimates(seg, ctx.prevRail, ctx.nextRail);
-      var isPw = !!(GTFS_PATHWAYS_HUBS[seg.fromName] || GTFS_PATHWAYS_HUBS[seg.toName]);
+      var pwHub = GTFS_PATHWAYS_HUBS[seg.fromName] ? seg.fromName : (GTFS_PATHWAYS_HUBS[seg.toName] ? seg.toName : null);
+      var walkDist = (est.pw && seg.fromName === seg.toName && !(ctx.prevRail && ctx.nextRail && ctx.prevRail.op !== ctx.nextRail.op)) ? est.pw.sM : seg.dist;
+      var pwHtml = "";
+      if (est.pw) {
+        var pwTxt = est.pw.bM != null
+          ? t("pathwaysReal", { st: trSt(est.pw.stName), sm: est.pw.sM, stMin: est.pw.sT, bm: est.pw.bM, btMin: est.pw.bT, ev: est.pw.elevators, gt: est.pw.gates })
+          : t("pathwaysRealNoBf", { st: trSt(est.pw.stName), sm: est.pw.sM, stMin: est.pw.sT, ev: est.pw.elevators, gt: est.pw.gates });
+        pwHtml = '<span class="pathways-badge pathways-detail">' + escHtml(pwTxt) + '</span>';
+      } else if (pwHub) {
+        pwHtml = '<span class="pathways-badge">' + escHtml(t("pathwaysBadge", { hubs: trSt(pwHub) })) + '</span>';
+      }
       var w = document.createElement("div");
       w.className = "step-walk";
       w.innerHTML =
-        '<span>' + escHtml(t("xferWalk", { d: seg.dist, a: trSt(seg.fromName), b: trSt(seg.toName) })) + '</span>' +
+        '<span>' + escHtml(t("xferWalk", { d: walkDist, a: trSt(seg.fromName), b: trSt(seg.toName) })) + '</span>' +
         '<span class="walk-normal-note">' + escHtml(t("xferNormal", { m: est.normal })) + '</span>' +
         '<span class="walk-bf-note">' + escHtml(t("xferBf", { m: est.bf })) + '</span>' +
-        (isPw ? '<span class="pathways-badge">♿ 歩行空間ネットワーク / GTFS-Pathways 対象駅</span>' : '');
+        pwHtml;
       stepsEl.appendChild(w);
     }
   }
@@ -4520,63 +4608,63 @@
   }
 
 
-  // ---- T-46: data tab localization ----
+  // ---- T-46 & #51: data tab localization (5 languages, up-to-date real counts) ----
   var DATA_I18N = {
-    ja: ["データの掛け合わせ構成（マルチモーダル観光回遊）", "鉄道・歩行空間・代替モビリティ・日英観光データを3D地図上で統合し、「旅の回遊性向上」と「突発的な交通空白（遅延）の観光リカバリー」を同時に実現します。",
+    ja: ["データの掛け合わせ構成（マルチモーダル観光回遊）", "鉄道・歩行空間・代替モビリティ・5言語観光データを3D地図上で統合し、「旅の回遊性向上」と「突発的な交通空白（遅延）の観光リカバリー」を同時に実現します。",
       "稼働中", "関東鉄道路線網・2,567駅ルート探索", "最速・乗換少・スーツケース徒歩少の3プロファイルと、複数スポット周遊クエスト・途中下車ルートをリアルタイム計算。",
-      "リアルタイム駅看板情報・運行状況", "ODPT由来のリアルタイム運行情報とYahoo!路線情報から、平常運転／遅延を正確に反映。仮想遅延テストは実運行と明確に分離。",
-      "日英バイリンガル観光回遊・JNTO認定 観光案内所（関東全域 288拠点）", "11主要スポットの4テーマ回遊ループ、途中下車提案、遅延待ち時間スポットに加え、JNTO認定 観光案内所（関東全域 288拠点：東京125・千葉41・神奈川40・埼玉26・栃木24・群馬16・茨城16）を営業時間・多言語対応とともに統合。",
-      "対象駅対応 / API準備中", "歩行空間ネットワーク・バリアフリー乗換", "JR東日本6大拠点（東京・新宿・池袋・渋谷・品川・高輪ゲートウェイ）を対象駅として明示。乗換徒歩距離とスーツケース概算時間を算出。",
+      "リアルタイム駅看板情報・運行状況", "ODPT由来のリアルタイム運行情報から平常運転／遅延を15秒ごとに駅小看板へ反映。仮想遅延テストは実運行と明確に分離。",
+      "5言語観光スポット49選・JNTO観光案内所288拠点・マンホールカード366種", "関東49観光スポット（営業時間・公式サイト付）・4テーマ回遊ループ・途中下車提案に加え、JNTO認定観光案内所288拠点と関東マンホールカード366種を5言語で統合。",
+      "LIVE / 6大駅統合済", "JR東日本6大駅 歩行空間ネットワーク・バリアフリー乗換", "ODPT Challenge 2026 公式 GTFS-Pathways（v20261208）を統合。東京・新宿・池袋・渋谷・品川・高輪ゲートウェイの64ホーム・6,989経路・エレベーター107基・改札61箇所から通常／車いす・スーツケース乗換距離と所要時間を実測算出。",
       "ODPT 接続中", "odpt:Train ＋ 実時刻表ハイブリッド", "リアルタイム在線列車 ＋ 時刻表ベース推定（全関東16社局）", "ODPT Challenge 2026 API（Cloudflare Worker プロキシ経由）から実在列車位置・運行状況を取得しています。",
-      "羽田空港リアルタイム発着便", "羽田空港（HND）の到着・出発フライト情報を取得しています。",
-      "LIVE / 静的確認済", "都営バス LIVE・シェアサイクル GBFS・関東郊外 GTFS-Flex", "都営バス（リアルタイム位置）・docomo / HELLO CYCLING（GBFS ポート空き状況）・瑞穂町／川越市 GTFS-Flex を統合。",
+      "羽田・成田空港リアルタイム発着便", "羽田（HND）・成田（NRT）空港の到着・出発フライト情報を取得しています。",
+      "LIVE / 静的確認済", "都営バス・関東バス・シェアサイクル・コンビニ／スーパー17,719件", "都営バス（リアルタイム位置）・関東バス（リアルタイム時刻表）・docomo / HELLO CYCLING（GBFS）・関東コンビニ／スーパー17,719件・公衆トイレ・瑞穂町／川越市 GTFS-Flex を統合。",
       "多言語辞書・地図データ出典", "稼働中（LIVE）",
       "ハイブリッド稼働中：リアルタイム {n}列車（JR東日本・東武・京王・京急・都営）＋ 実時刻表ベース推定 {h}列車（西武・東京メトロ・東急・小田急・京成ほか11社局、遅延時は運行情報で補正）・運行情報{s}件。",
-      "羽田空港（HND）リアルタイム発着情報：到着 {a}便 / 出発 {d}便（鉄道＋航空の連携）。", "次の到着便", "次の出発便"],
-    en: ["Combined data architecture (multimodal sightseeing)", "Integrates rail, pedestrian space, alternative mobility and Japanese/English tourism data on a 3D map, improving trip circulation and helping recover sightseeing during sudden disruptions (delays).",
+      "羽田（HND）・成田（NRT）リアルタイム発着情報：到着 {a}便 / 出発 {d}便（鉄道＋航空の連携）。", "次の到着便", "次の出発便"],
+    en: ["Combined data architecture (multimodal sightseeing)", "Integrates rail, pedestrian space, alternative mobility and 5-language tourism data on a 3D map, improving trip circulation and helping recover sightseeing during sudden disruptions (delays).",
       "Active", "Kanto rail network · route search across 2,567 stations", "Computes routes in real time for 3 profiles (fastest, fewest transfers, least suitcase walking), multi-spot sightseeing quests and stopover routes.",
-      "Live station board & service status", "Reflects normal service / delays accurately from ODPT-based real-time service information and Yahoo! Transit. Simulated delay tests are clearly separated from real operations.",
-      "Bilingual sightseeing & JNTO-certified Tourist Information Centers (288 across Kanto)", "Besides 4 themed loops for 11 major spots, stopover suggestions and spots for delay waiting time, integrates 288 JNTO-certified TICs across Kanto (Tokyo 125, Chiba 41, Kanagawa 40, Saitama 26, Tochigi 24, Gunma 16, Ibaraki 16) with opening hours and language support.",
-      "Supported stations / API in preparation", "Pedestrian network & barrier-free transfers", "Lists 6 major JR East hubs (Tokyo, Shinjuku, Ikebukuro, Shibuya, Shinagawa, Takanawa Gateway). Estimates transfer walking distance and suitcase time.",
+      "Live station board & service status", "Reflects normal service and delays from ODPT real-time feeds on the mini station board (refreshed every 15s). Simulated delay tests are clearly separated from real operations.",
+      "49 sightseeing spots · 288 JNTO TICs · 366 Kanto Manhole Cards", "Integrates 49 Kanto sightseeing spots (with opening hours & official links), 4 themed loops, stopover suggestions, 288 JNTO-certified Tourist Information Centers and 366 Kanto Manhole Cards across 5 languages.",
+      "LIVE / 6 Hubs Integrated", "JR East 6-Hub Pedestrian Network & Barrier-Free Transfers", "Powered by official ODPT Challenge 2026 JR East GTFS-Pathways (v20261208) covering Tokyo, Shinjuku, Ikebukuro, Shibuya, Shinagawa & Takanawa Gateway: 64 platforms, 6,989 pathways, 107 elevators & 61 fare gates for real standard vs. elevator barrier-free transfer distances and times.",
       "ODPT connecting", "odpt:Train + real timetable hybrid", "Live trains + timetable-based estimates (16 Kanto operators)", "Fetching live train positions and service status from the ODPT Challenge 2026 API (via Cloudflare Worker proxy).",
-      "Haneda Airport live arrivals & departures", "Fetching arrival and departure flight information for Haneda Airport (HND).",
-      "LIVE / statically verified", "Toei Bus LIVE · shared bikes GBFS · suburban Kanto GTFS-Flex", "Integrates Toei Bus (live positions), docomo / HELLO CYCLING (GBFS port availability) and Mizuho Town / Kawagoe GTFS-Flex.",
-      "Multilingual dictionary & map data sources", "Active (LIVE)",
-      "Hybrid active: {n} live trains (JR East, Tobu, Keio, Keikyu, Toei) + {h} timetable-estimated trains (Seibu, Tokyo Metro, Tokyu, Odakyu, Keisei and 11 more operators, delay-corrected from service notices) · {s} service notices.",
-      "Haneda (HND) live flights: {a} arrivals / {d} departures (rail + air integration).", "Next arrivals", "Next departures"],
-    "zh-TW": ["資料整合架構（多模式觀光遊覽）", "在 3D 地圖上整合鐵道、步行空間、替代移動方式與日英語觀光資料，同時提升「旅途的遊覽便利性」並在突發交通中斷（誤點）時協助觀光行程補救。",
-      "運作中", "關東鐵路路網・2,567 站路線搜尋", "即時計算最快速、最少轉乘、最少行李箱步行 3 種模式，以及多景點巡遊任務與中途下車路線。",
-      "即時車站看板資訊・營運狀況", "依據源自 ODPT 的即時營運資訊與 Yahoo!路線資訊，準確反映正常行駛／誤點。模擬誤點測試與實際營運明確區分。",
-      "日英雙語觀光遊覽・JNTO 認證觀光案內所（關東全域 288 處）", "除了 11 個主要景點的 4 種主題巡遊路線、中途下車建議、誤點等待時間景點外，也整合 JNTO 認證觀光案內所（關東全域 288 處：東京 125・千葉 41・神奈川 40・埼玉 26・栃木 24・群馬 16・茨城 16）及其營業時間與多語言支援。",
-      "支援對象車站 / API 準備中", "步行空間網路・無障礙轉乘", "列出 JR 東日本 6 大據點（東京・新宿・池袋・澀谷・品川・高輪 Gateway）為支援車站，計算轉乘步行距離與行李箱概估時間。",
+      "Haneda & Narita live airport flights", "Fetching arrival and departure flight info for Haneda (HND) & Narita (NRT).",
+      "LIVE / Static verified", "Toei Bus · Kanto Bus · Bike Share GBFS · 17,719 Stores", "Integrates Toei Bus live locations, Kanto Bus live timetables, docomo / HELLO CYCLING (GBFS), 17,719 Kanto convenience stores & supermarkets, public toilets and Mizuho / Kawagoe GTFS-Flex.",
+      "Multilingual dictionary & map attributions", "Active (LIVE)",
+      "Hybrid active: {n} live trains (JR East, Tobu, Keio, Keikyu, Toei) + {h} timetable-based estimates (Seibu, Tokyo Metro, Tokyu, Odakyu, Keisei & 11 more, delay-corrected) · {s} status items.",
+      "Haneda (HND) & Narita (NRT) live flights: {a} arrivals / {d} departures (rail + air integration).", "Next arrivals", "Next departures"],
+    "zh-TW": ["資料串接架構（多運具觀光回遊）", "在 3D 地圖上整合鐵路、站內步行空間、替代移動與五語觀光資料，同時實現「提升旅遊回遊性」與「突發延誤時的觀光備案」。",
+      "運作中", "關東鐵路路網・2,567 站路線規劃", "即時計算最速、少轉乘、行李箱少步行三種模式，以及多景點主題回遊任務與順遊路線。",
+      "即時車站小看板・運行狀況", "串接 ODPT 即時運行情報，每 15 秒更新車站小看板準點與延誤狀態；模擬延誤測試與實際運行明確區隔。",
+      "五語 49 景點・JNTO 觀光案內所 288 處・關東人孔蓋卡 366 款", "整合關東 49 個主要景點（含五語營業時間與官網）、4 大主題回遊與順遊推薦、288 處 JNTO 認證觀光案內所及 366 款關東人孔蓋卡。",
+      "LIVE / 6 大站實測已接入", "JR 東日本 6 大站步行空間網路・無障礙轉乘", "已接入 ODPT Challenge 2026 官方 JR 東日本 GTFS-Pathways（v20261208），涵蓋東京、新宿、池袋、澀谷、品川、高輪 Gateway 共 64 月台、6,989 條路徑、107 座電梯、61 處改札，實測計算一般與電梯無障礙轉乘距離與時間。",
       "ODPT 連線中", "odpt:Train ＋ 實際時刻表混合", "即時在線列車 ＋ 時刻表推算（關東全部 16 家業者）", "正從 ODPT Challenge 2026 API（經 Cloudflare Worker 代理）取得實際列車位置與營運狀況。",
-      "羽田機場即時到離站航班", "正在取得羽田機場（HND）的抵達・出發航班資訊。",
-      "LIVE / 靜態確認完成", "都營巴士 LIVE・共享單車 GBFS・關東近郊 GTFS-Flex", "整合都營巴士（即時位置）、docomo / HELLO CYCLING（GBFS 站點空位狀況）與瑞穗町／川越市 GTFS-Flex。",
-      "多語言辭典・地圖資料來源", "運作中（LIVE）",
-      "混合模式運作中：即時列車 {n} 班（JR 東日本・東武・京王・京急）＋ 實際時刻表推算 {h} 班（西武・東京 Metro・都營・東急・小田急・京成等 12 家業者）・營運資訊 {s} 件。",
-      "羽田機場（HND）即時航班資訊：抵達 {a} 班 / 出發 {d} 班（鐵道＋航空整合）。", "即將抵達", "即將出發"],
-    "zh-CN": ["数据整合架构（多模式旅游游览）", "在 3D 地图上整合铁路、步行空间、替代出行方式与日英语旅游数据，同时提升“旅途的游览便利性”并在突发交通中断（晚点）时协助旅游行程补救。",
-      "运行中", "关东铁路路网・2,567 站路线搜索", "实时计算最快速、最少换乘、最少行李箱步行 3 种模式，以及多景点巡游任务与中途下车路线。",
-      "实时车站看板信息・运营状况", "依据源自 ODPT 的实时运营信息与 Yahoo!路线信息，准确反映正常运行／晚点。模拟晚点测试与实际运营明确区分。",
-      "日英双语旅游游览・JNTO 认证旅游咨询处（关东全域 288 处）", "除了 11 个主要景点的 4 种主题巡游路线、中途下车建议、晚点等待时间景点外，也整合 JNTO 认证旅游咨询处（关东全域 288 处：东京 125・千叶 41・神奈川 40・埼玉 26・栃木 24・群马 16・茨城 16）及其营业时间与多语言支持。",
-      "支持对象车站 / API 准备中", "步行空间网络・无障碍换乘", "列出 JR 东日本 6 大枢纽（东京・新宿・池袋・涩谷・品川・高轮 Gateway）为支持车站，计算换乘步行距离与行李箱估算时间。",
+      "羽田・成田機場即時起降航班", "正在取得羽田（HND）與成田（NRT）機場的即時抵達與出發航班資訊。",
+      "LIVE / 靜態確認", "都營巴士・關東巴士・共享單車・便利商店／超市 17,719 筆", "整合都營巴士即時動態、關東巴士即時時刻表、docomo / HELLO CYCLING（GBFS）、關東便利商店／超市 17,719 筆、公廁與瑞穗町／川越市 GTFS-Flex。",
+      "多語辭典・地圖資料出處", "運作中（LIVE）",
+      "混合模式運作中：即時 {n} 班列車（JR 東日本、東武、京王、京急、都營）＋ 時刻表推算 {h} 班（西武、東京 Metro、東急、小田急、京成等 11 家業者，延誤時自動補正）・運行情報 {s} 筆。",
+      "羽田（HND）・成田（NRT）即時航班：抵達 {a} 班 / 出發 {d} 班（鐵路＋航空整合）。", "接下來抵達", "接下來出發"],
+    "zh-CN": ["数据串联架构（多运具观光回游）", "在 3D 地图上整合铁路、站内步行空间、替代出行与五语观光数据，同时实现「提升旅游回游性」与「突发延误时的观光恢复」。",
+      "运行中", "关东铁路路网・2,567 站路线规划", "实时计算最快、少换乘、行李箱少步行三种模式，以及多景点主题回游任务与顺游路线。",
+      "实时车站小看板・运行状况", "对接 ODPT 实时运行信息，每 15 秒更新车站小看板准点与延误状态；模拟延误测试与实际运行明确区隔。",
+      "五语 49 景点・JNTO 旅游咨询处 288 处・关东井盖卡 366 款", "整合关东 49 个主要景点（含五语营业时间与官网）、4 大主题回游与顺游推荐、288 处 JNTO 认证旅游咨询处及 366 款关东井盖卡。",
+      "LIVE / 6 大站实测已接入", "JR 东日本 6 大站步行空间网络・无障碍换乘", "已接入 ODPT Challenge 2026 官方 JR 东日本 GTFS-Pathways（v20261208），覆盖东京、新宿、池袋、涩谷、品川、高轮 Gateway 共 64 站台、6,989 条路径、107 座电梯、61 处闸机，实测计算普通与电梯无障碍换乘距离及时间。",
       "ODPT 连接中", "odpt:Train ＋ 实际时刻表混合", "实时在线列车 ＋ 时刻表推算（关东全部 16 家运营商）", "正从 ODPT Challenge 2026 API（经 Cloudflare Worker 代理）获取实际列车位置与运营状况。",
-      "羽田机场实时进出港航班", "正在获取羽田机场（HND）的到达・出发航班信息。",
-      "LIVE / 静态确认完成", "都营巴士 LIVE・共享单车 GBFS・关东近郊 GTFS-Flex", "整合都营巴士（实时位置）、docomo / HELLO CYCLING（GBFS 站点空位状况）与瑞穗町／川越市 GTFS-Flex。",
-      "多语言词典・地图数据来源", "运行中（LIVE）",
-      "混合模式运行中：实时列车 {n} 班（JR 东日本・东武・京王・京急）＋ 实际时刻表推算 {h} 班（西武・东京 Metro・都营・东急・小田急・京成等 12 家运营商）・运营信息 {s} 件。",
-      "羽田机场（HND）实时航班信息：到达 {a} 班 / 出发 {d} 班（铁路＋航空整合）。", "即将到达", "即将出发"],
-    ko: ["데이터 통합 구성(멀티모달 관광 회유)", "철도·보행 공간·대체 이동수단·일본어/영어 관광 데이터를 3D 지도에 통합하여 '여행 회유성 향상'과 갑작스러운 교통 공백(지연) 시의 관광 복구를 동시에 실현합니다.",
-      "가동 중", "간토 철도 노선망 · 2,567개 역 경로 탐색", "최단 시간·최소 환승·캐리어 도보 최소의 3가지 프로필과 여러 명소 순회 퀘스트·중간 하차 경로를 실시간 계산합니다.",
-      "실시간 역 안내판 정보 · 운행 상황", "ODPT 기반 실시간 운행 정보와 Yahoo! 노선 정보로 정상 운행／지연을 정확히 반영합니다. 가상 지연 테스트는 실제 운행과 명확히 구분됩니다.",
-      "일본어·영어 관광 회유 · JNTO 인증 관광안내소(간토 전역 288곳)", "주요 명소 11곳의 4가지 테마 순회 루프, 중간 하차 제안, 지연 대기 시간용 명소에 더해 JNTO 인증 관광안내소(간토 전역 288곳: 도쿄 125·지바 41·가나가와 40·사이타마 26·도치기 24·군마 16·이바라키 16)를 영업시간과 다국어 지원과 함께 통합합니다.",
-      "대상 역 지원 / API 준비 중", "보행 공간 네트워크 · 배리어프리 환승", "JR 동일본 6대 거점(도쿄·신주쿠·이케부쿠로·시부야·시나가와·다카나와 게이트웨이)을 대상 역으로 표시합니다. 환승 도보 거리와 캐리어 예상 시간을 산출합니다.",
+      "羽田・成田机场实时起降航班", "正在获取羽田（HND）与成田（NRT）机场的实时抵达与出发航班信息。",
+      "LIVE / 静态确认", "都营公交・关东公交・共享单车・便利店／超市 17,719 条", "整合都营公交实时动态、关东公交实时时刻表、docomo / HELLO CYCLING（GBFS）、关东便利店／超市 17,719 条、公厕及瑞穗町／川越市 GTFS-Flex。",
+      "多语词典・地图数据来源", "运行中（LIVE）",
+      "混合模式运行中：实时 {n} 班列车（JR 东日本、东武、京王、京急、都营）＋ 时刻表推算 {h} 班（西武、东京 Metro、东急、小田急、京成等 11 家运营商，延误时自动校正）・运行信息 {s} 条。",
+      "羽田（HND）・成田（NRT）实时航班：抵达 {a} 班 / 出发 {d} 班（铁路＋航空联动）。", "即将抵达", "即将出发"],
+    ko: ["데이터 결합 구성(멀티모달 관광 순환)", "철도·역내 보행 공간·대체 모빌리티·5개 국어 관광 데이터를 3D 지도 위에 통합해 여행 순환성 향상과 돌발 지연 시 관광 복구를 동시에 구현합니다.",
+      "가동 중", "간토 철도 노선망 · 2,567역 경로 탐색", "최단 시간·최소 환승·캐리어 최소 도보 3가지 모드와 다중 명소 순환 퀘스트·경유 경로를 실시간 계산합니다.",
+      "실시간 역 전광판 · 운행 현황", "ODPT 실시간 운행 정보를 15초마다 미니 역 전광판에 반영합니다. 가상 지연 테스트는 실제 운행과 명확히 분리됩니다.",
+      "5개 국어 49개 명소 · JNTO 관광안내소 288곳 · 간토 맨홀카드 366종", "간토 49개 주요 명소(영업시간·공식 링크 포함), 4가지 테마 순환, 경유 추천에 더해 JNTO 인증 관광안내소 288곳과 간토 맨홀카드 366종을 5개 국어로 통합했습니다.",
+      "LIVE / 6대 역 실측 연동 완료", "JR 동일본 6대 역 보행 공간 네트워크 · 배리어프리 환승", "ODPT Challenge 2026 공식 JR 동일본 GTFS-Pathways(v20261208) 연동 완료. 도쿄·신주쿠·이케부쿠로·시부야·시나가와·다카나와 게이트웨이 64개 승강장, 6,989개 경로, 엘리베이터 107대, 개찰구 61곳을 기반으로 일반 및 엘리베이터 배리어프리 환승 거리·시간을 실측 산출합니다.",
       "ODPT 연결 중", "odpt:Train ＋ 실제 시간표 하이브리드", "실시간 운행 열차 ＋ 시간표 기반 추정(간토 16개 사업자)", "ODPT Challenge 2026 API(Cloudflare Worker 프록시 경유)에서 실제 열차 위치와 운행 상황을 가져오고 있습니다.",
-      "하네다 공항 실시간 도착·출발 항공편", "하네다 공항(HND)의 도착·출발 항공편 정보를 가져오고 있습니다.",
-      "LIVE / 정적 확인 완료", "도영 버스 LIVE · 공유 자전거 GBFS · 간토 교외 GTFS-Flex", "도영 버스(실시간 위치), docomo / HELLO CYCLING(GBFS 포트 여유 현황), 미즈호정／가와고에시 GTFS-Flex를 통합합니다.",
+      "하네다·나리타 공항 실시간 도착·출발 항공편", "하네다(HND)·나리타(NRT) 공항의 도착·출발 항공편 정보를 가져오고 있습니다.",
+      "LIVE / 정적 확인 완료", "도영 버스 · 간토 버스 · 공유 자전거 · 편의점／마트 17,719곳", "도영 버스 실시간 위치, 간토 버스 실시간 시간표, docomo / HELLO CYCLING(GBFS), 간토 편의점·마트 17,719곳, 공중화장실, 미즈호정／가와고에시 GTFS-Flex를 통합했습니다.",
       "다국어 사전 · 지도 데이터 출처", "가동 중(LIVE)",
-      "하이브리드 가동 중: 실시간 {n}열차(JR 동일본·도부·게이오·게이큐) ＋ 실제 시간표 기반 추정 {h}열차(세이부·도쿄메트로·도영·도큐·오다큐·게이세이 외 12개 사업자) · 운행 정보 {s}건.",
-      "하네다(HND) 실시간 항공편: 도착 {a}편 / 출발 {d}편(철도＋항공 연계).", "다음 도착편", "다음 출발편"]
+      "하이브리드 가동 중: 실시간 {n}열차(JR 동일본·도부·게이오·게이큐·도영) ＋ 실제 시간표 기반 추정 {h}열차(세이부·도쿄메트로·도큐·오다큐·게이세이 외 11개 사업자, 지연 시 보정) · 운행 정보 {s}건.",
+      "하네다(HND)·나리타(NRT) 실시간 항공편: 도착 {a}편 / 출발 {d}편(철도＋항공 연계).", "다음 도착편", "다음 출발편"]
   };
   function dt(i, params) {
     var arr = DATA_I18N[currentLang] || DATA_I18N.ja;

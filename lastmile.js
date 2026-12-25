@@ -1388,6 +1388,7 @@ function busStopLabel(ja, en) {
       bBus.classList.toggle("on", busState.on);
       bBus.setAttribute("aria-pressed", busState.on ? "true" : "false");
       bBus.title = lt("btnBus");
+      bBus.setAttribute("aria-label", lt("btnBus"));
       var lbl = bBus.querySelector(".lm-lbl");
       if (lbl) lbl.textContent = lt("btnBus");
     }
@@ -1397,7 +1398,9 @@ function busStopLabel(ja, en) {
       bBike.classList.toggle("loading", !!bikeState.loading);
       bBike.classList.toggle("err", bikeState.on && bikeState.error && !bikeState.loading);
       bBike.setAttribute("aria-pressed", bikeState.on ? "true" : "false");
-      bBike.title = bikeState.loading ? lt("bikeLoading") : (bikeState.error ? lt("bikeErr") : lt("btnBike"));
+      var bikeLbl = bikeState.loading ? lt("bikeLoading") : (bikeState.error ? lt("bikeErr") : lt("btnBike"));
+      bBike.title = bikeLbl;
+      bBike.setAttribute("aria-label", bikeLbl);
       var blbl = bBike.querySelector(".lm-lbl");
       if (blbl) blbl.textContent = lt("btnBike");
     }
