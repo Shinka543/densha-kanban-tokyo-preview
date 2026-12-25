@@ -6370,11 +6370,23 @@
       cb.setAttribute("aria-label", t("copyCoord"));
     }
   }
+  // T-64: keep --walk-card-clear = distance from the viewport bottom to the
+  // top of the walking card, so the mini station board stacks above it.
+  function syncWalkCardClear() {
+    var el = $("walkCard");
+    var px = 0;
+    if (el && !el.hidden && walkState.active) {
+      var r = el.getBoundingClientRect();
+      if (r.height > 0) px = Math.max(0, Math.round(window.innerHeight - r.top));
+    }
+    document.documentElement.style.setProperty("--walk-card-clear", px + "px");
+  }
   function ensureWalkCard() {
     var el = $("walkCard");
     if (el) return el;
     el = document.createElement("section");
     el.id = "walkCard"; el.className = "walk-card"; el.hidden = true;
+    if (window.ResizeObserver) { try { new ResizeObserver(function () { syncWalkCardClear(); }).observe(el); } catch (e) {} }
     el.setAttribute("role", "status");
     ($("appShell") || document.body).appendChild(el);
     return el;
@@ -6435,6 +6447,7 @@
     walkState.markers = []; walkState.timeEl = null;
     document.body.classList.remove("walk-mode");
     var el = $("walkCard"); if (el) { el.hidden = true; el.classList.remove("is-expanded"); }
+    syncWalkCardClear();
     var map = state.map;
     if (map && map.getSource("walk-src")) {
       map.getSource("walk-src").setData({ type: "FeatureCollection", features: [] });
@@ -6576,6 +6589,7 @@
     });
     if (walkState.timeEl && res && !walkState.combo) walkState.timeEl.textContent = t("walkMinLabel", { n: res.minutes });
     if (res && walkState.busStop) fillWalkBusHint();
+    syncWalkCardClear();
   }
   function setWalkSheet(open) {
     walkState.sheetOpen = !!open;
@@ -6589,6 +6603,8 @@
     }
     var body = el.querySelector(".walk-detail-body");
     if (body && walkState.sheetOpen) body.scrollTop = 0;
+    syncWalkCardClear();
+    setTimeout(syncWalkCardClear, 240);
   }
   // One-line summary of the currently selected option (collapsed footer).
   function walkBriefText() {
