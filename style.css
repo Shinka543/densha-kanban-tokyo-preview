@@ -2041,6 +2041,8 @@ body.walk-mode .od-lbl{display:none}
 
 /* T-54: walking card = thin default summary bar + expandable ~40% scrollable detail drawer */
 .walk-card.walk-sheet{display:flex;flex-direction:column;padding:7px 10px 8px;overflow:hidden;box-sizing:border-box;transition:height .18s ease}
+/* T-55: .walk-sheet{display:flex} above tied .walk-card[hidden] on specificity and came later, so a closed card stayed visible. */
+.walk-card.walk-sheet[hidden],.walk-card[hidden]{display:none!important}
 .walk-card.walk-sheet .walk-grab{display:none;width:38px;height:4px;border-radius:99px;background:rgba(148,163,184,.75);margin:0 auto 5px;flex:0 0 auto;cursor:pointer}
 .walk-card.walk-sheet.is-expanded .walk-grab{display:block}
 .walk-card.walk-sheet .walk-head{display:flex;align-items:center;gap:6px;flex:0 0 auto;cursor:pointer}
@@ -2049,7 +2051,7 @@ body.walk-mode .od-lbl{display:none}
 .walk-card.walk-sheet .walk-sub{font-size:12px;line-height:1.35}
 .walk-card.walk-sheet .walk-sheet-toggle{flex:0 0 auto;padding:5px 10px;border-radius:999px;border:1px solid rgba(56,189,248,.8);background:rgba(8,47,73,.9);color:#e0f2fe;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;line-height:1.2}
 .walk-card.walk-sheet.is-expanded .walk-sheet-toggle{border-color:rgba(147,197,253,.9);background:#1d4ed8;color:#fff}
-.walk-card.walk-sheet .walk-close{position:static;flex:0 0 auto;width:28px;height:28px;padding:0;border-radius:50%;font-size:17px;line-height:28px;text-align:center}
+.walk-card.walk-sheet .walk-close{position:static;flex:0 0 auto;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border-radius:50%;font-size:20px;line-height:36px;text-align:center;touch-action:manipulation}
 .walk-card.walk-sheet .walk-combo-btns{flex:0 0 auto;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-top:6px;padding-bottom:1px}
 .walk-card.walk-sheet .walk-combo-btns::-webkit-scrollbar{display:none}
 .walk-card.walk-sheet .walk-combo-btn{flex:0 0 auto;white-space:nowrap;padding:4px 10px}

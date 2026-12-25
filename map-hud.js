@@ -6138,7 +6138,7 @@
     walkState.markers.forEach(function (m) { m.remove(); });
     walkState.markers = []; walkState.timeEl = null;
     document.body.classList.remove("walk-mode");
-    var el = $("walkCard"); if (el) el.hidden = true;
+    var el = $("walkCard"); if (el) { el.hidden = true; el.classList.remove("is-expanded"); }
     var map = state.map;
     if (map && map.getSource("walk-src")) {
       map.getSource("walk-src").setData({ type: "FeatureCollection", features: [] });
@@ -6198,6 +6198,8 @@
     return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
   }
   function renderWalkBar() {
+    // T-55: never re-show a card the user already closed (stale async redraw).
+    if (!walkState.active) return;
     var el = ensureWalkCard();
     var res = walkState.result;
     var names = walkOriginName() + " → " + walkDestName();
