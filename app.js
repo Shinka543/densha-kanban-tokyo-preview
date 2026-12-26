@@ -8,11 +8,11 @@
   var YAHOO_MAX_AGE = 60 * 60000; // status.json の Yahoo!路線情報がこれより古いときは使わない
   var ROWS = 2; // 先発 + 次発のみ表示
   var BOARD_UI = {
-    ja: { searchNone: "一致する駅がありません", searchMore: "ほか {n} 件。駅名や会社名を追加して絞り込んでください。", searchLines: "路線をタップして選択", cdMin: "あと {n} 分", cdDue: "まもなく", majorGrp: "首都圏の主要会社", otherGrp: "その他", colType: "種別", colDest: "行先", colTime: "時分", colNote: "お知らせ", ended: "本日の運転は終了しました", noData: "この駅の時刻表データがありません", loadErr: "時刻表データを読み込めませんでした", nextDay: "翌", normal: "平常運転", wd: "平日ダイヤ", sat: "土休日ダイヤ（土曜）", hol: "土休日ダイヤ", manual: "（手動切替）", late: "（前日ダイヤの深夜列車）", schedNote: "発車時刻は遅れを加えた見込み時刻", delayData: "遅延データ {t}・{src}", delayOld: "古いため列車ごとの遅れは表示していません", delayErr: "リアルタイムデータを一時的に取得できません・遅れ情報なし・時刻表の予定時刻で表示", srcDirect: "リアルタイム運行情報・直接取得", srcDirectNone: "リアルタイム運行情報・直接取得・運行情報なし", srcActions: "GitHub Actions 経由・5分ごと", delayMin: "約{m}分遅れ", toCut: "{s}まで", histEmpty: "まだ履歴がありません", favEmpty: "よく使う駅を登録すると、ここに表示されます（最大4件）", favAdd: "よく使う登録", favAdded: "登録済み", moreLines: "　ほか{n}路線" },
-    en: { searchNone: "No matching stations", searchMore: "{n} more. Add a station or operator name to narrow results.", searchLines: "Tap a line to choose", cdMin: "in {n} min", cdDue: "Due", majorGrp: "Major Kanto Operators", otherGrp: "Others", colType: "Type", colDest: "Destination", colTime: "Time", colNote: "Notice", ended: "Service has ended for today", noData: "No timetable data for this station", loadErr: "Failed to load timetable data", nextDay: "+1 ", normal: "Normal Service", wd: "Weekday Timetable", sat: "Weekend Timetable (Sat)", hol: "Weekend/Holiday Timetable", manual: " (Manual)", late: " (Late-night service)", schedNote: "Times include delay (expected)", delayData: "Delay data {t} · {src}", delayOld: "Per-train delays hidden because the data is old", delayErr: "Real-time data temporarily unavailable · no delay info · showing scheduled times", srcDirect: "Real-time service info, direct", srcDirectNone: "Real-time service info, direct, no notices", srcActions: "Via GitHub Actions, every 5 min", delayMin: "~{m}m delay", toCut: "To {s}", histEmpty: "No history yet", favEmpty: "Register favorite stations to show them here (max 4)", favAdd: "Add favorite", favAdded: "Registered", moreLines: " +{n} lines" },
-    "zh-TW": { searchNone: "找不到符合的車站", searchMore: "還有 {n} 筆，請加上站名或公司名稱縮小範圍。", searchLines: "點選路線以切換", cdMin: "還有 {n} 分", cdDue: "即將發車", majorGrp: "首都圈主要鐵道", otherGrp: "其他", colType: "車種", colDest: "開往", colTime: "時間", colNote: "備註", ended: "本日班次已結束", noData: "此站無時刻表資料", loadErr: "無法載入時刻表資料", nextDay: "次日 ", normal: "正常行駛", wd: "平日時刻表", sat: "假日時刻表（週六）", hol: "假日時刻表", manual: "（手動切換）", late: "（前日深夜班次）", schedNote: "發車時間為含延誤之預計時間", delayData: "延誤資料 {t}・{src}", delayOld: "資料過舊，未顯示各列車延誤", delayErr: "暫時無法取得即時資料・無延誤資訊・以時刻表預定時間顯示", srcDirect: "即時運行資訊・直接取得", srcDirectNone: "即時運行資訊・直接取得・無運行資訊", srcActions: "經 GitHub Actions・每5分鐘", delayMin: "誤點約{m}分", toCut: "僅至{s}", histEmpty: "尚無歷史紀錄", favEmpty: "登錄常用車站後會顯示在這裡（最多4個）", favAdd: "登錄常用", favAdded: "已登錄", moreLines: "　另有{n}條路線" },
-    "zh-CN": { searchNone: "未找到匹配的车站", searchMore: "还有 {n} 条，请加上站名或公司名称缩小范围。", searchLines: "点击线路以切换", cdMin: "还有 {n} 分", cdDue: "即将发车", majorGrp: "首都圈主要铁道", otherGrp: "其他", colType: "车种", colDest: "开往", colTime: "时间", colNote: "备注", ended: "本日班次已结束", noData: "此站无时刻表数据", loadErr: "无法加载时刻表数据", nextDay: "次日 ", normal: "正常运行", wd: "平日时刻表", sat: "节假日时刻表（周六）", hol: "节假日时刻表", manual: "（手动切换）", late: "（前日深夜班次）", schedNote: "发车时间为含晚点之预计时间", delayData: "晚点数据 {t}・{src}", delayOld: "数据过旧，未显示各列车晚点", delayErr: "暂时无法获取实时数据・无晚点信息・按时刻表计划时间显示", srcDirect: "实时运行信息・直接获取", srcDirectNone: "实时运行信息・直接获取・无运行信息", srcActions: "经 GitHub Actions・每5分钟", delayMin: "晚点约{m}分", toCut: "仅至{s}", histEmpty: "暂无历史记录", favEmpty: "登录常用车站后会显示在这里（最多4个）", favAdd: "登录常用", favAdded: "已登录", moreLines: "　另有{n}条线路" },
-    ko: { searchNone: "일치하는 역이 없습니다", searchMore: "외 {n}건. 역명이나 회사명을 추가해 좁혀 주세요.", searchLines: "노선을 탭하여 선택", cdMin: "{n}분 후", cdDue: "곧 출발", majorGrp: "수도권 주요 철도", otherGrp: "기타", colType: "종별", colDest: "행선지", colTime: "시각", colNote: "안내", ended: "오늘 운행이 종료되었습니다", noData: "이 역의 시간표 데이터가 없습니다", loadErr: "시간표 데이터를 불러올 수 없습니다", nextDay: "익일 ", normal: "정상 운행", wd: "평일 시간표", sat: "주말·휴일 시간표(토)", hol: "주말·휴일 시간표", manual: " (수동)", late: " (심야 열차)", schedNote: "출발 시각은 지연을 더한 예상 시각입니다", delayData: "지연 데이터 {t} · {src}", delayOld: "데이터가 오래되어 열차 운행 지연을 표시하지 않습니다", delayErr: "실시간 데이터를 일시적으로 가져올 수 없음 · 지연 정보 없음 · 시간표 예정 시각으로 표시", srcDirect: "실시간 운행 정보 · 직접 취득", srcDirectNone: "실시간 운행 정보 · 직접 취득 · 운행 정보 없음", srcActions: "GitHub Actions 경유 · 5분마다", delayMin: "약 {m}분 지연", toCut: "{s}까지", histEmpty: "아직 기록이 없습니다", favEmpty: "자주 쓰는 역을 등록하면 여기에 표시됩니다(최대 4개)", favAdd: "자주 쓰는 역 등록", favAdded: "등록됨", moreLines: " 외 {n}개 노선" }
+    ja: { searchNone: "一致する駅がありません", searchMore: "ほか {n} 件。駅名や会社名を追加して絞り込んでください。", searchLines: "路線をタップして選択", cdMin: "あと {n} 分", cdDue: "まもなく", majorGrp: "首都圏の主要会社", otherGrp: "その他", colType: "種別", colDest: "行先", colTime: "時分", colNote: "お知らせ", ended: "本日の運転は終了しました", noData: "この駅の時刻表データがありません", loadErr: "時刻表データを読み込めませんでした", nextDay: "翌", normal: "平常運転", wd: "平日ダイヤ", sat: "土休日ダイヤ（土曜）", hol: "土休日ダイヤ", manual: "（手動切替）", late: "（前日ダイヤの深夜列車）", schedNote: "発車時刻は遅れを加えた見込み時刻", delayData: "遅延データ {t}・{src}", delayOld: "古いため列車ごとの遅れは表示していません", delayErr: "リアルタイムデータを一時的に取得できません・遅れ情報なし・時刻表の予定時刻で表示", srcDirect: "リアルタイム運行情報・直接取得", srcDirectNone: "リアルタイム運行情報・直接取得・運行情報なし", srcActions: "GitHub Actions 経由・5分ごと", delayMin: "約{m}分遅れ", toCut: "{s}まで", histEmpty: "まだ履歴がありません", favEmpty: "よく使う駅を登録すると、ここに表示されます（最大4件）", favAdd: "よく使う登録", favAdded: "登録済み", moreLines: "　ほか{n}路線", del: "削除", delHist: "{s}を履歴から削除", delFav: "{s}を常用駅から削除", favMax: "常用駅は最大4件です。×で削除してから登録してください。", histNone: "履歴はまだありません。駅を選ぶと、ここに最大8件まで残ります。", nearAcc: "現在地の精度：±{m}m", nearAccLow: "（精度が低いため、実際の最寄り駅と異なる場合があります）", nearNone: "1km以内に駅がありません", nearStraight: "直線距離です（徒歩の道のりとは異なります）。", nearLoading: "取得中…", nearNoGeo: "この端末・ブラウザでは位置情報を利用できません。", nearDenied: "位置情報の利用が許可されていません。ブラウザ／端末の設定で許可してください。", nearTimeout: "位置情報の取得がタイムアウトしました。もう一度お試しください。", nearFail: "現在地を取得できませんでした。電波の良い場所でもう一度お試しください。", nearCoordFail: "駅の位置データを読み込めませんでした。", dataFail: "データを読み込めませんでした。ページを再読み込みしてください。" },
+    en: { searchNone: "No matching stations", searchMore: "{n} more. Add a station or operator name to narrow results.", searchLines: "Tap a line to choose", cdMin: "in {n} min", cdDue: "Due", majorGrp: "Major Kanto Operators", otherGrp: "Others", colType: "Type", colDest: "Destination", colTime: "Time", colNote: "Notice", ended: "Service has ended for today", noData: "No timetable data for this station", loadErr: "Failed to load timetable data", nextDay: "+1 ", normal: "Normal Service", wd: "Weekday Timetable", sat: "Weekend Timetable (Sat)", hol: "Weekend/Holiday Timetable", manual: " (Manual)", late: " (Late-night service)", schedNote: "Times include delay (expected)", delayData: "Delay data {t} · {src}", delayOld: "Per-train delays hidden because the data is old", delayErr: "Real-time data temporarily unavailable · no delay info · showing scheduled times", srcDirect: "Real-time service info, direct", srcDirectNone: "Real-time service info, direct, no notices", srcActions: "Via GitHub Actions, every 5 min", delayMin: "~{m}m delay", toCut: "To {s}", histEmpty: "No history yet", favEmpty: "Register favorite stations to show them here (max 4)", favAdd: "Add favorite", favAdded: "Registered", moreLines: " +{n} lines", del: "Delete", delHist: "Remove {s} from history", delFav: "Remove {s} from favorites", favMax: "You can save up to 4 favorite stations. Remove one with × before adding another.", histNone: "No history yet. Stations you choose appear here, up to 8.", nearAcc: "Location accuracy: ±{m} m", nearAccLow: " (accuracy is low, so this may not be the nearest station)", nearNone: "No stations within 1 km", nearStraight: "Distances are straight-line distances, not walking distances.", nearLoading: "Locating…", nearNoGeo: "This device or browser cannot use location.", nearDenied: "Location access is not allowed. Allow it in the browser or device settings.", nearTimeout: "Location request timed out. Please try again.", nearFail: "Could not get your location. Try again where the signal is better.", nearCoordFail: "Could not load station location data.", dataFail: "Could not load data. Please reload the page." },
+    "zh-TW": { searchNone: "找不到符合的車站", searchMore: "還有 {n} 筆，請加上站名或公司名稱縮小範圍。", searchLines: "點選路線以切換", cdMin: "還有 {n} 分", cdDue: "即將發車", majorGrp: "首都圈主要鐵道", otherGrp: "其他", colType: "車種", colDest: "開往", colTime: "時間", colNote: "備註", ended: "本日班次已結束", noData: "此站無時刻表資料", loadErr: "無法載入時刻表資料", nextDay: "次日 ", normal: "正常行駛", wd: "平日時刻表", sat: "假日時刻表（週六）", hol: "假日時刻表", manual: "（手動切換）", late: "（前日深夜班次）", schedNote: "發車時間為含延誤之預計時間", delayData: "延誤資料 {t}・{src}", delayOld: "資料過舊，未顯示各列車延誤", delayErr: "暫時無法取得即時資料・無延誤資訊・以時刻表預定時間顯示", srcDirect: "即時運行資訊・直接取得", srcDirectNone: "即時運行資訊・直接取得・無運行資訊", srcActions: "經 GitHub Actions・每5分鐘", delayMin: "誤點約{m}分", toCut: "僅至{s}", histEmpty: "尚無歷史紀錄", favEmpty: "登錄常用車站後會顯示在這裡（最多4個）", favAdd: "登錄常用", favAdded: "已登錄", moreLines: "　另有{n}條路線", del: "刪除", delHist: "從歷史紀錄刪除{s}", delFav: "從常用車站刪除{s}", favMax: "常用車站最多4個，請先按×刪除後再登錄。", histNone: "尚無歷史紀錄。選擇車站後，這裡最多保留8筆。", nearAcc: "目前位置精度：±{m}m", nearAccLow: "（精度較低，可能與實際最近車站不同）", nearNone: "1公里內沒有車站", nearStraight: "此為直線距離（與步行路程不同）。", nearLoading: "取得中…", nearNoGeo: "此裝置或瀏覽器無法使用定位。", nearDenied: "未允許使用定位。請在瀏覽器或裝置設定中允許。", nearTimeout: "定位逾時，請再試一次。", nearFail: "無法取得目前位置。請到訊號較佳的地方再試一次。", nearCoordFail: "無法載入車站位置資料。", dataFail: "無法載入資料，請重新載入頁面。" },
+    "zh-CN": { searchNone: "未找到匹配的车站", searchMore: "还有 {n} 条，请加上站名或公司名称缩小范围。", searchLines: "点击线路以切换", cdMin: "还有 {n} 分", cdDue: "即将发车", majorGrp: "首都圈主要铁道", otherGrp: "其他", colType: "车种", colDest: "开往", colTime: "时间", colNote: "备注", ended: "本日班次已结束", noData: "此站无时刻表数据", loadErr: "无法加载时刻表数据", nextDay: "次日 ", normal: "正常运行", wd: "平日时刻表", sat: "节假日时刻表（周六）", hol: "节假日时刻表", manual: "（手动切换）", late: "（前日深夜班次）", schedNote: "发车时间为含晚点之预计时间", delayData: "晚点数据 {t}・{src}", delayOld: "数据过旧，未显示各列车晚点", delayErr: "暂时无法获取实时数据・无晚点信息・按时刻表计划时间显示", srcDirect: "实时运行信息・直接获取", srcDirectNone: "实时运行信息・直接获取・无运行信息", srcActions: "经 GitHub Actions・每5分钟", delayMin: "晚点约{m}分", toCut: "仅至{s}", histEmpty: "暂无历史记录", favEmpty: "登录常用车站后会显示在这里（最多4个）", favAdd: "登录常用", favAdded: "已登录", moreLines: "　另有{n}条线路", del: "删除", delHist: "从历史记录删除{s}", delFav: "从常用车站删除{s}", favMax: "常用车站最多4个，请先按×删除后再添加。", histNone: "尚无历史记录。选择车站后，这里最多保留8条。", nearAcc: "当前位置精度：±{m}m", nearAccLow: "（精度较低，可能与实际最近车站不同）", nearNone: "1公里内没有车站", nearStraight: "此为直线距离（与步行路程不同）。", nearLoading: "获取中…", nearNoGeo: "此设备或浏览器无法使用定位。", nearDenied: "未允许使用定位。请在浏览器或设备设置中允许。", nearTimeout: "定位超时，请再试一次。", nearFail: "无法获取当前位置。请到信号较好的地方再试一次。", nearCoordFail: "无法加载车站位置数据。", dataFail: "无法加载数据，请重新加载页面。" },
+    ko: { searchNone: "일치하는 역이 없습니다", searchMore: "외 {n}건. 역명이나 회사명을 추가해 좁혀 주세요.", searchLines: "노선을 탭하여 선택", cdMin: "{n}분 후", cdDue: "곧 출발", majorGrp: "수도권 주요 철도", otherGrp: "기타", colType: "종별", colDest: "행선지", colTime: "시각", colNote: "안내", ended: "오늘 운행이 종료되었습니다", noData: "이 역의 시간표 데이터가 없습니다", loadErr: "시간표 데이터를 불러올 수 없습니다", nextDay: "익일 ", normal: "정상 운행", wd: "평일 시간표", sat: "주말·휴일 시간표(토)", hol: "주말·휴일 시간표", manual: " (수동)", late: " (심야 열차)", schedNote: "출발 시각은 지연을 더한 예상 시각입니다", delayData: "지연 데이터 {t} · {src}", delayOld: "데이터가 오래되어 열차 운행 지연을 표시하지 않습니다", delayErr: "실시간 데이터를 일시적으로 가져올 수 없음 · 지연 정보 없음 · 시간표 예정 시각으로 표시", srcDirect: "실시간 운행 정보 · 직접 취득", srcDirectNone: "실시간 운행 정보 · 직접 취득 · 운행 정보 없음", srcActions: "GitHub Actions 경유 · 5분마다", delayMin: "약 {m}분 지연", toCut: "{s}까지", histEmpty: "아직 기록이 없습니다", favEmpty: "자주 쓰는 역을 등록하면 여기에 표시됩니다(최대 4개)", favAdd: "자주 쓰는 역 등록", favAdded: "등록됨", moreLines: " 외 {n}개 노선", del: "삭제", delHist: "기록에서 {s} 삭제", delFav: "즐겨찾기에서 {s} 삭제", favMax: "즐겨찾는 역은 최대 4개입니다. ×로 삭제한 뒤 등록해 주세요.", histNone: "아직 기록이 없습니다. 역을 선택하면 여기에 최대 8개까지 남습니다.", nearAcc: "현재 위치 정확도: ±{m}m", nearAccLow: "(정확도가 낮아 실제 가까운 역과 다를 수 있습니다)", nearNone: "1km 이내에 역이 없습니다", nearStraight: "직선거리입니다(도보 경로와는 다릅니다).", nearLoading: "확인 중…", nearNoGeo: "이 기기 또는 브라우저에서는 위치 정보를 사용할 수 없습니다.", nearDenied: "위치 정보 사용이 허용되지 않았습니다. 브라우저 또는 기기 설정에서 허용해 주세요.", nearTimeout: "위치 정보 요청이 시간 초과되었습니다. 다시 시도해 주세요.", nearFail: "현재 위치를 가져오지 못했습니다. 신호가 좋은 곳에서 다시 시도해 주세요.", nearCoordFail: "역 위치 데이터를 불러오지 못했습니다.", dataFail: "데이터를 불러오지 못했습니다. 페이지를 새로고침해 주세요." }
   };
   function bLang() { return (window.DKT_TR && window.DKT_TR.getLang) ? window.DKT_TR.getLang() : "ja"; }
   function bt(k, p) { var d = BOARD_UI[bLang()] || BOARD_UI.ja; var s = d[k] || BOARD_UI.ja[k] || k; if (p) Object.keys(p).forEach(function (x) { s = s.split("{" + x + "}").join(String(p[x])); }); return s; }
@@ -21,6 +21,8 @@
   function bTrOp(n) { return (window.DKT_TR && window.DKT_TR.trOperator) ? window.DKT_TR.trOperator(n) : n; }
   function bTrTy(n) { return (window.DKT_TR && window.DKT_TR.trTrainType) ? window.DKT_TR.trTrainType(n) : n; }
   function bTrDir(n, id) { return (window.DKT_TR && window.DKT_TR.trDirection) ? window.DKT_TR.trDirection(n, id) : n; }
+  function bTrDest(n, en) { return (window.DKT_TR && window.DKT_TR.trDest) ? window.DKT_TR.trDest(n, en) : bTrSt(n, en); }
+  function bTrSvc(n) { return (window.DKT_TR && window.DKT_TR.trServiceLabel) ? window.DKT_TR.trServiceLabel(n) : n; }
   var JST = 9 * 3600000;
   var DOW = ["日", "月", "火", "水", "木", "金", "土"];
   // #47: board date follows the selected language (single-language UI).
@@ -290,7 +292,7 @@
         (file.c[k] || []).forEach(function (r) {
           var dir = S[r[5]];
           if (!groups[dir]) { groups[dir] = { rows: [], dest: {} }; order.push(dir); }
-          var row = { m: r[0] + offset, type: S[r[1]], name: S[r[2]], dest: shortName(S[r[3]]), en: S[r[4]], t: S[r[6]], pt: S[r[7]], next: tag };
+          var row = { m: r[0] + offset, type: S[r[1]], name: S[r[2]], dest: shortName(S[r[3]]), destFull: S[r[3]], en: S[r[4]], t: S[r[6]], pt: S[r[7]], next: tag };
           groups[dir].rows.push(row);
           if (!tag) groups[dir].dest[row.dest] = (groups[dir].dest[row.dest] || 0) + 1;
           if (!tag) groups[dir].en = groups[dir].en || {};
@@ -468,7 +470,7 @@
       if (dm >= 1) return bt("delayMin", { m: dm });
       if (severe.length && !(delays[r.t] !== undefined)) {
         var e = severeEffectFor(r);
-        return e ? (e.cut ? bt("toCut", { s: bTrSt(e.cut) }) : e.label) : "";
+        return e ? (e.cut ? bt("toCut", { s: bTrSt(e.cut) }) : bTrSvc(e.label)) : "";
       }
       return "";
     }
@@ -503,7 +505,7 @@
         if (bl === "ja") {
           head = top.length === 1 ? top[0] + "ゆき" : top.join("・") + "方面";
         } else {
-          var trTop = top.map(function (k) { return bTrSt(k, (g.en || {})[k]); });
+          var trTop = top.map(function (k) { return bTrDest(k, (g.en || {})[k]); });
           if (bl === "en") head = "For " + trTop.join(" / ");
           else if (bl === "ko") head = trTop.join("·") + " 방면";
           else head = "往 " + trTop.join("・");
@@ -514,10 +516,10 @@
       if (/方面$/.test(dirJa)) dirJa = "";
       var dirDisp = dirJa ? bTrDir(dirJa, dir) : "";
       var notes = rows.map(noteOf);
-      var bmsg = (bLang() === "ja") ? msg : (infos.length ? msg : bTrLn(l.name, o.id) + " · " + bt("normal"));
+      var bmsg = (bLang() === "ja") ? msg : (infos.length ? infos.map(function (x) { return bTrLn(l.name, o.id) + " · " + bTrSvc(infoLabel(x)); }).join("  ") : bTrLn(l.name, o.id) + " · " + bt("normal"));
       if (!infos.length && live.at && !live.err) {
         var r0 = rows[0], d0 = r0 && !(r0.next && r0.m - nowMin > 180) ? delayOf(r0) : 0;
-        if (d0 >= 1) bmsg = bLang() === "ja" ? (l.name + "　先発の" + r0.dest + "ゆきは約" + d0 + "分遅れています") : (bTrLn(l.name, o.id) + " · " + bTrSt(r0.dest) + " · " + bt("delayMin", { m: d0 }));
+        if (d0 >= 1) bmsg = bLang() === "ja" ? (l.name + "　先発の" + r0.dest + "ゆきは約" + d0 + "分遅れています") : (bTrLn(l.name, o.id) + " · " + bTrDest(r0.destFull || r0.dest) + " · " + bt("delayMin", { m: d0 }));
       }
       // T-53: minmax(0,...) instead of max-content so long translated
       // type/destination/note text wraps inside its column on phones
@@ -535,7 +537,7 @@
         // + delay); the note column still states the delay minutes.
         var dm = r.next && r.m - nowMin > 180 ? 0 : delayOf(r);
         var m = (r.m + dm) % 1440, hh = Math.floor(m / 60), mm = m % 60;
-        html += '<span class="l">' + esc(bTrTy(r.name || r.type)) + '</span><span class="l dest">' + esc(bTrSt(destOf(r))) + "</span>" +
+        html += '<span class="l">' + esc(bTrTy(r.name || r.type)) + '</span><span class="l dest">' + esc(bLang() === "ja" ? destOf(r) : bTrDest(destOf(r) === r.dest ? (r.destFull || r.dest) : destOf(r))) + "</span>" +
           '<span class="l tcol">' + (r.next ? esc(bt("nextDay")) : "") + hh + ":" + p2(mm) + cdHtml(r) + "</span>" + '<span class="l sm dcol">' + esc(notes[i]) + "</span>";
       });
       html += "</div>";
@@ -1027,7 +1029,7 @@
       n.textContent = bTrSt(e.st, e.en); s.textContent = bTrLn(e.line, e.op);
       b.appendChild(n); b.appendChild(s);
       b.addEventListener("click", function () { histPick(e); });
-      x.type = "button"; x.className = "favdel"; x.textContent = "×"; x.setAttribute("aria-label", e.st + "を履歴から削除"); x.title = "削除";
+      x.type = "button"; x.className = "favdel"; x.textContent = "×"; x.setAttribute("aria-label", bt("delHist", { s: bTrSt(e.st, e.en) })); x.title = bt("del");
       x.addEventListener("click", function (ev) {
         ev.stopPropagation();
         try { localStorage.setItem(HKEY, JSON.stringify(histLoad().filter(function (h) { return !(h.op === e.op && h.line === e.line && h.st === e.st); }))); } catch (err) {}
@@ -1040,7 +1042,7 @@
   function histRender() {
     var ul = $("histmenu"), items = histItems();
     ul.innerHTML = "";
-    if (!items.length) { ul.appendChild(noteLi("履歴はまだありません。駅を選ぶと、ここに最大8件まで残ります。")); return; }
+    if (!items.length) { ul.appendChild(noteLi(bt("histNone"))); return; }
     items.forEach(function (e) {
       ul.appendChild(stItem(e, "", function () { histPick(e); }, e.op === sel.op && e.line === sel.line && e.st === sel.st));
     });
@@ -1069,7 +1071,7 @@
       b.type = "button"; b.className = "favpick"; b.title = e.opName + " " + e.line + " " + e.st;
       n.textContent = bTrSt(e.st, e.en); s.textContent = bTrLn(e.line, e.op); b.appendChild(n); b.appendChild(s);
       b.addEventListener("click", function () { favNotice = ""; histPick(e); favRender(); }); // 履歴バーと同じ切り替え方
-      x.type = "button"; x.className = "favdel"; x.textContent = "×"; x.setAttribute("aria-label", e.st + "を常用駅から削除"); x.title = "削除";
+      x.type = "button"; x.className = "favdel"; x.textContent = "×"; x.setAttribute("aria-label", bt("delFav", { s: bTrSt(e.st, e.en) })); x.title = bt("del");
       x.addEventListener("click", function () {
         favNotice = "";
         favSave(favLoad().filter(function (f) { return !(f.op === e.op && f.line === e.line && f.st === e.st); }));
@@ -1092,7 +1094,7 @@
     var items = favItems();
     favNotice = "";
     if (items.some(sameStation)) { favRender(); return; }
-    if (items.length >= FMAX) { favNotice = "常用駅は最大4件です。×で削除してから登録してください。"; favRender(); return; }
+    if (items.length >= FMAX) { favNotice = bt("favMax"); favRender(); return; }
     items.push({ op: e.op, line: e.line, st: e.st });
     favSave(items);
     favRender();
@@ -1135,21 +1137,21 @@
   }
   function renderNear(items, acc) {
     var ul = $("nearmenu"); ul.innerHTML = "";
-    var accTxt = acc != null ? "現在地の精度：±" + Math.round(acc) + "m" : "";
-    if (acc != null && acc > 300) ul.appendChild(noteLi(accTxt + "（精度が低いため、実際の最寄り駅と異なる場合があります）", "warn"));
+    var accTxt = acc != null ? bt("nearAcc", { m: Math.round(acc) }) : "";
+    if (acc != null && acc > 300) ul.appendChild(noteLi(accTxt + bt("nearAccLow"), "warn"));
     else if (accTxt) ul.appendChild(noteLi(accTxt));
     items.forEach(function (b) {
       var e = b.e, c = { op: e.op, opName: e.opName, line: e.line, color: e.color, st: e.st, more: Math.max(0, Object.keys(b.lines).length - 1) };
       ul.appendChild(stItem(c, fmtDist(b.d), function () { histPick(e); }));
     });
-    if (!items.length) ul.appendChild(noteLi("1km以内に駅がありません"));
-    ul.appendChild(noteLi("直線距離です（徒歩の道のりとは異なります）。"));
+    if (!items.length) ul.appendChild(noteLi(bt("nearNone")));
+    ul.appendChild(noteLi(bt("nearStraight")));
   }
   function openNear() {
     var ul = $("nearmenu"), my = ++nearSeq;
-    ul.innerHTML = ""; ul.appendChild(noteLi("取得中…"));
+    ul.innerHTML = ""; ul.appendChild(noteLi(bt("nearLoading")));
     function fail(msg) { if (my !== nearSeq) return; ul.innerHTML = ""; ul.appendChild(noteLi(msg, "err")); }
-    if (!navigator.geolocation) { fail("この端末・ブラウザでは位置情報を利用できません。"); return; }
+    if (!navigator.geolocation) { fail(bt("nearNoGeo")); return; }
     loadCoords().then(function () {
       if (my !== nearSeq) return;
       // メニューが開いている間は位置を追い続け、移動したら最寄り駅を更新する。
@@ -1162,10 +1164,10 @@
         renderNear(nearest(lat, lng), pos.coords.accuracy);
       }, function (err) {
         if (nearLast) return; // 一度取れていれば、一時的な失敗では表示を消さない
-        fail(err && err.code === 1 ? "位置情報の利用が許可されていません。ブラウザ／端末の設定で許可してください。" :
-          err && err.code === 3 ? "位置情報の取得がタイムアウトしました。もう一度お試しください。" : "現在地を取得できませんでした。電波の良い場所でもう一度お試しください。");
+        fail(err && err.code === 1 ? bt("nearDenied") :
+          err && err.code === 3 ? bt("nearTimeout") : bt("nearFail"));
       }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
-    }, function () { fail("駅の位置データを読み込めませんでした。"); });
+    }, function () { fail(bt("nearCoordFail")); });
   }
   function setupMenus() {
     if ($("histbtn")) regMenu("hist", $("histbtn"), $("histmenu"), histRender);
@@ -1284,6 +1286,6 @@
       if (!document.hidden) { render(true); fetchLive(); }
     });
   }).catch(function () {
-    $("boards").textContent = "データを読み込めませんでした。ページを再読み込みしてください。";
+    $("boards").textContent = bt("dataFail");
   });
 })();

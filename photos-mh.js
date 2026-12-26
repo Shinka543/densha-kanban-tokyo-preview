@@ -49,14 +49,14 @@
       commons: "照片：維基共享資源",
       sekkoku: "※維基共享資源目前尚無寶可夢樂園關都的外觀照片，因此顯示寶可夢森林入口處「石斛博士研究所」的內部照片。",
       mhTitle: "人孔蓋卡", mhShort: "人孔蓋卡",
-      stActive: "發送中", stSuspended: "暫停發送", stEnded: "已結束發送", stUpcoming: "即將發送",
+      stActive: "發放中", stSuspended: "暫停發放", stEnded: "已結束發放", stUpcoming: "即將發放",
       pickup: "領取地點", hours: "領取時間", closed: "休息",
       official: "官方資訊 ↗", gkp: "GKP 官方頁面 ↗",
-      credit: "資料來源：下水道広報平台 (GKP) 人孔蓋卡",
+      credit: "資料來源：下水道宣導平台 (GKP) 人孔蓋卡",
       nearbyNote: "領取地點：{p}（位於此服務處附近）",
       browserOpen: "🕳️ 人孔蓋卡一覽 ({n})",
       browserTitle: "關東人孔蓋卡 ({n})",
-      prefAll: "全部", fActive: "僅發送中", fAll: "全部", fTic: "服務處可領取",
+      prefAll: "全部", fActive: "僅發放中", fAll: "全部", fTic: "服務處可領取",
       results: "{n} 張", noResults: "沒有符合條件的卡片。", loading: "載入中…",
       prefs: { "東京都": "東京都", "神奈川県": "神奈川縣", "千葉県": "千葉縣", "埼玉県": "埼玉縣", "茨城県": "茨城縣", "栃木県": "櫪木縣", "群馬県": "群馬縣" }
     },
@@ -198,6 +198,13 @@
     return out.replace(/\s{2,}/g, " ").trim();
   }
 
+  function lAddr(ad) {
+    var l = lang();
+    if (!ad || l === "ja") return ad || "";
+    var e = mhI18n && mhI18n[ad];
+    if (e && e[l]) return e[l];
+    return addrPhrase(ad);
+  }
   function seriesLabel(s) {
     var m = /第\s*(\d+)\s*弾/.exec(s || "");
     if (!m) return s || "";
@@ -221,9 +228,23 @@
     return photosP;
   }
   var mh = null, mhP = null, cardById = {};
+  var mhI18n = null, mhI18nP = null;
+  function loadMhI18n() {
+    if (mhI18n) return Promise.resolve(mhI18n);
+    if (!mhI18nP) mhI18nP = fetch("data/mh-i18n.json?v=20261225p").then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { mhI18n = d || {}; return mhI18n; }).catch(function () { mhI18n = {}; return mhI18n; });
+    return mhI18nP;
+  }
+  function locText(s) {
+    var l = lang();
+    if (!s || l === "ja") return s || "";
+    var e = mhI18n && mhI18n[s];
+    if (e && e[l]) return e[l];
+    return phrase(s);
+  }
   function loadMh() {
     if (mh) return Promise.resolve(mh);
-    if (!mhP) mhP = fetch("data/kanto-manhole-cards.json").then(function (r) { return r.json(); }).then(function (d) {
+    if (!mhP) mhP = Promise.all([fetch("data/kanto-manhole-cards.json?v=20261225p").then(function (r) { return r.json(); }), loadMhI18n()]).then(function (res) {
+      var d = res[0];
       mh = d; cardById = {};
       d.cards.forEach(function (c) { cardById[c.id] = c; });
       mhTicCardIds = {};
@@ -369,6 +390,7 @@
   function muniLabel(c) {
     var l = lang();
     if (c.ml && c.ml[l]) return c.ml[l];
+    if (l !== "ja" && c.m) return locText(c.m);
     return c.m || "";
   }
   function cardTitle(c) {
@@ -383,10 +405,10 @@
     if (c.gp) links.push('<a href="' + esc(c.gp) + '" target="_blank" rel="noopener noreferrer">' + esc(t("gkp")) + '</a>');
     return (
       '<div class="mh-meta">' +
-        (c.pl ? '<div>📍 <b>' + esc(t("pickup")) + ':</b> ' + esc(phrase(c.pl)) + '</div>' : '') +
-        (c.ad ? '<div class="mh-addr">' + esc(addrPhrase(c.ad)) + '</div>' : '') +
-        (nearby && match.pn && match.pn !== c.pl ? '<div class="mh-near">' + esc(t("nearbyNote", { p: phrase(match.pn) })) + '</div>' : '') +
-        (c.h ? '<div>🕒 <b>' + esc(t("hours")) + ':</b> ' + esc(phrase(c.h)) + '</div>' : '') +
+        (c.pl ? '<div>📍 <b>' + esc(t("pickup")) + ':</b> ' + esc(locText(c.pl)) + '</div>' : '') +
+        (c.ad ? '<div class="mh-addr">' + esc(lAddr(c.ad)) + '</div>' : '') +
+        (nearby && match.pn && match.pn !== c.pl ? '<div class="mh-near">' + esc(t("nearbyNote", { p: locText(match.pn) })) + '</div>' : '') +
+        (c.h ? '<div>🕒 <b>' + esc(t("hours")) + ':</b> ' + esc(locText(c.h)) + '</div>' : '') +
         (links.length ? '<div class="mh-links">' + links.join(" · ") + '</div>' : '') +
       '</div>'
     );
@@ -400,7 +422,7 @@
       extraHtml: '<div class="mh-lb"><span class="mh-status st-' + esc(c.st) + '">' + esc(statusLabel(c.st)) + '</span>' + cardDetailHtml(c, match) +
         ((c.la && c.lo) ? (function () {
           var walk = '<button type="button" class="walk-btn" data-walk-lat="' + c.la + '" data-walk-lng="' + c.lo +
-            '" data-walk-name="' + esc(phrase(c.pl) || cardTitle(c)) + '">' + esc(t("goBtn")) + '</button>';
+            '" data-walk-name="' + esc(locText(c.pl) || cardTitle(c)) + '">' + esc(t("goBtn")) + '</button>';
           // T-53: side-by-side copy-coordinates button (shared map-hud helper).
           return (window.DKT_COPY && window.DKT_COPY.rowHtml) ? window.DKT_COPY.rowHtml(walk, c.la, c.lo) : walk;
         })() : '') + '</div>' 
@@ -623,7 +645,7 @@
         '<span class="mhb-img"><img loading="lazy" referrerpolicy="no-referrer" src="' + esc(c.img) + '" alt="' + esc(cardTitle(c)) + '"></span>' +
         '<span class="mhb-name">' + esc(cardTitle(c)) + '</span>' +
         '<span class="mh-status st-' + esc(c.st) + '">' + esc(statusLabel(c.st)) + '</span>' +
-        (c.pl ? '<span class="mhb-place">📍 ' + esc(phrase(c.pl)) + '</span>' : '');
+        (c.pl ? '<span class="mhb-place">📍 ' + esc(locText(c.pl)) + '</span>' : '');
       el.onclick = function () { openCardLightbox(c, null); };
       grid.appendChild(el);
     });

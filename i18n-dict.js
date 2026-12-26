@@ -83,6 +83,13 @@
     "鹿島臨海鉄道": { en: "Kashima Rinkai Railway", "zh-TW": "鹿島臨海鐵道", "zh-CN": "鹿岛临海铁道", ko: "가시마 린카이 철도" },
     "上毛電気鉄道": { en: "Jomo Electric Railway", "zh-TW": "上毛電氣鐵道", "zh-CN": "上毛电气铁道", ko: "조모 전기철도" },
     "上信電鉄": { en: "Joshin Electric Railway", "zh-TW": "上信電鐵", "zh-CN": "上信电铁", ko: "조신 전철" },
+    "JR東海": { en: "JR Central", "zh-TW": "JR東海", "zh-CN": "JR东海", ko: "JR 도카이" },
+    "小田急箱根": { en: "Odakyu Hakone", "zh-TW": "小田急箱根", "zh-CN": "小田急箱根", ko: "오다큐 하코네" },
+    "伊豆急行": { en: "Izukyu", "zh-TW": "伊豆急行", "zh-CN": "伊豆急行", ko: "이즈 급행" },
+    "小湊鐵道": { en: "Kominato Railway", "zh-TW": "小湊鐵道", "zh-CN": "小凑铁道", ko: "고미나토 철도" },
+    "小湊鉄道": { en: "Kominato Railway", "zh-TW": "小湊鐵道", "zh-CN": "小凑铁道", ko: "고미나토 철도" },
+    "真岡鐵道": { en: "Moka Railway", "zh-TW": "真岡鐵道", "zh-CN": "真冈铁道", ko: "모카 철도" },
+    "真岡鉄道": { en: "Moka Railway", "zh-TW": "真岡鐵道", "zh-CN": "真冈铁道", ko: "모카 철도" },
     "JR東日本": { en: "JR East", "zh-TW": "JR東日本", "zh-CN": "JR东日本", ko: "JR 동일본" },
     "東京メトロ": { en: "Tokyo Metro", "zh-TW": "東京Metro地鐵", "zh-CN": "东京地铁", ko: "도쿄 메트로" },
     "都営地下鉄": { en: "Toei Subway", "zh-TW": "都營地下鐵", "zh-CN": "都营地铁", ko: "도에이 지하철" },
@@ -472,6 +479,198 @@
     return s;
   }
 
+
+  function trDest(jaDest, enFallback) {
+    if (!jaDest) return "";
+    var s = String(jaDest);
+    var alias = {
+      "羽田空港第２": "羽田空港第2ターミナル",
+      "羽田空港第2": "羽田空港第2ターミナル",
+      "羽田空港第２ターミナル": "羽田空港第2ターミナル",
+      "羽田空港第１": "羽田空港第1ターミナル",
+      "羽田空港第1": "羽田空港第1ターミナル",
+      "羽田空港第１・第２": "羽田空港第１・第２ターミナル",
+      "羽田空港第1・第2": "羽田空港第１・第２ターミナル"
+    };
+    if (alias[s]) s = alias[s];
+    if (lang === "ja") return jaDest;
+    if (/方面$|ゆき$|行き$/.test(s) || s.indexOf("・") >= 0) {
+      var suffix = "";
+      var core = s;
+      var m = s.match(/^(.+?)(方面|ゆき|行き)$/);
+      if (m) { core = m[1]; suffix = m[2]; }
+      var parts = core.split("・").map(function (p) {
+        var q = p.trim();
+        if (alias[q]) q = alias[q];
+        return trStation(q);
+      });
+      var joined = lang === "en" ? parts.join(" / ") : parts.join("・");
+      if (!suffix) return joined;
+      if (lang === "en") return "For " + joined;
+      if (lang === "ko") return joined + " 방면";
+      return "往 " + joined;
+    }
+    var tr = trStation(s, enFallback);
+    return tr;
+  }
+
+  function trServiceLabel(label) {
+    if (!label) return "";
+    if (lang === "ja") return label;
+    var map = {
+      "運転見合わせ": { en: "Service suspended", "zh-TW": "暫停行駛", "zh-CN": "暂停运行", ko: "운행 중지" },
+      "運休": { en: "Cancelled", "zh-TW": "停駛", "zh-CN": "停运", ko: "운휴" },
+      "遅延": { en: "Delay", "zh-TW": "延誤", "zh-CN": "延误", ko: "지연" },
+      "列車遅延": { en: "Train delay", "zh-TW": "列車延誤", "zh-CN": "列车延误", ko: "열차 지연" },
+      "平常運転": { en: "Normal service", "zh-TW": "正常行駛", "zh-CN": "正常运行", ko: "정상 운행" },
+      "運転再開": { en: "Service resumed", "zh-TW": "恢復行駛", "zh-CN": "恢复运行", ko: "운행 재개" },
+      "運転状況": { en: "Service status", "zh-TW": "運行狀況", "zh-CN": "运行状况", ko: "운행 상황" },
+      "運行情報": { en: "Service information", "zh-TW": "運行資訊", "zh-CN": "运行信息", ko: "운행 정보" },
+      "運行情報あり": { en: "Service information", "zh-TW": "運行資訊", "zh-CN": "运行信息", ko: "운행 정보" },
+      "遅延・運行情報": { en: "Delay / service information", "zh-TW": "延誤・運行資訊", "zh-CN": "延误・运行信息", ko: "지연·운행 정보" },
+      "その他": { en: "Other", "zh-TW": "其他", "zh-CN": "其他", ko: "기타" },
+      "一部列車に運休": { en: "Some trains cancelled", "zh-TW": "部分列車停駛", "zh-CN": "部分列车停运", ko: "일부 열차 운휴" }
+    };
+    if (map[label] && map[label][lang]) return map[label][lang];
+    if (/見合わせ/.test(label)) return map["運転見合わせ"][lang];
+    if (/運休/.test(label)) return map["運休"][lang];
+    if (/遅延|遅れ/.test(label)) return map["遅延"][lang];
+    if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(label)) return map["運行情報"][lang];
+    return label;
+  }
+
+
+  var PLACE_GLOSS = {
+    "ファミリーマート": { en: "FamilyMart", "zh-TW": "全家便利商店", "zh-CN": "全家便利店", ko: "패밀리마트" },
+    "ローソン": { en: "Lawson", "zh-TW": "Lawson", "zh-CN": "Lawson", ko: "로손" },
+    "セブンイレブン": { en: "7-Eleven", "zh-TW": "7-Eleven", "zh-CN": "7-Eleven", ko: "세븐일레븐" },
+    "セブン-イレブン": { en: "7-Eleven", "zh-TW": "7-Eleven", "zh-CN": "7-Eleven", ko: "세븐일레븐" },
+    "センター": { en: "Center", "zh-TW": "中心", "zh-CN": "中心", ko: "센터" },
+    "ビル": { en: "Building", "zh-TW": "大樓", "zh-CN": "大楼", ko: "빌딩" },
+    "パーク": { en: "Park", "zh-TW": "園區", "zh-CN": "园区", ko: "파크" },
+    "ガーデン": { en: "Garden", "zh-TW": "花園", "zh-CN": "花园", ko: "가든" },
+    "エアポート": { en: "Airport", "zh-TW": "機場", "zh-CN": "机场", ko: "공항" },
+    "ステーション": { en: "Station", "zh-TW": "站", "zh-CN": "站", ko: "스테이션" },
+    "ホテル": { en: "Hotel", "zh-TW": "飯店", "zh-CN": "酒店", ko: "호텔" },
+    "マンション": { en: "Mansion", "zh-TW": "公寓", "zh-CN": "公寓", ko: "맨션" },
+    "アパート": { en: "Apartment", "zh-TW": "公寓", "zh-CN": "公寓", ko: "아파트" },
+    "ハイツ": { en: "Heights", "zh-TW": "ハイツ", "zh-CN": "ハイツ", ko: "하이츠" },
+    "プラザ": { en: "Plaza", "zh-TW": "廣場", "zh-CN": "广场", ko: "플라자" },
+    "モール": { en: "Mall", "zh-TW": "購物中心", "zh-CN": "购物中心", ko: "몰" },
+    "イオンモール": { en: "AEON Mall", "zh-TW": "AEON購物中心", "zh-CN": "AEON购物中心", ko: "이온몰" },
+    "株式会社": { en: "Co., Ltd.", "zh-TW": "股份有限公司", "zh-CN": "股份有限公司", ko: "주식회사" },
+    "公益社団法人": { en: "Association", "zh-TW": "公益社團法人", "zh-CN": "公益社团法人", ko: "공익사단법인" },
+    "クリニック": { en: "Clinic", "zh-TW": "診所", "zh-CN": "诊所", ko: "클리닉" },
+    "病院": { en: "Hospital", "zh-TW": "醫院", "zh-CN": "医院", ko: "병원" },
+    "公園": { en: "Park", "zh-TW": "公園", "zh-CN": "公园", ko: "공원" },
+    "小学校": { en: "Elementary School", "zh-TW": "小學", "zh-CN": "小学", ko: "초등학교" },
+    "駅前": { en: "Station Front", "zh-TW": "站前", "zh-CN": "站前", ko: "역 앞" },
+    "駅": { en: "Station", "zh-TW": "站", "zh-CN": "站", ko: "역" },
+    "入口": { en: "Entrance", "zh-TW": "入口", "zh-CN": "入口", ko: "입구" },
+    "前": { en: "", "zh-TW": "前", "zh-CN": "前", ko: "앞" },
+    "ムーバス": { en: "Mu Bus", "zh-TW": "Mu Bus", "zh-CN": "Mu Bus", ko: "무 버스" }
+  };
+  var JP2TW_PLACE = {"亜":"亞","悪":"惡","圧":"壓","囲":"圍","医":"醫","稲":"稻","隠":"隱","営":"營","栄":"榮","駅":"站","円":"圓","塩":"鹽","奥":"奧","応":"應","桜":"櫻","仮":"假","価":"價","画":"畫","会":"會","壊":"壞","拡":"擴","覚":"覺","学":"學","楽":"樂","観":"觀","関":"關","気":"氣","帰":"歸","旧":"舊","挙":"舉","区":"區","経":"經","軽":"輕","県":"縣","険":"險","験":"驗","広":"廣","号":"號","国":"國","黒":"黑","済":"濟","雑":"雜","参":"參","残":"殘","糸":"絲","歯":"齒","児":"兒","実":"實","写":"寫","収":"收","渋":"澀","縦":"縱","処":"處","将":"將","焼":"燒","証":"證","条":"條","状":"狀","畳":"疊","尽":"盡","図":"圖","酔":"醉","数":"數","瀬":"瀨","斉":"齊","静":"靜","声":"聲","専":"專","浅":"淺","戦":"戰","銭":"錢","潜":"潛","双":"雙","荘":"莊","装":"裝","総":"總","増":"增","蔵":"藏","属":"屬","続":"續","対":"對","体":"體","帯":"帶","滞":"滯","台":"臺","沢":"澤","担":"擔","単":"單","団":"團","断":"斷","弾":"彈","遅":"遲","昼":"晝","庁":"廳","聴":"聽","鉄":"鐵","点":"點","転":"轉","伝":"傳","灯":"燈","当":"當","稲":"稻","独":"獨","読":"讀","悩":"惱","脳":"腦","拝":"拜","廃":"廢","売":"賣","麦":"麥","発":"發","髪":"髮","抜":"拔","浜":"濱","払":"拂","仏":"佛","辺":"邊","変":"變","宝":"寶","豊":"豐","万":"萬","満":"滿","訳":"譯","薬":"藥","与":"與","様":"樣","来":"來","頼":"賴","乱":"亂","竜":"龍","両":"兩","涙":"淚","礼":"禮","霊":"靈","齢":"齡","暦":"曆","歴":"歷","恋":"戀","労":"勞","楼":"樓","録":"錄","湾":"灣","戸":"戶","権":"權","産":"產","竜":"龍","黄":"黃","内":"內","氷":"冰","争":"爭","乗":"乘","予":"預","価":"價"};
+  function jpToTwPlace(s) {
+    var out = "";
+    for (var i = 0; i < s.length; i++) out += JP2TW_PLACE[s[i]] || s[i];
+    return out;
+  }
+  var KANA_ROMA = {"あ":"a","い":"i","う":"u","え":"e","お":"o","か":"ka","き":"ki","く":"ku","け":"ke","こ":"ko","が":"ga","ぎ":"gi","ぐ":"gu","げ":"ge","ご":"go","さ":"sa","し":"shi","す":"su","せ":"se","そ":"so","ざ":"za","じ":"ji","ず":"zu","ぜ":"ze","ぞ":"zo","た":"ta","ち":"chi","つ":"tsu","て":"te","と":"to","だ":"da","ぢ":"ji","づ":"zu","で":"de","ど":"do","な":"na","に":"ni","ぬ":"nu","ね":"ne","の":"no","は":"ha","ひ":"hi","ふ":"fu","へ":"he","ほ":"ho","ば":"ba","び":"bi","ぶ":"bu","べ":"be","ぼ":"bo","ぱ":"pa","ぴ":"pi","ぷ":"pu","ぺ":"pe","ぽ":"po","ま":"ma","み":"mi","む":"mu","め":"me","も":"mo","や":"ya","ゆ":"yu","よ":"yo","ら":"ra","り":"ri","る":"ru","れ":"re","ろ":"ro","わ":"wa","を":"o","ん":"n","ぁ":"a","ぃ":"i","ぅ":"u","ぇ":"e","ぉ":"o","ゃ":"ya","ゅ":"yu","ょ":"yo","ゔ":"vu"};
+  var KANA_DIG = {"きゃ":"kya","きゅ":"kyu","きょ":"kyo","しゃ":"sha","しゅ":"shu","しょ":"sho","ちゃ":"cha","ちゅ":"chu","ちょ":"cho","にゃ":"nya","にゅ":"nyu","にょ":"nyo","ひゃ":"hya","ひゅ":"hyu","ひょ":"hyo","みゃ":"mya","みゅ":"myu","みょ":"myo","りゃ":"rya","りゅ":"ryu","りょ":"ryo","ぎゃ":"gya","ぎゅ":"gyu","ぎょ":"gyo","じゃ":"ja","じゅ":"ju","じょ":"jo","びゃ":"bya","びゅ":"byu","びょ":"byo","ぴゃ":"pya","ぴゅ":"pyu","ぴょ":"pyo","ふぁ":"fa","ふぃ":"fi","ふぇ":"fe","ふぉ":"fo","てぃ":"ti","でぃ":"di","うぃ":"wi","うぇ":"we","うぉ":"wo"};
+  function kataToHira(s) {
+    var out = "";
+    for (var i = 0; i < s.length; i++) {
+      var o = s.charCodeAt(i);
+      out += (o >= 0x30A1 && o <= 0x30F6) ? String.fromCharCode(o - 0x60) : s[i];
+    }
+    return out;
+  }
+  function kanaRomaji(s) {
+    s = kataToHira(s);
+    var out = "", i = 0;
+    while (i < s.length) {
+      if (s[i] === "っ") { i++; continue; }
+      if (s[i] === "ー") { i++; continue; }
+      var two = s.substr(i, 2);
+      if (KANA_DIG[two]) { out += KANA_DIG[two]; i += 2; continue; }
+      out += KANA_ROMA[s[i]] || "";
+      i++;
+    }
+    return out;
+  }
+  function kanaHangul(s) {
+    var r = kanaRomaji(s);
+    // rough latin to hangul is hard; use syllable map from romaji pieces is unreliable.
+    // Map hiragana directly.
+    var H = {"あ":"아","い":"이","う":"우","え":"에","お":"오","か":"가","き":"기","く":"구","け":"게","こ":"고","が":"가","ぎ":"기","ぐ":"구","げ":"게","ご":"고","さ":"사","し":"시","す":"스","せ":"세","そ":"소","ざ":"자","じ":"지","ず":"즈","ぜ":"제","ぞ":"조","た":"다","ち":"지","つ":"쓰","て":"데","と":"도","だ":"다","で":"데","ど":"도","な":"나","に":"니","ぬ":"누","ね":"네","の":"노","は":"하","ひ":"히","ふ":"후","へ":"헤","ほ":"호","ば":"바","び":"비","ぶ":"부","べ":"베","ぼ":"보","ぱ":"파","ぴ":"피","ぷ":"푸","ぺ":"페","ぽ":"포","ま":"마","み":"미","む":"무","め":"메","も":"모","や":"야","ゆ":"유","よ":"요","ら":"라","り":"리","る":"루","れ":"레","ろ":"로","わ":"와","を":"오","ん":"ㄴ"};
+    var D = {"きゃ":"갸","きゅ":"규","きょ":"교","しゃ":"샤","しゅ":"슈","しょ":"쇼","ちゃ":"자","ちゅ":"주","ちょ":"조","じゃ":"자","じゅ":"주","じょ":"조","にゃ":"냐","にゅ":"뉴","にょ":"뇨","りゃ":"랴","りゅ":"류","りょ":"료","ひゃ":"햐","ひゅ":"휴","ひょ":"효"};
+    s = kataToHira(s);
+    var out = "", i = 0;
+    while (i < s.length) {
+      if (s[i] === "っ" || s[i] === "ー") { i++; continue; }
+      var two = s.substr(i, 2);
+      if (D[two]) { out += D[two]; i += 2; continue; }
+      out += H[s[i]] || "";
+      i++;
+    }
+    return out.replace(/ㄴ/g, "ン").replace(/ン/g, "ㄴ");
+  }
+  function trPlaceName(ja, en) {
+    if (!ja) return en || "";
+    if (lang === "ja") return ja;
+    var s = String(ja);
+    var prefix = "";
+    var m = s.match(/^([A-Za-z]?\d*[A-Za-z]?-?\d+)\.(.+)$/);
+    if (m) { prefix = m[1] + " "; s = m[2]; }
+    var keys = Object.keys(PLACE_GLOSS).sort(function (a, b) { return b.length - a.length; });
+    for (var i = 0; i < keys.length; i++) {
+      if (s.indexOf(keys[i]) >= 0) {
+        var v = PLACE_GLOSS[keys[i]][lang];
+        if (v != null && v.indexOf("ハイツ") < 0) s = s.split(keys[i]).join(lang === "en" || lang === "ko" ? " " + v + " " : v);
+      }
+    }
+    if (lang === "en" && en && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(s)) return (prefix + s).replace(/\s+/g, " ").trim();
+    if (lang === "en" && en && /[\u3040-\u30ff\u4e00-\u9fff]/.test(ja) && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(en)) {
+      // prefer provided English if remaining Japanese
+      if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(s)) return prefix + en;
+    }
+    s = s.replace(/([\u3400-\u9fff])[のノヶケ]([\u3400-\u9fff])/g, lang === "en" ? "$1 $2" : (lang === "ko" ? "$1$2" : "$1之$2"));
+    if (lang === "zh-TW" || lang === "zh-CN") {
+      s = jpToTwPlace(s);
+      s = s.replace(/[\u3040-\u30ffー]+/g, function (k) {
+        var r = kanaRomaji(k);
+        return r ? r.charAt(0).toUpperCase() + r.slice(1) : "";
+      });
+      if (lang === "zh-CN") {
+        // light simplified conversions for common chars already handled by jp map? use a few
+        s = s.replace(/區/g, "区").replace(/縣/g, "县").replace(/國/g, "国").replace(/學/g, "学").replace(/廣/g, "广").replace(/澤/g, "泽").replace(/澀/g, "涩").replace(/濱/g, "滨").replace(/驛/g, "站").replace(/站/g, "站").replace(/內/g, "内").replace(/臺/g, "台").replace(/萬/g, "万").replace(/與/g, "与").replace(/龍/g, "龙").replace(/櫻/g, "樱").replace(/藝/g, "艺").replace(/鐵/g, "铁").replace(/會/g, "会").replace(/體/g, "体");
+      }
+    } else if (lang === "en") {
+      if (DICT && DICT.stations && DICT.stations[s]) s = trStation(s, en);
+      s = s.replace(/[\u3040-\u30ff\u3400-\u9fffー]+/g, function (k) {
+        var st = trStation(k, "");
+        if (st && st !== k && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(st)) return " " + st + " ";
+        var r = kanaRomaji(k);
+        if (r && !/[\u3400-\u9fff]/.test(k)) return " " + r.charAt(0).toUpperCase() + r.slice(1) + " ";
+        // kanji without reading: drop Japanese script by using station dict pieces or empty romanization fallback
+        return " " + (r ? r.charAt(0).toUpperCase() + r.slice(1) : "") + " ";
+      });
+    } else if (lang === "ko") {
+      s = s.replace(/[\u3040-\u30ff\u3400-\u9fffー]+/g, function (k) {
+        var st = trStation(k, "");
+        if (st && st !== k && /[\uac00-\ud7af]/.test(st)) return st;
+        var r = kanaHangul(k);
+        if (r && !/[\u3400-\u9fff]/.test(k)) return r;
+        return r || "";
+      });
+    }
+    s = (prefix + s).replace(/\s+/g, " ").trim();
+    if (lang !== "ja" && /[\u3040-\u30ff]/.test(s)) s = s.replace(/[\u3040-\u30ffー]/g, "");
+    if ((lang === "en" || lang === "ko") && /[\u3400-\u9fff]/.test(s)) s = s.replace(/[\u3400-\u9fff]/g, "");
+    return s || (lang === "en" && en ? en : ja);
+  }
+
   function trFlightStatus(statusId) {
     if (!statusId) return "";
     var id = String(statusId).replace(/^odpt.FlightStatus:/, "");
@@ -521,7 +720,7 @@
     if (!svcStr) return "";
     if (lang === "ja") return svcStr;
     var sep = lang === "en" ? ", " : "・";
-    var rawTokens = String(svcStr).split(/[、,／/]/);
+    var rawTokens = String(svcStr).split(/[、,／/・]/);
     var out = [];
     var seen = {};
     rawTokens.forEach(function (raw) {
@@ -563,7 +762,7 @@
 
   function loadDictionaries() {
     Promise.all([
-      fetch("data/mt3d-i18n.json?v=20261225j").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch("data/mt3d-i18n.json?v=20261225p").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
       fetch("data/airports-5lang.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
       if (res[0]) {
@@ -594,6 +793,9 @@
     trLine: trLine,
     trTrainType: trTrainType,
     trDirection: trDirection,
+    trDest: trDest,
+    trPlaceName: trPlaceName,
+    trServiceLabel: trServiceLabel,
     trFlightStatus: trFlightStatus,
     trAirline: trAirline,
     trAirport: trAirport,

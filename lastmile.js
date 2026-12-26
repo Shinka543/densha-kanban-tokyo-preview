@@ -586,9 +586,41 @@
     if (window.DKT_COPY && window.DKT_COPY.rowHtml) return window.DKT_COPY.rowHtml(walk, lngLat[1], lngLat[0]);
     return walk;
   }
+var placeI18n = null, placeI18nP = null;
+  function loadPlaceI18n() {
+    if (placeI18n) return Promise.resolve(placeI18n);
+    if (placeI18nP) return placeI18nP;
+    placeI18nP = fetch("data/place-i18n.json?v=20261225p").then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
+      placeI18n = d || {};
+      try { refreshBusStopLabels(); refreshKantoLabels(); renderAltLastMile(); } catch (e) {}
+      return placeI18n;
+    }).catch(function () { placeI18n = {}; return placeI18n; });
+    return placeI18nP;
+  }
+  function placeFromDict(ja, en, l) {
+    if (!ja || !placeI18n) return "";
+    var rec = placeI18n[ja];
+    if (!rec) return "";
+    var i = l === "en" ? 0 : l === "zh-TW" ? 1 : l === "zh-CN" ? 2 : l === "ko" ? 3 : -1;
+    return i >= 0 ? (rec[i] || "") : "";
+  }
+  function localizePlace(ja, en) {
+    var l = currentStationLang();
+    if (l === "ja") return ja || en || "";
+    var hit = placeFromDict(ja, en, l);
+    if (hit) return hit;
+    if (window.DKT_TR && window.DKT_TR.trPlaceName && ja) {
+      var g = window.DKT_TR.trPlaceName(ja, en);
+      if (g) return g;
+    }
+    if (l === "en" && en && !/[\u3041-\u3096\u30a1-\u30fa\u4e00-\u9fff]/.test(en)) return en;
+    return l === "en" ? (en || "") : (ja || "");
+  }
 function busStopLabel(ja, en) {
     var l = currentStationLang();
     if (l === "ja") return ja || en || "";
+    var placed = placeFromDict(ja, en, l);
+    if (placed) return placed;
     if (window.DKT_TR && window.DKT_TR.trStation && ja) {
       var tr = window.DKT_TR.trStation(ja, en);
       if (tr && tr !== ja && !(l !== "en" && en && tr === en)) return tr;
@@ -1213,13 +1245,13 @@ function busStopLabel(ja, en) {
     var html =
       '<div class="lm-pop bike-pop">' +
         '<div class="lmp-head"><span class="lmp-prov ' + escHtml(pt.provider) + '">' + escHtml(provName) + '</span></div>' +
-        '<div class="lmp-title">' + escHtml(pt.name) + '</div>' +
+        '<div class="lmp-title">' + escHtml(localizePlace(pt.name, '')) + '</div>' +
         (distStr ? '<div class="lmp-dist">' + escHtml(distStr) + '</div>' : '') +
         '<div class="lmp-stats">' +
           '<span class="lmp-stat ok">🚲 ' + escHtml(lt("bikePopupBikes")) + ': <b>' + pt.bikes + '</b></span>' +
           '<span class="lmp-stat">🅿 ' + escHtml(lt("bikePopupDocks")) + ': <b>' + pt.docks + '</b></span>' +
         '</div>' +
-        goBtnHtml([pt.lng, pt.lat], pt.name) +
+        goBtnHtml([pt.lng, pt.lat], localizePlace(pt.name, '')) +
         (pt.url ? '<a class="lmp-link" href="' + escHtml(pt.url) + '" target="_blank" rel="noopener">' + escHtml(lt("bikeOpenApp")) + '</a>' : '') +
         '<div class="lmp-src">' + escHtml(lt("bikeSrc")) + '</div>' +
       '</div>';
@@ -1351,7 +1383,7 @@ function busStopLabel(ja, en) {
             var tag = pt.provider === "hello" ? "HELLO" : "docomo";
             var walkM = Math.max(1, Math.round(x.d / 80));
             return '<li class="lm-bike-row" data-bi="' + i + '">' +
-              '<div class="lm-bike-top"><span class="lm-prov ' + escHtml(pt.provider) + '">' + tag + '</span><span class="lm-nm">' + escHtml(pt.name) + '</span></div>' +
+              '<div class="lm-bike-top"><span class="lm-prov ' + escHtml(pt.provider) + '">' + tag + '</span><span class="lm-nm">' + escHtml(localizePlace(pt.name, '')) + '</span></div>' +
               '<div class="lm-bike-sub"><span>' + escHtml(fmtDist(x.d)) + ' · ' + escHtml(lt("walkMin", { m: walkM })) + '</span>' +
               '<span class="lm-avail">' + escHtml(lt("bikeAvail", { b: pt.bikes, d: pt.docks })) + '</span>' +
               (pt.url ? '<a class="lm-ext" href="' + escHtml(pt.url) + '" target="_blank" rel="noopener">' + escHtml(lt("bikeOpenApp")) + '</a>' : '') +
@@ -1451,6 +1483,7 @@ function busStopLabel(ja, en) {
       try { fn(); } catch (e) { if (window.console) console.warn("[lastmile] setup failed", e); }
     });
     updateToggleButtons();
+    loadPlaceI18n();
     // T-62: apply toggles the user flipped before the map was ready.
     if (busState.on) setBusLayer(true);
     if (bikeState.on) setBikeLayer(true);
@@ -1469,9 +1502,7 @@ function busStopLabel(ja, en) {
       if (layer === "bike") {
         var bl = currentStationLang();
         return (bikeState.ports || []).map(function (p) {
-          var nm = p.name || "";
-          // T-63: GBFS port names are Japanese; keep non-Japanese UI single-language
-          if (bl !== "ja" && /[぀-ヿ一-鿿]/.test(nm)) nm = lt("btnBike") + " " + String(nm).split(".")[0];
+          var nm = bl === "ja" ? (p.name || "") : localizePlace(p.name || "", "");
           return { name: nm, lng: p.lng, lat: p.lat, raw: p };
         });
       }
@@ -1479,9 +1510,7 @@ function busStopLabel(ja, en) {
         var out = [];
         var bsl = currentStationLang();
         var busName = function (ja, en) {
-          var nm = busStopLabel(ja, en) || "";
-          if (bsl !== "ja" && /[぀-ヿ一-鿿]/.test(nm)) nm = lt("btnBus");
-          return nm;
+          return busStopLabel(ja, en) || "";
         };
         (busState.stopsArr || []).forEach(function (st) { out.push({ name: busName(st.ja, st.en), lng: st.lng, lat: st.lat, ja: st.ja, en: st.en, kind: "toei", key: st.key }); });
         (busState.kantoStops || []).forEach(function (k) { if (Array.isArray(k)) out.push({ name: busName(k[1], ""), lng: k[2], lat: k[3], kind: "kanto", key: k[0] }); });

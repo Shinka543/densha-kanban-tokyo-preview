@@ -11,6 +11,8 @@
   function trOp(n) { return (window.DKT_TR && window.DKT_TR.trOperator) ? window.DKT_TR.trOperator(n) : (n || ""); }
   function trTy(n) { return (window.DKT_TR && window.DKT_TR.trTrainType) ? window.DKT_TR.trTrainType(n) : (n || ""); }
   function trDir(n, id) { return (window.DKT_TR && window.DKT_TR.trDirection) ? window.DKT_TR.trDirection(n, id) : (n || ""); }
+  function trDest(n, en) { return (window.DKT_TR && window.DKT_TR.trDest) ? window.DKT_TR.trDest(n, en) : trSt(n, en); }
+  function trSvc(n) { return (window.DKT_TR && window.DKT_TR.trServiceLabel) ? window.DKT_TR.trServiceLabel(n) : (n || ""); }
   function trFs(id) { return (window.DKT_TR && window.DKT_TR.trFlightStatus) ? window.DKT_TR.trFlightStatus(id) : (id || ""); }
   function trAl(c) { return (window.DKT_TR && window.DKT_TR.trAirline) ? window.DKT_TR.trAirline(c) : (c || ""); }
   function trAp(c) { return (window.DKT_TR && window.DKT_TR.trAirport) ? window.DKT_TR.trAirport(c) : (c || ""); }
@@ -61,7 +63,7 @@
       gpsDenied: "位置情報の利用が許可されていません。ブラウザの設定で許可してください。",
       gpsTimeout: "位置情報の取得がタイムアウトしました。電波状況の良い場所で再度お試しください。",
       gpsErr: "位置情報を取得できませんでした。",
-      gpsUnsupported: "このブラウザでは位置情報（GPS）を利用できません。",
+      gpsUnsupported: "このブラウザでは位置情報（GPS）を利用できません。", pickerGpsSearching: "現在地から最寄り駅を検索中…", pickerGpsFail: "位置情報を取得できませんでした。駅名で検索してください。",
       mlbDetail: "詳細", mlbFirst: "先発", mlbSecond: "次発", mlbCd: "あと{n}分", mlbDue: "まもなく", mlbSched: "予定{s}",
       mlbNoData: "この駅の時刻表データがありません", mlbEnded: "本日の運転は終了しました",
       mlbLoadErr: "時刻表データを読み込めませんでした", mlbDirSuffix: "方面",
@@ -118,7 +120,7 @@
       gpsDenied: "Location permission denied. Enable it in browser settings.",
       gpsTimeout: "GPS timed out. Try again in an open area.",
       gpsErr: "Unable to get GPS location.",
-      gpsUnsupported: "Geolocation is not supported in this browser.",
+      gpsUnsupported: "Geolocation is not supported in this browser.", pickerGpsSearching: "Finding the nearest station from your location…", pickerGpsFail: "Could not get your location. Please search by station name.",
       mlbDetail: "Full", mlbFirst: "1st", mlbSecond: "2nd", mlbCd: "in {n}m", mlbDue: "Due", mlbSched: "sched {s}",
       mlbNoData: "No timetable data for this station", mlbEnded: "Service ended for today",
       mlbLoadErr: "Failed to load timetable", mlbDirSuffix: " bound",
@@ -175,7 +177,7 @@
       gpsDenied: "未允許位置權限，請在瀏覽器設定中開啟。",
       gpsTimeout: "GPS 定位逾時，請在訊號良好處重試。",
       gpsErr: "無法取得 GPS 位置。",
-      gpsUnsupported: "此瀏覽器不支援 GPS 定位。",
+      gpsUnsupported: "此瀏覽器不支援 GPS 定位。", pickerGpsSearching: "正在從目前位置尋找最近車站…", pickerGpsFail: "無法取得目前位置，請改用站名搜尋。",
       mlbDetail: "詳情", mlbFirst: "先發", mlbSecond: "次發", mlbCd: "還有{n}分", mlbDue: "即將發車", mlbSched: "預定{s}",
       mlbNoData: "此車站暫無時刻表資料", mlbEnded: "今日班次已結束",
       mlbLoadErr: "無法載入時刻表資料", mlbDirSuffix: "方向",
@@ -232,7 +234,7 @@
       gpsDenied: "未允许位置权限，请在浏览器设置中开启。",
       gpsTimeout: "GPS 定位超时，请在信号良好处重试。",
       gpsErr: "无法获取 GPS 位置。",
-      gpsUnsupported: "当前浏览器不支持 GPS 定位。",
+      gpsUnsupported: "当前浏览器不支持 GPS 定位。", pickerGpsSearching: "正在从当前位置查找最近车站…", pickerGpsFail: "无法获取当前位置，请改用站名搜索。",
       mlbDetail: "详情", mlbFirst: "先发", mlbSecond: "次发", mlbCd: "还有{n}分", mlbDue: "即将发车", mlbSched: "预定{s}",
       mlbNoData: "该车站暂无时刻表数据", mlbEnded: "今日班次已结束",
       mlbLoadErr: "无法加载时刻表数据", mlbDirSuffix: "方向",
@@ -289,7 +291,7 @@
       gpsDenied: "위치 권한이 거부되었습니다. 브라우저 설정에서 허용해 주세요.",
       gpsTimeout: "GPS 위치 확인 시간이 초과되었습니다.",
       gpsErr: "GPS 위치를 가져올 수 없습니다.",
-      gpsUnsupported: "이 브라우저에서는 GPS 위치를 지원하지 않습니다.",
+      gpsUnsupported: "이 브라우저에서는 GPS 위치를 지원하지 않습니다.", pickerGpsSearching: "현재 위치에서 가까운 역을 찾는 중…", pickerGpsFail: "현재 위치를 가져오지 못했습니다. 역 이름으로 검색해 주세요.",
       mlbDetail: "상세", mlbFirst: "선발", mlbSecond: "차발", mlbCd: "{n}분 후", mlbDue: "곧 출발", mlbSched: "예정 {s}",
       mlbNoData: "이 역의 시간표 데이터가 없습니다", mlbEnded: "오늘 운행이 종료되었습니다",
       mlbLoadErr: "시간표 데이터를 불러올 수 없습니다", mlbDirSuffix: " 방면",
@@ -425,8 +427,8 @@
       hndCounts: "抵達 {a}班・出發 {d}班", hndArr: "抵達", hndDep: "出發",
       afpHnd: "羽田機場", afpNrt: "成田機場", afpLive: "即時航班", afpUpdated: "更新於 {t}", afpClose: "關閉", afpEmpty: "目前沒有可顯示的航班", afpFail: "無法取得航班資訊", afpSched: "表定", afpEst: "預估", afpHndShort: "羽田", afpNrtShort: "成田", afpTerm1: "第1航廈", afpTerm2: "第2航廈", afpTerm3: "第3航廈", afpNoTerminal: "目前資料中沒有這個航廈的航班", afpUnassigned: "未標示航廈的航班：抵達 {a}・出發 {d}（不列入各航廈）",
       pathwaysBadge: "♿ GTFS-Pathways 支援樞紐（{hubs}）",
-    pathwaysReal: "♿ GTFS-Pathways 實測（{st}）：一般 {sm}m（約{stMin}分）／無障礙電梯 {bm}m（約{btMin}分）· 電梯 {ev} 座・改札 {gt} 處",
-    pathwaysRealNoBf: "♿ GTFS-Pathways 實測（{st}）：月台步行 {sm}m（約{stMin}分）· 電梯 {ev} 座・改札 {gt} 處",
+    pathwaysReal: "♿ GTFS-Pathways 實測（{st}）：一般 {sm}m（約{stMin}分）／無障礙電梯 {bm}m（約{btMin}分）· 電梯 {ev} 座・剪票口 {gt} 處",
+    pathwaysRealNoBf: "♿ GTFS-Pathways 實測（{st}）：月台步行 {sm}m（約{stMin}分）· 電梯 {ev} 座・剪票口 {gt} 處",
       stopoverSub: "途中順遊", questExit: "回到一般路線", stopoverBadge: "★ 順遊中", stopoverExit: "取消順遊", approxMinParen: "（約{m}分）", walkApproxM: "步行約{w}m", questLoopBadge: " 觀光周遊", questLoopFare: "3景點周遊", questLoopMain: "{title} ｜ 移動共約{m}分（估算）", totalApproxMin: "共約{m}分（估算）",
       approachNote: "📍 接近車站（{st}・約{d}）", nextDayPrefix: "次日 ", roleBoard: "目前看板車站", lockerNone: "此站尚無官方已驗證的置物櫃資料", odptStatusHead: "📡 ODPT 即時運行狀態（實際資料）", odptStatusWarn: "誤點・異動 {n}件／共 {tot} 條路線", odptStatusOk: "全 {tot} 條路線正常行駛", odptStatusOkSub: "正在接收 ODPT 官方即時運行狀態，目前無重大停駛。", odptKindSuspend: "停駛", odptKindDelay: "誤點", odptKindNotice: "運行通知", odptStatusNormalCount: "其他 {n} 條路線正常行駛", altDetailsSummary: "詳細資訊（運行狀態・公車・單車）", altOtherLines: "其他路線另有 {n} 件運行資訊", altRouteLinesOk: "目前路線所經路線無誤點・異動"
     },
@@ -525,7 +527,7 @@
     setA("pickerClose", "aria-label", A.close);
     setA("drawerClose", "aria-label", A.close);
     setA("routePanelClose", "aria-label", A.routeClose);
-    setA("btnLang", "aria-label", A.lang); setA("btnLang", "title", A.lang);
+    setA("btnLang", "aria-label", A.lang); setA("btnLang", "title", A.lang); setA("langMenu", "aria-label", A.lang);
     var mapEl = $("map"); if (mapEl) mapEl.setAttribute("aria-label", A.map);
     setA("hudModes", "aria-label", A.modes);
     setA("btnSpots", "title", A.spots);
@@ -706,7 +708,7 @@
     { id: "roppongi_hills", name: "六本木ヒルズ・東京シティビュー", nameEn: "Roppongi Hills & Tokyo City View", cat: "ランドマーク / Landmark", lat: 35.66056, lng: 139.72917, near: "六本木", nearEn: "Roppongi", desc: "森タワー52階・高さ約250mの展望台「東京シティビュー」。東京タワーや富士山を望む。", descEn: "Tokyo City View observatory on the 52nd floor (~250m) of Mori Tower, with views of Tokyo Tower and Mt. Fuji.", showMobile: false, names: {"ja": "六本木ヒルズ・東京シティビュー", "en": "Roppongi Hills & Tokyo City View", "zh-TW": "六本木之丘、Tokyo City View", "zh-CN": "六本木Hills、Tokyo City View", "ko": "롯폰기 힐즈 · 도쿄 시티뷰"}, descs: {"ja": "森タワー52階・高さ約250mの展望台「東京シティビュー」。東京タワーや富士山を望む。", "en": "Tokyo City View observatory on the 52nd floor (~250m) of Mori Tower, with views of Tokyo Tower and Mt. Fuji.", "zh-TW": "森大樓52樓、高約250m的展望台「Tokyo City View」，可眺望東京鐵塔與富士山。", "zh-CN": "森大厦52层、高约250米的展望台“Tokyo City View”，可眺望东京铁塔与富士山。", "ko": "모리 타워 52층, 높이 약 250m의 전망대 '도쿄 시티뷰'. 도쿄 타워와 후지산을 조망."} },
     { id: "nact", name: "国立新美術館", nameEn: "The National Art Center, Tokyo", cat: "文化・美術館 / Culture", lat: 35.66528, lng: 139.72634, near: "乃木坂", nearEn: "Nogizaka", desc: "収蔵品を持たず企画展を中心に開催する美術館。黒川紀章設計の波打つガラスの外観が特徴。", descEn: "Museum without a permanent collection, focused on exhibitions; known for Kisho Kurokawa's undulating glass facade.", showMobile: false, names: {"ja": "国立新美術館", "en": "The National Art Center, Tokyo", "zh-TW": "國立新美術館", "zh-CN": "国立新美术馆", "ko": "국립신미술관"}, descs: {"ja": "収蔵品を持たず企画展を中心に開催する美術館。黒川紀章設計の波打つガラスの外観が特徴。", "en": "Museum without a permanent collection, focused on exhibitions; known for Kisho Kurokawa's undulating glass facade.", "zh-TW": "沒有館藏、以企劃展為主的美術館，以黑川紀章設計的波浪玻璃外觀為特色。", "zh-CN": "没有馆藏、以企划展为主的美术馆，以黑川纪章设计的波浪玻璃外观为特色。", "ko": "소장품 없이 기획전 중심으로 운영하는 미술관. 구로카와 기쇼가 설계한 물결치는 유리 외관이 특징."} },
     { id: "azabudai_hills", name: "麻布台ヒルズ（チームラボボーダレス）", nameEn: "Azabudai Hills & teamLab Borderless", cat: "シティ / City Hub", lat: 35.66088, lng: 139.74066, near: "神谷町", nearEn: "Kamiyacho", desc: "2023年開業の大型複合施設。館内にチームラボボーダレスがあり、神谷町駅直結。", descEn: "Large complex opened in 2023, home to teamLab Borderless and directly connected to Kamiyacho Station.", showMobile: false, names: {"ja": "麻布台ヒルズ（チームラボボーダレス）", "en": "Azabudai Hills & teamLab Borderless", "zh-TW": "麻布台之丘（teamLab Borderless）", "zh-CN": "麻布台Hills（teamLab Borderless）", "ko": "아자부다이 힐즈(팀랩 보더리스)"}, descs: {"ja": "2023年開業の大型複合施設。館内にチームラボボーダレスがあり、神谷町駅直結。", "en": "Large complex opened in 2023, home to teamLab Borderless and directly connected to Kamiyacho Station.", "zh-TW": "2023年開業的大型複合設施，館內有teamLab Borderless，與神谷町站直通。", "zh-CN": "2023年开业的大型复合设施，馆内有teamLab Borderless，与神谷町站直通。", "ko": "2023년 개업한 대형 복합시설. 내부에 팀랩 보더리스가 있으며 가미야초역과 직결."} },
-    { id: "takanawa_gateway_city", name: "TAKANAWA GATEWAY CITY", nameEn: "TAKANAWA GATEWAY CITY", cat: "シティ / City Hub", lat: 35.63552, lng: 139.74068, near: "高輪ゲートウェイ", nearEn: "Takanawa Gateway", desc: "高輪ゲートウェイ駅直結の新しい複合まちづくり。商業・文化施設やイベント空間が集まる。", descEn: "New mixed-use development directly connected to Takanawa Gateway Station, with shops, culture venues and event spaces.", showMobile: false, names: {"ja": "TAKANAWA GATEWAY CITY", "en": "TAKANAWA GATEWAY CITY", "zh-TW": "TAKANAWA GATEWAY CITY", "zh-CN": "TAKANAWA GATEWAY CITY", "ko": "TAKANAWA GATEWAY CITY"}, descs: {"ja": "高輪ゲートウェイ駅直結の新しい複合まちづくり。商業・文化施設やイベント空間が集まる。", "en": "New mixed-use development directly connected to Takanawa Gateway Station, with shops, culture venues and event spaces.", "zh-TW": "與高輪Gateway站直通的新複合開發區，匯集商業、文化設施與活動空間。", "zh-CN": "与高轮Gateway站直通的新复合开发区，汇集商业、文化设施与活动空间。", "ko": "다카나와 게이트웨이역과 직결된 새로운 복합 개발 지구. 상업·문화 시설과 이벤트 공간이 모여 있다."} },
+    { id: "takanawa_gateway_city", name: "TAKANAWA GATEWAY CITY", nameEn: "TAKANAWA GATEWAY CITY", cat: "シティ / City Hub", lat: 35.63552, lng: 139.74068, near: "高輪ゲートウェイ", nearEn: "Takanawa Gateway", desc: "高輪ゲートウェイ駅直結の新しい複合まちづくり。商業・文化施設やイベント空間が集まる。", descEn: "New mixed-use development directly connected to Takanawa Gateway Station, with shops, culture venues and event spaces.", showMobile: false, names: {"ja": "TAKANAWA GATEWAY CITY", "en": "TAKANAWA GATEWAY CITY", "zh-TW": "TAKANAWA GATEWAY CITY", "zh-CN": "TAKANAWA GATEWAY CITY", "ko": "TAKANAWA GATEWAY CITY"}, descs: {"ja": "高輪ゲートウェイ駅直結の新しい複合まちづくり。商業・文化施設やイベント空間が集まる。", "en": "New mixed-use development directly connected to Takanawa Gateway Station, with shops, culture venues and event spaces.", "zh-TW": "與高輪閘門站直通的新複合開發區，匯集商業、文化設施與活動空間。", "zh-CN": "与高轮Gateway站直通的新复合开发区，汇集商业、文化设施与活动空间。", "ko": "다카나와 게이트웨이역과 직결된 새로운 복합 개발 지구. 상업·문화 시설과 이벤트 공간이 모여 있다."} },
     { id: "sunshine_city", name: "サンシャインシティ", nameEn: "Sunshine City", cat: "シティ / City Hub", lat: 35.72917, lng: 139.71806, near: "東池袋", nearEn: "Higashi-ikebukuro", desc: "池袋東口の大型複合施設。水族館、展望台、プラネタリウム、ポケモンセンターなどが入る。", descEn: "Large Ikebukuro complex with an aquarium, observatory, planetarium and Pokémon Center.", showMobile: false, names: {"ja": "サンシャインシティ", "en": "Sunshine City", "zh-TW": "池袋太陽城", "zh-CN": "池袋太阳城", "ko": "선샤인시티"}, descs: {"ja": "池袋東口の大型複合施設。水族館、展望台、プラネタリウム、ポケモンセンターなどが入る。", "en": "Large Ikebukuro complex with an aquarium, observatory, planetarium and Pokémon Center.", "zh-TW": "池袋東口的大型複合設施，內有水族館、展望台、天文館與寶可夢中心等。", "zh-CN": "池袋东口的大型复合设施，内有水族馆、展望台、天文馆与宝可梦中心等。", "ko": "이케부쿠로 동쪽의 대형 복합시설. 수족관, 전망대, 플라네타리움, 포켓몬센터 등이 있다."} },
     { id: "tokyo_dome_city", name: "東京ドームシティ", nameEn: "Tokyo Dome City", cat: "シティ / City Hub", lat: 35.7056, lng: 139.752, near: "後楽園", nearEn: "Korakuen", desc: "東京ドーム、遊園地、温泉施設が集まる水道橋の複合レジャーエリア。", descEn: "Leisure complex at Suidobashi with Tokyo Dome, an amusement park and a spa.", showMobile: false, names: {"ja": "東京ドームシティ", "en": "Tokyo Dome City", "zh-TW": "東京巨蛋城", "zh-CN": "东京巨蛋城", "ko": "도쿄 돔 시티"}, descs: {"ja": "東京ドーム、遊園地、温泉施設が集まる水道橋の複合レジャーエリア。", "en": "Leisure complex at Suidobashi with Tokyo Dome, an amusement park and a spa.", "zh-TW": "匯集東京巨蛋、遊樂園與溫泉設施的水道橋複合休閒區。", "zh-CN": "汇集东京巨蛋、游乐园与温泉设施的水道桥复合休闲区。", "ko": "도쿄 돔, 놀이공원, 온천 시설이 모인 스이도바시의 복합 레저 구역."} },
     { id: "ghibli_inokashira", name: "三鷹の森ジブリ美術館・井の頭公園", nameEn: "Ghibli Museum, Mitaka & Inokashira Park", cat: "文化・美術館 / Culture", lat: 35.69623, lng: 139.57043, near: "吉祥寺", nearEn: "Kichijōji", desc: "井の頭公園の中にあるジブリ作品の美術館。日時指定の事前予約制（三鷹駅から徒歩約15分）。", descEn: "Studio Ghibli museum inside Inokashira Park; advance dated tickets required (about 15 min walk from Mitaka Sta.).", showMobile: false, names: {"ja": "三鷹の森ジブリ美術館・井の頭公園", "en": "Ghibli Museum, Mitaka & Inokashira Park", "zh-TW": "三鷹之森吉卜力美術館、井之頭公園", "zh-CN": "三鹰之森吉卜力美术馆、井之头公园", "ko": "미타카의 숲 지브리 미술관 · 이노카시라 공원"}, descs: {"ja": "井の頭公園の中にあるジブリ作品の美術館。日時指定の事前予約制（三鷹駅から徒歩約15分）。", "en": "Studio Ghibli museum inside Inokashira Park; advance dated tickets required (about 15 min walk from Mitaka Sta.).", "zh-TW": "位於井之頭公園內的吉卜力作品美術館，需事先預約指定日期時段（從三鷹站步行約15分）。", "zh-CN": "位于井之头公园内的吉卜力作品美术馆，需事先预约指定日期时段（从三鹰站步行约15分钟）。", "ko": "이노카시라 공원 안에 있는 지브리 작품 미술관. 날짜 지정 사전 예약제(미타카역에서 도보 약 15분)."} },
@@ -2183,9 +2185,7 @@
     return currentLang === "en" && spot.nameEn ? spot.nameEn : (spot.name || spot.nameEn || "");
   }
   function spotSubName(spot) {
-    if (!spot) return "";
-    if (currentLang === "ja") return spot.nameEn || "";
-    return spot.name && spot.name !== spotName(spot) ? spot.name : "";
+    return "";
   }
   function spotDesc(spot) {
     if (!spot) return "";
@@ -3274,7 +3274,7 @@
   }
 
   function loadKantoTics() {
-    loadPathwaysData(); fetch("data/tic-i18n.json?v=20261225j").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) TIC_I18N = d; }).catch(function () {}).then(function () { return fetch("data/kanto-tics.json"); })
+    loadPathwaysData(); fetch("data/tic-i18n.json?v=20261225p").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) TIC_I18N = d; }).catch(function () {}).then(function () { return fetch("data/kanto-tics.json"); })
       .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
       .then(function (d) {
         var list = d && Array.isArray(d.centers) ? d.centers : (Array.isArray(d) ? d : []);
@@ -3766,7 +3766,7 @@
       div.innerHTML =
         '<div class="step-line"><span>' + escHtml(trLn(seg.line, null, seg.op)) + '</span><span class="step-op">' + escHtml(trOp(seg.opName)) + '</span></div>' +
         '<div class="step-path">' + escHtml(trSt(seg.fromName)) + ' → ' + escHtml(trSt(seg.toName)) + escHtml(t("stopsUnit", { n: seg.stops })) + '</div>' +
-        '<span class="step-status ' + (dis ? "warn" : "ok") + '">' + (dis ? "⚠ " + escHtml(dis.label) : escHtml(t("statusOk"))) + '</span>' +
+        '<span class="step-status ' + (dis ? "warn" : "ok") + '">' + (dis ? "⚠ " + escHtml(trSvc(dis.label)) : escHtml(t("statusOk"))) + '</span>' +
         pwRailBadge;
       var boardBtn = document.createElement("button");
       boardBtn.type = "button";
@@ -3925,7 +3925,7 @@
         sc.className = "quest-stop-card";
         sc.innerHTML =
           '<div class="qsc-head"><span class="qsc-num">' + (idx + 1) + '</span><span>' + escHtml(spotName(sp)) + '（' + escHtml(t("questNear", { st: trSt(sp.near, sp.nearEn) })) + '）</span></div>' +
-          (spotSubName(sp) ? '<div class="qsc-en">' + escHtml(spotSubName(sp)) + ' — ' + escHtml(trSt(sp.near, sp.nearEn)) + '</div>' : "") +
+          (sp.near ? '<div class="qsc-en">' + escHtml(trSt(sp.near, sp.nearEn)) + '</div>' : "") +
           '<div class="qsc-desc">' + escHtml(spotDesc(sp)) + '</div>';
         stepsEl.appendChild(sc);
         var qInfo = lockerForStation(sp.near) || (SPOT_LOCKER_FALLBACK[sp.id] ? LUGGAGE_STORAGE[SPOT_LOCKER_FALLBACK[sp.id].key] : null);
@@ -3956,7 +3956,7 @@
       if (sBanner) {
         sBanner.innerHTML =
           '<div class="qb-top">' +
-            '<div class="qb-title">★ ' + escHtml(t("spotVia").replace(/^\+\s*/, "")) + '：' + escHtml(spotName(spv)) + (spotSubName(spv) ? '<span class="qb-title-en">' + escHtml(spotSubName(spv)) + ' (' + escHtml(trSt(spv.near)) + ')</span>' : "") + '</div>' +
+            '<div class="qb-title">★ ' + escHtml(t("spotVia").replace(/^\+\s*/, "")) + '：' + escHtml(spotName(spv)) + (spv.near ? '<span class="qb-title-en">' + escHtml(trSt(spv.near)) + '</span>' : "") + '</div>' +
             '<button type="button" id="btnExitStopover" class="qb-clear">' + escHtml(t("stopoverExit")) + '</button>' +
           '</div>' +
           '<div class="qb-stats"><span>' + escHtml(trSt(state.origin.name)) + ' → ' + escHtml(trSt(spv.near)) + ' → ' + escHtml(trSt(state.dest.name)) + '</span><span>' + escHtml(t("totalApproxMin", { m: sumMin })) + '</span></div>';
@@ -4058,7 +4058,7 @@
           var dTxt = it.dist >= 1000 ? (it.dist / 1000).toFixed(1) + "km" : it.dist + "m";
           row.innerHTML =
             '<div class="sr-info">' +
-              '<div class="sr-name">' + escHtml(spotName(it.spot)) + (spotSubName(it.spot) ? '<span>' + escHtml(spotSubName(it.spot)) + '</span>' : "") + '</div>' +
+              '<div class="sr-name">' + escHtml(spotName(it.spot)) +  + '</div>' +
               '<div class="sr-meta">' + escHtml(t("stopoverNear", { st: trSt(it.spot.near, it.spot.nearEn), d: dTxt })) + '</div>' +
             '</div>' +
             '<button type="button" class="sr-add-btn">' + escHtml(t("stopoverAdd")) + '</button>';
@@ -4958,10 +4958,10 @@
       "運作中", "關東鐵路路網・2,567 站路線規劃", "即時計算最速、少轉乘、行李箱少步行三種模式，以及多景點主題回遊任務與順遊路線。",
       "即時車站小看板・運行狀況", "串接 ODPT 即時運行情報，每 15 秒更新車站小看板準點與延誤狀態；模擬延誤測試與實際運行明確區隔。",
       "五語 74 景點・JNTO 觀光服務處 288 處・關東人孔蓋卡 366 款", "整合關東 74 個主要景點（含五語營業時間與官網）、3 大主題回遊與順遊推薦、288 處 JNTO 認證觀光服務處及 366 款關東人孔蓋卡。",
-      "LIVE / 6 大站實測已接入", "JR 東日本 6 大站步行空間網路・無障礙轉乘", "已接入 ODPT Challenge 2026 官方 JR 東日本 GTFS-Pathways（v20261208），涵蓋東京、新宿、池袋、澀谷、品川、高輪 Gateway 共 64 月台、6,989 條路徑、107 座電梯、61 處改札，實測計算一般與電梯無障礙轉乘距離與時間。",
+      "LIVE / 6 大站實測已接入", "JR 東日本 6 大站步行空間網路・無障礙轉乘", "已接入 ODPT Challenge 2026 官方 JR 東日本 GTFS-Pathways（v20261208），涵蓋東京、新宿、池袋、澀谷、品川、高輪閘門 共 64 月台、6,989 條路徑、107 座電梯、61 處剪票口，實測計算一般與電梯無障礙轉乘距離與時間。",
       "ODPT 連線中", "odpt:Train ＋ 實際時刻表混合", "即時在線列車 ＋ 時刻表推算（關東全部 16 家業者）", "正從 ODPT Challenge 2026 API（經 Cloudflare Worker 代理）取得實際列車位置與營運狀況。",
       "羽田・成田機場即時起降航班", "正在取得羽田（HND）與成田（NRT）機場的即時抵達與出發航班資訊。",
-      "LIVE / 靜態確認", "都營巴士・關東巴士・共享單車・便利商店／超市 17,719 筆", "整合都營巴士即時動態、關東巴士即時時刻表、docomo / HELLO CYCLING（GBFS）、關東便利商店／超市 17,719 筆、公廁與瑞穗町／川越市 GTFS-Flex。",
+      "LIVE / 靜態確認", "都營公車・關東公車・共享單車・便利商店／超市 17,719 筆", "整合都營公車即時動態、關東公車即時時刻表、docomo / HELLO CYCLING（GBFS）、關東便利商店／超市 17,719 筆、公廁與瑞穗町／川越市 GTFS-Flex。",
       "多語辭典・地圖資料出處", "運作中（LIVE）",
       "混合模式運作中：即時 {n} 班列車（JR 東日本、東武、京王、京急、都營）＋ 時刻表推算 {h} 班（西武、東京 Metro、東急、小田急、京成等 11 家業者，延誤時自動補正）・運行情報 {s} 筆。",
       "羽田（HND）・成田（NRT）即時航班：抵達 {a} 班 / 出發 {d} 班（鐵路＋航空整合）。", "接下來抵達", "接下來出發"],
@@ -5437,7 +5437,7 @@
       btn.innerHTML =
         '<div class="alt-rail-top"><strong>' + escHtml(trSt(n.name)) + '</strong><span class="alt-rail-dist">' + escHtml(t("altWalk", { d: fmtAltDist(it.dist), m: walkMin })) + '</span></div>' +
         '<div class="alt-rail-sub">' + escHtml(trOp(n.opName)) + ' ・ ' + escHtml(trLn(n.line, null, n.op)) + '</div>' +
-        '<div><span class="step-status ' + (dis ? "warn" : "ok") + '">' + (dis ? "⚠ " + escHtml(dis.label) : escHtml(t("statusOk"))) + '</span></div>';
+        '<div><span class="step-status ' + (dis ? "warn" : "ok") + '">' + (dis ? "⚠ " + escHtml(trSvc(dis.label)) : escHtml(t("statusOk"))) + '</span></div>';
       btn.addEventListener("click", function () {
         if (window.DKT && window.DKT.pickStation) {
           window.DKT.pickStation({ op: n.op, line: n.line, st: n.name });
@@ -5520,10 +5520,10 @@
 
   function locateNearestStation(forPicker) {
     if (!navigator.geolocation || !state.graph) {
-      if (forPicker) { $("pickerGpsStatus").textContent = "このブラウザでは位置情報を利用できません。"; $("pickerGpsStatus").hidden = false; }
+      if (forPicker) { $("pickerGpsStatus").textContent = t("gpsUnsupported"); $("pickerGpsStatus").hidden = false; }
       return;
     }
-    if (forPicker) { $("pickerGpsStatus").textContent = "現在地から最寄り駅を検索中…"; $("pickerGpsStatus").hidden = false; }
+    if (forPicker) { $("pickerGpsStatus").textContent = t("pickerGpsSearching"); $("pickerGpsStatus").hidden = false; }
     navigator.geolocation.getCurrentPosition(function (pos) {
       var lat = pos.coords.latitude, lng = pos.coords.longitude;
       var best = null, bestD = 1e9;
@@ -5542,7 +5542,7 @@
         }
       }
     }, function () {
-      if (forPicker) { $("pickerGpsStatus").textContent = "位置情報を取得できませんでした。駅名で検索してください。"; $("pickerGpsStatus").hidden = false; }
+      if (forPicker) { $("pickerGpsStatus").textContent = t("pickerGpsFail"); $("pickerGpsStatus").hidden = false; }
     }, { enableHighAccuracy: true, timeout: 9000 });
   }
 
@@ -5728,8 +5728,8 @@
       '<button type="button" id="mlbSetOrigin" class="mlb-btn">' + escHtml(t("gpsSetOrigin")) + '</button>' +
       '<button type="button" id="mlbSetDest" class="mlb-btn">' + escHtml(t("setDestBtn")) + '</button>' +
       '<button type="button" id="mlbDetail" class="mlb-btn">' + escHtml(t("mlbDetail")) + '</button>' +
-      '<button type="button" id="mlbClose" class="mlb-btn mlb-close" aria-label="閉じる">×</button></div>' +
-      '<div id="mlbLines" class="mlb-lines" role="tablist" aria-label="路線切替" hidden></div>' +
+      '<button type="button" id="mlbClose" class="mlb-btn mlb-close" aria-label="' + escHtml(({ja:"閉じる",en:"Close","zh-TW":"關閉","zh-CN":"关闭",ko:"닫기"}[currentLang]||"閉じる")) + '"' + '>×</button></div>' +
+      '<div id="mlbLines" class="mlb-lines" role="tablist" aria-label="' + escHtml(({ja:"路線切替",en:"Switch line","zh-TW":"切換路線","zh-CN":"切换线路",ko:"노선 전환"}[currentLang]||"路線切替")) + '" hidden></div>' +
       '<div id="mlbBody" class="mlb-body"></div>';
     ($("map").parentNode || document.body).appendChild(el);
     $("mlbClose").addEventListener("click", function () {
@@ -6062,7 +6062,7 @@
           var timeTxt = fmtHM(kind === "delay" && dm >= 1 ? r.m + dm : r.m);
           var timeCls = "mlb-time" + (kind === "delay" ? " is-delay" : kind === "cancel" ? " is-cancel" : kind === "info" ? " is-info" : "");
           return '<div class="mlb-row' + (kind ? " has-status st-" + kind : "") + '"><span class="mlb-seq">' + escHtml(i === 0 ? t("mlbFirst") : t("mlbSecond")) + '</span><span class="mlb-type">' + escHtml(trTy(r.name || r.type || "")) +
-            '</span><span class="mlb-dest' + (kind === "cancel" ? " is-cancel" : "") + '">' + escHtml(trSt(r.dest)) + '</span>' +
+            '</span><span class="mlb-dest' + (kind === "cancel" ? " is-cancel" : "") + '">' + escHtml(trDest(r.dest)) + '</span>' +
             '<span class="mlb-right-stack"><span class="' + timeCls + '">' + escHtml(timeTxt) + '</span>' +
             (st ? '<span class="mlb-stat is-' + kind + '">' + escHtml(st.text) + '</span>' : '') +
             '</span></div>';
@@ -6517,7 +6517,7 @@
       el.classList.remove("walk-sheet", "is-expanded");
       html = '<div class="walk-main">' + escHtml(t("walkLoading")) + '</div>' +
         '<div class="walk-sub">' + escHtml(names) + '</div>' +
-        '<button type="button" class="walk-close" aria-label="close">×</button>';
+        '<button type="button" class="walk-close" aria-label="' + escHtml(({ja:"閉じる",en:"Close","zh-TW":"關閉","zh-CN":"关闭",ko:"닫기"}[currentLang]||"閉じる")) + '"' + '>×</button>';
     } else {
       // T-54: thin default summary bar + expandable scrollable detail drawer.
       var sub = names + " · " + t("walkArrive", { time: fmtClock(res.arriveAt) });
@@ -6534,7 +6534,7 @@
           '</div>' +
           '<button type="button" class="walk-sheet-toggle" aria-expanded="' + (open ? "true" : "false") + '">' +
             escHtml(open ? t("walkSheetCollapse") : t("walkSheetDetails")) + '</button>' +
-          '<button type="button" class="walk-close" aria-label="close">×</button>' +
+          '<button type="button" class="walk-close" aria-label="' + escHtml(({ja:"閉じる",en:"Close","zh-TW":"關閉","zh-CN":"关闭",ko:"닫기"}[currentLang]||"閉じる")) + '"' + '>×</button>' +
         '</div>' +
         parts.pills +
         '<div class="walk-brief"><span class="walk-brief-txt">' + escHtml(walkBriefText()) + '</span>' +
@@ -6812,7 +6812,7 @@
       var el0 = ensureWalkCard();
       el0.innerHTML = '<div class="walk-main">📍 ' + escHtml(t("gpsLocating")) + '</div>' +
         '<div class="walk-sub">' + escHtml(walkDestName()) + '</div>' +
-        '<button type="button" class="walk-close" aria-label="close">×</button>';
+        '<button type="button" class="walk-close" aria-label="' + escHtml(({ja:"閉じる",en:"Close","zh-TW":"關閉","zh-CN":"关闭",ko:"닫기"}[currentLang]||"閉じる")) + '"' + '>×</button>';
       el0.hidden = false;
       el0.querySelector(".walk-close").addEventListener("click", clearWalkingRoute);
       if (!gps.on) startGpsTracking();
@@ -6867,7 +6867,7 @@
     if (!origin) {
       var el = ensureWalkCard();
       el.innerHTML = '<div class="walk-main">🚶 ' + escHtml(t("walkTitle")) + '</div><div class="walk-sub">' +
-        escHtml(t("walkNoGps")) + '</div><button type="button" class="walk-close" aria-label="close">×</button>';
+        escHtml(t("walkNoGps")) + '</div><button type="button" class="walk-close" aria-label="' + escHtml(({ja:"閉じる",en:"Close","zh-TW":"關閉","zh-CN":"关闭",ko:"닫기"}[currentLang]||"閉じる")) + '"' + '>×</button>';
       el.hidden = false;
       el.querySelector(".walk-close").addEventListener("click", clearWalkingRoute);
       return;
