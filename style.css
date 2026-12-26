@@ -2034,6 +2034,12 @@ body.walk-mode .od-lbl{display:none}
 /* Copy-coordinates button beside every go-here button (button only, no coordinate digits) */
 .pop-act-row{display:flex;gap:6px;margin:8px 0 2px;align-items:stretch}
 .pop-act-row > .walk-btn{flex:1 1 0;min-width:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:7px 8px}
+/* T-74: keep 🚶 ここまでいく / 📋 座標をコピー fully visible on 390px phones */
+@media (max-width:899px){
+  .maplibregl-popup.toilet-popup .maplibregl-popup-content,.maplibregl-popup.lm-popup .maplibregl-popup-content{max-width:calc(100vw - 48px)}
+  .pop-act-row{gap:5px}
+  .pop-act-row > .walk-btn,.pop-act-row > .copy-coord-btn{padding:7px 4px;font-size:12px;letter-spacing:-.01em;text-overflow:clip}
+}
 .copy-coord-btn{flex:1 1 0;min-width:0;padding:7px 8px;border-radius:999px;border:1px solid rgba(0,240,255,.55);background:rgba(8,20,44,.88);color:#bfefff;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:normal}
 .copy-coord-btn:hover{border-color:rgba(255,196,46,.8);color:#fff}
 .copy-coord-btn.copied{border-color:rgba(52,211,153,.95);background:rgba(6,78,46,.95);color:#d1fae5}
@@ -2362,7 +2368,14 @@ body.walk-mode .map-led-board .mlb-row:nth-child(n+4){display:none}
 }
 @media (max-width:899px){
   .rp-desktop-summary{display:none}
-  .maplibregl-ctrl-scale{display:none!important}
+  /* T-74: compact dynamic scale bar on phones, left of the OSM chip (placed by map-fallback.js) */
+  .maplibregl-ctrl-scale{
+    display:block!important;max-width:82px!important;box-sizing:content-box;
+    font:700 9.5px/1.25 system-ui,-apple-system,sans-serif!important;
+    padding:0 4px 1px!important;background:rgba(4,10,22,.86)!important;
+    border:1px solid #38d9ff!important;border-top:0!important;border-radius:0 0 3px 3px;
+    color:#dff6ff!important;box-shadow:0 0 6px rgba(56,217,255,.3);pointer-events:none;
+  }
 }
 .rp-desktop-summary{display:none}
 @media (min-width:900px){.rp-desktop-summary{display:block}.route-panel.open .rp-desktop-summary{display:none}}
@@ -2422,6 +2435,7 @@ body.walk-mode .map-led-board .mlb-row:nth-child(n+4){display:none}
 .tap-dir{font-weight:800;font-size:12px;color:#ffffff}
 .tap-row{display:flex;justify-content:space-between;gap:6px}
 .tap-k{color:#8fb6d8;flex:none}
+.tap-arr{color:#7df9ff;font-weight:700;font-size:10.5px;margin-right:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tap-v{color:#eaf7ff;text-align:right;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tap-status{align-self:flex-start;padding:1px 6px;border-radius:5px;font-weight:800;font-size:10.5px}
 .tap-status.ontime{color:#7dffbf;background:rgba(0,255,157,.1);border:1px solid rgba(0,255,157,.4)}
@@ -2448,3 +2462,9 @@ body.walk-mode .map-led-board .mlb-row:nth-child(n+4){display:none}
     background:rgba(7,16,38,.92);
   }
 }
+
+/* T-74: centered top grabber bar (—) closes the Manhole Card gallery and the nearby list sheet */
+.sheet-grab{display:flex;align-items:center;justify-content:center;width:110px;height:20px;margin:-6px auto 2px;padding:0;border:0;background:transparent;cursor:pointer;flex:none;touch-action:manipulation}
+.sheet-grab span{display:block;width:46px;height:5px;border-radius:999px;background:rgba(160,200,255,.62)}
+.mhb-panel .sheet-grab span{background:rgba(253,224,138,.7)}
+.layer-list-drawer .sheet-grab{margin:2px auto 0}

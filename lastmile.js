@@ -705,7 +705,15 @@ function busStopLabel(ja, en) {
     map.on("click", "kanto-busstop-icons", function (e) {
       var f = e.features && e.features[0];
       if (!f) return;
-      var p = f.properties || {};
+      openKantoBusStopPopup(f.geometry.coordinates.slice(), f.properties || {});
+    });
+  }
+  function openKantoBusStopPopup(coords, p) {
+      var map = mapRef;
+      if (!map) return;
+      var f = { geometry: { coordinates: coords } };
+      p = p || {};
+      {
       function popHtml(body) {
         return '<div class="lm-pop bus-pop">' +
           '<div class="lmp-head"><span class="lmp-sq">■</span><strong>' + escHtml(lt("kantoTtTitle")) + '</strong></div>' +
@@ -736,7 +744,7 @@ function busStopLabel(ja, en) {
         .catch(function () {
           if (popup.isOpen()) popup.setHTML(popHtml('<div class="lmp-meta">' + escHtml(lt("busTtFail")) + '</div>'));
         });
-    });
+      }
   }
 
   function setupBusLayers() {
@@ -848,7 +856,16 @@ function busStopLabel(ja, en) {
       map.on("click", "toei-busstop-icons", function (e) {
         var f = e.features && e.features[0];
         if (!f) return;
-        var p = f.properties || {};
+        openToeiBusStopPopup(f.geometry.coordinates.slice(), f.properties || {});
+      });
+    }
+    busState.layersReady = true;
+  }
+  function openToeiBusStopPopup(coords, p) {
+        var map = mapRef;
+        if (!map) return;
+        var f = { geometry: { coordinates: coords } };
+        p = p || {};
         var name = busStopLabel(p.ja, p.en);
         function popHtml(body) {
           return '<div class="lm-pop bus-pop">' +
@@ -884,9 +901,6 @@ function busStopLabel(ja, en) {
           .catch(function () {
             if (popup.isOpen()) popup.setHTML(popHtml('<div class="lmp-meta">' + escHtml(lt("busTtFail")) + '</div>'));
           });
-      });
-    }
-    busState.layersReady = true;
   }
 
   // ---------- T-44: smooth Toei bus marker interpolation ----------
@@ -1538,11 +1552,12 @@ function busStopLabel(ja, en) {
       return [];
     },
     openBike: function (p) { if (p) openBikePopup(p); },
+    // T-74: nearby bus list opens the same full timetable popup as tapping the stop icon.
     openBusStop: function (it) {
       if (!mapRef || !it) return;
       try {
-        var html = '<div class="lm-pop bus-pop"><div class="lmp-title">' + escHtml(it.name || "") + '</div></div>';
-        new maplibregl.Popup({ closeButton: true, maxWidth: "280px", className: "lm-popup" }).setLngLat([it.lng, it.lat]).setHTML(html).addTo(mapRef);
+        if (it.kind === "kanto") openKantoBusStopPopup([it.lng, it.lat], { key: it.key, ja: it.ja || it.name, en: it.en || "" });
+        else openToeiBusStopPopup([it.lng, it.lat], { key: it.key, ja: it.ja || it.name, en: it.en || "" });
       } catch (e) {}
     },
     onAltOpened: onAltOpened,

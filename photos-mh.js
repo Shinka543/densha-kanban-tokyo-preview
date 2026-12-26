@@ -592,6 +592,7 @@
     browser.hidden = true;
     browser.innerHTML =
       '<div class="mhb-panel" role="dialog" aria-modal="true">' +
+        '<button type="button" class="sheet-grab mhb-grab" aria-label="閉じる"><span></span></button>' +
         '<div class="mhb-head"><h2 class="mhb-title"></h2><button type="button" class="icon-btn mhb-close">✕</button></div>' +
         '<div class="mhb-prefs"></div>' +
         '<div class="mhb-status"></div>' +
@@ -601,6 +602,7 @@
       '</div>';
     document.body.appendChild(browser);
     browser.querySelector(".mhb-close").onclick = closeBrowser;
+    browser.querySelector(".mhb-grab").onclick = closeBrowser;
     browser.addEventListener("click", function (ev) { if (ev.target === browser) closeBrowser(); });
     return browser;
   }
@@ -668,7 +670,7 @@
 
   // ---------- T-71: spot-card layout (grabber, header, scroll body, pinned actions) ----------
 
-  var GRAB_LABEL = { ja: "縮小・展開", en: "Collapse or expand", "zh-TW": "縮小・展開", "zh-CN": "缩小・展开", ko: "접기・펼치기" };
+  var GRAB_LABEL = { ja: "閉じる", en: "Close", "zh-TW": "關閉", "zh-CN": "关闭", ko: "닫기" };
   function setupSpotCardLayout() {
     var card = $("spotCard");
     if (!card || card.querySelector(".spot-card-scroll")) return;
@@ -702,7 +704,13 @@
       card.classList.toggle("minimized", min);
       grip.setAttribute("aria-expanded", min ? "false" : "true");
     }
-    grip.addEventListener("click", function (ev) { ev.stopPropagation(); setMin(!card.classList.contains("minimized")); });
+    // T-74: tapping the top grabber (—) closes the spot card directly (no minimize-to-bottom-bar).
+    grip.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      setMin(false);
+      var cb = $("spotClose");
+      if (cb) cb.click(); else card.hidden = true;
+    });
     card.addEventListener("click", function (ev) {
       if (!card.classList.contains("minimized")) return;
       if (ev.target.closest && ev.target.closest("#spotClose")) return;

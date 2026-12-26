@@ -1301,6 +1301,7 @@
     var railFeatures = [];
     var stationFeatures = [];
     var allStationFeatures = [];
+    var stationDotSeen = {};
     var corridors = [];
 
     index.operators.forEach(function (op) {
@@ -1331,10 +1332,17 @@
             properties: { name: st.n, line: ln.name, op: op.id },
             geometry: { type: "Point", coordinates: [c[1], c[0]] }
           });
-          if (op.major && c[0] > 35.48 && c[0] < 35.88 && c[1] > 139.42 && c[1] < 139.98) {
+          // T-74: every Kanto station gets a tappable dot (was limited to major
+          // operators inside the central Tokyo box, so 1,409 stations such as
+          // YRP野比 / 海の公園南口 had nothing to tap below zoom 11.5).
+          // Same-name platforms within ~10 m are drawn once to keep it light.
+          var dotKey = st.n + "|" + c[0].toFixed(4) + "|" + c[1].toFixed(4);
+          if (!stationDotSeen[dotKey]) {
+            stationDotSeen[dotKey] = 1;
+            var dotCore = !!(op.major && c[0] > 35.48 && c[0] < 35.88 && c[1] > 139.42 && c[1] < 139.98);
             stationFeatures.push({
               type: "Feature",
-              properties: { name: st.n, line: ln.name, color: ln.color || "#38bdf8" },
+              properties: { name: st.n, line: ln.name, op: op.id, color: ln.color || "#38bdf8", core: dotCore ? 1 : 0 },
               geometry: { type: "Point", coordinates: [c[1], c[0]] }
             });
           }
@@ -1971,7 +1979,7 @@
     state.map = map;
     window._dktMap = map;
     // T-71: dynamic metric scale bar (bottom-right, left of the OSM chip)
-    try { map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-right"); } catch (e) {}
+    try { map.addControl(new maplibregl.ScaleControl({ maxWidth: (window.innerWidth < 900 ? 80 : 110), unit: "metric" }), "bottom-right"); } catch (e) {}
 
     map.on("load", function () {
       state.mapReady = true;
@@ -2072,9 +2080,11 @@
       type: "circle",
       source: "station-bg",
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.4, 14, 3.2],
+        "circle-radius": ["interpolate", ["linear"], ["zoom"],
+          10, ["case", ["==", ["get", "core"], 0], 1.0, 1.4],
+          14, ["case", ["==", ["get", "core"], 0], 2.4, 3.2]],
         "circle-color": "#7fd8ff",
-        "circle-opacity": 0.42,
+        "circle-opacity": ["case", ["==", ["get", "core"], 0], 0.32, 0.42],
         "circle-blur": 0.3
       }
     });
@@ -2190,15 +2200,23 @@
         "tic-cluster-count", "bike-points", "bike-clusters", "bike-cluster-count",
         "haneda-planes-layer", "conv-points", "airport-bus-stops",
         "airport-terminals-layer", "airport-terminals-labels",
-        "trains-core", "trains-glow"];
+        "kanto-busstop-icons", "mh-card-points"];
       var STATION_LAYERS = ["station-mini-labels", "station-mini-icons",
         "route-nodes-core", "station-bg-dots"];
       map.on("click", function (e) {
-        if (map.getZoom() < 11) return;
+        // T-74: allow station taps from zoom 9.5 (was 11).
+        if (map.getZoom() < 9.5) return;
         var tol = 14; // px touch tolerance around the tap point
         var box = [[e.point.x - tol, e.point.y - tol], [e.point.x + tol, e.point.y + tol]];
         var others = OTHER_LAYERS.filter(function (id) { return map.getLayer(id); });
         if (others.length && map.queryRenderedFeatures(box, { layers: others }).length) return;
+        // T-74: only the train dot itself (tight ~7px box) takes priority; the
+        // wide trains-glow halo no longer swallows taps on a nearby station.
+        if (map.getLayer("trains-core")) {
+          var tTol = 7;
+          var tBox = [[e.point.x - tTol, e.point.y - tTol], [e.point.x + tTol, e.point.y + tTol]];
+          if (map.queryRenderedFeatures(tBox, { layers: ["trains-core"] }).length) return;
+        }
         var layers = STATION_LAYERS.filter(function (id) { return map.getLayer(id); });
         if (!layers.length) return;
         var feats = map.queryRenderedFeatures(box, { layers: layers });
@@ -3112,17 +3130,7 @@
       keepConvBelowTransit();
       map.on("click", "conv-points", function (e) {
         var f = e.features && e.features[0]; if (!f) return;
-        var pr = f.properties || {};
-        var isSuper = pr.kind === "supermarket";
-        var html = '<div class="toilet-pop"><div class="tl-name">' + (isSuper ? "🛒 " : "🏪 ") + escHtml(pr.name || pr.brandLabel || t(isSuper ? "supermarket" : "convStore")) + '</div>' +
-          (isSuper ? '<div class="tl-dist">' + escHtml(t("supermarket")) + '</div>' : '') +
-          (pr.brandLabel ? '<div class="tl-dist">' + escHtml(pr.brandLabel) + '</div>' : '') +
-          (isSuper ? '<div class="tl-dist">🕒 ' + escHtml(pr.hours ? t("convHours") + ': ' + pr.hours : (superHoursRef(pr.name) ? t("convHoursRef", { h: superHoursRef(pr.name) }) : t("convHoursUnknown"))) + '</div>' : '') +
-          walkBtnHtml(f.geometry.coordinates[1], f.geometry.coordinates[0], pr.name || pr.brandLabel || "") +
-          '<div class="tl-src">© OpenStreetMap contributors (ODbL)</div></div>';
-        if (conv.popup) conv.popup.remove();
-        conv.popup = new maplibregl.Popup({ closeButton: true, maxWidth: "280px", className: "toilet-popup" })
-          .setLngLat(f.geometry.coordinates.slice()).setHTML(html).addTo(map);
+        openConvPopup(f.geometry.coordinates.slice(), f.properties || {});
       });
       map.on("moveend", function () {
         if (!conv.on) return;
@@ -3159,6 +3167,29 @@
     }
     return it[2] === 1 ? t("superGeneric") : t("convGeneric");
   }
+  // T-74: one rich convenience/supermarket popup for both the map icon and the nearby list.
+  function openConvPopup(coords, pr) {
+    var map = state.map;
+    if (!map || !coords) return;
+    pr = pr || {};
+    var isSuper = pr.kind === "supermarket";
+        var html = '<div class="toilet-pop"><div class="tl-name">' + (isSuper ? "🛒 " : "🏪 ") + escHtml(pr.name || pr.brandLabel || t(isSuper ? "supermarket" : "convStore")) + '</div>' +
+          (isSuper ? '<div class="tl-dist">' + escHtml(t("supermarket")) + '</div>' : '') +
+          (pr.brandLabel ? '<div class="tl-dist">' + escHtml(pr.brandLabel) + '</div>' : '') +
+          (isSuper ? '<div class="tl-dist">🕒 ' + escHtml(pr.hours ? t("convHours") + ': ' + pr.hours : (superHoursRef(pr.name) ? t("convHoursRef", { h: superHoursRef(pr.name) }) : t("convHoursUnknown"))) + '</div>' : '') +
+          walkBtnHtml(coords[1], coords[0], pr.name || pr.brandLabel || "") +
+          '<div class="tl-src">© OpenStreetMap contributors (ODbL)</div></div>';
+    if (conv.popup) conv.popup.remove();
+    conv.popup = new maplibregl.Popup({ closeButton: true, maxWidth: "300px", className: "toilet-popup" })
+      .setLngLat(coords.slice()).setHTML(html).addTo(map);
+  }
+  function convPropsFromItem(it) { // [lng, lat, kind(0=conv,1=super), brandKey, name, hours]
+    var isSuper = it[2] === 1, br = null;
+    for (var j = 0; j < CONV_BRANDS.length; j++) if (CONV_BRANDS[j].key === it[3]) { br = CONV_BRANDS[j]; break; }
+    return { kind: isSuper ? "supermarket" : "convenience", brand: it[3] || "other",
+      brandLabel: isSuper ? "" : (br ? br.label : ""), name: it[4] || storeFallbackName(it), hours: it[5] || "" };
+  }
+
   function renderConvStores() {
     var map = state.map;
     if (!map || !conv.on) return;
@@ -6092,8 +6123,13 @@
     if (on && on.scrollIntoView) on.scrollIntoView({ inline: "nearest", block: "nearest" });
   }
 
+  function closeLayerListDrawer() {
+    if (lfDrawer && !lfDrawer.hidden) lfDrawer.hidden = true;
+  }
+
   function showMapBoard(n, auto) {
     if (!n || !n.name) return;
+    if (!auto) closeLayerListDrawer(); // T-74: tapping a station collapses the nearby list
     var e = resolveBoardEntry(n.name, n.op, n.line) || { op: n.op, line: n.line, st: n.name };
     ensureMapBoard();
     var options = hubLineOptions(n.name);
@@ -6385,6 +6421,9 @@
   }
 
   function onLocateButton() {
+    // T-74: GPS and vehicle tap cards are mutually exclusive — close train/flight/bus card,
+    // stop its auto-follow and clear line highlight / ARR flight dashed path.
+    if (tapSel || (tapCard && !tapCard.hidden)) closeTapCard();
     if (!gps.on) startGpsTracking();
     else if (!gps.follow) resumeGpsFollow();
     else stopGpsTracking();
@@ -8139,9 +8178,10 @@
     lfDrawer.id = "layerListDrawer";
     lfDrawer.className = "layer-list-drawer";
     lfDrawer.hidden = true;
-    lfDrawer.innerHTML = '<div class="lld-head"><span class="lld-title"></span><button type="button" class="lld-close">✕</button></div><div class="lld-body"></div>';
+    lfDrawer.innerHTML = '<button type="button" class="sheet-grab lld-grab"><span></span></button><div class="lld-head"><span class="lld-title"></span><button type="button" class="lld-close">✕</button></div><div class="lld-body"></div>';
     ($("appShell") || document.body).appendChild(lfDrawer);
     lfDrawer.querySelector(".lld-close").addEventListener("click", function () { lfDrawer.hidden = true; });
+    lfDrawer.querySelector(".lld-grab").addEventListener("click", function () { lfDrawer.hidden = true; });
     return lfDrawer;
   }
   function lfOpenItem(layer, it) {
@@ -8155,11 +8195,8 @@
         else if (layer === "tics" && it.tic) openTicCard(it.tic, it.tic.existingKey || null);
         else if (layer === "bike" && window.DKT_LASTMILE && window.DKT_LASTMILE.openBike) window.DKT_LASTMILE.openBike(it.raw);
         else if (layer === "bus" && window.DKT_LASTMILE && window.DKT_LASTMILE.openBusStop) window.DKT_LASTMILE.openBusStop(it);
-        else if (layer === "conv") {
-          var s = it.raw;
-          var html = '<div class="toilet-pop"><div class="tl-name">🏪 ' + escHtml(it.name) + '</div><div class="tl-src">© OpenStreetMap contributors (ODbL)</div></div>';
-          if (conv.popup) conv.popup.remove();
-          conv.popup = new maplibregl.Popup({ closeButton: true, maxWidth: "280px", className: "toilet-popup" }).setLngLat([s[0], s[1]]).setHTML(html).addTo(state.map);
+        else if (layer === "conv" && it.raw) {
+          openConvPopup([it.raw[0], it.raw[1]], convPropsFromItem(it.raw));
         }
       } catch (e) {}
     }, 900);
@@ -8181,6 +8218,7 @@
     lfDrawer.dataset.layer = layer;
     lfDrawer.querySelector(".lld-title").textContent = lfT(layer + "Title");
     lfDrawer.querySelector(".lld-close").setAttribute("aria-label", lfT("close"));
+    lfDrawer.querySelector(".lld-grab").setAttribute("aria-label", lfT("close"));
     var body = lfDrawer.querySelector(".lld-body");
     var c = lfCollect(layer);
     body.innerHTML = "";
@@ -8415,7 +8453,8 @@
       var dt = pat[k], nextSt = pat[k + 1];
       if (elapsed <= acc + dt) {
         var dwell = Math.min(0.2, dt * 0.18);
-        return { prev: prevSt, next: nextSt, atStation: (elapsed - acc) <= dwell };
+        // T-74: timetable arrival at the next station = departure t0 + minutes up to segment end.
+        return { prev: prevSt, next: nextSt, atStation: (elapsed - acc) <= dwell, arrMin: t0 + acc + dt };
       }
       acc += dt;
       prevSt = nextSt;
@@ -8442,6 +8481,7 @@
         prevName: tapStationName(ids[seg.prev]),
         nextName: seg.next !== null && seg.next !== undefined ? tapStationName(ids[seg.next]) : "",
         atStation: seg.atStation,
+        nextArrMin: (typeof seg.arrMin === "number" && seg.next !== null && seg.next !== undefined) ? seg.arrMin + (dly > 0 ? dly : 0) : null,
         delayMin: dly > 0 ? dly : 0,
         statusKnown: statusFresh,
         pt: pos ? pos.pt : null
@@ -8605,9 +8645,23 @@
     tapCard = el;
     return el;
   }
-  function tapRow(label, value, cls) {
+  function tapRow(label, value, cls, prefixHtml) {
     if (!value) return "";
-    return '<div class="tap-row' + (cls ? " " + cls : "") + '"><span class="tap-k">' + escHtml(label) + '</span><span class="tap-v">' + escHtml(value) + '</span></div>';
+    return '<div class="tap-row' + (cls ? " " + cls : "") + '"><span class="tap-k">' + escHtml(label) + '</span><span class="tap-v">' + (prefixHtml || "") + escHtml(value) + '</span></div>';
+  }
+  // T-74: real next-station arrival (timetable estimate only; live ODPT dots carry no arrival time).
+  function tapArrLabel(min) {
+    if (typeof min !== "number" || !isFinite(min)) return "";
+    var m = Math.round(min) % 1440;
+    if (m < 0) m += 1440;
+    var hh = Math.floor(m / 60), mm = m % 60;
+    var hm = (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm;
+    var lang = TAP_I18N[currentLang] ? currentLang : "ja";
+    if (lang === "en") return "Arr " + hm;
+    if (lang === "zh-TW") return hm + "抵";
+    if (lang === "zh-CN") return hm + "到";
+    if (lang === "ko") return hm + "착";
+    return hm + "着";
   }
   function renderTrainTapCard() {
     var el = tapEnsureCard();
@@ -8635,7 +8689,10 @@
       '</div>' +
       '<div class="tap-body">' +
         (dir ? '<div class="tap-dir">' + escHtml(dir) + '</div>' : '') +
-        (info.atStation ? tapRow(tt("tapAt"), info.prevName) : tapRow(tt("tapFrom"), info.prevName) + tapRow(tt("tapNext"), info.nextName)) +
+        (info.atStation ? tapRow(tt("tapAt"), info.prevName) : tapRow(tt("tapFrom"), info.prevName) + tapRow(tt("tapNext"), info.nextName, "", (function () {
+          var a = info.kind === "hyb" ? tapArrLabel(info.nextArrMin) : "";
+          return a ? '<span class="tap-arr">' + escHtml(a) + '</span>' : "";
+        })())) +
         (status ? '<div class="tap-status ' + statusCls + '">' + escHtml(status) + '</div>' : '') +
       '</div>';
     el.hidden = false;
@@ -8757,7 +8814,17 @@
     if (tapFollowTimer) { clearInterval(tapFollowTimer); tapFollowTimer = null; }
   }
 
+  // T-74: tapping a train / live bus / airplane stops GPS live tracking and hides its pill,
+  // so GPS follow does not fight the vehicle auto-follow.
+  function stopGpsForVehicleTap() {
+    if (typeof gps !== "undefined" && gps && gps.on) stopGpsTracking();
+    var pill = $("gpsLivePill");
+    if (pill) pill.hidden = true;
+  }
+
   function openTrainTapCard(tid, lngLat) {
+    closeLayerListDrawer();
+    stopGpsForVehicleTap();
     closeTapCard(true);
     tapSel = { type: "train", tid: tid };
     tapCollapsed = false;
@@ -8773,6 +8840,8 @@
     }, 5000);
   }
   function openFlightTapCard(props, lngLat) {
+    closeLayerListDrawer();
+    stopGpsForVehicleTap();
     closeTapCard(true);
     tapSel = { type: "flight", key: tapFlightKey(props), props: props, coord: lngLat };
     tapCollapsed = false;
@@ -8791,6 +8860,8 @@
     tapStartFollow();
   }
   function openBusTapCard(props, lngLat) {
+    closeLayerListDrawer();
+    stopGpsForVehicleTap();
     closeTapCard(true);
     tapSel = { type: "bus", key: (props && props.busKey) || "", props: props || {}, coord: lngLat };
     tapCollapsed = false;
@@ -8811,6 +8882,32 @@
   function setupTapInteractions(map) {
     if (!map || map._dktTapBound) return;
     map._dktTapBound = true;
+    // T-74: 清單一律點擊圖示縮起來 — tapping ANY map icon collapses the nearby list drawer.
+    var LIST_ICON_LAYERS = [
+      "station-bg-dots", "station-mini-icons", "station-mini-labels", "route-nodes-core",
+      "station-all-layer", "station-bg-layer", "station-labels-layer",
+      "toei-buses-squares", "toei-busstop-icons", "kanto-busstop-icons", "airport-bus-stops",
+      "toilet-points", "toilet-clusters", "toilet-cluster-count",
+      "tic-points", "tic-clusters", "tic-cluster-count",
+      "bike-points", "bike-clusters", "bike-cluster-count", "gbfs-bikes-layer", "gbfs-clusters",
+      "conv-points", "mh-card-points", "haneda-planes-layer", "trains-core",
+      "airport-terminals-layer", "airport-terminals-labels"
+    ];
+    map.on("click", function (e) {
+      if (!lfDrawer || lfDrawer.hidden || !e.point) return;
+      var tol = 14;
+      var box = [[e.point.x - tol, e.point.y - tol], [e.point.x + tol, e.point.y + tol]];
+      var layers = LIST_ICON_LAYERS.filter(function (id) { return map.getLayer(id); });
+      if (!layers.length) return;
+      var hit = [];
+      try { hit = map.queryRenderedFeatures(box, { layers: layers }); } catch (err) { hit = []; }
+      if (hit.length) closeLayerListDrawer();
+    });
+    document.addEventListener("click", function (ev) {
+      if (!lfDrawer || lfDrawer.hidden) return;
+      var tg = ev.target;
+      if (tg && tg.closest && tg.closest(".spot-pin, .airport-hit, .beacon-marker, .maplibregl-marker")) closeLayerListDrawer();
+    }, true);
     // T-73: tapping any DOM map marker (spot, station, airport terminal, etc.) closes the train/flight mini-card.
     document.addEventListener("click", function (ev) {
       if (!tapSel || !tapCard || tapCard.hidden) return;
@@ -8846,6 +8943,22 @@
       }
       var layers = ["trains-core", "trains-glow"].filter(function (id) { return map.getLayer(id); });
       if (!layers.length) { if (tapSel) closeTapCard(); return; }
+      // T-74: a tap near a station dot that is not on the train dot itself
+      // belongs to the station (the glow halo must not steal it).
+      if (map.getZoom() >= 9.5) {
+        var stLayers = ["station-bg-dots", "station-mini-icons", "station-mini-labels", "route-nodes-core"].filter(function (id) { return map.getLayer(id); });
+        var stHit = [];
+        if (stLayers.length) { try { stHit = map.queryRenderedFeatures(box, { layers: stLayers }); } catch (err) { stHit = []; } }
+        if (stHit.length) {
+          var coreHit = [];
+          if (map.getLayer("trains-core")) {
+            var cTol = 7;
+            var cBox = [[e.point.x - cTol, e.point.y - cTol], [e.point.x + cTol, e.point.y + cTol]];
+            try { coreHit = map.queryRenderedFeatures(cBox, { layers: ["trains-core"] }); } catch (err) { coreHit = []; }
+          }
+          if (!coreHit.length) { if (tapSel) closeTapCard(); return; }
+        }
+      }
       var feats = [];
       try { feats = map.queryRenderedFeatures(box, { layers: layers }); } catch (err) { feats = []; }
       var best = null, bestD = Infinity;
