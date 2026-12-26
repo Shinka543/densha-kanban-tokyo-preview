@@ -912,6 +912,7 @@
     updateLiveStatusBadge();
     if (gps.msg && Object.keys(I18N).some(function (k) { return I18N[k].gpsDenied === gps.msg; })) gps.msg = t("gpsDenied");
     if (gps.on || gps.msg) updateGpsUi();
+    if (typeof lfPill !== "undefined" && lfPill && !lfPill.hidden && lfPill.dataset.layer) lfShow(lfPill.dataset.layer, lfPill.dataset.on === "1");
     if (state.mapReady) renderTouristSpots();
     if ($("spotCard") && !$("spotCard").hidden && state.openSpotId) {
       var openSp = spotById(state.openSpotId);
