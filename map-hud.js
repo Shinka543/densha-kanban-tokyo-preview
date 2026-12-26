@@ -2474,8 +2474,8 @@
       var STATION_LAYERS = ["station-mini-labels", "station-mini-icons",
         "route-nodes-core", "station-bg-dots"];
       map.on("click", function (e) {
-        // Station icons tappable only at 600m scale or closer (zoom >= 13.5).
-        if (map.getZoom() < 13.5) return;
+        // Station icons tappable only at zoom >= 9.
+        if (map.getZoom() < 9) return;
         var tol = 14; // px touch tolerance around the tap point
         var box = [[e.point.x - tol, e.point.y - tol], [e.point.x + tol, e.point.y + tol]];
         var others = OTHER_LAYERS.filter(function (id) { return map.getLayer(id) && vehicleLayerTapEnabled(map, id); });
@@ -10298,7 +10298,7 @@
       if (!layers.length) { if (tapSel) closeTapCard(); return; }
       // T-74: a tap near a station dot that is not on the train dot itself
       // belongs to the station (the glow halo must not steal it).
-      if (map.getZoom() >= 13.5) {
+      if (map.getZoom() >= 9) {
         var stLayers = ["station-bg-dots", "station-mini-icons", "station-mini-labels", "route-nodes-core"].filter(function (id) { return map.getLayer(id); });
         var stHit = [];
         if (stLayers.length) { try { stHit = map.queryRenderedFeatures(box, { layers: stLayers }); } catch (err) { stHit = []; } }
