@@ -2474,19 +2474,13 @@
       var STATION_LAYERS = ["station-mini-labels", "station-mini-icons",
         "route-nodes-core", "station-bg-dots"];
       map.on("click", function (e) {
-        // Station icons tappable only at zoom >= 9.
-        if (map.getZoom() < 9) return;
+        // Station icons tappable only at zoom >= 11.
+        if (map.getZoom() < 11) return;
         var tol = 14; // px touch tolerance around the tap point
         var box = [[e.point.x - tol, e.point.y - tol], [e.point.x + tol, e.point.y + tol]];
         var others = OTHER_LAYERS.filter(function (id) { return map.getLayer(id) && vehicleLayerTapEnabled(map, id); });
         if (others.length && map.queryRenderedFeatures(box, { layers: others }).length) return;
-        // T-74: only the train dot itself (tight ~7px box) takes priority; the
-        // wide trains-glow halo no longer swallows taps on a nearby station.
-        if (map.getLayer("trains-core") && map.getZoom() >= TRAIN_TAP_MIN_ZOOM) {
-          var tTol = 7;
-          var tBox = [[e.point.x - tTol, e.point.y - tTol], [e.point.x + tTol, e.point.y + tTol]];
-          if (map.queryRenderedFeatures(tBox, { layers: ["trains-core"] }).length) return;
-        }
+        // Station tap wins over train dot when overlapping.
         var layers = STATION_LAYERS.filter(function (id) { return map.getLayer(id); });
         if (!layers.length) return;
         var feats = map.queryRenderedFeatures(box, { layers: layers });
@@ -10298,7 +10292,7 @@
       if (!layers.length) { if (tapSel) closeTapCard(); return; }
       // T-74: a tap near a station dot that is not on the train dot itself
       // belongs to the station (the glow halo must not steal it).
-      if (map.getZoom() >= 9) {
+      if (map.getZoom() >= 11) {
         var stLayers = ["station-bg-dots", "station-mini-icons", "station-mini-labels", "route-nodes-core"].filter(function (id) { return map.getLayer(id); });
         var stHit = [];
         if (stLayers.length) { try { stHit = map.queryRenderedFeatures(box, { layers: stLayers }); } catch (err) { stHit = []; } }
