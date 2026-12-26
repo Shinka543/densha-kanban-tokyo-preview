@@ -903,6 +903,7 @@
     if (state.mapReady) paintMapRoutes();
     renderRoutePanel();
     updateLiveStatusBadge();
+    if (gps.msg && Object.keys(I18N).some(function (k) { return I18N[k].gpsDenied === gps.msg; })) gps.msg = t("gpsDenied");
     if (gps.on || gps.msg) updateGpsUi();
     if (state.mapReady) renderTouristSpots();
     if ($("spotCard") && !$("spotCard").hidden && state.openSpotId) {
@@ -934,6 +935,7 @@
     if (typeof walkState !== "undefined" && walkState && walkState.active) { syncWalkOdLabels(); renderWalkBar(); }
     if (mapBoardStation) { updateMapBoardHeader(); renderMapBoardLines(); renderMapBoardBody(); }
     if (typeof refreshTapCardLang === "function") refreshTapCardLang();
+    if (typeof renderGpsHelpCard === "function" && $("gpsHelpCard")) renderGpsHelpCard();
     // Guard: the initial applyLanguage() call can run before these vars are initialised.
     if (airportMarkers && airportBoard) {
       refreshAirportMarkers();
@@ -6024,6 +6026,7 @@
     }
     if (forPicker) { $("pickerGpsStatus").textContent = t("pickerGpsSearching"); $("pickerGpsStatus").hidden = false; }
     navigator.geolocation.getCurrentPosition(function (pos) {
+      closeGpsHelpCard();
       var lat = pos.coords.latitude, lng = pos.coords.longitude;
       var best = null, bestD = 1e9;
       state.graph.nodes.forEach(function (n) {
@@ -6040,8 +6043,9 @@
           recalcAndRender(true);
         }
       }
-    }, function () {
+    }, function (err) {
       if (forPicker) { $("pickerGpsStatus").textContent = t("pickerGpsFail"); $("pickerGpsStatus").hidden = false; }
+      if (err && err.code === 1) showGpsHelpCard();
     }, { enableHighAccuracy: true, timeout: 9000 });
   }
 
@@ -6194,6 +6198,7 @@
 
   function onGpsPosition(pos) {
     if (!gps.on) return;
+    closeGpsHelpCard();
     gps.pos = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy || 0 };
     if (toilets.on) renderToiletNearest();
     gps.nearest = nearestStationTo(gps.pos.lat, gps.pos.lng);
@@ -6634,6 +6639,195 @@
     showApproachIndicator(null);
   }
 
+  // ---------- Location permission help ----------
+  var GPS_HELP_TEXT = {
+    ja: {
+      title: "位置情報を有効にする",
+      desc: "このサイトでは位置情報の使用がブロックされています。",
+      ios: [
+        "アドレスバー左側のアイコンをタップし、「ウェブサイトの設定」を開きます。",
+        "「位置情報」を「確認」または「許可」に変更します。",
+        "下の「再試行」をタップするか、ページを再読み込みします。"
+      ],
+      chrome: [
+        "アドレスバー左側の設定アイコンをクリックします。",
+        "「サイトの設定」を開き、「位置情報」を「許可」にします。",
+        "ページを再読み込みして、◎をタップします。"
+      ],
+      retry: "再試行", close: "閉じる"
+    },
+    en: {
+      title: "Enable location access",
+      desc: "Location access is blocked for this website.",
+      ios: [
+        "Tap the icon on the left of the address bar, then open Website Settings.",
+        "Change Location to \"Ask\" or \"Allow\".",
+        "Tap Retry below, or reload the page."
+      ],
+      chrome: [
+        "Click the settings icon on the left of the address bar.",
+        "Open Site settings and set Location to \"Allow\".",
+        "Reload the page and tap ◎."
+      ],
+      retry: "Retry", close: "Close"
+    },
+    "zh-TW": {
+      title: "開啟定位功能",
+      desc: "此網站的定位權限已被封鎖。",
+      ios: [
+        "點一下網址列左側的圖示，然後開啟「網站設定」。",
+        "將「位置」改為「詢問」或「允許」。",
+        "點一下下方的「重試」，或重新載入頁面。"
+      ],
+      chrome: [
+        "點選網址列左側的設定圖示。",
+        "開啟「網站設定」，將「位置」設為「允許」。",
+        "重新載入頁面，然後點選 ◎。"
+      ],
+      retry: "重試", close: "關閉"
+    },
+    "zh-CN": {
+      title: "开启定位功能",
+      desc: "此网站的定位权限已被阻止。",
+      ios: [
+        "点击地址栏左侧的图标，然后打开“网站设置”。",
+        "将“位置”改为“询问”或“允许”。",
+        "点击下方的“重试”，或重新加载页面。"
+      ],
+      chrome: [
+        "点击地址栏左侧的设置图标。",
+        "打开“网站设置”，将“位置”设为“允许”。",
+        "重新加载页面，然后点击 ◎。"
+      ],
+      retry: "重试", close: "关闭"
+    },
+    ko: {
+      title: "위치 기능 켜기",
+      desc: "이 사이트의 위치 권한이 차단되어 있습니다.",
+      ios: [
+        "주소 표시줄 왼쪽의 아이콘을 탭한 다음 「웹사이트 설정」을 엽니다.",
+        "「위치」를 「확인」 또는 「허용」으로 변경합니다.",
+        "아래의 「다시 시도」를 탭하거나 페이지를 새로고침합니다."
+      ],
+      chrome: [
+        "주소 표시줄 왼쪽의 설정 아이콘을 클릭합니다.",
+        "「사이트 설정」을 열고 「위치」를 「허용」으로 설정합니다.",
+        "페이지를 새로고침한 다음 ◎를 탭합니다."
+      ],
+      retry: "다시 시도", close: "닫기"
+    }
+  };
+  var gpsPermissionPending = false;
+  var gpsPermissionSeq = 0;
+  var gpsPendingFollow = true;
+  var gpsHelpReturnFocus = null;
+
+  function renderGpsHelpCard() {
+    var card = $("gpsHelpCard");
+    if (!card) return;
+    var lang = GPS_HELP_TEXT[currentLang] ? currentLang : "ja";
+    var L = GPS_HELP_TEXT[lang];
+    var ua = navigator.userAgent || "";
+    var ios = /iPhone|iPad|iPod/i.test(ua) ||
+      (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    card.lang = lang;
+    card.setAttribute("data-platform", ios ? "ios" : "chrome");
+    $("gpsHelpTitle").textContent = L.title;
+    $("gpsHelpDesc").textContent = L.desc;
+    var list = $("gpsHelpSteps");
+    list.textContent = "";
+    (ios ? L.ios : L.chrome).forEach(function (step) {
+      var li = document.createElement("li");
+      step.split(/(「[^」]+」|“[^”]+”)/).forEach(function (part) {
+        if (!part) return;
+        if (/^(「[^」]+」|“[^”]+”)$/.test(part)) {
+          var label = document.createElement("span");
+          label.className = "gps-help-label";
+          label.textContent = part;
+          li.appendChild(label);
+        } else {
+          li.appendChild(document.createTextNode(part));
+        }
+      });
+      list.appendChild(li);
+    });
+    $("gpsHelpRetry").textContent = L.retry;
+    ["gpsHelpClose", "gpsHelpGrab"].forEach(function (id) {
+      $(id).setAttribute("aria-label", L.close);
+      $(id).setAttribute("title", L.close);
+    });
+  }
+
+  function closeGpsHelpCard() {
+    var overlay = $("gpsHelpOverlay");
+    if (!overlay || overlay.hidden) return;
+    overlay.hidden = true;
+    $("gpsHelpCard").hidden = true;
+    var prev = gpsHelpReturnFocus;
+    gpsHelpReturnFocus = null;
+    if (prev && prev.isConnected && typeof prev.focus === "function") {
+      try { prev.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  function showGpsHelpCard() {
+    var overlay = $("gpsHelpOverlay");
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = "gpsHelpOverlay";
+      overlay.hidden = true;
+      overlay.innerHTML =
+        '<section id="gpsHelpCard" role="dialog" aria-modal="true" aria-labelledby="gpsHelpTitle" aria-describedby="gpsHelpDesc" tabindex="-1" hidden>' +
+          '<button type="button" id="gpsHelpGrab" class="gps-help-grab"><span></span></button>' +
+          '<div class="gps-help-head"><h2 id="gpsHelpTitle"></h2>' +
+            '<button type="button" id="gpsHelpClose" class="gps-help-close">×</button></div>' +
+          '<p id="gpsHelpDesc"></p>' +
+          '<ol id="gpsHelpSteps"></ol>' +
+          '<button type="button" id="gpsHelpRetry" class="gps-help-retry"></button>' +
+        '</section>';
+      document.body.appendChild(overlay);
+      $("gpsHelpGrab").addEventListener("click", closeGpsHelpCard);
+      $("gpsHelpClose").addEventListener("click", closeGpsHelpCard);
+      $("gpsHelpRetry").addEventListener("click", function () {
+        closeGpsHelpCard();
+        startGpsTracking();
+      });
+      var downOutside = false;
+      overlay.addEventListener("pointerdown", function (ev) { downOutside = ev.target === overlay; });
+      overlay.addEventListener("click", function (ev) {
+        if (ev.target === overlay && downOutside) closeGpsHelpCard();
+        downOutside = false;
+        ev.stopPropagation();
+      });
+      window.addEventListener("keydown", function (ev) {
+        if (overlay.hidden) return;
+        if (ev.key === "Escape") {
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          closeGpsHelpCard();
+        } else if (ev.key === "Tab") {
+          var focusable = [$("gpsHelpGrab"), $("gpsHelpClose"), $("gpsHelpRetry")];
+          var idx = focusable.indexOf(document.activeElement);
+          ev.preventDefault();
+          var next = ev.shiftKey ? (idx <= 0 ? focusable.length - 1 : idx - 1) : (idx + 1) % focusable.length;
+          focusable[next].focus({ preventScroll: true });
+        }
+      }, true);
+    }
+    renderGpsHelpCard();
+    if (overlay.hidden) gpsHelpReturnFocus = document.activeElement;
+    overlay.hidden = false;
+    $("gpsHelpCard").hidden = false;
+    try { $("gpsHelpCard").focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function cancelPendingGpsPermission() {
+    if (gpsPermissionPending) {
+      gpsPermissionPending = false;
+      gpsPermissionSeq++;
+    }
+  }
+
   function onGpsError(err) {
     var code = err && err.code;
     var msg = code === 1 ? t("gpsDenied") : code === 3 ? t("gpsTimeout") : t("gpsErr");
@@ -6644,6 +6838,7 @@
       gps.msg = msg;
     }
     updateGpsUi();
+    if (code === 1) showGpsHelpCard();
   }
 
   function startGpsTracking() {
@@ -6652,18 +6847,75 @@
       updateGpsUi();
       return;
     }
-    gps.on = true; gps.follow = true; gps.msg = "";
+    if (gpsPermissionPending) return;
+
+    var hasPermissions = false;
+    try {
+      hasPermissions = !!(navigator.permissions && navigator.permissions.query);
+    } catch (e) {}
+    if (!hasPermissions) {
+      beginGpsTracking(true);
+      return;
+    }
+
+    gpsPermissionPending = true;
+    gpsPendingFollow = true;
+    var seq = ++gpsPermissionSeq;
+    var settled = false;
+    function finish(permission) {
+      if (settled) return;
+      settled = true;
+      if (seq !== gpsPermissionSeq) return;
+      gpsPermissionPending = false;
+      if (permission === "denied") {
+        if (gps.on || gps.watchId !== null) stopGpsTracking(true);
+        gps.on = false;
+        gps.follow = false;
+        gps.msg = t("gpsDenied");
+        updateGpsUi();
+        showGpsHelpCard();
+        return;
+      }
+      beginGpsTracking(gpsPendingFollow);
+    }
+    try {
+      Promise.resolve(navigator.permissions.query({ name: "geolocation" })).then(
+        function (res) { finish(res && res.state); },
+        function () { finish(null); }
+      );
+    } catch (e) {
+      finish(null);
+    }
+  }
+
+  function beginGpsTracking(follow) {
+    gps.on = true; gps.follow = follow; gps.msg = "";
     ensureGpsMapEvents();
     updateGpsUi();
+    var ended = false;
     try {
-      gps.watchId = navigator.geolocation.watchPosition(onGpsPosition, onGpsError, { enableHighAccuracy: true, maximumAge: 3000, timeout: 10000 });
+      var id = navigator.geolocation.watchPosition(onGpsPosition, function (err) {
+        onGpsError(err);
+        if (!gps.on) ended = true;
+      }, { enableHighAccuracy: true, maximumAge: 3000, timeout: 10000 });
+      if (ended) {
+        try { navigator.geolocation.clearWatch(id); } catch (e) {}
+        gps.watchId = null;
+      } else {
+        gps.watchId = id;
+      }
     } catch (e) {
-      gps.on = false; gps.msg = "位置情報を開始できませんでした。";
-      updateGpsUi();
+      if (e && e.code === 1 && e.name === "GeolocationPositionError") {
+        onGpsError(e);
+      } else {
+        gps.on = false; gps.msg = "位置情報を開始できませんでした。";
+        updateGpsUi();
+      }
     }
   }
 
   function stopGpsTracking(keepMsg) {
+    cancelPendingGpsPermission();
     if (gps.watchId !== null && navigator.geolocation) {
       try { navigator.geolocation.clearWatch(gps.watchId); } catch (e) {}
     }
@@ -6691,7 +6943,8 @@
     // T-74: GPS and vehicle tap cards are mutually exclusive — close train/flight/bus card,
     // stop its auto-follow and clear line highlight / ARR flight dashed path.
     if (tapSel || (tapCard && !tapCard.hidden)) closeTapCard();
-    if (!gps.on) startGpsTracking();
+    if (gpsPermissionPending) stopGpsTracking();
+    else if (!gps.on) startGpsTracking();
     else if (!gps.follow) resumeGpsFollow();
     else stopGpsTracking();
   }
@@ -7323,6 +7576,7 @@
       el0.hidden = false;
       el0.querySelector(".walk-close").addEventListener("click", clearWalkingRoute);
       if (!gps.on) startGpsTracking();
+      if (gpsPermissionPending) gpsPendingFollow = false;
       gps.follow = false; updateGpsUi(); // route view wins over follow-centering
       var waited = 0;
       var iv = setInterval(function () {
@@ -7331,7 +7585,7 @@
         if (gps.on && gps.pos) {
           clearInterval(iv);
           beginWalkingRoute(destLat, destLng, destName, destNameFn);
-        } else if (!gps.on || waited >= 8000) {
+        } else if ((!gps.on && !gpsPermissionPending) || waited >= 8000) {
           clearInterval(iv);
           beginWalkingRoute(destLat, destLng, destName, destNameFn);
         }
@@ -9286,6 +9540,7 @@
   // T-74: tapping a train / live bus / airplane stops GPS live tracking and hides its pill,
   // so GPS follow does not fight the vehicle auto-follow.
   function stopGpsForVehicleTap() {
+    if (typeof cancelPendingGpsPermission === "function") cancelPendingGpsPermission();
     if (typeof gps !== "undefined" && gps && gps.on) stopGpsTracking();
     var pill = $("gpsLivePill");
     if (pill) pill.hidden = true;
