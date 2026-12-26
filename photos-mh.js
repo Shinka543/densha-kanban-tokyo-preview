@@ -382,7 +382,12 @@
         '</button>' +
         (ph.note === "sekkoku" ? '<figcaption class="spot-photo-note">' + esc(t("sekkoku")) + '</figcaption>' : "");
       fig.querySelector(".spot-photo-btn").onclick = open;
-      card.insertBefore(fig, card.firstChild); // T-66: photo on top of spot card
+      // T-71: photo goes below the top header row (category badge + close).
+      var hd = card.querySelector(".spot-card-head");
+      var sc = card.querySelector(".spot-card-scroll");
+      if (sc) sc.insertBefore(fig, sc.firstChild);
+      else if (hd) card.insertBefore(fig, hd.nextSibling);
+      else card.insertBefore(fig, card.firstChild);
     });
   }
 
@@ -471,6 +476,7 @@
 
   // ---------- TIC map highlight + browser entry (only while TIC layer is on) ----------
   var ticBar = null;
+  function mhLayerOn() { var b = $("btnManhole"); return b ? b.classList.contains("on") : ticsOn(); }
   function ticsOn() { var b = $("btnTics"); return !!(b && b.classList.contains("on")); }
   function ensureTicBar() {
     if (ticBar) return ticBar;
@@ -493,7 +499,7 @@
   function refreshTicBar() {
     ensureTicBar();
     var on = ticsOn();
-    ticBar.hidden = !on;
+    ticBar.hidden = true; // T-71: manhole entry moved to the top toolbar (#btnManhole)
     if (!on) { if (browser && !browser.hidden) closeBrowser(); return; }
     loadMh().then(function (d) {
       ticBar.querySelector("#mhBrowserBtn").textContent = t("browserOpen", { n: d.cards.length });
@@ -503,7 +509,7 @@
   var ticCoords = null;
   function highlightTics() {
     var map = window._dktMap;
-    if (!map || !mh || !ticsOn()) return;
+    if (!map || !mh || !mhLayerOn()) return;
     var run = function () {
       var src = map.getSource("kanto-tics-src");
       var data = src && src._data;
@@ -519,7 +525,7 @@
           paint: { "circle-radius": 13, "circle-color": "rgba(0,0,0,0)", "circle-stroke-width": 2.4, "circle-stroke-color": "#fbbf24", "circle-opacity": 0.95 }
         }, map.getLayer("tic-points") ? "tic-points" : undefined);
       }
-      if (map.getLayer("tic-mh-ring")) map.setLayoutProperty("tic-mh-ring", "visibility", ticsOn() ? "visible" : "none");
+      if (map.getLayer("tic-mh-ring")) map.setLayoutProperty("tic-mh-ring", "visibility", mhLayerOn() ? "visible" : "none");
       // T-68: gold dot = manhole-card pickup place. Places already at a
       // tourist information center (same facility/building, or within
       // ~150m of a TIC gold ring) are NOT marked again to avoid overlap
@@ -559,7 +565,7 @@
         map.on("mouseenter", "mh-card-points", function () { map.getCanvas().style.cursor = "pointer"; });
         map.on("mouseleave", "mh-card-points", function () { map.getCanvas().style.cursor = ""; });
       }
-      if (map.getLayer("mh-card-points")) map.setLayoutProperty("mh-card-points", "visibility", ticsOn() ? "visible" : "none");
+      if (map.getLayer("mh-card-points")) map.setLayoutProperty("mh-card-points", "visibility", mhLayerOn() ? "visible" : "none");
     };
     if (!ticCoords) {
       fetch("data/kanto-tics.json").then(function (r) { return r.json(); }).then(function (d) {
@@ -572,7 +578,7 @@
   }
   function syncRingVisibility() {
     var map = window._dktMap;
-    if (map && map.getLayer) { ["tic-mh-ring","mh-card-points"].forEach(function (id) { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", ticsOn() ? "visible" : "none"); }); }
+    if (map && map.getLayer) { ["tic-mh-ring","mh-card-points"].forEach(function (id) { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", mhLayerOn() ? "visible" : "none"); }); }
   }
 
   // ---------- Browser ----------
@@ -660,6 +666,83 @@
   }
   function closeBrowser() { if (browser) browser.hidden = true; }
 
+
+  // ---------- T-71: toolbar manhole button + spot-card layout (grabber, header, scroll body, pinned actions) ----------
+  var MH_BTN = { ja: "🕳️ マンホールカード", en: "🕳️ Manhole Cards", "zh-TW": "🕳️ 人孔蓋卡", "zh-CN": "🕳️ 井盖卡", ko: "🕳️ 맨홀 카드" };
+  var mhOn = false;
+  function refreshMhBtn() {
+    var b = $("btnManhole"); if (!b) return;
+    b.textContent = MH_BTN[lang()] || MH_BTN.ja;
+    b.classList.toggle("on", mhOn);
+    b.setAttribute("aria-pressed", mhOn ? "true" : "false");
+  }
+  function setMhLayer(on) {
+    mhOn = !!on;
+    refreshMhBtn();
+    var map = window._dktMap;
+    if (mhOn) {
+      loadMh().then(function () { highlightTics(); syncRingVisibility(); }).catch(function () {});
+      if (map && !map.getSource("mh-cards-src")) {
+        setTimeout(function () { if (mhOn) { try { highlightTics(); } catch (e) {} } }, 1200);
+      }
+    } else {
+      syncRingVisibility();
+      if (browser && !browser.hidden) closeBrowser();
+    }
+  }
+  function bindMhBtn() {
+    var b = $("btnManhole"); if (!b) return;
+    refreshMhBtn();
+    b.addEventListener("click", function () {
+      setMhLayer(!mhOn);
+      if (window.DKT_LAYER_FEEDBACK) window.DKT_LAYER_FEEDBACK.show("manhole", mhOn);
+    });
+  }
+
+  var GRAB_LABEL = { ja: "縮小・展開", en: "Collapse or expand", "zh-TW": "縮小・展開", "zh-CN": "缩小・展开", ko: "접기・펼치기" };
+  function setupSpotCardLayout() {
+    var card = $("spotCard");
+    if (!card || card.querySelector(".spot-card-scroll")) return;
+    var grip = document.createElement("button");
+    grip.type = "button";
+    grip.className = "spot-card-grip";
+    grip.id = "spotCardGrip";
+    grip.setAttribute("aria-label", GRAB_LABEL[lang()] || GRAB_LABEL.ja);
+    grip.setAttribute("aria-expanded", "true");
+    grip.innerHTML = "<span></span>";
+    card.insertBefore(grip, card.firstChild);
+    var scroll = document.createElement("div");
+    scroll.className = "spot-card-scroll";
+    var head = card.querySelector(".spot-card-head");
+    var actions = card.querySelector(".spot-actions");
+    card.insertBefore(scroll, actions);
+    function isChrome(n) { return n === grip || n === head || n === scroll || n === actions; }
+    function adopt() {
+      var kids = Array.prototype.slice.call(card.childNodes);
+      kids.forEach(function (n) {
+        if (n.nodeType === 1 && isChrome(n)) return;
+        if (n.nodeType === 3 && !n.textContent.trim()) return;
+        scroll.appendChild(n);
+      });
+      var ph = scroll.querySelector(".spot-photo");
+      if (ph && scroll.firstElementChild !== ph) scroll.insertBefore(ph, scroll.firstChild);
+    }
+    adopt();
+    if (window.MutationObserver) new MutationObserver(adopt).observe(card, { childList: true });
+    function setMin(min) {
+      card.classList.toggle("minimized", min);
+      grip.setAttribute("aria-expanded", min ? "false" : "true");
+    }
+    grip.addEventListener("click", function (ev) { ev.stopPropagation(); setMin(!card.classList.contains("minimized")); });
+    card.addEventListener("click", function (ev) {
+      if (!card.classList.contains("minimized")) return;
+      if (ev.target.closest && ev.target.closest("#spotClose")) return;
+      setMin(false);
+    });
+    var closeBtn = $("spotClose");
+    if (closeBtn) closeBtn.addEventListener("click", function () { setMin(false); });
+    new MutationObserver(function () { if (card.hidden) setMin(false); }).observe(card, { attributes: true, attributeFilter: ["hidden"] });
+  }
   // ---------- Wiring ----------
   function refreshCardDecoration() {
     var card = $("spotCard");
@@ -671,6 +754,7 @@
     setTimeout(function () {
       refreshCardDecoration();
       refreshTicBar();
+      refreshMhBtn();
       if (browser && !browser.hidden) renderBrowser();
       if (lb && !lb.hidden && lbState && lbState.rerender) lbState.rerender();
     }, 30);
@@ -686,6 +770,8 @@
     if (menu) menu.addEventListener("click", onLangChange, true);
     ensureTicBar();
     refreshTicBar();
+    bindMhBtn();
+    setupSpotCardLayout();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 

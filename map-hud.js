@@ -597,6 +597,7 @@
       var el = document.querySelector('.quest-chip[data-quest="' + k + '"]');
       if (el) el.textContent = t(qMap[k]);
     });
+    syncOutletBtn();
     var pt = document.querySelector(".panel-tag"); if (pt) pt.textContent = t("panelTag");
     var pf = document.querySelector(".panel-footnote"); if (pf) pf.textContent = t("panelFootnote");
     var oLbl = document.querySelector("#btnOrigin .od-lbl"); if (oLbl) oLbl.textContent = t("originLbl");
@@ -1964,6 +1965,8 @@
 
     state.map = map;
     window._dktMap = map;
+    // T-71: dynamic metric scale bar (bottom-right, left of the OSM chip)
+    try { map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-right"); } catch (e) {}
 
     map.on("load", function () {
       state.mapReady = true;
@@ -2641,12 +2644,24 @@
   }
 
   // ---------- Tourist Spots on Map ----------
+  var OUTLET_LABEL = { ja: "🛍️ アウトレット", en: "🛍️ Outlet", "zh-TW": "🛍️ Outlet", "zh-CN": "🛍️ 奥特莱斯", ko: "🛍️ 아울렛" };
+  function visibleTouristSpots() {
+    if (!state.outletOnly) return TOURIST_SPOTS;
+    return TOURIST_SPOTS.filter(function (sp) { return sp.cat === "アウトレット / Outlet"; });
+  }
+  function syncOutletBtn() {
+    var b = $("btnOutlet"); if (!b) return;
+    b.textContent = OUTLET_LABEL[currentLang] || OUTLET_LABEL.ja;
+    b.classList.toggle("on", !!state.outletOnly);
+    b.setAttribute("aria-pressed", state.outletOnly ? "true" : "false");
+  }
+
   function renderTouristSpots() {
     state.spotMarkers.forEach(function (m) { m.remove(); });
     state.spotMarkers = [];
     if (!state.mapReady || !state.showSpots) return;
 
-    TOURIST_SPOTS.forEach(function (spot) {
+    visibleTouristSpots().forEach(function (spot) {
       var el = document.createElement("div");
       el.className = "spot-pin" + (spot.showMobile ? " show-label" : "");
       el.setAttribute("data-spot-id", spot.id);
@@ -7179,11 +7194,20 @@
       state.showSpots = !state.showSpots;
       $("btnSpots").classList.toggle("on", state.showSpots);
       $("btnSpots").setAttribute("aria-pressed", state.showSpots ? "true" : "false");
-      if (!state.showSpots) $("spotCard").hidden = true;
+      if (!state.showSpots) { $("spotCard").hidden = true; state.outletOnly = false; syncOutletBtn(); }
       if ($("questRibbon")) $("questRibbon").hidden = !state.showSpots;
       renderTouristSpots();
       if (window.DKT_LAYER_FEEDBACK) window.DKT_LAYER_FEEDBACK.show("spots", state.showSpots);
     });
+    if ($("btnOutlet")) {
+      $("btnOutlet").addEventListener("click", function () {
+        state.outletOnly = !state.outletOnly;
+        syncOutletBtn();
+        renderTouristSpots();
+        if (window.DKT_LAYER_FEEDBACK) window.DKT_LAYER_FEEDBACK.show("spots", state.showSpots);
+        if (lfDrawer && !lfDrawer.hidden && lfDrawer.dataset.layer === "spots") lfOpenList("spots");
+      });
+    }
     if ($("btnTics")) {
       $("btnTics").addEventListener("click", function () {
         state.showTics = !state.showTics;
@@ -7215,7 +7239,7 @@
         // first language option. Close the panel first; the menu then sits
         // next to the language button with nothing over it.
         if (open) {
-          var rp = $("routePanel"); if (rp) rp.classList.remove("open");
+          var rp = $("routePanel"); if (rp && window.innerWidth < 900) rp.classList.remove("open");
           // T-61: also close the floating station panel — it overlaps the
           // menu's lower options on phones. Mark it dismissed so GPS
           // proximity does not immediately reopen it under the menu.
@@ -7244,25 +7268,75 @@
     $("btnTilt").addEventListener("click", function () {
       state.tilt3d = !state.tilt3d;
       $("btnTilt").classList.toggle("on", state.tilt3d);
+      $("btnTilt").textContent = state.tilt3d ? "3D" : "2D";
       if (state.map) state.map.easeTo({ pitch: state.tilt3d ? 56 : 0, bearing: state.tilt3d ? -16 : 0, duration: 500 });
     });
 
     if ($("sampleRouteTag")) $("sampleRouteTag").addEventListener("click", function () { openPicker("origin"); });
     updateSampleTag();
+    var desktopRouteMq = window.matchMedia("(min-width:900px)");
+    function isDesktopRoute() { return desktopRouteMq.matches; }
     $("mobileRouteBar").addEventListener("click", function () { $("routePanel").classList.toggle("open"); });
-    $("routePanelClose").addEventListener("click", function () { $("routePanel").classList.remove("open"); });
+    $("routePanelClose").addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var rp = $("routePanel");
+      if (isDesktopRoute()) {
+        // T-71: close the expanded desktop panel back to the compact bar;
+        // closing the compact bar hides it until a route mode is selected.
+        if (rp.classList.contains("open")) { rp.classList.remove("open", "expanded"); }
+        else rp.classList.add("t71-dismissed");
+        return;
+      }
+      rp.classList.remove("open");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".mode-tab[data-mode]"), function (b) {
+      b.addEventListener("click", function () { $("routePanel").classList.remove("t71-dismissed"); });
+    });
     (function () {
       var grip = $("routePanelGrip"), panel = $("routePanel");
       if (!grip || !panel) return;
       var y0 = null, moved = false, lastUpMs = 0;
+      var summary = $("routeDesktopSummary");
+      function syncSummary() {
+        var main = $("mobileRouteMain");
+        var txt = main ? main.textContent : "";
+        txt = txt.split("｜")[0].split("|")[0].trim();
+        if (summary && summary.textContent !== txt) summary.textContent = txt;
+        grip.setAttribute("aria-expanded", panel.classList.contains("open") ? "true" : "false");
+      }
+      if (window.MutationObserver) {
+        var mm = $("mobileRouteMain");
+        if (mm) new MutationObserver(syncSummary).observe(mm, { childList: true, characterData: true, subtree: true });
+        new MutationObserver(syncSummary).observe(panel, { attributes: true, attributeFilter: ["class"] });
+      }
+      syncSummary();
+      var head = panel.querySelector(".panel-head");
+      if (head) head.addEventListener("click", function (ev) {
+        if (!isDesktopRoute()) return;
+        if (ev.target.closest && ev.target.closest("button")) return;
+        panel.classList.toggle("open");
+        if (!panel.classList.contains("open")) panel.classList.remove("expanded");
+        panel.scrollTop = 0;
+      });
       function collapsePanel() {
+        if (isDesktopRoute() && !panel.classList.contains("open")) {
+          panel.classList.add("open");
+          panel.scrollTop = 0;
+          return;
+        }
         panel.classList.remove("expanded");
         panel.classList.remove("open");
+        panel.scrollTop = 0;
       }
       grip.addEventListener("pointerdown", function (ev) { y0 = ev.clientY; moved = false; try { grip.setPointerCapture(ev.pointerId); } catch (e) {} });
       grip.addEventListener("pointermove", function (ev) {
         if (y0 === null) return;
         var dy = ev.clientY - y0;
+        if (isDesktopRoute()) {
+          if (dy < -24) { panel.classList.add("open"); moved = true; y0 = null; }
+          else if (dy > 24) { panel.classList.remove("open", "expanded"); moved = true; y0 = null; }
+          return;
+        }
         if (dy < -24) { panel.classList.add("expanded"); moved = true; y0 = null; }
         else if (dy > 24) { moved = true; y0 = null; if (panel.classList.contains("expanded")) panel.classList.remove("expanded"); else panel.classList.remove("open"); }
       });
@@ -7972,8 +8046,9 @@
       });
       out.total = toilets.items.length;
     } else if (layer === "spots") {
-      TOURIST_SPOTS.forEach(function (sp) { out.items.push({ name: spotName(sp), lng: sp.lng, lat: sp.lat, spot: sp }); });
-      out.total = TOURIST_SPOTS.length;
+      var visibleSpots = visibleTouristSpots();
+      visibleSpots.forEach(function (sp) { out.items.push({ name: spotName(sp), lng: sp.lng, lat: sp.lat, spot: sp }); });
+      out.total = visibleSpots.length;
     } else if (layer === "tics") {
       var tl2 = ticList() || [];
       tl2.forEach(function (tc) { out.items.push({ name: ticName(tc), lng: tc.lng, lat: tc.lat, tic: tc }); });
@@ -7988,6 +8063,7 @@
     return out;
   }
   function lfMessage(layer, on) {
+    if (!on && layer === "manhole") return ({ ja: "🕳️ マンホールカード：オフにしました", en: "🕳️ Manhole Cards: turned off", "zh-TW": "🕳️ 人孔蓋卡：已關閉", "zh-CN": "🕳️ 井盖卡：已关闭", ko: "🕳️ 맨홀 카드: 꺼짐" })[currentLang] || "🕳️ マンホールカード：オフにしました";
     if (!on) return lfT(layer + "Off");
     var c = lfCollect(layer);
     if (layer === "conv") {
@@ -8001,8 +8077,9 @@
       if (c.pending) return lfT("bikeOn", { n: "…" });
       return lfT("bikeOn", { n: lfNearest(c.items.slice(), 1e9).filter(function (x) { return x.d <= 1500; }).length });
     }
-    if (layer === "spots") return lfT("spotsOn", { n: TOURIST_SPOTS.length });
+    if (layer === "spots") return lfT("spotsOn", { n: visibleTouristSpots().length });
     if (layer === "tics") return lfT("ticsOn", { n: c.total || 288 });
+    if (layer === "manhole") return ({ ja: "🕳️ マンホールカード", en: "🕳️ Manhole Cards", "zh-TW": "🕳️ 人孔蓋卡", "zh-CN": "🕳️ 井盖卡", ko: "🕳️ 맨홀 카드" })[currentLang] || "🕳️ マンホールカード";
     return "";
   }
   function lfPlace() {
@@ -8039,7 +8116,12 @@
     lfPill.hidden = false;
     lfPlace();
     if (lfTimer) clearTimeout(lfTimer);
-    lfTimer = setTimeout(function () { if (lfPill) lfPill.hidden = true; }, 3500);
+    lfTimer = null;
+    // T-71: while any layer is on, its status + list pill stays visible until the
+    // user closes it (x) or turns the layer off (it used to auto-hide after 3.5s).
+    if (!on) lfTimer = setTimeout(function () { if (lfPill) lfPill.hidden = true; }, 3500);
+    // T-71: no separate list button for tourist information centers.
+    if (layer === "tics") lb.hidden = true;
     if (!on && lfDrawer && !lfDrawer.hidden && lfDrawer.dataset.layer === layer) lfDrawer.hidden = true;
     if (on) {
       // refresh counts once async data arrives
@@ -8095,6 +8177,7 @@
   }
 
   function lfOpenList(layer) {
+    if (layer === "manhole") { if (window.DKT_PHOTOS && window.DKT_PHOTOS.openBrowser) window.DKT_PHOTOS.openBrowser(); return; }
     lfEnsureDrawer();
     lfDrawer.dataset.layer = layer;
     lfDrawer.querySelector(".lld-title").textContent = lfT(layer + "Title");
@@ -8121,6 +8204,62 @@
   }
   window.addEventListener("resize", function () { if (lfPill && !lfPill.hidden) lfPlace(); });
   window.DKT_LAYER_FEEDBACK = { show: lfShow, place: lfPlace };
+
+  // T-71: status pills placement outside the top button rows.
+  function t71PlaceStatusPills(lf, toast) {
+    var desktop = window.innerWidth >= 900;
+    var quest = document.getElementById("questRibbon");
+    var questShown = quest && !quest.hidden && getComputedStyle(quest).display !== "none";
+    var pills = [lf, toast].filter(function (el) { return el && !el.hidden && getComputedStyle(el).display !== "none"; });
+    [lf, toast].forEach(function (el) { if (el && pills.indexOf(el) < 0) el.classList.remove("t71-side"); });
+    if (!pills.length) return;
+    if (desktop) {
+      var lb = document.getElementById("legendBtn");
+      var y = lb ? lb.getBoundingClientRect().top + 1 : 150;
+      var first = true;
+      pills.forEach(function (el) {
+        el.classList.add("t71-side");
+        el.style.setProperty("left", (first && lb ? Math.round(lb.getBoundingClientRect().right + 8) : 16) + "px", "important");
+        if (!first) el.style.setProperty("left", "16px", "important");
+        first = false;
+        el.style.setProperty("right", "auto", "important");
+        el.style.setProperty("top", Math.round(y) + "px", "important");
+        el.style.setProperty("max-width", "340px", "important");
+        y = el.getBoundingClientRect().bottom + 6;
+      });
+      return;
+    }
+    // mobile: at most 2 button rows. If the sightseeing row is hidden, the pill
+    // may use row 2 (default stacking). Otherwise dock pills above the bottom HUD.
+    if (!questShown) {
+      pills.forEach(function (el) {
+        el.classList.remove("t71-side");
+        el.style.removeProperty("left");
+        el.style.removeProperty("max-width");
+      });
+      return;
+    }
+    var hb = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hud-bottom-h")) || 240;
+    var yb = window.innerHeight - hb - 8;
+    // sit above the legend button / OSM chip row so nothing overlaps
+    var lgb = document.getElementById("legendBtn");
+    if (lgb && getComputedStyle(lgb).visibility !== "hidden") {
+      var lr = lgb.getBoundingClientRect();
+      if (lr.height > 0) yb = Math.min(yb, lr.top - 6);
+    }
+    var oc = document.getElementById("osmAttrib");
+    if (oc) { var orr = oc.getBoundingClientRect(); if (orr.height > 0) yb = Math.min(yb, orr.top - 6); }
+    pills.slice().reverse().forEach(function (el) {
+      el.classList.add("t71-side");
+      var h = el.getBoundingClientRect().height || 28;
+      yb -= h;
+      el.style.setProperty("left", "8px", "important");
+      el.style.setProperty("right", "auto", "important");
+      el.style.setProperty("top", Math.round(yb) + "px", "important");
+      el.style.setProperty("max-width", "calc(100vw - 64px)", "important");
+      yb -= 6;
+    });
+  }
 
   // T-65: stack every top floating bar vertically with no overlap.
   // Order below .hud-top (title / modes / tourism ribbon / manhole row):
@@ -8165,6 +8304,9 @@
         if (shown(toast)) {
           setTop(toast, cursor + GAP);
         }
+        // T-71: keep the top button area within 1 row (desktop) / 2 rows (mobile):
+        // status pills (layer feedback, store toast) leave the top stack.
+        t71PlaceStatusPills(lf, toast);
         // Right-side tools follow the GPS panel top when it is shown, else the HUD bottom.
         var tools = document.querySelector(".map-tools");
         if (tools) {

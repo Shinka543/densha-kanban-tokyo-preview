@@ -80,13 +80,30 @@
     var board = document.getElementById("mapLedBoard");
     if (board && !board.hidden) {
       var br = board.getBoundingClientRect();
-      if (br.height > 0) {
+      // T-71: on desktop the LED board is bottom-center; only lift the
+      // attribution if it would actually overlap the board or the scale bar.
+      var cr0 = chip.getBoundingClientRect();
+      var leftEdge = cr0.left - 130;
+      var overlapsBoard = window.innerWidth < 900 || (br.right > leftEdge && br.left < cr0.right);
+      if (br.height > 0 && overlapsBoard) {
         bottom = Math.max(bottom, window.innerHeight - br.top + 6);
         bottom = Math.min(bottom, Math.max(8, window.innerHeight - 148));
       }
     }
     var v = bottom + "px";
     if (chip.style.bottom !== v) chip.style.bottom = v; // T-52: runs every 1.5s; skip no-op writes
+    // T-71: keep the dynamic scale bar on the same row, just left of the OSM chip
+    var scale = document.querySelector(".maplibregl-ctrl-scale");
+    var at = Math.round(window.innerHeight - chip.getBoundingClientRect().top) + "px";
+    if (document.documentElement.style.getPropertyValue("--t71-attrib-top") !== at) document.documentElement.style.setProperty("--t71-attrib-top", at);
+    if (scale) {
+      var cr = chip.getBoundingClientRect();
+      var sr = scale.getBoundingClientRect();
+      var sb = Math.round(window.innerHeight - cr.bottom + Math.max(0, (cr.height - sr.height) / 2));
+      var sright = Math.round(window.innerWidth - cr.left + 6);
+      if (scale.style.bottom !== sb + "px") scale.style.bottom = sb + "px";
+      if (scale.style.right !== sright + "px") scale.style.right = sright + "px";
+    }
   }
   function buildChip() {
     if (chip) return;

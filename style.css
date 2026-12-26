@@ -2219,3 +2219,173 @@ body.walk-mode .map-led-board .mlb-row:nth-child(n+4){display:none}
 .layer-list-drawer .lld-tb.floor{background:rgba(56,217,255,.12);border-color:rgba(56,217,255,.6);color:#c9f4ff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .layer-list-drawer .lld-tb.gate{background:rgba(250,204,21,.1);border-color:rgba(253,224,71,.55);color:#fef3c7}
 .lg-toilet-access{font-style:normal;font-size:13px;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#0b1224;border:1.6px solid #c084fc;color:#f5d0fe;box-shadow:0 0 7px rgba(232,121,249,.65)}
+
+
+/* ===================== T-71: HUD / layout refinements ===================== */
+/* 1. Unified dark thin scrollbars (Windows Chrome native white scrollbar fix) */
+*{scrollbar-width:thin;scrollbar-color:rgba(56,189,248,.45) rgba(8,18,36,.4)}
+*::-webkit-scrollbar{width:6px;height:6px}
+*::-webkit-scrollbar-track{background:rgba(8,18,36,.4);border-radius:6px}
+*::-webkit-scrollbar-thumb{background:rgba(56,189,248,.45);border-radius:6px;border:1px solid rgba(8,18,36,.4)}
+*::-webkit-scrollbar-thumb:hover{background:rgba(56,189,248,.7)}
+*::-webkit-scrollbar-corner{background:rgba(8,18,36,.4)}
+/* keep intentionally hidden horizontal chip/toolbar scrollbars hidden */
+.hud-modes,.quest-ribbon,.drawer-tabs,.mlb-lines,.toilet-filters,.mhb-prefs,.mhb-status,.walk-card.walk-sheet .walk-combo-btns{scrollbar-width:none}
+.hud-modes::-webkit-scrollbar,.quest-ribbon::-webkit-scrollbar,.drawer-tabs::-webkit-scrollbar,.mlb-lines::-webkit-scrollbar,.toilet-filters::-webkit-scrollbar,.mhb-prefs::-webkit-scrollbar,.mhb-status::-webkit-scrollbar,.walk-card.walk-sheet .walk-combo-btns::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* 5. Manhole toolbar button */
+.mode-tab.mh-toggle{border-color:rgba(251,191,36,.45);color:#fde68a}
+.mode-tab.mh-toggle.on{background:rgba(180,120,10,.38);border-color:#fbbf24;color:#fff}
+.mh-tic-bar{display:none!important}
+
+/* 8/9/4. Spot card: grabber + header on top, scrollable middle, pinned action footer */
+.spot-card{display:flex;flex-direction:column;overflow:hidden;padding:6px 0 0}
+.spot-card[hidden]{display:none}
+.spot-card-grip{flex:none;display:flex;align-items:center;justify-content:center;width:100%;height:22px;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation}
+.spot-card-grip span{display:block;width:46px;height:5px;border-radius:999px;background:rgba(255,214,120,.7);box-shadow:0 0 8px rgba(255,196,46,.35)}
+.spot-card-grip:hover span{background:rgba(255,226,160,.95)}
+.spot-card .spot-card-head{flex:none;margin:0;padding:2px 14px 8px;border-bottom:1px solid rgba(255,196,46,.18)}
+.spot-card-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:10px 15px 8px}
+.spot-card .spot-actions{flex:none;position:static;margin:0;padding:8px 15px 12px;background:#0a1224;border-top:1px solid rgba(255,196,46,.28)}
+.spot-card .spot-photo{margin:0 0 10px}
+.spot-card.minimized .spot-actions{display:none}
+.spot-card.minimized .spot-card-scroll{padding:6px 14px 10px;overflow:hidden}
+.spot-card.minimized .spot-card-scroll > *:not(.spot-name){display:none!important}
+.spot-card.minimized .spot-name{margin:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.spot-card.minimized{cursor:pointer}
+.spot-card.minimized .spot-card-head{border-bottom:0;padding-bottom:2px}
+@media (max-width:899px){
+  .spot-card{bottom:calc(var(--hud-bottom-h, 240px) + 8px);max-height:calc(100dvh - var(--hud-bottom-h, 240px) - 120px)}
+  .spot-card.minimized{left:10px;right:10px;max-height:none}
+}
+@media (min-width:900px){
+  .spot-card.minimized{width:332px;max-height:none}
+}
+
+/* 10. Every collapsible panel: centered top grabber + top-right close */
+.drawer-handle{display:flex;align-items:center;justify-content:center;width:110px;height:24px;position:absolute;left:50%;top:0;transform:translateX(-50%);cursor:pointer;background:transparent;z-index:2}
+.drawer-handle::after{content:"";display:block;width:46px;height:5px;border-radius:999px;background:rgba(160,200,255,.62)}
+.drawer-handle-row{position:relative;padding-top:22px}
+.walk-card.walk-sheet .walk-grab{display:flex}
+.walk-card.walk-sheet .walk-sheet-toggle{display:none!important}
+
+/* 3. Desktop route panel collapses to a compact bottom-left bar */
+.rp-grip{display:flex;justify-content:center;align-items:center;height:24px;margin:-4px 0 -2px;flex:none;touch-action:none;cursor:pointer}
+.rp-grip span{display:block;width:46px;height:5px;border-radius:999px;background:rgba(160,200,255,.62)}
+@media (min-width:900px){
+  .mobile-route-bar{
+    pointer-events:auto;position:absolute;left:16px;bottom:12px;z-index:21;
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:3px 8px;
+    width:300px;box-sizing:border-box;padding:8px 12px;border-radius:10px;text-align:left;cursor:pointer;
+    background:rgba(7,16,38,.94);border:1px solid rgba(0,240,255,.45);box-shadow:0 4px 16px rgba(0,0,0,.55);
+  }
+  .mobile-route-bar > .route-note{grid-column:1 / -1;margin:0;text-align:left}
+  .route-panel{
+    top:auto!important;bottom:78px;left:16px;
+    max-height:calc(100dvh - 78px - 118px);
+    overflow-y:auto;
+  }
+  .route-panel:not(.open){display:flex}
+  .route-panel .panel-head{position:sticky;top:0}
+}
+@media (min-width:1024px){
+  .mobile-route-bar{width:340px}
+}
+
+/* 2. Desktop station LED mini-board at bottom-center, above the bottom route bar */
+@media (min-width:900px){
+  .map-led-board{
+    left:50%!important;right:auto!important;transform:translateX(-50%)!important;margin-inline:0!important;
+    width:min(440px,calc(100vw - 720px))!important;min-width:340px;
+    bottom:96px!important;
+  }
+}
+
+/* 6. Desktop legend at top-left, opening downward */
+@media (min-width:900px){
+  .legend-btn{left:16px!important;top:calc(var(--hud-stack-bottom, 100px) + 10px)!important;bottom:auto!important}
+  .map-legend{left:16px!important;top:calc(var(--hud-stack-bottom, 100px) + 48px)!important;bottom:auto!important;max-height:min(62dvh,560px)!important}
+}
+
+/* 7. Dark-neon dynamic scale bar, bottom-right, left of the OSM chip */
+.maplibregl-ctrl-bottom-right{display:flex!important;flex-direction:row;align-items:flex-end;justify-content:flex-end}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl{margin:0 6px 0 0!important;float:none!important}
+.maplibregl-ctrl-scale{
+  background:rgba(4,10,22,.82)!important;color:#dff6ff!important;
+  border:1.5px solid #38d9ff!important;border-top:0!important;
+  border-radius:0 0 4px 4px;padding:0 5px 1px!important;
+  font:700 10px/1.3 system-ui,-apple-system,sans-serif!important;
+  box-shadow:0 0 8px rgba(56,217,255,.35);text-align:center;
+}
+.maplibregl-ctrl-scale{position:fixed!important;z-index:19;margin:0!important;float:none!important}
+/* T-71: expanded desktop route panel sits above the bottom-left summary bar */
+@media (min-width:900px){
+  .route-panel{bottom:calc(12px + var(--t71-mrb-h, 96px) + 8px)!important;max-height:calc(100dvh - 116px - var(--t71-mrb-h, 96px) - 12px)!important}
+}
+
+/* T-71: desktop top buttons on ONE row (modes + sightseeing chips side by side) */
+@media (min-width:900px){
+  .hud-top{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);align-items:center;column-gap:10px;row-gap:6px}
+  .hud-top .hud-title-row{grid-column:1 / -1;grid-row:1}
+  .hud-top .hud-modes-wrap{grid-column:2;grid-row:2;width:auto;justify-self:end}
+  .hud-top .hud-modes-wrap .hud-modes{width:auto;flex-wrap:nowrap!important}
+  .hud-top .quest-ribbon{grid-column:3;grid-row:2;justify-self:start;max-width:none}
+  .hud-top:not(:has(> .quest-ribbon:not([hidden]))) .hud-modes-wrap{grid-column:1 / -1;justify-self:center}
+  .hud-top .mh-tic-bar{display:none!important}
+}
+/* T-71: status pills moved out of the top stack (left side on desktop, above bottom HUD on mobile) */
+.layer-feedback.t71-side,.conv-toast.t71-side{margin:0!important;transform:none!important;right:auto!important}
+
+/* T-71 polish */
+@media (min-width:900px){
+  .hud-top .hud-title-row{justify-self:center;width:100%}
+  .mobile-route-bar{display:none!important}
+  .route-panel{
+    display:flex;position:absolute;top:auto!important;bottom:12px!important;left:16px;right:auto;
+    width:300px;box-sizing:border-box;padding:6px 12px 10px;gap:8px;
+    max-height:calc(100dvh - var(--hud-stack-bottom,100px) - 72px)!important;
+    overflow-y:auto;z-index:21;transition:max-height .22s ease;
+  }
+  .route-panel.t71-dismissed{display:none!important}
+  .route-panel:not(.open){overflow:hidden;cursor:pointer}
+  .route-panel:not(.open) > :not(.rp-grip):not(.panel-head){display:none!important}
+  .route-panel .panel-head{position:sticky;top:-6px;z-index:3;background:#0a1224;gap:8px;cursor:pointer;flex:none;min-height:28px;padding:2px 0}
+  .route-panel .panel-tag{flex:none}
+  .rp-desktop-summary{display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;color:#eaf8ff}
+  .route-panel.open .rp-desktop-summary{display:none}
+  .route-panel #routePanelClose{display:inline-flex;flex:none;margin-left:auto}
+  body.walk-mode .route-panel{display:none!important}
+  body:has(#routePanel.open) .layer-feedback.t71-side,
+  body:has(#routePanel.open) .conv-toast.t71-side{left:324px!important;max-width:calc(100vw - 390px)!important}
+
+  .spot-card{right:14px;bottom:calc(var(--t71-attrib-top, 136px) + 8px);max-height:calc(100dvh - var(--t71-attrib-top,136px) - 112px)}
+}
+@media (min-width:1024px){
+  .route-panel{width:340px}
+}
+@media (max-width:899px){
+  .rp-desktop-summary{display:none}
+  .maplibregl-ctrl-scale{display:none!important}
+}
+.rp-desktop-summary{display:none}
+@media (min-width:900px){.rp-desktop-summary{display:block}.route-panel.open .rp-desktop-summary{display:none}}
+
+@media (min-width:1024px){
+  body:has(#routePanel.open) .layer-feedback.t71-side,
+  body:has(#routePanel.open) .conv-toast.t71-side{left:364px!important;max-width:340px!important}
+}
+
+@media (min-width:1024px){
+  .route-panel.open{width:380px}
+  body:has(#routePanel.open) .layer-feedback.t71-side{left:404px!important}
+}
+
+/* T-71: fit the outlet filter into the single desktop row */
+@media (min-width:900px) and (max-width:1500px){
+  .hud-top .qr-label{display:none}
+  .hud-top{column-gap:6px}
+  .hud-top .hud-modes{gap:4px}
+  .hud-top .mode-tab{padding-left:9px;padding-right:9px;font-size:12.5px}
+  .hud-top .quest-ribbon{gap:4px}
+  .hud-top .quest-chip{padding-left:9px;padding-right:9px;font-size:12px}
+}

@@ -8,7 +8,7 @@
 <meta name="description" content="関東の鉄道路線を3Dネオン地図で可視化し、最速・乗換少・徒歩少のルート比較、観光スポット案内、リアルタイム駅看板情報・代替移動を一体表示します。">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=20261226g">
+<link rel="stylesheet" href="style.css?v=20261226h">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%222%22 fill=%22%23040814%22/%3E%3Ctext x=%228%22 y=%2212%22 font-size=%2211%22 text-anchor=%22middle%22 fill=%22%2300f0ff%22%3E%E9%9B%BB%3C/text%3E%3C/svg%3E">
 <style id="kantoSplashStyle">
 .kanto-splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;padding:0;box-sizing:border-box;background:#030712;transition:opacity .35s ease,visibility .35s ease;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;color:#e8f6ff;overflow:hidden}
@@ -76,16 +76,16 @@
 @media (prefers-reduced-motion:reduce){.ks-pin{animation:none;opacity:1}}
 @media (min-width:900px){.ks-title{font-size:24px}.ks-foot{padding-bottom:36px}.ks-bar{width:240px}}
 </style>
-<link rel="preload" as="image" href="assets/splash-mobile.webp?v=20261226g" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/splash-desktop.webp?v=20261226g" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/splash-mobile.webp?v=20261226h" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/splash-desktop.webp?v=20261226h" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
 </head>
 <body>
 <div id="kantoSplash" class="kanto-splash" role="status" aria-live="polite">
   <div class="ks-bg" aria-hidden="true">
     <div class="ks-stage">
     <picture>
-      <source media="(min-aspect-ratio: 1/1)" srcset="assets/splash-desktop.webp?v=20261226g">
-      <img src="assets/splash-mobile.webp?v=20261226g" alt="" fetchpriority="high" decoding="sync" class="ks-bg-img">
+      <source media="(min-aspect-ratio: 1/1)" srcset="assets/splash-desktop.webp?v=20261226h">
+      <img src="assets/splash-mobile.webp?v=20261226h" alt="" fetchpriority="high" decoding="sync" class="ks-bg-img">
     </picture>
         <div class="ks-pins" aria-hidden="true">
       <div class="ks-pin ks-pin-ikebukuro" style="--mx:24.62%;--my:32.30%;--dx:30.00%;--dy:40.74%"><span class="ks-pin-badge"><i></i>池袋</span><span class="ks-pin-stem"></span><span class="ks-pin-dot"></span></div>
@@ -226,6 +226,7 @@
       <button type="button" class="mode-tab" data-mode="fewest">乗換少</button>
       <button type="button" class="mode-tab" data-mode="lesswalk">徒歩少</button>
       <button type="button" id="btnSpots" class="mode-tab spot-toggle" aria-pressed="false" title="観光スポット表示切替">★ 観光</button>
+      <button type="button" id="btnManhole" class="mode-tab mh-toggle" aria-pressed="false" title="マンホールカード">🕳️ マンホールカード</button>
       <button type="button" id="btnTics" class="mode-tab tic-toggle" aria-pressed="false" title="関東全域 JNTO認定観光案内所（TIC）表示切替">ℹ 案内所</button>
     </nav>
       <button type="button" class="modes-scroll-next" id="modesScrollNext" aria-label="scroll" tabindex="-1">&#8250;</button>
@@ -235,6 +236,7 @@
       <button type="button" class="quest-chip" data-quest="classic">🗼 王道ハイライト</button>
       <button type="button" class="quest-chip" data-quest="shrine">🌿 神社・公園</button>
       <button type="button" class="quest-chip" data-quest="neon">⚡ サブカル＆夜景</button>
+      <button type="button" id="btnOutlet" class="quest-chip outlet-filter" aria-pressed="false">🛍️ アウトレット</button>
     </div>
   </header>
 
@@ -243,7 +245,8 @@
     <div class="rp-grip" id="routePanelGrip" role="button" tabindex="0" aria-label="閉じる"><span></span></div>
     <div class="panel-head">
       <span class="panel-tag">ルート詳細</span>
-      <button type="button" id="routePanelClose" class="icon-btn mobile-only" aria-label="ルート詳細を閉じる">✕</button>
+      <span id="routeDesktopSummary" class="rp-desktop-summary"></span>
+      <button type="button" id="routePanelClose" class="icon-btn" aria-label="ルート詳細を閉じる">✕</button>
     </div>
     <div id="questBanner" class="quest-banner" hidden></div>
     <div id="stopoverBanner" class="stopover-banner" hidden></div>
@@ -517,12 +520,12 @@
 </div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="i18n-dict.js?v=20261226g"></script>
-<script src="app.js?v=20261226g"></script>
-<script src="lastmile.js?v=20261226g"></script>
-<script src="map-hud.js?v=20261226g"></script>
-<script src="photos-mh.js?v=20261226g"></script>
-<script src="legend.js?v=20261226g"></script>
-<script src="map-fallback.js?v=20261226g"></script>
+<script src="i18n-dict.js?v=20261226h"></script>
+<script src="app.js?v=20261226h"></script>
+<script src="lastmile.js?v=20261226h"></script>
+<script src="map-hud.js?v=20261226h"></script>
+<script src="photos-mh.js?v=20261226h"></script>
+<script src="legend.js?v=20261226h"></script>
+<script src="map-fallback.js?v=20261226h"></script>
 </body>
 </html>
