@@ -525,6 +525,254 @@
     Object.keys(EXTRA_I18N[lk]).forEach(function (k) { I18N[lk][k] = EXTRA_I18N[lk][k]; });
   });
 
+  // ---------- T-76: mobile view cycle 3D → 2D → compass heading-up → 3D ----------
+  var COMPASS_I18N = {
+    ja: ["コンパス連動（端末の向きに合わせる）", "コンパス権限が許可されませんでした", "コンパスを取得できませんでした", "3D視点切替"],
+    en: ["Compass heading-up", "Compass permission denied", "Compass sensor unavailable", "Toggle 3D view"],
+    "zh-TW": ["羅盤方向連動（依手機朝向旋轉地圖）", "未允許羅盤方向權限", "無法取得電子羅盤訊號", "切換3D視角"],
+    "zh-CN": ["罗盘方向联动（按手机朝向旋转地图）", "未允许罗盘方向权限", "无法获取电子罗盘信号", "切换3D视角"],
+    ko: ["나침반 연동(기기 방향에 맞춤)", "나침반 권한이 거부되었습니다", "나침반 센서를 사용할 수 없습니다", "3D 보기 전환"]
+  };
+  var compassSupported = !!(window.DeviceOrientationEvent &&
+    ((window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ||
+     /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "")));
+  var compassActive = false, compassPending = false, compassSession = 0;
+  var compassTarget = null, compassFiltered = 0, compassAbsolute = false;
+  var compassRaf = 0, compassLastFrame = 0, compassTimeout = null;
+  var compassFallbackTimer = null, compassFallbackAlpha = null;
+  var compassToastTimer = null, compassToastKey = 0, compassTouches = 0;
+  var COMPASS_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M12 4.5l3.6 7.5H8.4z" fill="currentColor"/><path d="M8.4 12h7.2L12 19.5z"/></svg>';
+
+  function compassStrings() { return COMPASS_I18N[currentLang] || COMPASS_I18N.ja; }
+  function compassNorm(a) { return ((a % 360) + 360) % 360; }
+  function compassDelta(a, b) { var d = compassNorm(a - b); return d > 180 ? d - 360 : d; }
+  function compassScreenAngle() {
+    if (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === "number") return window.screen.orientation.angle;
+    return window.orientation || 0;
+  }
+  function renderCompassViewButton() {
+    var b = $("btnTilt");
+    if (!b || !compassSupported) return;
+    var mode = compassActive ? "compass" : (state.tilt3d ? "3d" : "2d");
+    b.setAttribute("data-view-mode", mode);
+    b.classList.toggle("on", mode !== "2d");
+    b.classList.toggle("active", mode !== "2d");
+    if (compassActive) b.innerHTML = COMPASS_SVG;
+    else b.textContent = state.tilt3d ? "3D" : "2D";
+    updateCompassLanguage();
+  }
+  function updateCompassLanguage() {
+    if (!compassSupported) return;
+    var b = $("btnTilt"), s = compassStrings();
+    if (b) {
+      var label = compassActive ? s[0] : s[3];
+      b.title = label;
+      b.setAttribute("aria-label", label);
+    }
+    var toast = $("compassToast");
+    if (toast && !toast.hidden && compassToastKey) toast.textContent = s[compassToastKey];
+  }
+  function compassToast(key) {
+    var el = $("compassToast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "compassToast";
+      el.className = "conv-toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      ($("appShell") || document.body).appendChild(el);
+    }
+    clearTimeout(compassToastTimer);
+    compassToastKey = key;
+    el.textContent = compassStrings()[key];
+    el.hidden = false;
+    compassToastTimer = setTimeout(function () { el.hidden = true; compassToastKey = 0; }, 3000);
+  }
+  function compassTouch(e) {
+    compassTouches = e.touches ? e.touches.length : 0;
+  }
+  function compassTouchListeners(add) {
+    if (!state.map) return;
+    var c = state.map.getCanvasContainer();
+    ["touchstart", "touchend", "touchcancel"].forEach(function (name) {
+      if (add) c.addEventListener(name, compassTouch, { passive: true });
+      else c.removeEventListener(name, compassTouch);
+    });
+    compassTouches = 0;
+  }
+  function stopCompass(resetNorth) {
+    var wasActive = compassActive;
+    compassSession++;
+    compassPending = false;
+    compassActive = false;
+    clearTimeout(compassTimeout); compassTimeout = null;
+    clearTimeout(compassFallbackTimer); compassFallbackTimer = null;
+    compassFallbackAlpha = null;
+    if (compassRaf) cancelAnimationFrame(compassRaf);
+    compassRaf = 0;
+    window.removeEventListener("deviceorientation", onCompassOrientation);
+    window.removeEventListener("deviceorientationabsolute", onCompassOrientation);
+    if (wasActive) compassTouchListeners(false);
+    compassTarget = null;
+    if (wasActive) {
+      state.tilt3d = false;
+      renderCompassViewButton();
+      if (resetNorth && state.map) state.map.easeTo({ bearing: 0, duration: 350 });
+    }
+  }
+  function setCompassTarget(heading) {
+    if (!compassActive || !isFinite(heading)) return;
+    if (compassTimeout !== null) { clearTimeout(compassTimeout); compassTimeout = null; }
+    compassTarget = compassNorm(heading);
+    scheduleCompassFrame();
+  }
+  function onCompassOrientation(e) {
+    if (!compassActive) return;
+    var angle = compassScreenAngle();
+    if (typeof e.webkitCompassHeading === "number" && isFinite(e.webkitCompassHeading)) {
+      setCompassTarget(e.webkitCompassHeading + angle);
+      return;
+    }
+    if (typeof e.alpha !== "number" || !isFinite(e.alpha)) return;
+    if (e.type === "deviceorientationabsolute" || e.absolute === true) {
+      compassAbsolute = true;
+      clearTimeout(compassFallbackTimer); compassFallbackTimer = null;
+      compassFallbackAlpha = null;
+      setCompassTarget(360 - e.alpha + angle);
+    } else if (!compassAbsolute) {
+      if ("ondeviceorientationabsolute" in window) {
+        // Give the absolute sensor a moment to arrive before using relative orientation.
+        compassFallbackAlpha = e.alpha;
+        if (compassFallbackTimer === null && compassTarget === null) {
+          compassFallbackTimer = setTimeout(function () {
+            compassFallbackTimer = null;
+            if (compassActive && !compassAbsolute && compassFallbackAlpha !== null) {
+              setCompassTarget(360 - compassFallbackAlpha + compassScreenAngle());
+            }
+          }, 300);
+        } else if (compassTarget !== null) {
+          setCompassTarget(360 - e.alpha + angle);
+        }
+      } else {
+        setCompassTarget(360 - e.alpha + angle);
+      }
+    }
+  }
+  function scheduleCompassFrame() {
+    if (compassActive && !compassRaf) compassRaf = requestAnimationFrame(compassFrame);
+  }
+  function compassFrame() {
+    compassRaf = 0;
+    var map = state.map;
+    if (!compassActive || !map || compassTarget === null) return;
+    var now = performance.now();
+    if (compassLastFrame && now - compassLastFrame < 50) {
+      scheduleCompassFrame();
+      return;
+    }
+    compassLastFrame = now;
+    var current = compassNorm(map.getBearing());
+    if (Math.abs(compassDelta(compassTarget, current)) < 1.5) {
+      compassFiltered = current;
+      return;
+    }
+    compassFiltered = compassNorm(compassFiltered + compassDelta(compassTarget, compassFiltered) * 0.22);
+    var remaining = compassDelta(compassTarget, compassFiltered);
+    if (Math.abs(remaining) < 0.8) compassFiltered = compassTarget;
+    if (Math.abs(compassDelta(compassFiltered, current)) >= 0.5) {
+      // MapLibre bearing is the compass direction at the top of the screen (90 = east).
+      if ((map.isEasing && map.isEasing()) || compassTouches > 0 ||
+          (map.handlers && map.handlers.isMoving && map.handlers.isMoving())) {
+        // Preserve ongoing GPS/camera movement and user gestures while rotating.
+        if (map.transform) {
+          map.transform.bearing = compassFiltered;
+          map.fire("rotate");
+          map.fire("move");
+          map.triggerRepaint();
+        }
+      } else {
+        map.setBearing(compassFiltered);
+      }
+    }
+    if (compassActive && Math.abs(compassDelta(compassTarget, map.getBearing())) >= 1.5) scheduleCompassFrame();
+  }
+  function startCompass() {
+    if (!state.map) { compassToast(2); return; }
+    if (tapFollow) tapStopFollow();
+    compassActive = true;
+    state.tilt3d = false;
+    compassTarget = null;
+    compassAbsolute = false;
+    compassLastFrame = 0;
+    compassFiltered = compassNorm(state.map.getBearing());
+    if (state.map.getPitch() !== 0 && !state.map.isEasing()) state.map.easeTo({ pitch: 0, duration: 250 });
+    if ("ondeviceorientationabsolute" in window) window.addEventListener("deviceorientationabsolute", onCompassOrientation);
+    window.addEventListener("deviceorientation", onCompassOrientation);
+    compassTouchListeners(true);
+    renderCompassViewButton();
+    compassTimeout = setTimeout(function () {
+      compassTimeout = null;
+      if (compassActive && compassTarget === null) {
+        stopCompass(false);
+        compassToast(2);
+      }
+    }, 2500);
+  }
+  function requestCompass() {
+    if (!state.map) { compassToast(2); return; }
+    if (compassPending) return;
+    var session = ++compassSession;
+    function denied() {
+      if (session !== compassSession) return;
+      compassPending = false;
+      state.tilt3d = false;
+      renderCompassViewButton();
+      compassToast(1);
+    }
+    try {
+      if (typeof DeviceOrientationEvent.requestPermission === "function") {
+        // Must be called synchronously from the user's click for iOS Safari.
+        var permission = DeviceOrientationEvent.requestPermission();
+        compassPending = true;
+        Promise.resolve(permission).then(function (result) {
+          if (session !== compassSession) return;
+          compassPending = false;
+          if (result === "granted") startCompass();
+          else denied();
+        }, denied);
+      } else {
+        startCompass();
+      }
+    } catch (err) {
+      denied();
+    }
+  }
+  function cycleMobileView() {
+    var map = state.map;
+    if (compassPending) return;
+    if (compassActive) {
+      stopCompass(false);
+      state.tilt3d = true;
+      renderCompassViewButton();
+      if (map) map.easeTo({ pitch: 56, bearing: 0, duration: 500 });
+    } else if (state.tilt3d) {
+      state.tilt3d = false;
+      renderCompassViewButton();
+      if (map) map.easeTo({ pitch: 0, bearing: 0, duration: 500 });
+    } else {
+      requestCompass();
+    }
+  }
+  function bindCompassMap(map) {
+    if (!compassSupported) return;
+    map.on("rotatestart", function (e) {
+      if (e && e.originalEvent && (compassActive || compassPending)) stopCompass(false);
+    });
+    map.on("moveend", function () {
+      if (compassActive && compassTarget !== null &&
+          Math.abs(compassDelta(compassTarget, map.getBearing())) >= 1.5) scheduleCompassFrame();
+    });
+  }
   function applyLanguage(lang) {
     if (!I18N[lang]) lang = "ja";
     currentLang = lang;
@@ -552,6 +800,7 @@
     setA("questRibbon", "aria-label", A.quest);
     setA("routePanel", "aria-label", A.route);
     setA("btnTilt", "aria-label", A.tilt); setA("btnTilt", "title", A.tilt);
+    updateCompassLanguage();
     setA("btnOriginGps", "aria-label", A.originGps); setA("btnOriginGps", "title", A.originGps);
     setA("btnOrigin", "aria-label", A.origin);
     setA("btnSwap", "aria-label", A.swap); setA("btnSwap", "title", A.swap);
@@ -1995,6 +2244,7 @@
 
     state.map = map;
     window._dktMap = map;
+    bindCompassMap(map);
     // T-71: dynamic metric scale bar (bottom-right, left of the OSM chip)
     try { map.addControl(new maplibregl.ScaleControl({ maxWidth: (window.innerWidth < 900 ? 80 : 110), unit: "metric" }), "bottom-right"); } catch (e) {}
 
@@ -3888,7 +4138,7 @@
     state.map.fitBounds(b, {
       padding: isDesktop ? { top: 125, bottom: 110, left: 452, right: 84 } : { top: 130, bottom: 225, left: 48, right: 48 },
       pitch: state.tilt3d ? 56 : 0,
-      bearing: state.tilt3d ? -16 : 0,
+      bearing: compassActive ? state.map.getBearing() : (state.tilt3d ? -16 : 0),
       duration: 750,
       maxZoom: 13.4
     });
@@ -7321,6 +7571,7 @@
     applyLanguage(currentLang);
 
     $("btnTilt").addEventListener("click", function () {
+      if (compassSupported) { cycleMobileView(); return; }
       state.tilt3d = !state.tilt3d;
       $("btnTilt").classList.toggle("on", state.tilt3d);
       $("btnTilt").textContent = state.tilt3d ? "3D" : "2D";
@@ -8478,6 +8729,205 @@
     }
     return { prev: prevSt, next: null, atStation: true };
   }
+  // ---- T-76: live trains show the same next-station arrival time as estimated trains ----
+  var tapLiveHybridIndex = null;
+  var tapLiveStationData = Object.create(null);
+
+  function tapNormStation(id) {
+    var key = String(id || "").replace(/^odpt\.Station:/, "");
+    return ODPT_STATION_ALIASES[key] || key;
+  }
+  function tapLiveDiff(a, b) {
+    var d = (((a - b) % 1440) + 1440) % 1440;
+    return d >= 720 ? d - 1440 : d;
+  }
+  function tapLiveChooser(nowMin, delay) {
+    var best = null;
+    return {
+      add: function (scheduled, exact) {
+        if (typeof scheduled !== "number" || !isFinite(scheduled)) return;
+        var adjusted = scheduled + delay;
+        var diff = tapLiveDiff(adjusted, nowMin);
+        if (diff < -2 || diff > 12) return;
+        var rank = (exact ? 0 : 1000) + (diff >= -1 ? 0 : 100) + Math.abs(diff);
+        if (!best || rank < best.rank) best = { rank: rank, time: ((adjusted % 1440) + 1440) % 1440 };
+      },
+      value: function () { return best ? best.time : null; }
+    };
+  }
+  function tapGetLiveHybridIndex(hb, runs) {
+    if (tapLiveHybridIndex && tapLiveHybridIndex.pats === hb.pats && tapLiveHybridIndex.runs === runs) return tapLiveHybridIndex;
+    var byPat = [], arrivals = Object.create(null);
+    for (var i = 0; i < runs.length; i++) {
+      var pi = runs[i][2];
+      (byPat[pi] || (byPat[pi] = [])).push(runs[i]);
+    }
+    var names = hb.stIds.map(tapNormStation);
+    for (var p = 0; p < hb.pats.length; p++) {
+      if (!byPat[p]) continue;
+      var pat = hb.pats[p], acc = 0;
+      for (var k = 1; k < pat.length; k += 2) {
+        acc += pat[k];
+        var id = names[pat[k + 1]];
+        if (!id) continue;
+        (arrivals[id] || (arrivals[id] = [])).push([p, k + 1, acc]);
+      }
+    }
+    tapLiveHybridIndex = { pats: hb.pats, runs: runs, byPat: byPat, arrivals: arrivals, names: names };
+    return tapLiveHybridIndex;
+  }
+  function tapLiveStationFile(id) {
+    if (!id) return null;
+    var entry = tapLiveStationData[id];
+    if (entry) {
+      if (!entry.failed || Date.now() - entry.failed < 60000) return entry.file || null;
+    }
+    entry = tapLiveStationData[id] = { file: null, failed: 0 };
+    if (!stFileCache[id]) {
+      stFileCache[id] = fetch("data/st/" + encodeURIComponent(id) + ".json")
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .catch(function (e) { delete stFileCache[id]; throw e; });
+    }
+    var current = entry;
+    stFileCache[id].then(function (file) {
+      current.file = file;
+    }, function () {
+      current.failed = Date.now();
+    }).then(function () {
+      if (!tapSel || tapSel.type !== "train" || !tapCard || tapCard.hidden || tapSel.tid.indexOf("h|") === 0) return;
+      var rec = (state.odpt.trainMap || {})[tapSel.tid.slice(2)];
+      if (rec && (tapNormStation(rec.toId) === id || tapNormStation(rec.fromId) === id)) renderTrainTapCard();
+    });
+    return null;
+  }
+  function tapLiveStationRows(file, nowMin) {
+    if (!file || !file.s || !file.c) return [];
+    var S = file.s, out = [];
+    function calAt(offset) {
+      var d = new Date(Date.now() + 9 * 3600000 + offset * 86400000);
+      var dw = d.getUTCDay(), mon = d.getUTCMonth(), day = d.getUTCDate();
+      if (dw === 6) return "Saturday";
+      if (dw === 0 || (mon === 11 && day >= 30) || (mon === 0 && day <= 3)) return "Holiday";
+      return "Weekday";
+    }
+    var offsets = [0];
+    if (nowMin < 180) offsets.push(-1);
+    if (nowMin >= 1420) offsets.push(1);
+    offsets.forEach(function (off) {
+      calKeysFor(calAt(off)).forEach(function (key) {
+        (file.c[key] || []).forEach(function (r) {
+          if (!r || typeof r[0] !== "number") return;
+          var m = r[0] + off * 1440;
+          if (m < nowMin - 180 || m > nowMin + 180) return;
+          out.push({ m: m, dir: S[r[5]] || "", dest: String(S[r[3]] || ""), destEn: String(S[r[4]] || ""),
+            t: S[r[6]] || "", pt: S[r[7]] || "" });
+        });
+      });
+    });
+    return out;
+  }
+  function tapLiveBoardArrival(rec, from, to, rw, nowMin, delay) {
+    var toFile = tapLiveStationFile(to);
+    var fromFile = from ? tapLiveStationFile(from) : null;
+    if (!toFile) return null;
+    // Delayed trains may have been scheduled well before now.
+    var rows = tapLiveStationRows(toFile, nowMin - delay);
+    var prev = tapLiveStationRows(fromFile, nowMin - delay);
+    var liveIds = [String(rec.id || "").replace(/^odpt\.Train:/, "")];
+    if (rec.trainNumber) liveIds.push(rw + "." + rec.trainNumber);
+    var prevByTrain = Object.create(null);
+    prev.forEach(function (r) {
+      if (r.t) (prevByTrain[r.t] || (prevByTrain[r.t] = [])).push(r);
+    });
+
+    var directions = Object.create(null), reverseDirections = Object.create(null);
+    rows.forEach(function (r) {
+      var ps = r.t && prevByTrain[r.t];
+      if (!ps) return;
+      ps.forEach(function (p) {
+        var travel = r.m - p.m;
+        if (travel >= 0 && travel <= 45) directions[r.dir] = true;
+        else if (travel < 0 && travel >= -45) reverseDirections[r.dir] = true;
+      });
+    });
+    var hasDirection = Object.keys(directions).length > 0;
+
+    // If the two stations do not share train identifiers, infer direction from the line order.
+    var line = null, fromPos = -1, toPos = -1;
+    var idx = state.index || (window.DKT && window.DKT.getIndex && window.DKT.getIndex());
+    if (!hasDirection && idx && from) {
+      idx.operators.forEach(function (o) {
+        (o.lines || []).forEach(function (ln) {
+          if (line || (ln.rws || []).indexOf(rw) < 0) return;
+          var a = -1, b = -1;
+          (ln.stations || []).forEach(function (st, i) {
+            (st.ids || []).forEach(function (id) {
+              id = tapNormStation(id);
+              if (id === from) a = i;
+              if (id === to) b = i;
+            });
+          });
+          if (a >= 0 && b >= 0 && a !== b) { line = ln; fromPos = a; toPos = b; }
+        });
+      });
+    }
+    function destinationMatches(r) {
+      if (!line) return false;
+      var pos = -1;
+      line.stations.forEach(function (st, i) {
+        if (st.n === r.dest.replace(/[〈(（][^〉)）]*[〉)）]/g, "") || (r.destEn && st.en === r.destEn)) pos = i;
+      });
+      if (pos < 0) return false;
+      return toPos > fromPos ? pos >= toPos : pos <= toPos;
+    }
+
+    var chooser = tapLiveChooser(nowMin, delay);
+    rows.forEach(function (r) {
+      var trainRw = String(r.t || "").split(".").slice(0, 2).join(".");
+      var toRw = to.split(".").slice(0, 2).join(".");
+      if (rw && rw !== toRw && trainRw && trainRw !== rw) return;
+      var exact = (r.t && liveIds.indexOf(r.t) >= 0) || (r.pt && liveIds.indexOf(r.pt) >= 0);
+      var matched = hasDirection ? !!directions[r.dir] : (line ? destinationMatches(r) : !from);
+      if (exact && hasDirection && !directions[r.dir] && reverseDirections[r.dir]) exact = false;
+      if (exact || matched) chooser.add(r.m, !!exact);
+    });
+    return chooser.value();
+  }
+  function tapLiveNextArrival(rec) {
+    if (!rec || !rec.inTransit || !rec.toId) return null;
+    var from = tapNormStation(rec.fromId), to = tapNormStation(rec.toId);
+    var rw = String(rec.rw || "").replace(/^odpt\.Railway:/, "");
+    if (!rw) rw = to.split(".").slice(0, 2).join(".");
+    var ti = jstTimeInfo();
+    var delay = Math.round((rec.delaySec || 0) / 60);
+    var hb = state.odpt.hybrid;
+    if (hb && hb.loaded && hb.cal && hb.pats && hb.stIds) {
+      var runs = hb.cal[ti.cal] || [];
+      var ix = tapGetLiveHybridIndex(hb, runs);
+      var entries = ix.arrivals[to] || [];
+      var exact = tapLiveChooser(ti.min, delay), ordered = tapLiveChooser(ti.min, delay);
+      for (var i = 0; i < entries.length; i++) {
+        var e = entries[i], p = e[0], at = e[1], pat = hb.pats[p];
+        var patRw = (hb.patRw || [])[p] || "";
+        if (patRw !== rw) continue;
+        var chooser = null;
+        if (!from || ix.names[pat[at - 2]] === from) chooser = exact;
+        else {
+          for (var j = at - 4; j >= 0; j -= 2) {
+            if (ix.names[pat[j]] === from) { chooser = ordered; break; }
+          }
+        }
+        if (!chooser) continue;
+        var list = ix.byPat[p] || [];
+        for (var n = 0; n < list.length; n++) chooser.add(list[n][1] + e[2], false);
+      }
+      var result = exact.value();
+      if (result === null) result = ordered.value();
+      if (result !== null) return result;
+    }
+    return tapLiveBoardArrival(rec, from, to, rw, ti.min, delay);
+  }
+
   function tapTrainInfo(tid) {
     if (!tid) return null;
     var hb = state.odpt.hybrid;
@@ -8514,6 +8964,7 @@
       prevName: tapStationName(rec.fromId),
       nextName: rec.inTransit ? tapStationName(rec.toId) : "",
       atStation: !rec.inTransit,
+      nextArrMin: tapLiveNextArrival(rec),
       delaySec: rec.delaySec,
       statusKnown: typeof rec.delaySec === "number",
       pt: evalTrainPos(rec, performance.now()),
@@ -8666,7 +9117,7 @@
     if (!value) return "";
     return '<div class="tap-row' + (cls ? " " + cls : "") + '"><span class="tap-k">' + escHtml(label) + '</span><span class="tap-v">' + (prefixHtml || "") + escHtml(value) + '</span></div>';
   }
-  // T-74: real next-station arrival (timetable estimate only; live ODPT dots carry no arrival time).
+  // T-74/T-76: next-station arrival from the timetable, adjusted for live delay.
   function tapArrLabel(min) {
     if (typeof min !== "number" || !isFinite(min)) return "";
     var m = Math.round(min) % 1440;
@@ -8707,7 +9158,7 @@
       '<div class="tap-body">' +
         (dir ? '<div class="tap-dir">' + escHtml(dir) + '</div>' : '') +
         (info.atStation ? tapRow(tt("tapAt"), info.prevName) : tapRow(tt("tapFrom"), info.prevName) + tapRow(tt("tapNext"), info.nextName, "", (function () {
-          var a = info.kind === "hyb" ? tapArrLabel(info.nextArrMin) : "";
+          var a = (info.kind === "hyb" || info.kind === "live") && typeof info.nextArrMin === "number" ? tapArrLabel(info.nextArrMin) : "";
           return a ? '<span class="tap-arr">' + escHtml(a) + '</span>' : "";
         })())) +
         (status ? '<div class="tap-status ' + statusCls + '">' + escHtml(status) + '</div>' : '') +
@@ -8821,6 +9272,7 @@
     } catch (e) {}
   }
   function tapStartFollow() {
+    if (compassActive || compassPending) stopCompass(false);
     if (tapFollowTimer) { clearInterval(tapFollowTimer); tapFollowTimer = null; }
     tapFollow = true;
     tapFollowStep(true);
@@ -9035,6 +9487,8 @@
       }
     };
   }
+
+  renderCompassViewButton();
 
   window.DKT_HUD = {
     openBoard: function () { openBoardingBoard(state.origin.name, state.origin.op, state.origin.line); }

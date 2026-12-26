@@ -2469,3 +2469,8 @@ body.walk-mode .map-led-board .mlb-row:nth-child(n+4){display:none}
 .sheet-grab span{display:block;width:46px;height:5px;border-radius:999px;background:rgba(160,200,255,.62)}
 .mhb-panel .sheet-grab span{background:rgba(253,224,138,.7)}
 .layer-list-drawer .sheet-grab{margin:2px auto 0}
+
+/* T-76: compass heading-up state of the existing mobile 3D/2D button */
+#btnTilt.active{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 12px rgba(0,240,255,.35)}
+#btnTilt svg{display:block;pointer-events:none}
+#compassToast{z-index:60;max-width:calc(100vw - 32px);white-space:normal;text-align:center}
