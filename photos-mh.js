@@ -476,7 +476,6 @@
 
   // ---------- TIC map highlight + browser entry (only while TIC layer is on) ----------
   var ticBar = null;
-  function mhLayerOn() { var b = $("btnManhole"); return b ? b.classList.contains("on") : ticsOn(); }
   function ticsOn() { var b = $("btnTics"); return !!(b && b.classList.contains("on")); }
   function ensureTicBar() {
     if (ticBar) return ticBar;
@@ -499,7 +498,7 @@
   function refreshTicBar() {
     ensureTicBar();
     var on = ticsOn();
-    ticBar.hidden = true; // T-71: manhole entry moved to the top toolbar (#btnManhole)
+    ticBar.hidden = !on;
     if (!on) { if (browser && !browser.hidden) closeBrowser(); return; }
     loadMh().then(function (d) {
       ticBar.querySelector("#mhBrowserBtn").textContent = t("browserOpen", { n: d.cards.length });
@@ -509,7 +508,7 @@
   var ticCoords = null;
   function highlightTics() {
     var map = window._dktMap;
-    if (!map || !mh || !mhLayerOn()) return;
+    if (!map || !mh || !ticsOn()) return;
     var run = function () {
       var src = map.getSource("kanto-tics-src");
       var data = src && src._data;
@@ -525,7 +524,7 @@
           paint: { "circle-radius": 13, "circle-color": "rgba(0,0,0,0)", "circle-stroke-width": 2.4, "circle-stroke-color": "#fbbf24", "circle-opacity": 0.95 }
         }, map.getLayer("tic-points") ? "tic-points" : undefined);
       }
-      if (map.getLayer("tic-mh-ring")) map.setLayoutProperty("tic-mh-ring", "visibility", mhLayerOn() ? "visible" : "none");
+      if (map.getLayer("tic-mh-ring")) map.setLayoutProperty("tic-mh-ring", "visibility", ticsOn() ? "visible" : "none");
       // T-68: gold dot = manhole-card pickup place. Places already at a
       // tourist information center (same facility/building, or within
       // ~150m of a TIC gold ring) are NOT marked again to avoid overlap
@@ -565,7 +564,7 @@
         map.on("mouseenter", "mh-card-points", function () { map.getCanvas().style.cursor = "pointer"; });
         map.on("mouseleave", "mh-card-points", function () { map.getCanvas().style.cursor = ""; });
       }
-      if (map.getLayer("mh-card-points")) map.setLayoutProperty("mh-card-points", "visibility", mhLayerOn() ? "visible" : "none");
+      if (map.getLayer("mh-card-points")) map.setLayoutProperty("mh-card-points", "visibility", ticsOn() ? "visible" : "none");
     };
     if (!ticCoords) {
       fetch("data/kanto-tics.json").then(function (r) { return r.json(); }).then(function (d) {
@@ -578,7 +577,7 @@
   }
   function syncRingVisibility() {
     var map = window._dktMap;
-    if (map && map.getLayer) { ["tic-mh-ring","mh-card-points"].forEach(function (id) { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", mhLayerOn() ? "visible" : "none"); }); }
+    if (map && map.getLayer) { ["tic-mh-ring","mh-card-points"].forEach(function (id) { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", ticsOn() ? "visible" : "none"); }); }
   }
 
   // ---------- Browser ----------
@@ -667,37 +666,7 @@
   function closeBrowser() { if (browser) browser.hidden = true; }
 
 
-  // ---------- T-71: toolbar manhole button + spot-card layout (grabber, header, scroll body, pinned actions) ----------
-  var MH_BTN = { ja: "🕳️ マンホールカード", en: "🕳️ Manhole Cards", "zh-TW": "🕳️ 人孔蓋卡", "zh-CN": "🕳️ 井盖卡", ko: "🕳️ 맨홀 카드" };
-  var mhOn = false;
-  function refreshMhBtn() {
-    var b = $("btnManhole"); if (!b) return;
-    b.textContent = MH_BTN[lang()] || MH_BTN.ja;
-    b.classList.toggle("on", mhOn);
-    b.setAttribute("aria-pressed", mhOn ? "true" : "false");
-  }
-  function setMhLayer(on) {
-    mhOn = !!on;
-    refreshMhBtn();
-    var map = window._dktMap;
-    if (mhOn) {
-      loadMh().then(function () { highlightTics(); syncRingVisibility(); }).catch(function () {});
-      if (map && !map.getSource("mh-cards-src")) {
-        setTimeout(function () { if (mhOn) { try { highlightTics(); } catch (e) {} } }, 1200);
-      }
-    } else {
-      syncRingVisibility();
-      if (browser && !browser.hidden) closeBrowser();
-    }
-  }
-  function bindMhBtn() {
-    var b = $("btnManhole"); if (!b) return;
-    refreshMhBtn();
-    b.addEventListener("click", function () {
-      setMhLayer(!mhOn);
-      if (window.DKT_LAYER_FEEDBACK) window.DKT_LAYER_FEEDBACK.show("manhole", mhOn);
-    });
-  }
+  // ---------- T-71: spot-card layout (grabber, header, scroll body, pinned actions) ----------
 
   var GRAB_LABEL = { ja: "縮小・展開", en: "Collapse or expand", "zh-TW": "縮小・展開", "zh-CN": "缩小・展开", ko: "접기・펼치기" };
   function setupSpotCardLayout() {
@@ -754,7 +723,6 @@
     setTimeout(function () {
       refreshCardDecoration();
       refreshTicBar();
-      refreshMhBtn();
       if (browser && !browser.hidden) renderBrowser();
       if (lb && !lb.hidden && lbState && lbState.rerender) lbState.rerender();
     }, 30);
@@ -770,7 +738,6 @@
     if (menu) menu.addEventListener("click", onLangChange, true);
     ensureTicBar();
     refreshTicBar();
-    bindMhBtn();
     setupSpotCardLayout();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

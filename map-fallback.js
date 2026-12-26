@@ -142,7 +142,7 @@
     try {
       var cv = map.getCanvas && map.getCanvas();
       if (cv) {
-        cv.addEventListener("webglcontextlost", function () { showOverlay("webgl"); });
+        cv.addEventListener("webglcontextlost", function (ev) { try { if (ev && ev.preventDefault) ev.preventDefault(); } catch (e) {} showOverlay("webgl"); });
         cv.addEventListener("webglcontextrestored", function () { if (reason === "webgl") { reason = null; if (overlay) overlay.hidden = true; } });
       }
     } catch (e) {}

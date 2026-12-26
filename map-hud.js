@@ -1946,6 +1946,8 @@
       window.dispatchEvent(new CustomEvent("dkt-map-fail", { detail: { reason: "webgl" } }));
       return;
     }
+    var isMobileGpu = (window.matchMedia && window.matchMedia("(max-width: 899px), (pointer: coarse)").matches) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
+    state.isMobileGpu = isMobileGpu;
     var map;
     try {
       map = new maplibregl.Map({
@@ -1955,7 +1957,9 @@
       zoom: 11.4,
       pitch: 56,
       bearing: -16,
-      antialias: true,
+      pixelRatio: Math.min(window.devicePixelRatio || 1, isMobileGpu ? 1.75 : 2),
+      maxTileCacheSize: isMobileGpu ? 28 : 120,
+      antialias: !isMobileGpu,
       maxPitch: 68
       });
     } catch (e) {
@@ -1984,7 +1988,7 @@
             source: "openmaptiles",
             "source-layer": "building",
             type: "fill-extrusion",
-            minzoom: 11.5,
+            minzoom: isMobileGpu ? 13 : 11.5,
             paint: {
               "fill-extrusion-color": "#0d1f42",
               "fill-extrusion-height": ["coalesce", ["get", "render_height"], 14],
@@ -4894,7 +4898,7 @@
   }
 
   function updateHanedaRadarPlanes() {
-    if (!state.map || !state.mapReady) return;
+    if (!state.map || !state.mapReady || document.hidden || state.mapMoving) return;
     var src = state.map.getSource("haneda-planes-src");
     if (!src) return;
     src.setData({ type: "FeatureCollection", features: buildHanedaPlaneFeatures() });
@@ -4939,14 +4943,14 @@
       map.on("click", "haneda-planes-layer", function (e) {
         var f = e.features && e.features[0];
         if (!f) return;
-        if (e.originalEvent) e.originalEvent._dktTapHandled = true;
+        if (e.originalEvent) { e.originalEvent._dktTapHandled = true; e.originalEvent._dktTapCardOpened = true; }
         if (planePopup) { planePopup.remove(); planePopup = null; }
         openFlightTapCard(f.properties || {}, f.geometry.coordinates.slice());
       });
     }
     updateHanedaRadarPlanes();
     if (planeTimer) clearInterval(planeTimer);
-    planeTimer = setInterval(updateHanedaRadarPlanes, 1000);
+    planeTimer = setInterval(updateHanedaRadarPlanes, state.isMobileGpu ? 2500 : 1500);
   }
 
   function fetchOdptFlights() {
@@ -5333,7 +5337,10 @@
           return tot;
         });
         hb.patRw = d.p.map(function (pat) { var sid = d.st[pat[0]] || ""; var parts = sid.split("."); return parts.slice(0, 2).join("."); });
-        hb.cal = d.c;
+        var todayCal = jstTimeInfo().cal;
+        var trimmedCal = {};
+        trimmedCal[todayCal] = (d.c && d.c[todayCal]) || [];
+        hb.cal = trimmedCal;
         hb.loaded = true;
         refreshActiveHybridRuns(performance.now());
       })
@@ -5380,14 +5387,20 @@
     if (state.animFrame) cancelAnimationFrame(state.animFrame);
     var lastPaint = 0;
     var hadFeats = false;
+    var paintInterval = state.isMobileGpu ? 500 : 150;
 
     function tick(now) {
-      if (state.mapReady && !document.hidden && !state.mapMoving && state.map && now - lastPaint >= 66) {
+      if (state.mapReady && !document.hidden && !state.mapMoving && state.map && now - lastPaint >= paintInterval) {
         lastPaint = now;
         var feats = [];
         var tSec = now / 1000;
+        var b = null, w = -180, e = 180, s = -90, n = 90;
+        try {
+          b = state.map.getBounds();
+          if (b) { w = b.getWest() - 0.08; e = b.getEast() + 0.08; s = b.getSouth() - 0.06; n = b.getNorth() + 0.06; }
+        } catch (err) {}
 
-        // 1) Real-timetable interpolated trains (Seibu, Tokyo Metro, Tokyu, Odakyu, Keisei, etc.; Toei estimates skipped once live Toei dots arrive)
+        // 1) Real-timetable interpolated trains (Seibu, Tokyo Metro, Tokyu, Odakyu, Keisei, etc.)
         var hb = state.odpt.hybrid;
         if (hb.loaded) {
           if (now - hb.lastBuildMs > 15000) refreshActiveHybridRuns(now);
@@ -5398,6 +5411,8 @@
             var opName = hb.ops[run[0]] || "";
             var res = evalHybridRunPos(run, nowMin, hb);
             if (!res) continue;
+            var px = res.pt[0], py = res.pt[1];
+            if (px < w || px > e || py < s || py > n) continue;
             var col = ODPT_OP_COLORS[opName] || "#38bdf8";
             var hpulse = res.moving ? 0 : (0.5 + 0.5 * Math.sin(tSec * 2.2 + (h * 0.53)));
             feats.push({
@@ -5422,6 +5437,7 @@
           for (var i = 0; i < ids.length; i++) {
             var rec = mapObj[ids[i]];
             var pt = evalTrainPos(rec, now);
+            if (pt[0] < w || pt[0] > e || pt[1] < s || pt[1] > n) continue;
             var pulse = rec.inTransit ? 0 : (0.5 + 0.5 * Math.sin(tSec * 2.6 + rec.phase));
             feats.push({
               type: "Feature",
@@ -8303,12 +8319,16 @@
     function schedule() {
       if (scheduled) return;
       scheduled = true;
-      var run = function () { if (!scheduled) return; scheduled = false; layoutTopHud(); };
-      requestAnimationFrame(run);
-      setTimeout(run, 80);
+      requestAnimationFrame(function () { scheduled = false; layoutTopHud(); });
     }
     if (window.MutationObserver) {
-      new MutationObserver(schedule).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class"] });
+      var mo = new MutationObserver(schedule);
+      var htEl = document.querySelector(".hud-top");
+      if (htEl) mo.observe(htEl, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class"] });
+      ["layerFeedback", "gpsLivePill", "convToast"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) mo.observe(el, { attributes: true, attributeFilter: ["hidden", "class"] });
+      });
     }
     if (window.ResizeObserver) {
       var ht = document.querySelector(".hud-top");
@@ -8339,8 +8359,6 @@
 
   var tapCard = null;          // DOM element
   var tapSel = null;           // { type: "train", tid } | { type: "flight", key, props, coord }
-  var tapFollow = false;
-  var tapFollowTimer = null;
   var tapRefreshTimer = null;
   var tapCollapsed = false;
   var tapStationNames = null;
@@ -8544,6 +8562,7 @@
   function tapUpdateFlightPath() {
     var map = state.map;
     if (!map || !tapSel || tapSel.type !== "flight") return;
+    if (tapSel.props && tapSel.props.kind === "dep") { tapClearFlightPath(); return; }
     tapEnsureLayers();
     var src = map.getSource("tap-flight-path-src");
     if (!src) return;
@@ -8579,10 +8598,7 @@
     (document.querySelector(".app") || document.body).appendChild(el);
     el.addEventListener("click", function (ev) {
       var tg = ev.target;
-      if (tg.closest && tg.closest(".tap-close")) { closeTapCard(); return; }
-      if (tg.closest && tg.closest(".tap-grab")) { tapCollapsed = !tapCollapsed; el.classList.toggle("minimized", tapCollapsed); return; }
-      var fb = tg.closest && tg.closest(".tap-follow-btn");
-      if (fb) { setTapFollow(!tapFollow); }
+      if (tg.closest && (tg.closest(".tap-close") || tg.closest(".tap-grab"))) { closeTapCard(); return; }
     });
     tapCard = el;
     return el;
@@ -8619,9 +8635,6 @@
         (dir ? '<div class="tap-dir">' + escHtml(dir) + '</div>' : '') +
         (info.atStation ? tapRow(tt("tapAt"), info.prevName) : tapRow(tt("tapFrom"), info.prevName) + tapRow(tt("tapNext"), info.nextName)) +
         (status ? '<div class="tap-status ' + statusCls + '">' + escHtml(status) + '</div>' : '') +
-        '<button type="button" class="tap-follow-btn' + (tapFollow ? " on" : "") + '" aria-pressed="' + (tapFollow ? "true" : "false") + '">' +
-          '<span class="tap-follow-ico">' + (tapFollow ? "◉" : "◎") + '</span>' + escHtml(tapFollow ? tt("tapFollowing") : tt("tapFollow")) +
-        '</button>' +
       '</div>';
     el.hidden = false;
   }
@@ -8646,11 +8659,9 @@
       '</div>' +
       '<div class="tap-body">' +
         '<div class="tap-dir">' + escHtml(routeTxt) + (p.terminal ? ' · ' + escHtml(p.terminal) : '') + '</div>' +
-        tapRow(t("planeSched"), p.scheduled && p.scheduled !== "--:--" ? p.scheduled : "") +
-        tapRow(t("planeAct"), p.actual) +
+        tapRow(t("planeSched"), (p.scheduled && p.scheduled !== "--:--" ? p.scheduled : "") + (p.actual && p.actual !== p.scheduled ? (p.scheduled && p.scheduled !== "--:--" ? " → " : "") + p.actual : "")) +
         tapRow(t("planeAircraft"), p.aircraft) +
         tapRow(t("planeStatus"), p.status ? trFs(p.status) : "") +
-        '<div class="tap-note">' + escHtml(t("planeNote")) + (homeCode === "NRT" ? ' ' + escHtml(t("nrtNote")) : '') + '</div>' +
       '</div>';
     el.hidden = false;
   }
@@ -8677,14 +8688,20 @@
     closeTapCard(true);
     tapSel = { type: "flight", key: tapFlightKey(props), props: props, coord: lngLat };
     tapCollapsed = false;
-    showTapRipple(lngLat, props.kind === "dep" ? "#ffd166" : "#5ce1e6");
-    tapUpdateFlightPath();
+    var isDep = props.kind === "dep";
+    showTapRipple(lngLat, isDep ? "#ffd166" : "#5ce1e6");
+    if (isDep) {
+      tapClearFlightPath();
+    } else {
+      tapUpdateFlightPath();
+      if (tapRefreshTimer) clearInterval(tapRefreshTimer);
+      tapRefreshTimer = setInterval(function () {
+        if (!document.hidden && !state.mapMoving) tapUpdateFlightPath();
+      }, state.isMobileGpu ? 2500 : 1500);
+    }
     renderFlightTapCard();
-    if (tapRefreshTimer) clearInterval(tapRefreshTimer);
-    tapRefreshTimer = setInterval(tapUpdateFlightPath, 1000);
   }
   function closeTapCard() {
-    setTapFollow(false);
     if (tapRefreshTimer) { clearInterval(tapRefreshTimer); tapRefreshTimer = null; }
     tapSel = null;
     tapCollapsed = false;
@@ -8693,38 +8710,44 @@
     tapClearFlightPath();
   }
 
-  // ---- follow (every ~1.8 s, never per frame) ----
-  function tapFollowStep(first) {
-    if (!tapFollow || !tapSel || tapSel.type !== "train") return;
-    var info = tapTrainInfo(tapSel.tid);
-    if (!info || !info.pt) { setTapFollow(false); renderTrainTapCard(); return; }
-    try {
-      state.map.easeTo({ center: info.pt, duration: first ? 700 : 1400, easing: function (x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; } });
-    } catch (e) {}
-  }
-  function setTapFollow(on) {
-    on = !!on;
-    if (tapFollowTimer) { clearInterval(tapFollowTimer); tapFollowTimer = null; }
-    var changed = tapFollow !== on;
-    tapFollow = on;
-    if (on) {
-      tapFollowStep(true);
-      tapFollowTimer = setInterval(function () { tapFollowStep(false); }, 1800);
-    }
-    if (changed && tapSel && tapSel.type === "train" && tapCard && !tapCard.hidden) renderTrainTapCard();
-  }
-
   function setupTapInteractions(map) {
     if (!map || map._dktTapBound) return;
     map._dktTapBound = true;
+    // T-73: tapping any DOM map marker (spot, station, airport terminal, etc.) closes the train/flight mini-card.
+    document.addEventListener("click", function (ev) {
+      if (!tapSel || !tapCard || tapCard.hidden) return;
+      var tg = ev.target;
+      if (!tg || !tg.closest) return;
+      if (tg.closest("#tapMiniCard")) return;
+      if (tg.closest(".maplibregl-marker, .spot-marker, .airport-hit, .maplibregl-popup")) {
+        closeTapCard();
+      }
+    }, true);
     map.on("click", function (e) {
-      if (e.originalEvent && e.originalEvent._dktTapHandled) return;
+      if (e.originalEvent && e.originalEvent._dktTapCardOpened) return;
+      if (e.originalEvent && e.originalEvent._dktTapHandled) {
+        if (tapSel) closeTapCard();
+        return;
+      }
       var tol = 12;
       var box = [[e.point.x - tol, e.point.y - tol], [e.point.x + tol, e.point.y + tol]];
       var planes = ["haneda-planes-layer"].filter(function (id) { return map.getLayer(id); });
       if (planes.length && map.queryRenderedFeatures(box, { layers: planes }).length) return; // plane layer handler
+      // If another interactive icon layer (station, TIC, toilet, store, bus, bike, manhole) was tapped, close mini-card and let it handle.
+      var otherLayers = [
+        "station-all-layer", "station-bg-layer", "station-labels-layer",
+        "tic-points", "mh-card-points", "toilet-points", "toilet-clusters",
+        "conv-points", "airport-bus-layer", "airport-terminals-layer",
+        "kanto-busstops-layer", "toei-busstops-layer", "toei-buses-layer",
+        "gbfs-bikes-layer", "gbfs-clusters"
+      ].filter(function (id) { return map.getLayer(id); });
+      if (otherLayers.length) {
+        var hitOther = [];
+        try { hitOther = map.queryRenderedFeatures(box, { layers: otherLayers }); } catch (err) { hitOther = []; }
+        if (hitOther.length) { if (tapSel) closeTapCard(); return; }
+      }
       var layers = ["trains-core", "trains-glow"].filter(function (id) { return map.getLayer(id); });
-      if (!layers.length) return;
+      if (!layers.length) { if (tapSel) closeTapCard(); return; }
       var feats = [];
       try { feats = map.queryRenderedFeatures(box, { layers: layers }); } catch (err) { feats = []; }
       var best = null, bestD = Infinity;
@@ -8735,20 +8758,13 @@
         if (f.properties.live === 1) d -= 1;
         if (d < bestD) { bestD = d; best = f; }
       });
-      if (!best) return;
-      if (e.originalEvent) e.originalEvent._dktTapHandled = true;
+      if (!best) { if (tapSel) closeTapCard(); return; }
+      if (e.originalEvent) { e.originalEvent._dktTapHandled = true; e.originalEvent._dktTapCardOpened = true; }
       openTrainTapCard(best.properties.tid, best.geometry.coordinates.slice());
     });
-    // Any user gesture on the map releases follow.
-    var release = function (e) { if (tapFollow && e && e.originalEvent) setTapFollow(false); };
-    map.on("dragstart", release);
-    map.on("movestart", release);
-    map.on("zoomstart", release);
-    map.on("rotatestart", release);
-    map.on("pitchstart", release);
     window.DKT_TAP = {
       map: map,
-      state: function () { return { sel: tapSel ? tapSel.type : null, tid: tapSel && tapSel.tid, follow: tapFollow, followTimer: !!tapFollowTimer }; },
+      state: function () { return { sel: tapSel ? tapSel.type : null, tid: tapSel && tapSel.tid }; },
       trainPoints: function () {
         var out = [];
         var src = map.getSource("trains-src");
