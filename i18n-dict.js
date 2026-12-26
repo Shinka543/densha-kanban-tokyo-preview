@@ -408,6 +408,11 @@
       var stripped = jaName.replace(/[〈(（][^〉)）]*[〉)）]/g, "").trim();
       if (stripped && DICT.stations[stripped]) return decode4(DICT.stations[stripped], jaName, l, ef);
     }
+    if (l !== "en" && /ターミナル$/.test(jaName)) {
+      var base = jaName.replace(/ターミナル$/, "");
+      var term = { "zh-TW": "航廈", "zh-CN": "航站楼", ko: "터미널" }[l];
+      if (term) return trStation(base) + term;
+    }
     return (l === "en" && ef) ? ef : jaName;
   }
 
@@ -437,6 +442,11 @@
     if (!jaType) return "";
     var l = lang;
     if (l === "ja") return jaType;
+    var TYPE_OVERRIDE = {
+      "アクセス特急": { en: "Access Express", "zh-TW": "機場特急", "zh-CN": "机场特急", ko: "액세스특급" },
+      "スカイライナー": { en: "Skyliner", "zh-TW": "Skyliner", "zh-CN": "Skyliner", ko: "스카이라이너" }
+    };
+    if (TYPE_OVERRIDE[jaType]) return TYPE_OVERRIDE[jaType][l] || jaType;
     if (DICT && DICT.trainTypes && DICT.trainTypes[jaType]) {
       return decode4(DICT.trainTypes[jaType], jaType, l);
     }
