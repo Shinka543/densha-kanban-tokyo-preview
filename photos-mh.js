@@ -224,7 +224,7 @@
   var photos = null, photosP = null;
   function loadPhotos() {
     if (photos) return Promise.resolve(photos);
-    if (!photosP) photosP = fetch("data/spot-photos.json?v=20261225i").then(function (r) { return r.json(); }).then(function (d) { photos = d; return d; }).catch(function () { photosP = null; return null; });
+    if (!photosP) photosP = fetch("data/spot-photos.json?v=20261226b").then(function (r) { return r.json(); }).then(function (d) { photos = d; return d; }).catch(function () { photosP = null; return null; });
     return photosP;
   }
   var mh = null, mhP = null, cardById = {};
