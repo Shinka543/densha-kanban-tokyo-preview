@@ -1009,6 +1009,7 @@ function busStopLabel(ja, en) {
     var vis = busState.on ? "visible" : "none";
     setupKantoBusLayer();
     if (window.DKT_LAYER_ORDER && window.DKT_LAYER_ORDER.keepConvBelowTransit) window.DKT_LAYER_ORDER.keepConvBelowTransit();
+    if (window.DKT_LAYER_ORDER && window.DKT_LAYER_ORDER.keepToiletsBelowTransit) window.DKT_LAYER_ORDER.keepToiletsBelowTransit();
     ["toei-buses-squares", "toei-busstop-icons", "kanto-busstop-icons"].forEach(function (ly) {
       if (mapRef.getLayer(ly)) mapRef.setLayoutProperty(ly, "visibility", vis);
     });

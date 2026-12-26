@@ -13,7 +13,7 @@
       station: "駅", stationD: "ズーム12.8以上で表示、駅名つき",
       busstop: "都営バス・関東バスのバス停", busstopD: "ズーム13.5以上、バス表示をオンにしたとき",
       spot: "観光スポット", spotD: "名前をタップすると写真を表示",
-      toilet: "公衆トイレ", toiletD: "トイレ表示をオンにしたとき",
+      toilet: "公衆トイレ", toiletD: "トイレ表示をオンにしたとき", toiletW: "バリアフリートイレ", toiletWD: "紫のネオンの♿マーク",
       tic: "観光案内所", ticD: "金色のリング／金色の点＝マンホールカード配布場所（案内所はリング、その他は点）",
       boardOntime: "発車時刻（白）", boardOntimeD: "遅延情報がない列車。定刻の時刻表どおりに表示",
       boardDelay: "発車時刻（黄）＋遅延表示", boardDelayD: "遅延あり。「遅延 +◯分」は遅延分を加算した目安、「遅延」のみは路線の遅延発表あり・列車ごとの分数未取得"
@@ -29,7 +29,7 @@
       station: "Station", stationD: "Shown from zoom 12.8, with station name",
       busstop: "Toei Bus & Kanto Bus stop", busstopD: "From zoom 13.5, when the bus layer is on",
       spot: "Tourist spot", spotD: "Tap the name to see a photo",
-      toilet: "Public toilet", toiletD: "When the toilet layer is on",
+      toilet: "Public toilet", toiletD: "When the toilet layer is on", toiletW: "Accessible toilet", toiletWD: "Neon violet ♿ badge",
       tic: "Tourist information center", ticD: "Gold ring/dot = manhole card pickup (ring at info centers, dot elsewhere)",
       boardOntime: "Departure time (white)", boardOntimeD: "No delay reported; shown as scheduled",
       boardDelay: "Departure time (amber) + delay", boardDelayD: "Delayed train. \"+Xm delay\" adds known delay minutes; \"Delayed\" alone means a line delay is reported without per-train minutes yet"
@@ -45,7 +45,7 @@
       station: "車站", stationD: "縮放 12.8 以上顯示，附站名",
       busstop: "都營公車・關東公車站牌", busstopD: "縮放 13.5 以上，開啟公車圖層時",
       spot: "觀光景點", spotD: "點擊名稱可看照片",
-      toilet: "公共廁所", toiletD: "開啟廁所圖層時",
+      toilet: "公共廁所", toiletD: "開啟廁所圖層時", toiletW: "無障礙廁所", toiletWD: "紫色霓虹 ♿ 標記",
       tic: "旅客服務中心", ticD: "金色圓環／金色圓點＝人孔蓋卡領取地點（服務處為圓環、其他地點為圓點）",
       boardOntime: "發車時間（白字）", boardOntimeD: "目前無延誤紀錄，依原訂時刻表準點顯示",
       boardDelay: "發車時間（黃橘字）＋延遲標示", boardDelayD: "有延誤。「延遲 +X分」已加上確切延誤分鐘；單寫「延遲」代表路線有延誤，但該班尚未回傳確切分鐘數"
@@ -61,7 +61,7 @@
       station: "车站", stationD: "缩放 12.8 以上显示，附站名",
       busstop: "都营公交・关东巴士站牌", busstopD: "缩放 13.5 以上，开启公交图层时",
       spot: "旅游景点", spotD: "点击名称可查看照片",
-      toilet: "公共厕所", toiletD: "开启厕所图层时",
+      toilet: "公共厕所", toiletD: "开启厕所图层时", toiletW: "无障碍厕所", toiletWD: "紫色霓虹 ♿ 标记",
       tic: "旅游咨询处", ticD: "金色圆环／金色圆点＝井盖卡领取地点（咨询处为圆环、其他地点为圆点）",
       boardOntime: "发车时间（白字）", boardOntimeD: "当前无延误记录，按原定时刻表准点显示",
       boardDelay: "发车时间（黄橘字）＋延误标注", boardDelayD: "有延误。“延误 +X分”已加上确切延误分钟；仅写“延误”表示线路有延误，但该班次尚未返回确切分钟数"
@@ -77,7 +77,7 @@
       station: "역", stationD: "줌 12.8 이상에서 역 이름과 함께 표시",
       busstop: "도에이·간토 버스 정류장", busstopD: "줌 13.5 이상, 버스 표시를 켰을 때",
       spot: "관광 명소", spotD: "이름을 누르면 사진 표시",
-      toilet: "공중화장실", toiletD: "화장실 표시를 켰을 때",
+      toilet: "공중화장실", toiletD: "화장실 표시를 켰을 때", toiletW: "무장애 화장실", toiletWD: "보라색 네온 ♿ 표시",
       tic: "관광안내소", ticD: "금색 링/점 = 맨홀 카드 배포 장소 (안내소는 링, 그 외는 점)",
       boardOntime: "출발 시각 (흰색)", boardOntimeD: "지연 기록 없음. 정규 시간표대로 표시",
       boardDelay: "출발 시각 (주황) + 지연 표시", boardDelayD: "지연 열차. \"지연 +X분\"은 지연 분을 더한 예상 시각, \"지연\"만 표기된 경우 노선 지연은 발표됐으나 해당 열차의 분 정보는 미수신"
@@ -105,6 +105,7 @@
     ["busstop", '<span class="lg-sw">' + BUSSTOP_SVG + '</span>'],
     ["spot", '<span class="lg-sw"><i class="lg-spot"></i></span>'],
     ["toilet", '<span class="lg-sw"><i class="lg-toilet">🚻</i></span>'],
+    ["toiletW", '<span class="lg-sw"><i class="lg-toilet-access">♿</i></span>'],
     ["tic", '<span class="lg-sw"><i class="lg-tic"><b>ℹ</b></i><i class="lg-gold"></i></span>'],
     ["boardOntime", '<span class="lg-sw" style="font:700 9.5px/1 ui-monospace,monospace;color:#f8fafc;background:#0d1629;border:1px solid rgba(148,163,184,.35);border-radius:4px;padding:3px 2px">10:09</span>'],
     ["boardDelay", '<span class="lg-sw" style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font:700 8.5px/1.05 ui-monospace,monospace;color:#fbbf24;background:#0d1629;border:1px solid rgba(251,191,36,.45);border-radius:4px;padding:2px"><span>10:01</span><span style="font-size:7px">+4</span></span>']

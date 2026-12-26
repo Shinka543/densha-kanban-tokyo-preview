@@ -2198,3 +2198,17 @@ body.walk-mode .map-led-board .mlb-dir{padding:2px 5px 3px}
 body.walk-mode .map-led-board .mlb-dirhead{font-size:10px;padding:0 0 1px}
 body.walk-mode .map-led-board .mlb-row{font-size:11.5px;padding:1px 0;gap:4px}
 body.walk-mode .map-led-board .mlb-row:nth-child(n+4){display:none}
+
+/* ===== T-69: accessible toilets (neon violet) + floor / ticket-gate badges ===== */
+.tl-badge.access{background:rgba(192,132,252,.18);border-color:rgba(232,121,249,.7);color:#f5d0fe;box-shadow:0 0 8px rgba(232,121,249,.28)}
+.tl-badge.floor{background:rgba(56,217,255,.14);border-color:rgba(56,217,255,.65);color:#c9f4ff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.3px}
+.tl-badge.gate{background:rgba(250,204,21,.12);border-color:rgba(253,224,71,.6);color:#fef3c7}
+.tl-name.access{color:#f5d0fe;text-shadow:0 0 10px rgba(232,121,249,.45)}
+.toilet-popup.toilet-popup-access .maplibregl-popup-content{border-color:rgba(232,121,249,.7);box-shadow:0 10px 28px rgba(0,0,0,.72),0 0 16px rgba(232,121,249,.3)}
+.layer-list-drawer .lld-name{min-width:0}
+.layer-list-drawer .lld-tbadges{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:6px;vertical-align:middle}
+.layer-list-drawer .lld-tb{font-style:normal;font-size:10.5px;font-weight:800;line-height:1;padding:2px 6px;border-radius:999px;background:rgba(45,212,191,.14);border:1px solid rgba(94,234,212,.5);color:#d6fffa;white-space:nowrap}
+.layer-list-drawer .lld-tb.access{background:rgba(192,132,252,.18);border-color:rgba(232,121,249,.7);color:#f5d0fe}
+.layer-list-drawer .lld-tb.floor{background:rgba(56,217,255,.12);border-color:rgba(56,217,255,.6);color:#c9f4ff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.layer-list-drawer .lld-tb.gate{background:rgba(250,204,21,.1);border-color:rgba(253,224,71,.55);color:#fef3c7}
+.lg-toilet-access{font-style:normal;font-size:13px;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#0b1224;border:1.6px solid #c084fc;color:#f5d0fe;box-shadow:0 0 7px rgba(232,121,249,.65)}
