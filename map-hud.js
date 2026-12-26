@@ -5551,7 +5551,7 @@
       else if (m[0] !== null && badge) badge.textContent = dt(m[0]);
       var std = c.querySelector(".data-std");
       if (std && stdIdx[i] !== undefined) std.textContent = dt(stdIdx[i]);
-      var dpParams = (i === 1) ? { n: TOURIST_SPOTS.length } : null;
+      var dpParams = (i === 2) ? { n: TOURIST_SPOTS.length } : null;
       if (h4) h4.textContent = dt(m[1], dpParams);
       if (p && m[2] !== null && !live) p.textContent = dt(m[2], dpParams);
     });
@@ -6849,8 +6849,10 @@
     if (!t) return;
     var d = mapBoardStation.dist;
     var hName = mapBoardStation.boardSt || mapBoardStation.name;
-    t.textContent = "📍 " + trSt(hName) + (mapBoardStation.line ? "（" + trLn(mapBoardStation.line, null, mapBoardStation.op) + "）" : "") +
-      (d !== undefined && d !== null ? " · " + fmtDist(d) : "");
+    var parens = currentLang === "en" ? ["(", ")"] : ["（", "）"];
+    t.innerHTML = '<span class="station-title-main">📍 ' + escHtml(trSt(hName)) + '</span>' +
+      (mapBoardStation.line ? '<span class="station-title-sub">' + escHtml(parens[0] + trLn(mapBoardStation.line, null, mapBoardStation.op) + parens[1]) + '</span>' : '') +
+      (d !== undefined && d !== null ? '<span class="station-title-sub">' + escHtml(fmtDist(d)) + '</span>' : '');
   }
 
 
@@ -7134,25 +7136,67 @@
         var head = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0] || g.dir;
         var nowMins = jstParts().mins;
         var lineInfos = mlbLineInfos(m);
+        var typeUnits = function (s) {
+          var n = 0;
+          Array.from(String(s || "")).forEach(function (ch) { n += ch.charCodeAt(0) <= 255 ? 0.85 : 1; });
+          return n;
+        };
+        var maxType = 2;
+        g.rows.forEach(function (r) {
+          var u = typeUnits(trTy(r.name || r.type || ""));
+          if (u <= 6.5 && u > maxType) maxType = u;
+        });
+        var typeW = Math.ceil(maxType * 12.5 + 2);
         var rows = g.rows.length ? g.rows.map(function (r, i) {
-          // #49 Option C: right column stacks the time (top) and, only when this
-          // train has a status, a short status line (bottom). No parentheses.
+          // Option B: separate, fixed departure-time and status columns.
           // Delayed trains show the delay-adjusted expected time (same as the big board).
           var dm = mlbDelayOf(r, nowMins);
           var st = dm >= 1 ? { kind: "delay", text: t("mlbDelayMin", { m: dm }) } : mlbServiceStatus(r, lineInfos, m);
           var kind = st ? st.kind : "";
-          var timeTxt = fmtHM(kind === "delay" && dm >= 1 ? r.m + dm : r.m);
+          var shownM = kind === "delay" && dm >= 1 ? r.m + dm : r.m;
+          var timeHtml = (shownM >= 1440 ? '<small class="mlb-nextday">' + escHtml(String(t("nextDayPrefix")).trim()) + '</small>' : '') +
+            '<span class="mlb-clock">' + escHtml(fmtHM(shownM % 1440)) + '</span>';
           var timeCls = "mlb-time" + (kind === "delay" ? " is-delay" : kind === "cancel" ? " is-cancel" : kind === "info" ? " is-info" : "");
-          return '<div class="mlb-row' + (kind ? " has-status st-" + kind : "") + '"><span class="mlb-seq">' + escHtml(i === 0 ? t("mlbFirst") : t("mlbSecond")) + '</span><span class="mlb-type">' + escHtml(trTy(r.name || r.type || "")) +
-            '</span><span class="mlb-dest' + (kind === "cancel" ? " is-cancel" : "") + '">' + escHtml(trDest(r.dest)) + '</span>' +
-            '<span class="mlb-right-stack"><span class="' + timeCls + '">' + escHtml(timeTxt) + '</span>' +
-            (st ? '<span class="mlb-stat is-' + kind + '">' + escHtml(st.text) + '</span>' : '') +
+          var typeText = trTy(r.name || r.type || "");
+          var longType = typeUnits(typeText) > 6.5;
+          return '<div class="mlb-row' + (kind ? " has-status st-" + kind : "") + (longType ? " long-type" : "") + '"><span class="mlb-meta"><span class="mlb-seq">' + escHtml(i === 0 ? t("mlbFirst") : t("mlbSecond")) + '</span><span class="mlb-type">' + escHtml(typeText) +
+            '</span></span><span class="mlb-dest' + (kind === "cancel" ? " is-cancel" : "") + '">' + escHtml(trDest(r.dest)) + '</span>' +
+            '<span class="' + timeCls + '">' + timeHtml + '</span>' +
+            '<span class="mlb-status-cell">' +
+            (st ? '<span class="mlb-stat is-' + kind + '">' + escHtml(st.text) + '</span>' : '<span class="mlb-dash">—</span>') +
             '</span></div>';
         }).join("") : '<div class="mlb-empty">' + escHtml(t("mlbEnded")) + '</div>';
         var dirTitle = trDir(head);
         if (dirTitle === head && !/(方面|ゆき|bound|方向|방면)$/.test(head)) dirTitle = trSt(head) + t("mlbDirSuffix");
-        return '<div class="mlb-dir"><div class="mlb-dirhead">' + escHtml(dirTitle) + '</div>' + rows + '</div>';
+        var colLabels = ({
+          ja: ["行き先", "発車時刻", "運行状況"],
+          en: ["Destination", "Departs", "Status"],
+          "zh-TW": ["目的地", "發車時間", "運行狀況"],
+          "zh-CN": ["目的地", "发车时间", "运行状况"],
+          ko: ["행선지", "출발 시각", "운행 상황"]
+        })[currentLang] || ["行き先", "発車時刻", "運行状況"];
+        var colHead = g.rows.length ? '<div class="mlb-cols"><span class="mlb-col-dest">' + escHtml(colLabels[0]) + '</span><span class="mlb-col-time">' + escHtml(colLabels[1]) + '</span><span class="mlb-col-status">' + escHtml(colLabels[2]) + '</span></div>' : '';
+        return '<div class="mlb-dir" style="--mlb-type-w:' + typeW + 'px"><div class="mlb-dirhead">' + escHtml(dirTitle) + '</div>' + colHead + rows + '</div>';
       }).join("");
+      // Measure translated train types in the actual font so desktop columns
+      // never let a type run into the destination.
+      Array.prototype.forEach.call(body.querySelectorAll(".mlb-dir"), function (dir) {
+        var max = 25;
+        Array.prototype.forEach.call(dir.querySelectorAll(".mlb-row"), function (row) {
+          var type = row.querySelector(".mlb-type");
+          var cs = getComputedStyle(type);
+          var canvas = document.createElement("canvas");
+          var ctx = canvas.getContext("2d");
+          if (!ctx) return;
+          ctx.font = "700 12.5px " + cs.fontFamily;
+          var spacing = parseFloat(cs.letterSpacing) || 0;
+          var width = Math.ceil(ctx.measureText(type.textContent).width + spacing * Array.from(type.textContent).length + 3);
+          var long = width > 84;
+          row.classList.toggle("long-type", long);
+          if (!long && width > max) max = width;
+        });
+        dir.style.setProperty("--mlb-type-w", max + "px");
+      });
     }).catch(function () {
       if (mapBoardStation === m) body.innerHTML = '<div class="mlb-empty">' + escHtml(t("mlbLoadErr")) + '</div>';
     });

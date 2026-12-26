@@ -1824,7 +1824,7 @@ button{font-family:inherit;color:inherit}
 
 /* Full board drawer: type/destination/note wrap inside their columns
    (columns are minmax(0,...) since T-53); time stays on one line. */
-#paneBoard .l{white-space:normal;overflow-wrap:anywhere}
+#paneBoard .l{white-space:normal;overflow-wrap:break-word}
 #paneBoard .l.tcol{white-space:nowrap}
 #paneBoard .l.dest{overflow:visible}
 #paneBoard .lbl{white-space:normal;overflow-wrap:anywhere}
@@ -2211,7 +2211,7 @@ body.walk-mode .map-led-board .mlb-body{gap:4px}
 body.walk-mode .map-led-board .mlb-dir{padding:2px 5px 3px}
 body.walk-mode .map-led-board .mlb-dirhead{font-size:10px;padding:0 0 1px}
 body.walk-mode .map-led-board .mlb-row{font-size:11.5px;padding:1px 0;gap:4px}
-body.walk-mode .map-led-board .mlb-row:nth-child(n+4){display:none}
+body.walk-mode .map-led-board .mlb-row:nth-child(n+5){display:none}
 
 /* ===== T-69: accessible toilets (neon violet) + floor / ticket-gate badges ===== */
 .tl-badge.access{background:rgba(192,132,252,.18);border-color:rgba(232,121,249,.7);color:#f5d0fe;box-shadow:0 0 8px rgba(232,121,249,.28)}
@@ -2496,3 +2496,199 @@ body.walk-mode .map-led-board .mlb-row:nth-child(n+4){display:none}
   #gpsHelpOverlay,#gpsHelpOverlay *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 }
 #gpsHelpCard .gps-help-label{white-space:nowrap}
+
+
+/* ===== Option B: floating map departure board ===== */
+#mapLedBoard .mlb-body{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#mapLedBoard .mlb-dir{min-width:0}
+#mapLedBoard .mlb-dirhead{white-space:normal;overflow:visible;overflow-wrap:break-word}
+#mapLedBoard .mlb-row,#mapLedBoard .mlb-cols{display:grid;align-items:center;min-width:0;box-sizing:border-box}
+#mapLedBoard .mlb-cols{font-family:system-ui,"Noto Sans CJK JP",sans-serif;font-size:11px;font-weight:500;color:#a5b8ce;line-height:1.2;white-space:nowrap;text-shadow:none}
+#mapLedBoard .mlb-col-time,#mapLedBoard .mlb-col-status{text-align:center}
+#mapLedBoard .mlb-row + .mlb-row{border-top:1px solid rgba(255,255,255,.08)}
+#mapLedBoard .mlb-seq{font-size:11px;color:#d6a365;white-space:nowrap}
+#mapLedBoard .mlb-type{min-width:0;white-space:normal;overflow-wrap:break-word;word-break:normal;line-height:1.25}
+#mapLedBoard .mlb-dest{min-width:0;white-space:normal;overflow:visible;overflow-wrap:break-word;word-break:normal;text-overflow:clip;line-height:1.3}
+#mapLedBoard .mlb-time{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;font-size:15px;font-weight:800;color:#f8fafc;text-shadow:none;line-height:1.2;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+#mapLedBoard .mlb-time.is-delay{color:#fbbf24}
+#mapLedBoard .mlb-time.is-cancel{color:#94a3b8;text-decoration:line-through}
+#mapLedBoard .mlb-time.is-info{color:#7dd3fc}
+#mapLedBoard .mlb-nextday{font-size:9px;line-height:1.1;font-weight:600}
+#mapLedBoard .mlb-status-cell{display:flex;justify-content:center;align-items:center;min-width:0}
+#mapLedBoard .mlb-stat{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;margin:0;padding:3px 4px;border:1px solid;border-radius:999px;font-family:system-ui,"Noto Sans CJK JP",sans-serif;font-size:12px;font-weight:700;line-height:16px;white-space:normal;overflow-wrap:break-word;text-align:center;text-shadow:none}
+#mapLedBoard .mlb-stat.is-cancel{color:#fca5a5;background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.55)}
+#mapLedBoard .mlb-stat.is-delay{color:#fcd34d;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.5)}
+#mapLedBoard .mlb-stat.is-info{color:#7dd3fc;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.5)}
+#mapLedBoard .mlb-dash{color:#8293aa;font-size:13px;text-shadow:none}
+
+@media (min-width:769px){
+  #mapLedBoard.map-led-board{
+    position:absolute;left:50%!important;right:auto!important;transform:translateX(-50%)!important;margin-inline:0!important;
+    width:min(560px,calc(100vw - 40px))!important;min-width:0;max-width:calc(100vw - 40px);
+    bottom:96px!important;padding:14px;
+    max-height:calc(100dvh - 112px);overflow-x:hidden;overflow-y:auto;
+  }
+  #mapLedBoard .mlb-head{margin-bottom:10px}
+  #mapLedBoard .mlb-title{font-size:16px}
+  #mapLedBoard .mlb-lines{margin-bottom:10px}
+  #mapLedBoard .mlb-dir{padding:8px 10px 4px;border-radius:8px}
+  #mapLedBoard .mlb-dirhead{font-size:13px;padding:0 0 7px}
+  #mapLedBoard .mlb-row,#mapLedBoard .mlb-cols{grid-template-columns:24px var(--mlb-type-w,76px) minmax(0,1fr) 46px 88px;gap:8px}
+  #mapLedBoard .mlb-cols{padding:6px 0 0}
+  #mapLedBoard .mlb-col-dest{grid-column:3}
+  #mapLedBoard .mlb-col-time{grid-column:4}
+  #mapLedBoard .mlb-col-status{grid-column:5}
+  #mapLedBoard .mlb-row{font-size:14.5px;padding:11px 0;min-height:46px}
+  #mapLedBoard .mlb-meta{display:contents}
+  #mapLedBoard .mlb-seq{grid-column:1;grid-row:1}
+  #mapLedBoard .mlb-type{grid-column:2;grid-row:1;font-size:12.5px}
+  #mapLedBoard .mlb-dest{grid-column:3;grid-row:1}
+  #mapLedBoard .mlb-time{grid-column:4;grid-row:1}
+  #mapLedBoard .mlb-status-cell{grid-column:5;grid-row:1}
+  #mapLedBoard .mlb-row.long-type{row-gap:5px}
+  #mapLedBoard .mlb-row.long-type .mlb-seq{grid-row:1 / 3}
+  #mapLedBoard .mlb-row.long-type .mlb-type{grid-column:2 / 4;grid-row:1}
+  #mapLedBoard .mlb-row.long-type .mlb-dest{grid-column:2 / 4;grid-row:2}
+  #mapLedBoard .mlb-row.long-type .mlb-time,
+  #mapLedBoard .mlb-row.long-type .mlb-status-cell{grid-row:1 / 3}
+}
+
+@media (max-width:768px){
+  #mapLedBoard.map-led-board{overflow-x:hidden;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  #mapLedBoard,#mapLedBoard *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  #mapLedBoard .mlb-head{display:flex;flex-wrap:nowrap;gap:4px;align-items:center;padding-bottom:6px;margin-bottom:5px}
+  #mapLedBoard .mlb-title{flex:1 1 auto;min-width:0;font-size:14px;white-space:normal;overflow:visible;overflow-wrap:break-word;line-height:1.3}
+  #mapLedBoard .mlb-btn:not(.mlb-close){padding:4px;font-size:11.5px;white-space:nowrap;min-width:0}
+  #mapLedBoard #mlbClose{box-sizing:border-box;padding:2px 0;width:24px;height:26px;min-width:24px}
+  #mapLedBoard .mlb-body{gap:6px}
+  #mapLedBoard .mlb-dir{padding:5px 6px 1px;border-radius:8px}
+  #mapLedBoard .mlb-dirhead{font-size:12.5px;padding:0 0 4px}
+  #mapLedBoard .mlb-row,#mapLedBoard .mlb-cols{grid-template-columns:minmax(0,1fr) 46px 68px;column-gap:6px;row-gap:2px}
+  #mapLedBoard .mlb-cols{padding:4px 0 0}
+  #mapLedBoard .mlb-col-dest{grid-column:1}
+  #mapLedBoard .mlb-col-time{grid-column:2}
+  #mapLedBoard .mlb-col-status{grid-column:3}
+  #mapLedBoard .mlb-row{font-size:14px;padding:5px 0;min-height:46px}
+  #mapLedBoard .mlb-meta{grid-column:1;grid-row:1;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;min-width:0;align-self:end;line-height:1.2}
+  #mapLedBoard .mlb-type{font-size:12px}
+  #mapLedBoard .mlb-dest{grid-column:1;grid-row:2;align-self:start;font-size:14px;line-height:1.3;margin:0}
+  #mapLedBoard .mlb-time{grid-column:2;grid-row:1 / 3}
+  #mapLedBoard .mlb-status-cell{grid-column:3;grid-row:1 / 3}
+  #mapLedBoard .mlb-stat{padding:3px;font-size:11.5px}
+}
+@media (max-width:768px){
+  html[lang="en"] #mapLedBoard .mlb-head,
+  html[lang="ko"] #mapLedBoard .mlb-head{flex-wrap:wrap}
+  html[lang="en"] #mapLedBoard .mlb-title,
+  html[lang="ko"] #mapLedBoard .mlb-title{flex:1 1 100%}
+}
+
+/* Preserve the compact walking-mode board */
+body.walk-mode #mapLedBoard.map-led-board{padding:5px 8px 6px;bottom:calc(var(--walk-card-clear, calc(var(--hud-bottom-h, 120px) + 125px)) + 8px)!important;max-height:min(230px,calc(100dvh - var(--walk-card-clear,250px) - 150px))}
+body.walk-mode #mapLedBoard .mlb-head{margin:-5px -8px 3px;padding:5px 8px 3px;gap:4px}
+body.walk-mode #mapLedBoard .mlb-title{font-size:11.5px}
+body.walk-mode #mapLedBoard .mlb-lines{margin-bottom:3px}
+body.walk-mode #mapLedBoard .mlb-dir{padding:2px 5px 3px}
+body.walk-mode #mapLedBoard .mlb-row{min-height:0;padding:2px 0}
+
+/* ===== Full station board: wider destinations and readable train types ===== */
+#paneBoard .board-grid{display:block;min-width:0;--board-cols:minmax(0,.72fr) minmax(0,3fr) 104px 88px}
+#paneBoard .board-grid.no-notes{--board-cols:minmax(0,.72fr) minmax(0,3fr) 104px}
+#paneBoard .board-grid .board-row{display:grid;grid-template-columns:var(--board-cols);column-gap:10px;row-gap:0;align-items:center;min-width:0}
+#paneBoard .board-grid .lbl{min-width:0;align-self:stretch;white-space:normal;overflow-wrap:normal;word-break:normal;letter-spacing:.02em}
+#paneBoard .board-grid .l{min-width:0;box-sizing:border-box;letter-spacing:.01em}
+#paneBoard .board-grid .typecol{grid-column:1}
+#paneBoard .board-grid .dest{grid-column:2}
+#paneBoard .board-grid .tcol{grid-column:3;padding-left:0;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+#paneBoard .board-grid .dcol{grid-column:4}
+#paneBoard .board-grid .l.typecol{white-space:normal;overflow-wrap:break-word;word-break:normal;line-height:1.25}
+#paneBoard .board-grid .l.dest{white-space:normal;overflow:visible;overflow-wrap:break-word;word-break:normal;text-overflow:clip}
+#paneBoard .board-grid .l.dcol{white-space:normal;overflow:visible;overflow-wrap:break-word;word-break:normal;line-height:1.3;text-align:center}
+#paneBoard .board-grid .next-day{display:block;font-size:10px;line-height:1.1}
+#paneBoard .board-grid .cdown{white-space:normal;overflow-wrap:break-word}
+
+@media (min-width:769px){
+  #paneBoard .board-grid .very-long-type .typecol{grid-column:1 / 3;grid-row:1;font-size:13px;padding:4px 0 0;line-height:1.25}
+  #paneBoard .board-grid .very-long-type .dest{grid-column:1 / 3;grid-row:2;padding-top:1px}
+  #paneBoard .board-grid .very-long-type .tcol,
+  #paneBoard .board-grid .very-long-type .dcol{grid-row:1 / 3;align-self:center}
+}
+@media (max-width:768px){
+  #paneBoard .board-grid{--board-cols:38px minmax(0,1fr) 60px 68px}
+  #paneBoard .board-grid.no-notes{--board-cols:42px minmax(0,1fr) 62px}
+  #paneBoard .board-grid .board-row{column-gap:6px}
+  #paneBoard .board-grid .l.typecol{font-size:15px}
+  #paneBoard .board-grid .l.dest{font-size:16px}
+  #paneBoard .board-grid .lbl{font-size:11px;letter-spacing:0}
+  #paneBoard .board-grid .long-type .typecol{grid-column:1 / 3;grid-row:1;font-size:12px;padding:4px 0 0;line-height:1.25}
+  #paneBoard .board-grid .long-type .dest{grid-column:1 / 3;grid-row:2;padding-top:1px}
+  #paneBoard .board-grid .long-type .tcol,
+  #paneBoard .board-grid .long-type .dcol{grid-row:1 / 3;align-self:center}
+}
+@media (max-width:350px){
+  #paneBoard .board-grid{--board-cols:32px minmax(0,1fr) 54px 60px}
+  #paneBoard .board-grid.no-notes{--board-cols:36px minmax(0,1fr) 56px}
+  #paneBoard .board-grid .board-row{column-gap:4px}
+}
+#paneBoard .msg{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:auto;overflow:visible;margin-top:8px;padding:8px 4px 3px;white-space:normal;overflow-wrap:break-word;word-break:normal}
+#paneBoard .msg span,#paneBoard .msg span.scroll{display:block;box-sizing:border-box;width:100%;max-width:100%;white-space:normal;overflow-wrap:break-word;word-break:normal;line-height:1.5;letter-spacing:.01em;animation:none;transform:none}
+
+
+/* Station titles: station name above a separate line/operator subtitle */
+#mapLedBoard .mlb-title .station-title-main,
+#paneBoard .titlebar #stname .station-title-main,
+#mapLedBoard .mlb-title .station-title-sub,
+#paneBoard .titlebar #stname .station-title-sub{
+  display:block;min-width:0;white-space:normal;word-break:normal;overflow-wrap:break-word;
+  line-break:strict;text-wrap:balance;text-shadow:none;
+}
+#mapLedBoard .mlb-title .station-title-main,
+#paneBoard .titlebar #stname .station-title-main{font-weight:800;line-height:1.25}
+#mapLedBoard .mlb-title .station-title-sub{margin-top:2px;font-size:11.5px;font-weight:500;line-height:1.3;color:#9bb8c9}
+#paneBoard .titlebar #stname{min-width:0;flex:1 1 220px}
+#paneBoard .titlebar #stname .station-title-sub{margin-top:3px;font-size:13px;font-weight:500;line-height:1.35;color:#9bb8c9}
+
+/* Keep common short train types readable and separate stacked labels */
+#paneBoard .board-grid{--board-cols:minmax(0,92px) minmax(0,1fr) 104px 88px}
+#paneBoard .board-grid.no-notes{--board-cols:minmax(0,92px) minmax(0,1fr) 104px}
+#paneBoard .board-grid .very-long-type{row-gap:3px}
+@media (max-width:768px){
+ #paneBoard .board-grid{--board-cols:38px minmax(0,1fr) 60px 68px}
+ #paneBoard .board-grid.no-notes{--board-cols:42px minmax(0,1fr) 62px}
+ #paneBoard .board-grid .long-type{row-gap:3px}
+ #paneBoard .titlebar #stname .station-title-sub{font-size:12px}
+}
+@media (max-width:350px){
+ #paneBoard .board-grid{--board-cols:32px minmax(0,1fr) 54px 60px}
+ #paneBoard .board-grid.no-notes{--board-cols:36px minmax(0,1fr) 56px}
+}
+
+/* Move the desktop board only as far as needed to clear an expanded route panel */
+@media (min-width:900px){
+ body:not(.walk-mode):has(#routePanel.open:not(.t71-dismissed)) #mapLedBoard.map-led-board{
+   --mlb-left-clear:324px;
+   width:min(560px,calc(100vw - var(--mlb-left-clear) - 20px))!important;
+   left:max(calc((100vw - min(560px,calc(100vw - var(--mlb-left-clear) - 20px))) / 2),var(--mlb-left-clear))!important;
+   transform:none!important;
+ }
+}
+@media (min-width:1024px){
+ body:not(.walk-mode):has(#routePanel.open:not(.t71-dismissed)) #mapLedBoard.map-led-board{--mlb-left-clear:404px}
+}
+
+/* Drawer grabber occupies its own row above the tabs and close button */
+#drawer .drawer-handle-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;column-gap:10px;row-gap:6px;
+  padding:2px 14px 10px;
+}
+#drawer .drawer-handle-row > .drawer-handle{
+  display:flex;align-items:center;justify-content:center;
+  grid-column:1 / -1;grid-row:1;justify-self:center;
+  position:static;transform:none;width:110px;height:20px;margin:0;
+}
+#drawer .drawer-handle-row > .drawer-tabs{grid-column:1;grid-row:2;min-width:0}
+#drawer .drawer-handle-row > #drawerClose{grid-column:2;grid-row:2}
+@media (max-width:480px){
+  #drawer .drawer-handle-row{padding:2px 10px 8px}
+}

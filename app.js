@@ -744,7 +744,10 @@
     if (!force && sig === lastSig) return;
     lastSig = sig;
     var o = opObj(), l = lineObj(), s = stObj();
-    $("stname").textContent = bTrSt(s.n, s.en) + "（" + bTrOp(o.name) + " " + bTrLn(l.name, o.id) + "）";
+    var titleParens = bLang() === "en" ? ["(", ")"] : ["（", "）"];
+    var titleHtml = '<span class="station-title-main">' + esc(bTrSt(s.n, s.en)) + '</span>' +
+      '<span class="station-title-sub">' + esc(titleParens[0] + bTrOp(o.name) + " " + bTrLn(l.name, o.id) + titleParens[1]) + '</span>';
+    if ($("stname").innerHTML !== titleHtml) $("stname").innerHTML = titleHtml;
     loadStation().then(function (files) { draw(files, o, l, s, now); }).catch(function () {
       $("boards").innerHTML = '<div class="board"><div class="led"><div class="empty">' + esc(bt("loadErr")) + '</div></div></div>';
     });
@@ -1004,29 +1007,33 @@
         var r0 = rows[0], d0 = r0 && !(r0.next && r0.m - nowMin > 180) ? delayOf(r0) : 0;
         if (d0 >= 1) bmsg = bLang() === "ja" ? (l.name + "　先発の" + r0.dest + "ゆきは約" + d0 + "分遅れています") : (bTrLn(l.name, o.id) + " · " + bTrDest(r0.destFull || r0.dest) + " · " + bt("delayMin", { m: d0 }));
       }
-      // T-53: minmax(0,...) instead of max-content so long translated
-      // type/destination/note text wraps inside its column on phones
-      // instead of overflowing the LED area and being clipped.
-      var cols = "minmax(0,.55fr) minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1.15fr)";
+      // Give destinations the remaining width; drop the notes column entirely
+      // when this platform has no per-train notes.
+      var hasNotes = notes.some(function (n) { return n != null && String(n).trim() !== ""; });
       html += '<div class="board"><div class="bhead" style="--lc:' + esc(l.color) + '">' +
         (dirDisp ? '<div class="en"><b>' + esc(dirDisp) + "</b></div>" : "") +
         '<span class="lcode">' + esc(code) + '</span>' +
         '<div class="dest">' + dirHtml(head) + '</div>' +
         (pl ? '<div class="plate' + (pl.length > 3 ? " plate-sm" : "") + '">' + esc(pl) + "</div>" : "") + "</div>" +
-        '<div class="led"><div class="grid" style="grid-template-columns:' + cols + '">' +
-        '<span class="lbl">' + esc(bt("colType")) + '</span><span class="lbl">' + esc(bt("colDest")) + '</span><span class="lbl tcol">' + esc(bt("colTime")) + '</span><span class="lbl">' + esc(bt("colNote")) + '</span>';
+        '<div class="led"><div class="grid board-grid ' + (hasNotes ? "has-notes" : "no-notes") + '"><div class="board-row board-labels">' +
+        '<span class="lbl typecol">' + esc(bt("colType")) + '</span><span class="lbl dest">' + esc(bt("colDest")) + '</span><span class="lbl tcol">' + esc(bt("colTime")) + '</span>' +
+        (hasNotes ? '<span class="lbl dcol">' + esc(bt("colNote")) + '</span>' : '') + '</div>';
       rows.forEach(function (r, i) {
         // T-59: time column shows delay-adjusted expected time (scheduled
         // + delay); the note column still states the delay minutes.
         var dm = r.next && r.m - nowMin > 180 ? 0 : delayOf(r);
         var m = (r.m + dm) % 1440, hh = Math.floor(m / 60), mm = m % 60;
-        html += '<span class="l">' + esc(bTrTy(r.name || r.type)) + '</span><span class="l dest">' + esc(bLang() === "ja" ? destOf(r) : bTrDest(destOf(r) === r.dest ? (r.destFull || r.dest) : destOf(r))) + "</span>" +
-          '<span class="l tcol">' + (r.next ? esc(bt("nextDay")) : "") + hh + ":" + p2(mm) + cdHtml(r) + "</span>" + '<span class="l sm dcol">' + esc(notes[i]) + "</span>";
+        var typeText = String(bTrTy(r.name || r.type) || "");
+        var typeUnits = 0;
+        Array.from(typeText).forEach(function (ch) { typeUnits += ch.charCodeAt(0) <= 255 ? 0.55 : 1; });
+        var rowCls = "board-row" + (typeUnits > 2 ? " long-type" : "") + (typeUnits >= 8 ? " very-long-type" : "");
+        html += '<div class="' + rowCls + '"><span class="l typecol">' + esc(typeText) + '</span><span class="l dest">' + esc(bLang() === "ja" ? destOf(r) : bTrDest(destOf(r) === r.dest ? (r.destFull || r.dest) : destOf(r))) + "</span>" +
+          '<span class="l tcol">' + (r.next ? '<small class="next-day">' + esc(bt("nextDay").trim()) + '</small>' : "") + hh + ":" + p2(mm) + cdHtml(r) + "</span>" +
+          (hasNotes ? '<span class="l sm dcol">' + esc(notes[i]) + "</span>" : "") + "</div>";
       });
       html += "</div>";
       if (!rows.length) html += '<div class="empty">' + esc(bt("ended")) + '</div>';
-      var scroll = bmsg.length > 18;
-      html += '<div class="msg' + (scroll ? " sc" : "") + '"><span class="' + (scroll ? "scroll" : "") + '" style="animation-duration:' + Math.max(12, Math.round(bmsg.length * 0.7)) + 's">' + esc(bmsg) + "</span></div></div></div>";
+      html += '<div class="msg"><span>' + esc(bmsg) + "</span></div></div></div>";
     });
     if (!order.length) html = '<div class="board"><div class="led"><div class="empty">' + esc(bt("noData")) + '</div></div></div>';
     if (html !== lastHtml) { $("boards").innerHTML = html; lastHtml = html; }
