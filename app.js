@@ -164,10 +164,475 @@
     }));
   }
 
+  // Shared live-service classification and railway matching for both boards and the map.
+  var rail = (function () {
+    function loc(v) {
+      if (!v) return "";
+      if (typeof v === "string") return v;
+      return String(v.ja || v.en || "");
+    }
+    function norm(s) { return String(s || "").normalize("NFKC"); }
+    function railway(id) {
+      var s = String(id == null ? "" : id).trim().replace(/^odpt\.Railway:/, "");
+      if (!s) return "";
+      if (s === "Seibu.Chichibu") return "Seibu.SeibuChichibu";
+      if (s === "Seibu.ChichibuBranch") return "Seibu.SeibuChichibuBranch";
+      // Yokohama GTFS uses different route ids for each direction (bn01-32 / bn32-01).
+      var g = s.replace(/^YokohamaMunicipal\./, "");
+      if (/^bn\d+(?:[-_]\d+)*$/i.test(g)) return "YokohamaMunicipal.Blue";
+      if (/^gn\d+(?:[-_]\d+)*$/i.test(g)) return "YokohamaMunicipal.Green";
+      return s;
+    }
+    function train(id) {
+      var s = String(id == null ? "" : id).trim().replace(/^odpt\.(?:Train|Station|Railway):/, "");
+      if (!s) return "";
+      var p = s.split(".");
+      if (p.length === 1) return railway(s);
+      if (p[0] === "YokohamaMunicipal" && /^[bg]n\d/i.test(p[1])) {
+        return [railway(p[1])].concat(p.slice(2)).join(".");
+      }
+      if (/^[bg]n\d+(?:[-_]\d+)*$/i.test(p[0])) {
+        return [railway(p[0])].concat(p.slice(1)).join(".");
+      }
+      var rw = p[0] + "." + p[1], c = railway(rw);
+      return c === rw ? s : c + "." + p.slice(2).join(".");
+    }
+    function has(rws, id) {
+      var c = railway(id);
+      if (!c || !rws) return false;
+      for (var i = 0; i < rws.length; i++) if (railway(rws[i]) === c) return true;
+      return false;
+    }
+    function same(a, b) {
+      var c = railway(a);
+      return !!c && c === railway(b);
+    }
+    function delay(map, r) {
+      map = map || {};
+      var v = r.t ? map[train(r.t)] : undefined;
+      if (v === undefined && r.t) v = map[r.t];
+      if (v === undefined && r.pt) v = map[train(r.pt)];
+      if (v === undefined && r.pt) v = map[r.pt];
+      return v;
+    }
+    function normalizeDelays(map) {
+      var out = {};
+      Object.keys(map || {}).forEach(function (k) {
+        var c = train(k);
+        if (out[c] === undefined || (!out[c] && map[k])) out[c] = map[k];
+      });
+      return out;
+    }
+
+    var SEP = /[〜～~－\-–—―]/;
+    function stationName(n) {
+      return norm(n).replace(/[〈(][^〉)]*[〉)]/g, "").replace(/\s+/g, "").trim();
+    }
+
+    // Remove statements that describe no disruption, a resolved disruption, or only a possibility.
+    function activeClause(c) {
+      var s = c;
+      // Through-service interruptions do not stop trains on the line itself.
+      s = s.replace(/(?:相互)?直通(?:運転|運行|列車)?[^、。]{0,12}?(?:中止|見合わせ|見合せ|見合わせ|運休|休止|停止)(?:しています|しております|します|となります|中)?/g, " 直通変更 ");
+      // Negations.
+      s = s.replace(/(?:運転|運行)?(?:の)?(?:遅れ|遅延|運休|運転見合わせ|見合わせ)(?:(?:や|・|と|、|および|及び)(?:遅れ|遅延|運休|運転見合わせ))*\s*(?:など|等)?\s*(?:は|が|も)?\s*(?:ありません|ございません|ない|なし|発生していません|出ていません)/g, " ");
+      // Hypothetical notices.
+      s = s.replace(/(?:運転|運行)?(?:を|の)?(?:見合わせ|見合せ|運休|休止|停止)(?:る|る場合|となる|する|します)?(?:場合|可能性|恐れ|おそれ)[^、。]*/g, " ");
+      // Resolved suspensions.
+      s = s.replace(/(?:運転|運行)?(?:を|の)?(?:見合わせて|見合せて|見合わせ|運休|休止|停止)(?:して)?(?:いました|おりました|いた)(?:が)?/g, " ");
+      s = s.replace(/(?:運転|運行)?(?:見合わせ|運休|休止|停止)(?:は|を|が)?(?:解除|終了)(?:されました|しました|しました)/g, " ");
+      return s;
+    }
+
+    var HALT = /見合(?:わ)?せ|見合(?:わ)?せて|運転(?:を)?見合|運行(?:を)?見合|運転(?:を)?休止|運行(?:を)?休止|運行(?:を)?停止|運転(?:を)?停止|\bsuspended\b|\bsuspension\b/i;
+    var CANCEL = /運休|運転(?:を)?取り?やめ/;
+    var PARTIAL = /一部|遅れ|遅延|本数を減ら|減便|運転変更|直通変更|直通.*中止|間引き/;
+    var PARTIAL_CANCEL = /一部[^。]{0,20}(?:運休|見合|休止|停止)|(?:運休|見合わせ)[^。]{0,8}一部|(?:遅れ|遅延)\s*(?:や|・|と|、|,|\/|および|及び|または|もしくは)\s*(?:一部)?運休|運休\s*(?:や|・|と|、|,|\/|および|及び)\s*(?:遅れ|遅延)/;
+
+    function hasStationRange(s) {
+      // Exclude time ranges such as 20:10頃〜21:30頃.
+      var t = norm(s).replace(/(?:始発|終電|\d{1,2}(?::\d{2}|時(?:\d{1,2}分)?)?)頃?\s*[〜～~－\-–—―]\s*(?:始発|終電|\d{1,2}(?::\d{2}|時(?:\d{1,2}分)?)?)頃?/g, " ");
+      return /[^\d\s、。][^\s、。]*?\s*[〜～~－\-–—―]\s*[^\d\s、。]/.test(t) || /駅?から[^、。]+(?:駅)?(?:まで|間)/.test(t);
+    }
+
+    function clauses(s) {
+      return norm(s).split(/[。\n;；]|ですが[、,]?|ますが[、,]?|ましたが[、,]?|しかし|ただし|一方[、,]?/).filter(function (x) { return x.trim(); });
+    }
+
+    function classify(x) {
+      if (!x) return "normal";
+      var st = norm(loc(x.status)), tx = norm(loc(x.text));
+      var label = norm(x.label || "");
+      var ranges = Array.isArray(x.ranges) ? x.ranges : [];
+      var structured = ranges.some(function (q) { return q && q.kind === "suspended"; });
+      var body = st && tx && st !== tx ? st + "。" + tx : (tx || st);
+      // Remove completed suspensions before splitting contrastive clauses.
+      body = body.replace(/(?:運転|運行)?(?:を|の)?(?:見合わせて|見合せて)(?:いました|おりました)|(?:運転|運行)?(?:を|の)?(?:運休|休止|停止)(?:して)?(?:いました|おりました)/g, " ");
+      var cs = clauses(body);
+      var full = false, section = false, halt = false, active = false;
+      var cleanedAll = [];
+
+      cs.forEach(function (original) {
+        var c = activeClause(original);
+        cleanedAll.push(c);
+        var h = HALT.test(c), cancel = CANCEL.test(c);
+        var partialCancel = PARTIAL_CANCEL.test(c) || (!!x.partial && !h);
+        // A partial cancellation can still accompany an explicit halt.
+        var explicitFull = /終日運休|全列車(?:が|を|の)?(?:運休|運転見合わせ)|すべての列車(?:が|を)?運休|全線[^。]{0,20}(?:見合|運休|休止|停止)/.test(c);
+        if (h || cancel) {
+          if (explicitFull) {
+            // "全線で一部列車が運休" describes partial cancellations across the line.
+            if (partialCancel && !h && !/終日運休|全列車/.test(c)) {
+              active = true;
+            } else if (/一部[^。]{0,12}(?:見合)/.test(c) && !/全線[^。]{0,8}(?:運転)?(?:を)?見合/.test(c)) {
+              active = true;
+            } else {
+              full = true;
+            }
+          } else if (h) {
+            if (/一部[^。]{0,16}(?:見合|休止|停止)/.test(c) && !/一部区間/.test(c)) {
+              active = true;
+            } else if (hasStationRange(c) || structured) {
+              section = true;
+            } else {
+              halt = true;
+            }
+          } else if (cancel) {
+            if (partialCancel || x.partial || /遅れ|遅延/.test(c)) active = true;
+            else if (hasStationRange(c) || structured) section = true;
+            else halt = true;
+          }
+        }
+      });
+
+      if (full) return "full";
+      if (section) return "section";
+      if (halt) {
+        // The range may be stated in a separate sentence.
+        var allClean = cleanedAll.join("。");
+        if (structured) return "section";
+        return "full";
+      }
+
+      var clean = cleanedAll.join("。");
+      var partialText = /遅れ|遅延|一部|本数を減ら|減便|運転変更|直通変更|直通.*中止/.test(clean);
+      if (structured && !partialText && !x.partial) return "section";
+      if (structured && /見合|休止|停止/.test(clean)) return "section";
+
+      // Yahoo supplies a preclassified label; use it only when the text itself is inconclusive.
+      if (x.src === "yahoo" && (label === "運転見合わせ" || label === "運休") && !x.partial) {
+        var resolved = /再開しました|再開しています|平常|通常通り|通常どおり/.test(body);
+        if (!partialText && !resolved) return (structured || hasStationRange(body)) ? "section" : "full";
+      }
+      if (x.suspended && !partialText) {
+        if (structured || hasStationRange(clean)) return "section";
+        return "full";
+      }
+
+      var combined = (st + " " + tx + " " + label).trim();
+      if (!combined) return "normal";
+
+      var normalRe = /平常(?:通り|どおり|通りに)?(?:運転|運行)?|平常通り|平常どおり|通常(?:通り|どおり)(?:運転|運行)?|通常運転|通常運行|お知らせはありません|(?:運行情報|お知らせ)(?:は)?(?:ありません|ございません)|(?:遅れ|遅延)(?:は|が)?(?:ありません|ございません)|Normal operation|Operation normal|operating on schedule|no delays/ig;
+      var normal = normalRe.test(combined);
+      if (normal) {
+        var rest = clean.replace(normalRe, " ");
+        // Remove generic status labels that accompany a normal message.
+        rest = rest.replace(/運行情報あり|運行情報|運転状況|その他/g, " ");
+        if (!/遅れ|遅延|運休|見合|休止|停止|本数を減ら|減便|運転変更|直通変更|直通.*中止|ダイヤ乱れ|間隔|delay|disrupt|cancel/i.test(rest)) return "normal";
+      }
+      // A notice consisting only of a completed resumption is normal.
+      if (/再開しました|再開しています/.test(body) && !/遅れ|遅延|運休|見合|休止|停止|本数を減ら|減便|運転変更|直通変更|直通.*中止|ダイヤ乱れ/.test(clean)) return "normal";
+      return "partial";
+    }
+
+    var cache = typeof WeakMap === "function" ? new WeakMap() : null;
+    function tier(x) {
+      if (!x || typeof x !== "object") return classify(x);
+      var key = [loc(x.status), loc(x.text), x.label || "", x.src || "", !!x.suspended, !!x.partial,
+        (Array.isArray(x.ranges) ? x.ranges : []).map(function (q) { return q ? q.kind : ""; }).join(",")].join("\u0001");
+      if (cache) {
+        var c = cache.get(x);
+        if (c && c.key === key) return c.tier;
+        var t = classify(x);
+        cache.set(x, { key: key, tier: t });
+        return t;
+      }
+      return classify(x);
+    }
+    function suspended(x) {
+      var t = tier(x);
+      return t === "section" || t === "full";
+    }
+
+    var prefixes = {
+      "JR-East": ["JR東日本", "JR"], "JR-Central": ["JR東海", "JR"], TokyoMetro: ["東京メトロ", "メトロ"],
+      Toei: ["都営地下鉄", "都営"], Seibu: ["西武鉄道", "西武"], Tobu: ["東武鉄道", "東武"],
+      Keio: ["京王電鉄", "京王"], Odakyu: ["小田急電鉄", "小田急"], Tokyu: ["東急電鉄", "東急"],
+      Keikyu: ["京急電鉄", "京急"], Keisei: ["京成電鉄", "京成"], Sotetsu: ["相模鉄道", "相鉄"],
+      YokohamaMunicipal: ["横浜市営地下鉄", "横浜市営"]
+    };
+
+    function lineNames(op, ln) {
+      var name = norm(ln.name).replace(/\(.*\)$/, "");
+      var out = [name];
+      var ps = prefixes[op.id] || [];
+      ps.forEach(function (p) {
+        if (name.indexOf(p) === 0 && name.length > p.length) out.push(name.slice(p.length));
+      });
+      return out.filter(function (n, i) { return n && out.indexOf(n) === i; });
+    }
+
+    function operatorOf(x) {
+      var op = x.operator || x.op || x["odpt:operator"] || "";
+      return String(op).replace(/^odpt\.Operator:/, "");
+    }
+
+    function findOperator(idx, op) {
+      if (!idx || !idx.operators) return null;
+      for (var i = 0; i < idx.operators.length; i++) if (idx.operators[i].id === op) return idx.operators[i];
+      return null;
+    }
+
+    function stationSet(ln) {
+      var set = Object.create(null);
+      (ln.stations || []).forEach(function (s) {
+        set[norm(s.n)] = true;
+        set[stationName(s.n)] = true;
+      });
+      return set;
+    }
+
+    // Extract station-range endpoints by looking for known station names on either side.
+    function textRanges(op, text) {
+      var names = Object.create(null);
+      (op.lines || []).forEach(function (ln) {
+        (ln.stations || []).forEach(function (s) {
+          [norm(s.n), stationName(s.n)].forEach(function (n) { if (n) names[n] = stationName(s.n); });
+        });
+      });
+      var list = Object.keys(names).sort(function (a, b) { return b.length - a.length; });
+      var out = [], re = /[〜～~－\-–—―]|から/g, m;
+      text = norm(text);
+      while ((m = re.exec(text))) {
+        var left = text.slice(0, m.index).replace(/\s+$/, "").replace(/駅$/, "").replace(/\s+$/, "");
+        var right = text.slice(m.index + m[0].length).replace(/^\s+/, "");
+        var a = "", b = "";
+        for (var i = 0; i < list.length; i++) {
+          var n = list[i];
+          if (!a && left.slice(-n.length) === n) a = names[n];
+          if (!b && right.indexOf(n) === 0) b = names[n];
+          if (a && b) break;
+        }
+        if (a || b) out.push({ a: a, b: b });
+      }
+      return out;
+    }
+
+    function linesForRange(op, a, b) {
+      var lines = op.lines || [];
+      var sets = lines.map(stationSet);
+      var direct = [];
+      lines.forEach(function (ln, i) {
+        if (a && b && sets[i][a] && sets[i][b]) direct.push(ln);
+      });
+      if (direct.length) return direct;
+      if (!a || !b) {
+        var one = a || b;
+        return lines.filter(function (ln, i) { return one && sets[i][one]; });
+      }
+      // A range can span connecting lines of the same operator.
+      var queue = [], seen = {};
+      lines.forEach(function (ln, i) { if (sets[i][a]) { queue.push([i]); seen[i] = true; } });
+      while (queue.length) {
+        var path = queue.shift(), last = path[path.length - 1];
+        if (sets[last][b]) return path.map(function (i) { return lines[i]; });
+        for (var j = 0; j < lines.length; j++) {
+          if (seen[j]) continue;
+          var connected = Object.keys(sets[last]).some(function (n) { return sets[j][n]; });
+          if (connected) { seen[j] = true; queue.push(path.concat([j])); }
+        }
+      }
+      return lines.filter(function (ln, i) { return sets[i][a] || sets[i][b]; });
+    }
+
+    function mentionedLines(idx, op, text) {
+      var lines = op.lines || [], found = [];
+      var candidates = [];
+      lines.forEach(function (ln) {
+        lineNames(op, ln).forEach(function (n) { candidates.push({ n: n, ln: ln }); });
+      });
+      candidates.sort(function (a, b) { return b.n.length - a.n.length; });
+      var s = norm(text);
+      var used = new Array(s.length).fill(false);
+      candidates.forEach(function (c) {
+        var pos = 0, at;
+        while ((at = s.indexOf(c.n, pos)) >= 0) {
+          pos = at + c.n.length;
+          var overlap = false;
+          for (var k = at; k < pos; k++) if (used[k]) overlap = true;
+          if (overlap) continue;
+          var before = s.slice(0, at), after = s.slice(pos);
+          var foreign = false;
+          Object.keys(prefixes).forEach(function (other) {
+            if (other === op.id) return;
+            prefixes[other].forEach(function (p) {
+              if ((prefixes[op.id] || []).indexOf(p) >= 0) return;
+              if (before.slice(-p.length) === p) foreign = true;
+            });
+          });
+          for (var k2 = at; k2 < pos; k2++) used[k2] = true;
+          if (foreign) continue;
+          // Another line mentioned only as a through-service partner.
+          if (/^(?:線)?との直通/.test(after)) continue;
+          if (found.indexOf(c.ln) < 0) found.push(c.ln);
+        }
+      });
+      return found;
+    }
+
+    function targetsFor(idx, op, text) {
+      var named = mentionedLines(idx, op, text);
+      if (named.length) return named;
+      var found = [];
+      textRanges(op, text).forEach(function (q) {
+        linesForRange(op, q.a, q.b).forEach(function (ln) { if (found.indexOf(ln) < 0) found.push(ln); });
+      });
+      if (found.length) return found;
+      // Single stations explicitly written with 駅.
+      var s = norm(text);
+      (op.lines || []).forEach(function (ln) {
+        var hit = (ln.stations || []).some(function (st) {
+          var n = stationName(st.n);
+          return n && s.indexOf(n + "駅") >= 0;
+        });
+        if (hit) found.push(ln);
+      });
+      return found;
+    }
+
+    function expandOperator(x, idx, isOdpt) {
+      var opId = operatorOf(x), op = findOperator(idx, opId);
+      if (!op) return [];
+      var text = norm(loc(x.text)), status = norm(loc(x.status));
+      var t = tier(x);
+      var assignments = [];
+      function assign(ln, content) {
+        for (var i = 0; i < assignments.length; i++) {
+          if (assignments[i].ln === ln) {
+            if (content && assignments[i].parts.indexOf(content) < 0) assignments[i].parts.push(content);
+            return;
+          }
+        }
+        assignments.push({ ln: ln, parts: content ? [content] : [] });
+      }
+
+      var specific = false;
+      if (t !== "normal") {
+        var sentences = text.split(/[。\n]/).map(function (s) { return s.trim(); }).filter(Boolean);
+        var supplementary = [];
+        sentences.forEach(function (sentence) {
+          if (/振替輸送|代行輸送/.test(sentence) && !/遅れ|遅延|運休|見合|休止|停止/.test(sentence)) {
+            supplementary.push(sentence);
+            return;
+          }
+          // The location of the cause is not necessarily the affected line.
+          var relevant = sentence;
+          var cause = sentence.match(/^.*?(?:の影響で|の影響により|の影響を受けて|のため)(.*)$/);
+          if (cause && cause[1] && /遅れ|遅延|運休|見合|休止|停止|変更|中止|減/.test(cause[1])) {
+            // Keep the prefix if it names the affected line itself before describing the cause.
+            var prefix = sentence.slice(0, sentence.length - cause[1].length);
+            var subject = prefix.match(/^([^、]{1,20}?(?:線|ライン))(?:は|では|で)、?/);
+            relevant = cause[1];
+            if (subject && mentionedLines(idx, op, subject[1]).length) relevant = subject[1] + " " + relevant;
+          }
+          var targets = targetsFor(idx, op, relevant);
+          if (targets.length) {
+            specific = true;
+            targets.forEach(function (ln) { assign(ln, sentence); });
+          } else supplementary.push(sentence);
+        });
+        if (specific) {
+          // Remove lines mentioned only as operating normally, when other lines are disrupted.
+          assignments.forEach(function (a) {
+            supplementary.forEach(function (s) { if (a.parts.indexOf(s) < 0) a.parts.push(s); });
+          });
+          var disrupted = assignments.filter(function (a) {
+            return a.parts.some(function (p) {
+              return tier({ text: p }) !== "normal";
+            });
+          });
+          if (disrupted.length) assignments = disrupted;
+        }
+      }
+      if (!specific) {
+        (op.lines || []).forEach(function (ln) { assign(ln, ""); });
+      }
+      var out = [];
+      assignments.forEach(function (a) {
+        (a.ln.rws || []).forEach(function (rw) {
+          var copy = Object.assign({}, x);
+          copy.operatorWide = true;
+          if (isOdpt) copy.rw = railway(rw);
+          else copy.railway = railway(rw);
+          if (specific && a.parts.length && a.parts.join("。") !== text.replace(/。$/, "")) {
+            var joined = a.parts.join("。") + "。";
+            copy.text = typeof x.text === "object" && x.text ? Object.assign({}, x.text, { ja: joined }) : joined;
+          }
+          out.push(copy);
+        });
+      });
+      return out;
+    }
+
+    var expandCache = typeof WeakMap === "function" ? new WeakMap() : null;
+    function expand(items, idx, isOdpt) {
+      if (!Array.isArray(items)) return [];
+      var cached = expandCache && expandCache.get(items);
+      var signature = items.map(function (x) {
+        if (!x) return "";
+        return [x.railway || "", x.rw || "", x.operator || "", x.op || "", loc(x.status), loc(x.text), x.label || "", !!x.suspended, !!x.partial].join("\u0001");
+      }).join("\u0002");
+      if (cached && cached.idx === idx && cached.len === items.length && cached.isOdpt === !!isOdpt && cached.signature === signature) return cached.out;
+      var out = [];
+      items.forEach(function (x) {
+        if (!x) return;
+        var raw = isOdpt ? (x.rw || x["odpt:railway"] || "") : (x.railway || x["odpt:railway"] || "");
+        if (Array.isArray(raw) && raw.length) {
+          raw.forEach(function (r) {
+            var c = Object.assign({}, x);
+            if (isOdpt) c.rw = railway(r); else c.railway = railway(r);
+            out.push(c);
+          });
+        } else if (raw && !Array.isArray(raw)) {
+          var c = railway(raw);
+          if (c === raw) out.push(x);
+          else {
+            var copy = Object.assign({}, x);
+            if (isOdpt) copy.rw = c; else copy.railway = c;
+            out.push(copy);
+          }
+        } else {
+          var expanded = expandOperator(x, idx, isOdpt);
+          if (expanded.length) out.push.apply(out, expanded);
+          else if (isOdpt) out.push(x);
+        }
+      });
+      if (expandCache) expandCache.set(items, { idx: idx, len: items.length, isOdpt: !!isOdpt, signature: signature, out: out });
+      return out;
+    }
+
+    return {
+      railway: railway, train: train, has: has, same: same, delay: delay,
+      normalizeDelays: normalizeDelays, tier: tier, suspended: suspended,
+      expand: expand, loc: loc, hasStationRange: hasStationRange
+    };
+  })();
+  window.DKT_RAIL = rail;
+
   // ---------- live data ----------
   function compactTid(list) {
     var m = {};
-    (list || []).forEach(function (x) { if (x && x.id && x.delay) m[x.id] = x.delay; });
+    (list || []).forEach(function (x) { if (x && x.id && x.delay) m[rail.train(x.id)] = x.delay; });
     return m;
   }
   function retry(url, n) {
@@ -190,7 +655,7 @@
       var sev = it.label === "運転見合わせ" || it.label === "運休";
       (it.railways || []).forEach(function (rw) {
         out.push({
-          operator: rw.split(".")[0], railway: rw, src: "yahoo", label: it.label, partial: !!it.partial,
+          operator: rail.railway(rw).split(".")[0], railway: rail.railway(rw), src: "yahoo", label: it.label, partial: !!it.partial,
           status: { ja: it.status || "" }, text: { ja: it.text || "" }, suspended: false, postedAt: it.postedAt || "", resumeAt: it.resumeAt || "",
           ranges: (it.sections || []).map(function (q) { return { fromName: q.fromName, toName: q.toName, kind: sev ? "suspended" : "delay" }; })
         });
@@ -206,7 +671,7 @@
     (yh || []).forEach(function (y) {
       var yt = normText(y.text && y.text.ja);
       var dup = out.some(function (m) {
-        if (m.railway !== y.railway) return false;
+        if (!m || !rail.same(m.railway, y.railway)) return false;
         var mx = normText(m.text && m.text.ja);
         return !!(mx && yt && (mx === yt || mx.indexOf(yt) >= 0 || yt.indexOf(mx) >= 0));
       });
@@ -229,25 +694,42 @@
     if (liveFetching) return; // 前回の取得が終わるまでは重ねて取りに行かない（古い応答が新しい表示を上書きしないため）
     liveFetching = true;
     $("refresh").disabled = true;
-    var infoP = retry(INFO_URL, 1).catch(function () { return null; });
+    var infoP = retry(INFO_URL, 1).then(function (v) { return Array.isArray(v) ? v : null; }).catch(function () { return null; });
     var fbP = fetchFallback().catch(function () { return null; });
-    return retry(TID_URL, 1)
-      .then(function (tid) {
-        return Promise.all([infoP, fbP]).then(function (a) {
-          var info = a[0], fb = a[1], v = { delays: compactTid(tid), at: Date.now(), err: "" };
+    var tidP = retry(TID_URL, 1).then(function (v) { return Array.isArray(v) ? v : null; }).catch(function () { return null; });
+    // Each direct feed is independent: a failed delay feed must not discard fresh service notices.
+    return Promise.all([tidP, infoP, fbP])
+      .then(function (a) {
+        var tid = a[0], info = a[1], fb = a[2];
+        if (tid) {
+          var v = { delays: compactTid(tid), at: Date.now(), err: "" };
           if (info) { v.info = info; v.src = "リアルタイム運行情報（直接取得）"; }
           else if (fb) { v.info = fb.info || []; v.src = "リアルタイム運行情報（直接取得）"; }
           else { v.info = []; v.src = "リアルタイム運行情報（直接取得・運行情報なし）"; }
           return withYahoo(v, fb);
-        });
-      }, function () {
-        return fbP.then(function (s) {
-          if (!s) throw new Error("no data");
-          return withYahoo({ delays: s.delays || {}, info: s.info || [], at: Date.parse(s.fetchedAt) || 0, src: "GitHub Actions 経由（5分ごと）", err: "" }, s);
-        });
+        }
+        if (info) {
+          var fbAt = fb ? (Date.parse(fb.fetchedAt) || 0) : 0;
+          var freshDelays = fbAt && Date.now() - fbAt <= 20 * 60000;
+          return withYahoo({
+            delays: freshDelays ? rail.normalizeDelays(fb.delays || {}) : {},
+            info: info, at: Date.now(), delayAt: freshDelays ? fbAt : 0,
+            src: "リアルタイム運行情報（直接取得）", err: ""
+          }, fb);
+        }
+        if (!fb) throw new Error("no data");
+        return withYahoo({ delays: rail.normalizeDelays(fb.delays || {}), info: fb.info || [], at: Date.parse(fb.fetchedAt) || 0, src: "GitHub Actions 経由（5分ごと）", err: "" }, fb);
       })
       .then(function (v) { live = v; }, function () { live.err = "リアルタイムデータを一時的に取得できません"; })
       .then(function () { liveFetching = false; $("refresh").disabled = false; render(true); try { window.dispatchEvent(new CustomEvent("dkt:live", { detail: { live: live } })); } catch (e) {} });
+  }
+
+  var odptInfoProvider = null;
+  function boardInfos() {
+    var base = rail.expand(live.info || [], INDEX, false);
+    var extra = odptInfoProvider ? odptInfoProvider() : [];
+    if (!extra.length) return base;
+    return mergeInfo(base, extra);
   }
 
   // ---------- board ----------
@@ -276,7 +758,8 @@
     var cToday = mode === "auto" ? calOf(noon) : (mode === "wd" ? "Weekday" : "Holiday");
     var cTom = mode === "auto" ? calOf(noon + 86400000) : cToday;
     var holiday = HOLIDAYS[dateKey(noon)];
-    var delaysOld = live.at && now - live.at > 20 * 60000;
+    var delayTime = live.delayAt !== undefined ? live.delayAt : live.at;
+    var delaysOld = (live.at && now - live.at > 20 * 60000) || (live.delayAt !== undefined && (!delayTime || now - delayTime > 20 * 60000));
     var delays = delaysOld ? {} : live.delays;
 
     function cdHtml(r) {
@@ -308,22 +791,17 @@
 
     // line status
     var rws = l.rws;
-    var infos = (live.info || []).filter(function (x) { return rws.indexOf(x.railway) >= 0; });
+    var infos = boardInfos().filter(function (x) { return x && rail.has(rws, x.railway) && rail.tier(x) !== "normal"; });
     // Yahoo!路線情報の件が複数の railway に展開されて同じ内容が並ぶのを1件にする
     var seenY = {};
     infos = infos.filter(function (x) {
-      if (x.src !== "yahoo") return true;
+      if (x.src !== "yahoo" && x.src !== "odpt") return true;
       var k = infoLabel(x) + "|" + ((x.text && x.text.ja) || "");
       if (seenY[k]) return false;
       seenY[k] = 1;
       return true;
     });
-    var severe = infos.filter(function (x) {
-      // Yahoo!路線情報の件は、整理済みの表示名だけで判断する（運転再開・遅延・一部列車だけの運休は行に反映しない）
-      if (x.src === "yahoo") return !x.partial && (x.label === "運転見合わせ" || x.label === "運休");
-      var lb = infoLabel(x);
-      return lb === "運転見合わせ" || lb === "運休" || x.suspended || /見合わせ|運休/.test((x.status && x.status.ja) || "") || (x.ranges || []).some(function (r) { return r.kind === "suspended"; });
-    });
+    var severe = infos.filter(rail.suspended);
     var msg;
     if (infos.length) {
       msg = infos.map(function (x) { return l.name + " " + infoLabel(x) + (x.text && x.text.ja ? "：" + x.text.ja : ""); }).join("　　");
@@ -339,19 +817,21 @@
       return a.map(function (p, i) { return '<span class="dir-part">' + esc(p) + (i < a.length - 1 ? "・" : "") + "</span>"; }).join("");
     }
     function delayOf(r) {
-      var v = delays[r.t];
-      if (v === undefined && r.pt) v = delays[r.pt];
+      var v = rail.delay(delays, r);
       return v ? Math.floor(v / 60000) : 0;
     }
     // 公式の分類名（その他 など）を JR東日本アプリ風の表示名にそろえる
     function infoLabel(x) {
-      if (x.label) return x.label; // Yahoo!路線情報の件（サーバー側で分類済み）
-      var st = (x.status && x.status.ja) || "", tx = (x.text && x.text.ja) || "", all = st + " " + tx;
-      if (x.suspended || /見合わせ/.test(all) || (x.ranges || []).some(function (q) { return q.kind === "suspended"; })) return "運転見合わせ";
-      if (/運休/.test(tx) && !/遅れ|遅延/.test(tx)) return "運休";
+      var st = rail.loc(x.status), tx = rail.loc(x.text), all = st + " " + tx;
+      var tier = rail.tier(x);
+      if (tier === "normal") return "平常運転";
+      if (tier === "full") return /運休/.test(all) && !/見合/.test(all) ? "運休" : "運転見合わせ";
+      if (tier === "section") return "運転見合わせ";
       if (/遅れ|遅延/.test(all)) return "遅延";
       if (/再開/.test(all)) return "運転再開";
-      return st || "運行情報";
+      if (x.label && x.label !== "運転見合わせ" && x.label !== "運休") return x.label;
+      if (st && !/見合わせ|運休|休止|停止/.test(st)) return st;
+      return "運行情報";
     }
     // 路線上の駅の位置（index.json の stations の並び順）
     var stOrder = l.stations;
@@ -451,8 +931,11 @@
       for (var i = 0; i < severe.length; i++) {
         var x = severe[i];
         if (!inWindows(x, r)) continue;
-        var lb = infoLabel(x), rgs = (x.ranges || []).filter(function (q) { return (q.from && q.to) || (q.fromName && q.toName); });
-        if (!rgs.length) return { label: lb };
+        var lb = infoLabel(x), rgs = [];
+        if (rail.tier(x) === "full") return { label: lb };
+        if (rail.sectionRanges) rgs = rail.sectionRanges(l, x);
+        else rgs = (x.ranges || []).filter(function (q) { return q.kind === "suspended" && ((q.from && q.to) || (q.fromName && q.toName)); });
+        if (!rgs.length) continue;
         var cut = null, hit = false;
         for (var j = 0; j < rgs.length; j++) {
           var e = rangeEffect(rgs[j], r);
@@ -468,7 +951,7 @@
     function noteOf(r) {
       var dm = r.next && r.m - nowMin > 180 ? 0 : delayOf(r);
       if (dm >= 1) return bt("delayMin", { m: dm });
-      if (severe.length && !(delays[r.t] !== undefined)) {
+      if (severe.length && !(rail.delay(delays, { t: r.t }) !== undefined)) {
         var e = severeEffectFor(r);
         return e ? (e.cut ? bt("toCut", { s: bTrSt(e.cut) }) : bTrSvc(e.label)) : "";
       }
@@ -1240,6 +1723,8 @@
       getIndex: function () { return INDEX; },
       getSel: function () { return { op: sel.op, line: sel.line, st: sel.st, opObj: opObj(), lineObj: lineObj(), stObj: stObj() }; },
       getLive: function () { return live; },
+      setOdptInfoProvider: function (fn) { odptInfoProvider = fn; },
+      refreshServiceInfo: function () { if (INDEX) render(true); },
       getBoardState: function () { return boardState; },
       loadCoords: loadCoords,
       searchStations: searchStations,

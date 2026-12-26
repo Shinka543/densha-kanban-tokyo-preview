@@ -1,5 +1,12 @@
 "use strict";
 (function () {
+  var rail = window.DKT_RAIL;
+  function railIndex() {
+    return state.index || (window.DKT && window.DKT.getIndex && window.DKT.getIndex());
+  }
+  function odptStatusItems() {
+    return rail.expand((state.odpt && state.odpt.statusItems) || [], railIndex(), true);
+  }
   // T-69: lock page zoom; pinch zoom belongs to the map only
   // (viewport maximum-scale/user-scalable + iOS gesturestart guard).
   ["gesturestart", "gesturechange", "gestureend"].forEach(function (ev) {
@@ -1950,19 +1957,12 @@
 
   // ---------- T-63: suspended-line awareness for route recommendations ----------
   function isSuspendedStatusText(st, txt) {
-    var c = (st || "") + " " + (txt || "");
-    if (!c.trim() || isNormalStatusText(st, txt)) return false;
-    if (/運転(を)?見合|運行(を)?見合|運休|見合わせ|suspend/i.test(c)) {
-      // "一部列車に運休" = a few cancelled trains, the line itself is running
-      if (/一部(の)?列車[^。]{0,12}運休|運休[^。]{0,6}一部/.test(c) && !/運転(を)?見合|運行(を)?見合|見合わせ|suspend/i.test(c)) return false;
-      return true;
-    }
-    return false;
+    return rail.suspended({ status: st || "", text: txt || "" });
   }
   function suspendedLinesForRoute(r) {
     var out = [], seen = {};
     if (!r || !r.railLegs) return out;
-    var items = (state.odpt && state.odpt.statusItems) || [];
+    var items = odptStatusItems();
     r.railLegs.forEach(function (leg) {
       var key = leg.op + "|" + leg.line;
       if (seen[key]) return;
@@ -1973,22 +1973,23 @@
         for (var j = 0; j < items.length && !hit; j++) {
           var o = items[j];
           if (!o || !o.rw) continue;
-          var rwKey = String(o.rw).replace("odpt.Railway:", "");
-          if (rws.indexOf(rwKey) < 0) continue;
+          var rwKey = rail.railway(o.rw);
+          if (!rail.has(rws, rwKey)) continue;
           var st = (o.status && (o.status.ja || o.status.en)) || (typeof o.status === "string" ? o.status : "");
           var txt = (o.text && (o.text.ja || o.text.en)) || (typeof o.text === "string" ? o.text : "");
-          if (isSuspendedStatusText(st, txt)) hit = true;
+          if (rail.suspended(o)) hit = true;
         }
       }
       if (!hit) {
         var live = window.DKT && window.DKT.getLive ? window.DKT.getLive() : null;
         if (live && live.info) {
-          for (var i = 0; i < live.info.length && !hit; i++) {
-            var x = live.info[i];
-            if (!x || !x.railway || rws.indexOf(x.railway) < 0) continue;
+          var routeInfos = rail.expand(live.info, railIndex(), false);
+          for (var i = 0; i < routeInfos.length && !hit; i++) {
+            var x = routeInfos[i];
+            if (!x || !x.railway || !rail.has(rws, x.railway)) continue;
             var lst = (x.status && x.status.ja) || x.label || "";
             var ltxt = (x.text && x.text.ja) || "";
-            if (isSuspendedStatusText(lst, ltxt)) hit = true;
+            if (rail.suspended(x)) hit = true;
           }
         }
       }
@@ -2120,23 +2121,21 @@
 
   // ---------- Live Disruption Helper (real ODPT TrainInformation + live service feed + Yahoo) ----------
   function isNormalStatusText(st, txt) {
-    var combined = (st || "") + " " + (txt || "");
-    if (!combined.trim()) return true;
-    return /平常通り|平常運転|通常運転|Normal operation|Operation normal/i.test(combined);
+    return rail.tier({ status: st || "", text: txt || "" }) === "normal";
   }
 
   function odptAbnormalItems() {
-    var items = state.odpt.statusItems || [];
+    var items = odptStatusItems();
     var out = [];
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       if (!it) continue;
       var stJa = (it.status && (it.status.ja || it.status.en)) || (typeof it.status === "string" ? it.status : "");
       var txJa = (it.text && (it.text.ja || it.text.en)) || (typeof it.text === "string" ? it.text : "");
-      if (isNormalStatusText(stJa, txJa)) continue;
+      if (rail.tier(it) === "normal") continue;
       out.push({
         op: (it.op || "").replace("odpt.Operator:", ""),
-        rw: (it.rw || "").replace("odpt.Railway:", ""),
+        rw: rail.railway(it.rw),
         status: stJa || "運行情報あり",
         text: txJa || stJa
       });
@@ -2146,27 +2145,28 @@
 
   function lineDisruption(rws) {
     if (!rws || !rws.length) return null;
-    var odptItems = state.odpt.statusItems || [];
+    var odptItems = odptStatusItems();
     for (var j = 0; j < odptItems.length; j++) {
       var o = odptItems[j];
       if (!o || !o.rw) continue;
-      var rwKey = o.rw.replace("odpt.Railway:", "");
-      if (rws.indexOf(rwKey) >= 0) {
+      var rwKey = rail.railway(o.rw);
+      if (rail.has(rws, rwKey)) {
         var st = (o.status && (o.status.ja || o.status.en)) || (typeof o.status === "string" ? o.status : "");
         var txt = (o.text && (o.text.ja || o.text.en)) || (typeof o.text === "string" ? o.text : "");
-        if (isNormalStatusText(st, txt)) continue;
+        if (rail.tier(o) === "normal") continue;
         return { label: st || "遅延・運行情報", text: txt, source: "ODPT" };
       }
     }
     var live = window.DKT && window.DKT.getLive ? window.DKT.getLive() : null;
     if (!live || !live.info || !live.info.length) return null;
-    for (var i = 0; i < live.info.length; i++) {
-      var x = live.info[i];
+    var liveInfos = rail.expand(live.info, railIndex(), false);
+    for (var i = 0; i < liveInfos.length; i++) {
+      var x = liveInfos[i];
       if (!x || !x.railway) continue;
-      if (rws.indexOf(x.railway) >= 0) {
-        var ltxt = (x.text && x.text.ja) || "";
-        var lst = (x.status && x.status.ja) || x.label || "";
-        if (isNormalStatusText(lst, ltxt)) continue;
+      if (rail.has(rws, x.railway)) {
+        var ltxt = rail.loc(x.text);
+        var lst = rail.loc(x.status) || x.label || "";
+        if (rail.tier(x) === "normal") continue;
         return { label: x.label || lst || "運行情報あり", text: ltxt, source: "DKT" };
       }
     }
@@ -4681,7 +4681,7 @@
 
   function resolveOdptStation(odptId) {
     if (!odptId || !state.coords) return null;
-    var key = odptId.replace(/^odpt.Station:/, "");
+    var key = rail.train(odptId);
     var c = state.coords[key] || state.coords[ODPT_STATION_ALIASES[key]];
     if (!c) {
       var parts = key.split(".");
@@ -4744,7 +4744,8 @@
         if (state.index && state.index.operators) {
           state.index.operators.forEach(function (op) {
             op.lines.forEach(function (ln) {
-              (ln.rws || []).forEach(function (r) {
+              (ln.rws || []).forEach(function (raw) {
+                var r = rail.railway(raw);
                 var ids = ln.stations.map(function (st) { return st.ids && st.ids[0]; });
                 (railSeqCache[r] || (railSeqCache[r] = [])).push(ids);
               });
@@ -4753,7 +4754,7 @@
         }
       } catch (e) {}
     }
-    return railSeqCache[rw] || [];
+    return railSeqCache[rail.railway(rw)] || [];
   }
   function coordOfStationId(id) {
     var c = id && state.coords ? (state.coords[id] || state.coords[ODPT_STATION_ALIASES[id]]) : null;
@@ -4762,8 +4763,8 @@
   // Returns intermediate path points [lng,lat] from A to B along the railway, or null if direct/unknown.
   function trackPathBetween(rw, fromId, toId) {
     if (!rw || !fromId || !toId) return null;
-    var seqs = railSeqFor(rw.replace(/^odpt.Railway:/, ""));
-    var f = fromId.replace(/^odpt.Station:/, ""), tt = toId.replace(/^odpt.Station:/, "");
+    var seqs = railSeqFor(rail.railway(rw));
+    var f = rail.train(fromId), tt = rail.train(toId);
     for (var s = 0; s < seqs.length; s++) {
       var ids = seqs[s];
       var i = ids.indexOf(f), j = ids.indexOf(tt);
@@ -4888,6 +4889,10 @@
           var isDelayed = (typeof t.delay === "number" && t.delay > 0);
           if (isDelayed) delayed++;
           var opShort = (t.op || "").replace(/^odpt.Operator:/, "");
+          if (!t.rw && opShort === "YokohamaMunicipal") {
+            var yrw = rail.railway(t.routeId || t.route_id || "");
+            if (yrw) t.rw = yrw;
+          }
           var color = isDelayed ? "#ffb703" : (ODPT_OP_COLORS[opShort] || "#00f0ff");
 
           var prev = prevMap[t.id];
@@ -4945,7 +4950,7 @@
           }
 
           nextMap[t.id] = {
-            id: t.id, op: opShort, rw: (t.rw || "").replace(/^odpt.Railway:/, ""), color: color, delayed: isDelayed ? 1 : 0,
+            id: t.id, op: opShort, rw: rail.railway(t.rw || t.routeId || t.route_id || ""), color: color, delayed: isDelayed ? 1 : 0,
             fromId: t.from || "", toId: t.to || "", delaySec: (typeof t.delay === "number" ? t.delay : null),
             inTransit: inTransit, startLng: startLng, startLat: startLat,
             targetLng: targetLng, targetLat: targetLat, startMs: now, durMs: durMs,
@@ -4971,6 +4976,71 @@
       });
   }
 
+  function odptDelayByRailway() {
+    var delayByRw = {};
+    odptStatusItems().forEach(function (it) {
+      if (rail.tier(it) === "normal") return;
+      var txt = (rail.loc(it.status) + " " + rail.loc(it.text)).normalize("NFKC");
+      var m = txt.match(/(\d+)\s*(?:〜|~|-|～)\s*(\d+)\s*分/) || txt.match(/(\d+)\s*分(?:程度)?(?:の)?遅/) || txt.match(/約\s*(\d+)\s*分/) || txt.match(/(\d+)\s*min(?:ute)?s?\s*delay/i);
+      if (!m) return;
+      var mins = Math.min(30, parseInt(m[2] || m[1], 10) || 0);
+      var rw = rail.railway(it.rw);
+      if (rw && mins > (delayByRw[rw] || 0)) delayByRw[rw] = mins;
+    });
+    return delayByRw;
+  }
+
+  var odptBoardCache = null;
+  var emptyOdptBoardInfos = [];
+  function odptBoardInfos() {
+    var od = state.odpt;
+    if (!od || !od.statusOk || !od.statusReceivedAt || Date.now() - od.statusReceivedAt > 20 * 60000) return emptyOdptBoardInfos;
+    var items = odptStatusItems();
+    if (odptBoardCache && odptBoardCache.items === items) return odptBoardCache.out;
+    var out = [];
+    items.forEach(function (it) {
+      if (!it || !it.rw || rail.tier(it) === "normal") return;
+      var rw = rail.railway(it.rw);
+      function localized(v) { return typeof v === "string" ? { ja: v } : (v || {}); }
+      out.push({
+        operator: String(it.op || it["odpt:operator"] || "").replace(/^odpt\.Operator:/, "") || rw.split(".")[0],
+        railway: rw, src: "odpt", status: localized(it.status), text: localized(it.text),
+        suspended: !!it.suspended, partial: !!it.partial, ranges: it.ranges || [],
+        operatorWide: !!it.operatorWide
+      });
+    });
+    odptBoardCache = { items: items, out: out };
+    return out;
+  }
+
+  var combinedServiceCache = null;
+  function combinedServiceLive() {
+    var live = mlbFreshLive();
+    var extra = odptBoardInfos();
+    if (!extra.length) return live;
+    var base = live && live.info ? live.info : emptyOdptBoardInfos;
+    var idx = railIndex();
+    var c = combinedServiceCache;
+    if (c && c.live === live && c.base === base && c.len === base.length && c.extra === extra && c.idx === idx) return c.value;
+    var out = rail.expand(base, idx, false).slice();
+    extra.forEach(function (e) {
+      var et = rail.loc(e.text).replace(/[\s　。、，,.]/g, "");
+      var dup = out.some(function (x) {
+        if (!x || !rail.same(x.railway, e.railway)) return false;
+        var xt = rail.loc(x.text).replace(/[\s　。、，,.]/g, "");
+        return !!xt && !!et && (xt === et || xt.indexOf(et) >= 0 || et.indexOf(xt) >= 0) && rail.tier(x) === rail.tier(e);
+      });
+      if (!dup) out.push(e);
+    });
+    var value = Object.assign({}, live || {}, { info: out });
+    combinedServiceCache = { live: live, base: base, len: base.length, extra: extra, idx: idx, value: value };
+    return value;
+  }
+
+  function registerOdptBoardInfos() {
+    if (window.DKT && window.DKT.setOdptInfoProvider) window.DKT.setOdptInfoProvider(odptBoardInfos);
+  }
+
   function fetchOdptStatus() {
     fetch(state.odpt.proxy + "/api/status", { headers: { Accept: "application/json" } })
       .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
@@ -4980,30 +5050,20 @@
         // T-64: per-railway delay minutes parsed from service notices,
         // used to shift timetable-estimated positions behind schedule.
         // Freshness-gated: stale status must not leave a permanent shift.
-        var delayByRw = {};
-        data.items.forEach(function (it) {
-          var txt = ((it.status && (it.status.ja || it.status.en)) || "") + " " + ((it.text && (it.text.ja || it.text.en)) || "");
-          var m = txt.match(/(\d+)\s*(?:〜|~|-)\s*(\d+)\s*分/) || txt.match(/(\d+)\s*分(?:程度)?(?:の)?遅/) || txt.match(/約\s*(\d+)\s*分/) || txt.match(/(\d+)\s*min(?:ute)?s?\s*delay/i);
-          if (!m) return;
-          var mins = Math.min(30, parseInt(m[2] || m[1], 10) || 0);
-          var rw = (it.rw || "").replace(/^odpt.Railway:/, "");
-          if (rw && mins > (delayByRw[rw] || 0)) delayByRw[rw] = mins;
-        });
-        state.odpt.delayByRw = delayByRw;
+        state.odpt.delayByRw = odptDelayByRailway();
         state.odpt.statusReceivedAt = Date.now();
-        refreshSuspendedTrains(true);
         state.odpt.statusUpdatedAt = data.updatedAt || null;
         state.odpt.statusOk = true;
+        registerOdptBoardInfos();
+        refreshSuspendedTrains(true);
+        if (window.DKT && window.DKT.refreshServiceInfo) window.DKT.refreshServiceInfo();
+        if (mapBoardStation && $("mapLedBoard") && !$("mapLedBoard").hidden) renderMapBoardBody();
         updateLiveStatusBadge();
         renderOdptDataCards();
         renderOdptStatusSummary();
         if (!$("drawer").hidden && !$("paneAlt").hidden) renderAltMobility();
         // T-63: re-evaluate route recommendations when live service status changes
-        var suspSig = (state.odpt.statusItems || []).filter(function (o) {
-          var st = (o.status && (o.status.ja || o.status.en)) || (typeof o.status === "string" ? o.status : "");
-          var tx = (o.text && (o.text.ja || o.text.en)) || (typeof o.text === "string" ? o.text : "");
-          return isSuspendedStatusText(st, tx);
-        }).map(function (o) { return o.rw; }).sort().join(",");
+        var suspSig = odptStatusItems().filter(rail.suspended).map(function (o) { return rail.railway(o.rw) + ":" + rail.tier(o); }).sort().join(",");
         if (suspSig !== state.suspSig) {
           state.suspSig = suspSig;
           if (state.graph && !state.activeQuest && !state.stopover) recalcAndRender(false);
@@ -5273,11 +5333,10 @@
 
   // T-45: classify ODPT train information: normal vs delay / suspension / notice
   function odptStatusKind(st, txt) {
-    if (isNormalStatusText(st, txt)) return "normal";
-    var c = (st || "") + " " + (txt || "");
-    if (/見合わせ|運休|運転取りやめ|取りやめ/.test(st || "")) return "suspend";
-    if (/遅延|遅れ/.test(st || "")) return "delay";
-    if (/運転を見合わせ|運休/.test(txt || "") && !/場合|可能性|恐れ|おそれ/.test(txt || "")) return "suspend";
+    var tier = rail.tier({ status: st || "", text: txt || "" });
+    if (tier === "normal") return "normal";
+    if (tier === "section" || tier === "full") return "suspend";
+    if (/遅延|遅れ/.test((st || "") + " " + (txt || ""))) return "delay";
     return "notice";
   }
   var rwNameCache = null;
@@ -5292,10 +5351,10 @@
         }
       } catch (e) {}
     }
-    return rwNameCache[rw] || "";
+    return rwNameCache[rail.railway(rw)] || "";
   }
   function odptAllStatusItems() {
-    var items = state.odpt.statusItems || [];
+    var items = odptStatusItems();
     var out = [];
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
@@ -5303,7 +5362,7 @@
       var stJa = (it.status && (it.status.ja || it.status.en)) || (typeof it.status === "string" ? it.status : "");
       var txJa = (it.text && (it.text.ja || it.text.en)) || (typeof it.text === "string" ? it.text : "");
       var txEn = (it.text && it.text.en) || "";
-      var rw = (it.rw || "").replace("odpt.Railway:", "");
+      var rw = rail.railway(it.rw);
       out.push({ op: (it.op || "").replace("odpt.Operator:", ""), rw: rw, status: stJa, text: txJa, textEn: txEn, kind: odptStatusKind(stJa, txJa) });
     }
     return out;
@@ -5542,12 +5601,12 @@
 
   function hybridDelayMin(hb, patIdx) {
     if (!state.odpt.statusReceivedAt || Date.now() - state.odpt.statusReceivedAt > 180000) return 0;
-    return (state.odpt.delayByRw || {})[(hb.patRw || [])[patIdx]] || 0;
+    return (state.odpt.delayByRw || {})[rail.railway((hb.patRw || [])[patIdx])] || 0;
   }
   function liveRailwaysFresh() {
     if (!state.odpt.lastLiveAt || Date.now() - state.odpt.lastLiveAt > 90000) return null;
     var set = {};
-    Object.keys(state.odpt.trainMap || {}).forEach(function (k) { var rw = state.odpt.trainMap[k].rw; if (rw) set[rw] = true; });
+    Object.keys(state.odpt.trainMap || {}).forEach(function (k) { var rw = rail.railway(state.odpt.trainMap[k].rw); if (rw) set[rw] = true; });
     return set;
   }
 
@@ -5562,7 +5621,7 @@
     return String(n || "").normalize("NFKC").replace(/[〈(][^〉)]*[〉)]/g, "").replace(/\s+/g, "").trim();
   }
   function trainSuspStationId(id) {
-    var key = String(id || "").replace(/^odpt\.Station:/, "");
+    var key = rail.train(id);
     return ODPT_STATION_ALIASES[key] || key;
   }
   function trainSuspLines(idx) {
@@ -5574,7 +5633,7 @@
           var stations = ln.stations || [];
           var ids = Object.create(null), names = Object.create(null);
           stations.forEach(function (st, i) {
-            (st.ids || []).forEach(function (id) { ids[id] = i; if (!idNames[id]) idNames[id] = st.n; });
+            (st.ids || []).forEach(function (rawId) { var id = trainSuspStationId(rawId); ids[id] = i; if (!idNames[id]) idNames[id] = st.n; });
             var full = String(st.n || "").normalize("NFKC");
             var short = trainSuspName(st.n);
             [full, short].forEach(function (n) {
@@ -5584,7 +5643,7 @@
           });
           var entry = { ln: ln, stations: stations, ids: ids, names: names,
             nameList: Object.keys(names).sort(function (a, b) { return b.length - a.length; }) };
-          (ln.rws || []).forEach(function (rw) { if (!lines[rw]) lines[rw] = entry; });
+          (ln.rws || []).forEach(function (raw) { var rw = rail.railway(raw); if (!lines[rw]) lines[rw] = entry; });
         });
       });
     }
@@ -5628,6 +5687,13 @@
         var end = other === 0 ? n : other === n ? 0 : ((n - other) <= other ? n : 0);
         if (a < 0) a = end; else b = end;
       }
+    }
+    if ((a < 0) !== (b < 0) && line.stations.length) {
+      var otherEnd = a < 0 ? b : a;
+      var missName = a < 0 ? q.fromName : q.toName;
+      var missId = a < 0 ? q.from : q.to;
+      var outer = trainSuspOuterEnd(line, otherEnd, String(missName || "").replace(/駅$/, ""), missId, all);
+      if (a < 0) a = outer; else b = outer;
     }
     if (a < 0 || b < 0 || a === b) return null;
     return { lo: Math.min(a, b), hi: Math.max(a, b) };
@@ -5715,28 +5781,173 @@
     return out;
   }
 
-  function trainSuspForInfo(line, x, all) {
-    var structured = (x.ranges || []).filter(function (q) { return q && q.kind === "suspended"; });
-    var ranges = [];
-    structured.forEach(function (q) {
-      var r = trainSuspStructuredRange(line, q, all);
-      if (r) ranges.push(r);
-    });
-    if (ranges.length) return { line: line, all: false, ranges: ranges };
-    var st = (x.status && x.status.ja) || "";
-    var tx = (x.text && x.text.ja) || "";
-    var text = st + "。" + tx;
-    var full = text.split(/[。\n]/).some(function (s) {
-      return /全線/.test(s) && /見合|運休|休止/.test(s) && !/全線[^。]{0,8}(平常|通常運転|再開しました)/.test(s);
-    });
-    if (full) return { line: line, all: true, ranges: [] };
-    ranges = trainSuspParseText(line, text);
-    if (ranges.length) return { line: line, all: false, ranges: ranges };
-    return { line: line, all: true, ranges: [] };
+  // Find which end of a line continues toward a station that is not in this line's list.
+  function trainSuspOuterEnd(line, known, missingName, missingId, all) {
+    var n = line.stations.length - 1;
+    if (n < 0) return -1;
+    var missing = trainSuspName(missingName || "");
+    if (missingId && all.idNames[trainSuspStationId(missingId)]) missing = trainSuspName(all.idNames[trainSuspStationId(missingId)]);
+    var idx = trainSuspLineIndex;
+    var opId = String((line.ln.rws || [""])[0]);
+    opId = rail.railway(opId).split(".")[0];
+
+    // Kominato's displayed line ends at 養老渓谷, before the connecting 上総中野.
+    if (opId === "Kominato" && missing === "上総中野") return n;
+
+    // Search connecting lines for the missing station and see which endpoint connects to them.
+    if (idx && idx.operators && missing) {
+      var candidates = [];
+      idx.operators.forEach(function (o) {
+        (o.lines || []).forEach(function (ln) {
+          if (ln === line.ln) return;
+          var names = (ln.stations || []).map(function (st) { return trainSuspName(st.n); });
+          if (names.indexOf(missing) < 0) return;
+          [0, n].forEach(function (end) {
+            var en = trainSuspName(line.stations[end].n);
+            if (names.indexOf(en) >= 0) candidates.push({ end: end, sameOp: o.id === opId });
+          });
+        });
+      });
+      var own = candidates.filter(function (c) { return c.sameOp; });
+      if (own.length) return own[0].end;
+      if (candidates.length) return candidates[0].end;
+    }
+    if (known === 0) return n;
+    if (known === n) return 0;
+    return (n - known) <= known ? n : 0;
   }
 
+  function trainSuspTextRanges(line, text, all) {
+    var local = line.nameList;
+    if (!line.externalNames) {
+      var ext = Object.create(null);
+      Object.keys(all.idNames).forEach(function (id) {
+        var n = trainSuspName(all.idNames[id]);
+        if (n && line.names[n] === undefined) ext[n] = id;
+      });
+      line.externalNames = ext;
+      line.externalList = Object.keys(ext).sort(function (a, b) { return b.length - a.length; });
+    }
+    var external = line.externalNames;
+    var extList = line.externalList;
+    var explicit = [], causal = [];
+
+    function endpoint(str, left) {
+      var best = null;
+      function scan(list, isLocal) {
+        for (var i = 0; i < list.length; i++) {
+          var name = list[i];
+          if (!name) continue;
+          var variants = left ? [str, str.replace(/駅$/, "").replace(/\s+$/, "")] : [str];
+          for (var v = 0; v < variants.length; v++) {
+            var z = variants[v];
+            var hit = left ? z.slice(-name.length) === name : z.indexOf(name) === 0;
+            if (hit && (!best || name.length > best.name.length)) {
+              best = { name: name, index: isLocal ? line.names[name] : -1, id: isLocal ? "" : external[name] };
+            }
+          }
+        }
+      }
+      scan(local, true);
+      if (!best) scan(extList, false);
+      return best;
+    }
+
+    String(text || "").normalize("NFKC").split(/[。\n]/).forEach(function (sentence) {
+      var re = /[〜～~－\-–—―]|から/g, m, found = [];
+      while ((m = re.exec(sentence))) {
+        var left = sentence.slice(0, m.index).replace(/\s+$/, "");
+        var right = sentence.slice(m.index + m[0].length).replace(/^\s+/, "");
+        var a = endpoint(left, true), b = endpoint(right, false);
+        if (!a || !b) continue;
+        var end = sentence.length - right.length + b.name.length;
+        if (sentence.charAt(end) === "駅") end++;
+        if (m[0] === "から") {
+          if (sentence.slice(end, end + 2) === "まで") end += 2;
+          else if (sentence.charAt(end) === "間") end++;
+          else continue;
+        } else if (sentence.charAt(end) === "間") end++;
+
+        var ai = a.index, bi = b.index;
+        if (ai < 0 && bi < 0) continue;
+        if (ai < 0) ai = trainSuspOuterEnd(line, bi, a.name, a.id, all);
+        if (bi < 0) bi = trainSuspOuterEnd(line, ai, b.name, b.id, all);
+        if (ai < 0 || bi < 0 || ai === bi) continue;
+        found.push({ lo: Math.min(ai, bi), hi: Math.max(ai, bi), start: m.index, end: end });
+      }
+      for (var f = found.length - 1; f >= 0; f--) {
+        var item = found[f], next = found[f + 1];
+        var after = sentence.slice(item.end, next ? next.start : sentence.length);
+        if (next && /^\s*(?:および|及び|ならびに|並びに|と|や|、|,|・)\s*[^、。]*$/.test(after) &&
+            !/影響|発生|運休|見合|運転|遅れ|遅延|休止|停止/.test(after)) {
+          item.type = next.type;
+          continue;
+        }
+        var halt = after.search(/見合|運休|休止|停止/);
+        var cause = after.search(/影響|発生|事故|点検|トラブル/);
+        if (cause >= 0 && /影響|ため|により|によって/.test(after) && (halt < 0 || cause < halt)) {
+          item.type = halt >= 0 ? "causal" : "skip";
+        } else if (halt >= 0) {
+          item.type = /一部(?:の)?(?:列車|電車|便)/.test(after) && !/見合/.test(after) ? "skip" : "explicit";
+        } else {
+          item.type = "skip";
+        }
+      }
+      found.forEach(function (item) {
+        var r = { lo: item.lo, hi: item.hi };
+        if (item.type === "explicit") explicit.push(r);
+        else if (item.type === "causal") causal.push(r);
+      });
+    });
+    return { explicit: explicit, causal: causal };
+  }
+
+  var trainSuspInfoCache = typeof WeakMap === "function" ? new WeakMap() : null;
+  function trainSuspForInfo(line, x, all) {
+    if (!trainSuspInfoCache || !x || typeof x !== "object") return computeTrainSuspForInfo(line, x, all);
+    var key = rail.tier(x) + "|" + rail.loc(x.status) + "|" + rail.loc(x.text) + "|" + JSON.stringify(x.ranges || []);
+    var byLine = trainSuspInfoCache.get(x);
+    if (!byLine) { byLine = new WeakMap(); trainSuspInfoCache.set(x, byLine); }
+    var cached = byLine.get(line);
+    if (cached && cached.key === key) return cached.value;
+    var value = computeTrainSuspForInfo(line, x, all);
+    byLine.set(line, { key: key, value: value });
+    return value;
+  }
+  function computeTrainSuspForInfo(line, x, all) {
+    var tier = rail.tier(x);
+    if (tier === "full") return { line: line, all: true, ranges: [] };
+    if (tier !== "section") return { line: line, all: false, ranges: [] };
+    var text = rail.loc(x.status) + "。" + rail.loc(x.text);
+    var parsed = trainSuspTextRanges(line, text, all);
+    if (parsed.explicit.length) return { line: line, all: false, ranges: parsed.explicit };
+
+    // Isumi reports the incident section in the text, while its structured range
+    // covers the entire line. Use the section stated in the notice in that case.
+    var structured = [];
+    (x.ranges || []).forEach(function (q) {
+      if (!q || q.kind !== "suspended") return;
+      var r = trainSuspStructuredRange(line, q, all);
+      if (r) structured.push(r);
+    });
+    if (parsed.causal.length) return { line: line, all: false, ranges: parsed.causal };
+    if (structured.length) return { line: line, all: false, ranges: structured };
+    // A section notice whose endpoints cannot be resolved must not hide the whole line.
+    return { line: line, all: false, ranges: [] };
+  }
+
+  rail.sectionRanges = function (ln, x) {
+    var all = trainSuspLines(railIndex());
+    var line = null;
+    (ln.rws || []).some(function (rw) { line = all.lines[rail.railway(rw)]; return !!line; });
+    if (!line) return [];
+    return trainSuspForInfo(line, x, all).ranges.map(function (q) {
+      return { fromName: line.stations[q.lo].n, toName: line.stations[q.hi].n, kind: "suspended" };
+    });
+  };
+
   function getTrainSuspensions() {
-    var live = mlbFreshLive();
+    var live = combinedServiceLive();
     var idx = state.index || (window.DKT && window.DKT.getIndex && window.DKT.getIndex());
     var info = live && live.info ? live.info : null;
     var c = trainSuspCache;
@@ -5744,14 +5955,17 @@
     var byRw = Object.create(null), any = false;
     var all = trainSuspLines(idx);
     if (info && idx) {
-      var suspended = info.filter(mlbIsSuspendedInfo);
+      var suspended = rail.expand(info, idx, false).filter(mlbIsSuspendedInfo);
       if (suspended.length) {
         Object.keys(all.lines).forEach(function (rw) {
           var line = all.lines[rw];
           var rws = line.ln.rws || [];
           var list = [];
           suspended.forEach(function (x) {
-            if (rws.indexOf(x.railway) >= 0) list.push(trainSuspForInfo(line, x, all));
+            if (rail.has(rws, x.railway)) {
+              var result = trainSuspForInfo(line, x, all);
+              if (result.all || result.ranges.length) list.push(result);
+            }
           });
           if (list.length) {
             byRw[rw] = { line: line, all: list.some(function (s) { return s.all; }), list: list };
@@ -5813,7 +6027,7 @@
     susp = susp || getTrainSuspensions();
     if (!susp.any || !run) return false;
     var hb = state.odpt.hybrid;
-    var rw = (hb.patRw || [])[run[2]] || "";
+    var rw = rail.railway((hb.patRw || [])[run[2]] || "");
     var s = susp.byRw[rw];
     if (!s) return false;
     if (s.all) return true;
@@ -5825,7 +6039,7 @@
   function liveTrainSuspended(rec, susp) {
     susp = susp || getTrainSuspensions();
     if (!susp.any || !rec) return false;
-    var rw = String(rec.rw || "").replace(/^odpt\.Railway:/, "");
+    var rw = rail.railway(rec.rw || "");
     if (!rw && rec.fromId) rw = trainSuspStationId(rec.fromId).split(".").slice(0, 2).join(".");
     var s = susp.byRw[rw];
     if (!s) return false;
@@ -5884,11 +6098,11 @@
     var liveRw = liveRailwaysFresh();
     var susp = getTrainSuspensions();
     for (var i = 0; i < runs.length; i++) {
-      var runSusp = susp.any ? susp.byRw[(hb.patRw || [])[runs[i][2]]] : null;
+      var runSusp = susp.any ? susp.byRw[rail.railway((hb.patRw || [])[runs[i][2]])] : null;
       if (runSusp && runSusp.all) continue;
       // T-64: railways with fresh live dots (e.g. Toei after proxy update)
       // drop their estimates; lines without live coverage keep estimates.
-      if (liveRw && liveRw[(hb.patRw || [])[runs[i][2]]]) continue;
+      if (liveRw && liveRw[rail.railway((hb.patRw || [])[runs[i][2]])]) continue;
       var r = runs[i]; // [opIdx, t0, patIdx]
       var t0 = r[1], dur = hb.patDur[r[2]];
       var m = nowMin;
@@ -5962,7 +6176,7 @@
           for (var i = 1; i < pat.length; i += 2) tot += pat[i];
           return tot;
         });
-        hb.patRw = d.p.map(function (pat) { var sid = d.st[pat[0]] || ""; var parts = sid.split("."); return parts.slice(0, 2).join("."); });
+        hb.patRw = d.p.map(function (pat) { var sid = rail.train(d.st[pat[0]] || ""); var parts = sid.split("."); return rail.railway(parts.slice(0, 2).join(".")); });
         var todayCal = jstTimeInfo().cal;
         var trimmedCal = {};
         trimmedCal[todayCal] = (d.c && d.c[todayCal]) || [];
@@ -6784,8 +6998,8 @@
     if (r.next && r.m - nowMins > 180) return 0;
     var live = window.DKT && window.DKT.getLive && window.DKT.getLive();
     if (!live || !live.at || live.err || Date.now() - live.at > 20 * 60000) return 0;
-    var v = (live.delays || {})[r.t];
-    if (v === undefined && r.pt) v = (live.delays || {})[r.pt];
+    if (live.delayAt !== undefined && (!live.delayAt || Date.now() - live.delayAt > 20 * 60000)) return 0;
+    var v = rail.delay(live.delays || {}, r);
     return v ? Math.floor(v / 60000) : 0;
   }
 
@@ -6797,41 +7011,54 @@
     return live;
   }
   function mlbLineInfos(m) {
-    var live = mlbFreshLive();
+    var live = combinedServiceLive();
     if (!live) return [];
-    var idx = state.index || (window.DKT && window.DKT.getIndex && window.DKT.getIndex());
+    var idx = railIndex();
     var rws = [];
     if (idx) idx.operators.forEach(function (o) {
       if (o.id !== m.op) return;
       o.lines.forEach(function (ln) { if (ln.name === m.line) rws = ln.rws || []; });
     });
     if (!rws.length) return [];
-    return live.info.filter(function (x) { return x && rws.indexOf(x.railway) >= 0; });
+    return rail.expand(live.info, idx, false).filter(function (x) {
+      return x && rail.has(rws, x.railway) && rail.tier(x) !== "normal";
+    });
   }
-  // Per-train status when there is no per-train delay in minutes:
-  //  - cancel: the line (or a section) is suspended / cancelled, and the notice
-  //    is not about only some trains (一部) — same idea as the big board.
-  //  - delay: the notice reports delays but no minute figure is known.
-  //  - info: other notices (e.g. through-service suspended).
+  // Per-train status when there is no per-train delay in minutes.
+  // Full suspensions cancel the train; section suspensions affect only that section.
   function mlbIsSuspendedInfo(x) {
-    if (!x) return false;
-    var st = (x.status && x.status.ja) || "";
-    var tx = (x.text && x.text.ja) || "";
-    var ranges = x.ranges || [];
-    var suspRange = ranges.some(function (q) { return q && q.kind === "suspended"; });
-    var partial = !!x.partial || /一部/.test(tx);
-    if (x.src === "yahoo") return !x.partial && (x.label === "運転見合わせ" || x.label === "運休");
-    return !!(!partial && (x.suspended || suspRange || /運転見合わせ|運休/.test(st) || (/運転を見合わせ|運休/.test(tx) && !/場合|可能性|恐れ|おそれ/.test(tx))));
+    return rail.suspended(x);
   }
-  function mlbServiceStatus(r, infos) {
+  function mlbSectionAffects(x, r, m) {
+    if (!m) return true;
+    var all = trainSuspLines(railIndex());
+    var line = all.lines[rail.railway(x.railway)];
+    if (!line) return true;
+    var result = trainSuspForInfo(line, x, all);
+    if (result.all) return true;
+    var current = line.names[trainSuspName(m.boardSt || m.name)];
+    var dest = line.names[trainSuspName(r && r.dest)];
+    if (current === undefined) return false;
+    return result.ranges.some(function (q) {
+      if (current > q.lo && current < q.hi) return true;
+      if (dest === undefined || dest === current) return false;
+      return Math.max(current, dest) > q.lo && Math.min(current, dest) < q.hi;
+    });
+  }
+  function mlbServiceStatus(r, infos, m) {
     if (!infos || !infos.length) return null;
     var delay = false, info = false;
     for (var i = 0; i < infos.length; i++) {
       var x = infos[i];
-      var st = (x.status && x.status.ja) || "";
-      var tx = (x.text && x.text.ja) || "";
-      var all = st + " " + tx;
-      if (mlbIsSuspendedInfo(x)) return { kind: "cancel", text: t("mlbCanceled") };
+      var tier = rail.tier(x);
+      if (tier === "normal") continue;
+      var all = rail.loc(x.status) + " " + rail.loc(x.text);
+      if (tier === "full") return { kind: "cancel", text: t("mlbCanceled") };
+      if (tier === "section") {
+        if (mlbSectionAffects(x, r, m || mapBoardStation)) return { kind: "cancel", text: t("mlbCanceled") };
+        info = true;
+        continue;
+      }
       if (/遅延|遅れ/.test(all)) delay = true; else info = true;
     }
     if (delay) return { kind: "delay", text: t("mlbDelayed") };
@@ -6912,7 +7139,7 @@
           // train has a status, a short status line (bottom). No parentheses.
           // Delayed trains show the delay-adjusted expected time (same as the big board).
           var dm = mlbDelayOf(r, nowMins);
-          var st = dm >= 1 ? { kind: "delay", text: t("mlbDelayMin", { m: dm }) } : mlbServiceStatus(r, lineInfos);
+          var st = dm >= 1 ? { kind: "delay", text: t("mlbDelayMin", { m: dm }) } : mlbServiceStatus(r, lineInfos, m);
           var kind = st ? st.kind : "";
           var timeTxt = fmtHM(kind === "delay" && dm >= 1 ? r.m + dm : r.m);
           var timeCls = "mlb-time" + (kind === "delay" ? " is-delay" : kind === "cancel" ? " is-cancel" : kind === "info" ? " is-info" : "");
@@ -8397,6 +8624,8 @@
   function bootWithIndex(idx) {
     if (state.index) return;
     state.index = idx;
+    registerOdptBoardInfos();
+    if (state.odpt.statusOk) state.odpt.delayByRw = odptDelayByRailway();
     var sel = window.DKT && window.DKT.getSel ? window.DKT.getSel() : null;
     if (sel && sel.st) {
       state.origin = { name: sel.st, op: sel.op, line: sel.line };
@@ -9280,7 +9509,7 @@
     tapRwLines = {};
     state.index.operators.forEach(function (op) {
       (op.lines || []).forEach(function (ln) {
-        (ln.rws || []).forEach(function (r) { if (!tapRwLines[r]) tapRwLines[r] = { op: op.id, line: ln.name, color: ln.color || "" }; });
+        (ln.rws || []).forEach(function (raw) { var r = rail.railway(raw); if (!tapRwLines[r]) tapRwLines[r] = { op: op.id, line: ln.name, color: ln.color || "" }; });
         (ln.stations || []).forEach(function (st) {
           (st.ids || []).forEach(function (id) { if (!tapStationNames[id]) tapStationNames[id] = st.n; });
         });
@@ -9297,7 +9526,7 @@
   function tapLineForRw(rw) {
     tapBuildIndexes();
     if (!rw || !tapRwLines) return null;
-    return tapRwLines[String(rw).replace(/^odpt\.Railway:/, "")] || null;
+    return tapRwLines[rail.railway(rw)] || null;
   }
 
   // ---- resolve the tapped train from its feature id ----
@@ -9336,7 +9565,7 @@
   var tapLiveStationData = Object.create(null);
 
   function tapNormStation(id) {
-    var key = String(id || "").replace(/^odpt\.Station:/, "");
+    var key = rail.train(id);
     return ODPT_STATION_ALIASES[key] || key;
   }
   function tapLiveDiff(a, b) {
@@ -9435,8 +9664,8 @@
     // Delayed trains may have been scheduled well before now.
     var rows = tapLiveStationRows(toFile, nowMin - delay);
     var prev = tapLiveStationRows(fromFile, nowMin - delay);
-    var liveIds = [String(rec.id || "").replace(/^odpt\.Train:/, "")];
-    if (rec.trainNumber) liveIds.push(rw + "." + rec.trainNumber);
+    var liveIds = [rail.train(rec.id || "")];
+    if (rec.trainNumber) liveIds.push(rail.train(rw + "." + rec.trainNumber));
     var prevByTrain = Object.create(null);
     prev.forEach(function (r) {
       if (r.t) (prevByTrain[r.t] || (prevByTrain[r.t] = [])).push(r);
@@ -9460,7 +9689,7 @@
     if (!hasDirection && idx && from) {
       idx.operators.forEach(function (o) {
         (o.lines || []).forEach(function (ln) {
-          if (line || (ln.rws || []).indexOf(rw) < 0) return;
+          if (line || !rail.has(ln.rws || [], rw)) return;
           var a = -1, b = -1;
           (ln.stations || []).forEach(function (st, i) {
             (st.ids || []).forEach(function (id) {
@@ -9485,10 +9714,11 @@
 
     var chooser = tapLiveChooser(nowMin, delay);
     rows.forEach(function (r) {
-      var trainRw = String(r.t || "").split(".").slice(0, 2).join(".");
-      var toRw = to.split(".").slice(0, 2).join(".");
+      var trainRw = rail.railway(rail.train(r.t || "").split(".").slice(0, 2).join("."));
+      var toRw = rail.railway(rail.train(to).split(".").slice(0, 2).join("."));
+      rw = rail.railway(rw);
       if (rw && rw !== toRw && trainRw && trainRw !== rw) return;
-      var exact = (r.t && liveIds.indexOf(r.t) >= 0) || (r.pt && liveIds.indexOf(r.pt) >= 0);
+      var exact = (r.t && liveIds.indexOf(rail.train(r.t)) >= 0) || (r.pt && liveIds.indexOf(rail.train(r.pt)) >= 0);
       var matched = hasDirection ? !!directions[r.dir] : (line ? destinationMatches(r) : !from);
       if (exact && hasDirection && !directions[r.dir] && reverseDirections[r.dir]) exact = false;
       if (exact || matched) chooser.add(r.m, !!exact);
@@ -9498,8 +9728,8 @@
   function tapLiveNextArrival(rec) {
     if (!rec || !rec.inTransit || !rec.toId) return null;
     var from = tapNormStation(rec.fromId), to = tapNormStation(rec.toId);
-    var rw = String(rec.rw || "").replace(/^odpt\.Railway:/, "");
-    if (!rw) rw = to.split(".").slice(0, 2).join(".");
+    var rw = rail.railway(rec.rw || "");
+    if (!rw) rw = rail.railway(rail.train(to).split(".").slice(0, 2).join("."));
     var ti = jstTimeInfo();
     var delay = Math.round((rec.delaySec || 0) / 60);
     var hb = state.odpt.hybrid;
@@ -9511,7 +9741,7 @@
       for (var i = 0; i < entries.length; i++) {
         var e = entries[i], p = e[0], at = e[1], pat = hb.pats[p];
         var patRw = (hb.patRw || [])[p] || "";
-        if (patRw !== rw) continue;
+        if (!rail.same(patRw, rw)) continue;
         var chooser = null;
         if (!from || ix.names[pat[at - 2]] === from) chooser = exact;
         else {
