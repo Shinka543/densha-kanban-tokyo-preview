@@ -2460,7 +2460,7 @@
     // opening/closing the drawer. Tapping another station just swaps the
     // panel content; tapping empty map closes it. GPS approach uses the
     // same panel (auto), so the two do not fight.
-    // Guards: zoom >= 11 (below that station dots are too dense to tap
+    // Guards: zoom >= 10 (below that station dots are too dense to tap
     // reliably), and clicks that hit another interactive layer (bus stop,
     // toilet, TIC, bike, plane) belong to that layer's own handler.
     if (!map._dktStationTapBound) {
@@ -2474,8 +2474,8 @@
       var STATION_LAYERS = ["station-mini-labels", "station-mini-icons",
         "route-nodes-core", "station-bg-dots"];
       map.on("click", function (e) {
-        // Station icons tappable only at zoom >= 11.
-        if (map.getZoom() < 11) return;
+        // Station icons tappable only at zoom >= 10.
+        if (map.getZoom() < 10) return;
         var tol = 14; // px touch tolerance around the tap point
         var box = [[e.point.x - tol, e.point.y - tol], [e.point.x + tol, e.point.y + tol]];
         var others = OTHER_LAYERS.filter(function (id) { return map.getLayer(id) && vehicleLayerTapEnabled(map, id); });
@@ -10292,7 +10292,7 @@
       if (!layers.length) { if (tapSel) closeTapCard(); return; }
       // T-74: a tap near a station dot that is not on the train dot itself
       // belongs to the station (the glow halo must not steal it).
-      if (map.getZoom() >= 11) {
+      if (map.getZoom() >= 10) {
         var stLayers = ["station-bg-dots", "station-mini-icons", "station-mini-labels", "route-nodes-core"].filter(function (id) { return map.getLayer(id); });
         var stHit = [];
         if (stLayers.length) { try { stHit = map.queryRenderedFeatures(box, { layers: stLayers }); } catch (err) { stHit = []; } }
