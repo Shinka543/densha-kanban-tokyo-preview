@@ -1014,6 +1014,7 @@ function busStopLabel(ja, en) {
       if (mapRef.getLayer(ly)) mapRef.setLayoutProperty(ly, "visibility", vis);
     });
     if (busState.on) {
+      if (currentStationLang() !== "ja") loadPlaceI18n();
       loadKantoStops().catch(function () {});
       fetchToeiBuses(false).then(function () {
         updateBusSource();
@@ -1302,6 +1303,7 @@ function busStopLabel(ja, en) {
       if (mapRef.getLayer(ly)) mapRef.setLayoutProperty(ly, "visibility", vis);
     });
     if (bikeState.on) {
+      if (currentStationLang() !== "ja") loadPlaceI18n();
       loadBikes(false).then(function () {
         updateBikeSource();
         renderAltLastMile();
@@ -1443,7 +1445,10 @@ function busStopLabel(ja, en) {
     }
   }
 
+  var altEverOpened = false;
   function onAltOpened() {
+    altEverOpened = true;
+    if (currentStationLang() !== "ja") loadPlaceI18n();
     renderAltLastMile();
     fetchToeiBuses(false).then(renderAltLastMile).catch(renderAltLastMile);
     loadBikes(false).then(renderAltLastMile).catch(renderAltLastMile);
@@ -1484,7 +1489,6 @@ function busStopLabel(ja, en) {
       try { fn(); } catch (e) { if (window.console) console.warn("[lastmile] setup failed", e); }
     });
     updateToggleButtons();
-    loadPlaceI18n();
     // T-62: apply toggles the user flipped before the map was ready.
     if (busState.on) setBusLayer(true);
     if (bikeState.on) setBikeLayer(true);
@@ -1530,6 +1534,7 @@ function busStopLabel(ja, en) {
     onAltOpened: onAltOpened,
     renderAltLastMile: renderAltLastMile,
     refreshLanguage: function () {
+      if (currentStationLang() !== "ja" && (busState.on || bikeState.on || altEverOpened)) loadPlaceI18n();
       updateToggleButtons();
       renderAltLastMile();
       refreshBusStopLabels();

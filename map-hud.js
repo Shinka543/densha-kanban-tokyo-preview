@@ -1993,10 +1993,19 @@
       setupMapLayers();
       renderTouristSpots();
       renderTicMarkers();
-      loadKantoTics();
       recalcAndRender(true);
       setupHanedaRadarLayer(map);
       setupAirportMarkers(map);
+      map.on("movestart", function () { state.mapMoving = true; });
+      map.on("moveend", function () { state.mapMoving = false; });
+      map.once("render", function () { if (window.DKT_HIDE_SPLASH) window.DKT_HIDE_SPLASH(); });
+      setTimeout(function () { if (window.DKT_HIDE_SPLASH) window.DKT_HIDE_SPLASH(); }, 450);
+      requestAnimationFrame(function () {
+        setTimeout(function () {
+          startOdptPolling();
+          loadPathwaysData();
+        }, 400);
+      });
       if (window.DKT_LASTMILE && window.DKT_LASTMILE.init) {
         window.DKT_LASTMILE.init(map, function () {
           if (gps && gps.on && gps.pos) return { lat: gps.pos.lat, lng: gps.pos.lng, kind: "gps" };
@@ -2803,7 +2812,7 @@
   function setupToiletLayers() {
     var map = state.map;
     if (!map || toilets.layersReady) return;
-    map.addSource("kanto-toilets-src", { type: "geojson", data: toiletGeoJson(), cluster: true, clusterMaxZoom: 14, clusterRadius: 46 });
+    map.addSource("kanto-toilets-src", { type: "geojson", data: toiletGeoJson(), cluster: true, clusterMaxZoom: 15, clusterRadius: 46 });
     map.addLayer({
       id: "toilet-clusters", type: "circle", source: "kanto-toilets-src", minzoom: 14.0, filter: ["has", "point_count"],
       paint: {
@@ -2825,7 +2834,7 @@
     }
     map.addLayer({
       id: "toilet-points", type: "symbol", source: "kanto-toilets-src", minzoom: 14.0, filter: ["!", ["has", "point_count"]],
-      layout: { "icon-image": ["case", ["==", ["get", "w"], 1], "toilet-pin-access", "toilet-pin"], "icon-size": ["interpolate", ["linear"], ["zoom"], 12, 0.55, 15, 0.8, 18, 1], "icon-allow-overlap": true, "icon-ignore-placement": true }
+      layout: { "icon-image": ["case", ["==", ["get", "w"], 1], "toilet-pin-access", "toilet-pin"], "icon-size": ["interpolate", ["linear"], ["zoom"], 12, 0.55, 15, 0.8, 18, 1], "icon-allow-overlap": false, "icon-padding": 2 }
     });
     toilets.layersReady = true;
     keepToiletsBelowTransit();
@@ -3432,6 +3441,8 @@
   }
 
   function loadKantoTics() {
+    if (state.kantoTics || state.kantoTicsLoading) return;
+    state.kantoTicsLoading = true;
     loadPathwaysData(); fetch("data/tic-i18n.json?v=20261225p").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) TIC_I18N = d; }).catch(function () {}).then(function () { return fetch("data/kanto-tics.json"); })
       .then(function (r) { if (!r.ok) throw new Error("http_" + r.status); return r.json(); })
       .then(function (d) {
@@ -3522,6 +3533,7 @@
 
   function openSpotCard(spot) {
     if (lfDrawer && !lfDrawer.hidden) lfDrawer.hidden = true; // T-63b: keep list drawer from covering detail cards
+    if (!state.kantoTics && !state.kantoTicsLoading) loadKantoTics();
     $("spotCard").dataset.kind = "spot";
     $("spotCard").dataset.spotId = spot.id || "";
     delete $("spotCard").dataset.ticId;
@@ -4213,14 +4225,26 @@
         detours.forEach(function (it) {
           var row = document.createElement("div");
           row.className = "sr-item";
+          row.setAttribute("role", "button");
+          row.setAttribute("tabindex", "0");
           var dTxt = it.dist >= 1000 ? (it.dist / 1000).toFixed(1) + "km" : it.dist + "m";
           row.innerHTML =
             '<div class="sr-info">' +
-              '<div class="sr-name">' + escHtml(spotName(it.spot)) +  + '</div>' +
+              '<div class="sr-name">' + escHtml(spotName(it.spot)) + '<span class="sr-cue" aria-hidden="true">›</span></div>' +
               '<div class="sr-meta">' + escHtml(t("stopoverNear", { st: trSt(it.spot.near, it.spot.nearEn), d: dTxt })) + '</div>' +
             '</div>' +
             '<button type="button" class="sr-add-btn">' + escHtml(t("stopoverAdd")) + '</button>';
-          row.querySelector(".sr-add-btn").addEventListener("click", function () {
+          row.addEventListener("click", function () {
+            openSpotCard(it.spot);
+          });
+          row.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              openSpotCard(it.spot);
+            }
+          });
+          row.querySelector(".sr-add-btn").addEventListener("click", function (ev) {
+            ev.stopPropagation();
             state.stopover = it.spot;
             recalcAndRender(true);
           });
@@ -5359,9 +5383,10 @@
   function startTrainAnimation() {
     if (state.animFrame) cancelAnimationFrame(state.animFrame);
     var lastPaint = 0;
+    var hadFeats = false;
 
     function tick(now) {
-      if (state.mapReady && !document.hidden && state.map && now - lastPaint >= 33) {
+      if (state.mapReady && !document.hidden && !state.mapMoving && state.map && now - lastPaint >= 66) {
         lastPaint = now;
         var feats = [];
         var tSec = now / 1000;
@@ -5415,8 +5440,11 @@
           }
         }
 
-        var src = state.map.getSource("trains-src");
-        if (src) src.setData({ type: "FeatureCollection", features: feats });
+        if (feats.length || hadFeats) {
+          hadFeats = feats.length > 0;
+          var src = state.map.getSource("trains-src");
+          if (src) src.setData({ type: "FeatureCollection", features: feats });
+        }
       }
       state.animFrame = requestAnimationFrame(tick);
     }
@@ -7161,6 +7189,7 @@
         state.showTics = !state.showTics;
         $("btnTics").classList.toggle("on", state.showTics);
         $("btnTics").setAttribute("aria-pressed", state.showTics ? "true" : "false");
+        if (state.showTics && !state.kantoTics) loadKantoTics();
         renderTicMarkers();
         if (window.DKT_LAYER_FEEDBACK) window.DKT_LAYER_FEEDBACK.show("tics", state.showTics);
       });
@@ -7225,7 +7254,11 @@
     (function () {
       var grip = $("routePanelGrip"), panel = $("routePanel");
       if (!grip || !panel) return;
-      var y0 = null, moved = false;
+      var y0 = null, moved = false, lastUpMs = 0;
+      function collapsePanel() {
+        panel.classList.remove("expanded");
+        panel.classList.remove("open");
+      }
       grip.addEventListener("pointerdown", function (ev) { y0 = ev.clientY; moved = false; try { grip.setPointerCapture(ev.pointerId); } catch (e) {} });
       grip.addEventListener("pointermove", function (ev) {
         if (y0 === null) return;
@@ -7233,8 +7266,21 @@
         if (dy < -24) { panel.classList.add("expanded"); moved = true; y0 = null; }
         else if (dy > 24) { moved = true; y0 = null; if (panel.classList.contains("expanded")) panel.classList.remove("expanded"); else panel.classList.remove("open"); }
       });
-      grip.addEventListener("pointerup", function () { if (y0 !== null && !moved) panel.classList.toggle("expanded"); y0 = null; });
+      grip.addEventListener("pointerup", function () {
+        if (y0 !== null && !moved) {
+          lastUpMs = Date.now();
+          collapsePanel();
+        }
+        y0 = null;
+      });
       grip.addEventListener("pointercancel", function () { y0 = null; });
+      grip.addEventListener("click", function () {
+        if (Date.now() - lastUpMs < 400 || moved) return;
+        collapsePanel();
+      });
+      grip.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); collapsePanel(); }
+      });
     })();
 
     $("btnOrigin").addEventListener("click", function () { openPicker("origin"); });
@@ -7280,6 +7326,12 @@
     $("btnAlt").addEventListener("click", function () { openDrawer("alt"); });
     $("drawerClose").addEventListener("click", closeDrawer);
     $("drawerBackdrop").addEventListener("click", closeDrawer);
+    if ($("drawerHandle")) {
+      $("drawerHandle").addEventListener("click", closeDrawer);
+      $("drawerHandle").addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); closeDrawer(); }
+      });
+    }
     $("tabBoard").addEventListener("click", function () { switchDrawerTab("board"); });
     $("tabAlt").addEventListener("click", function () { switchDrawerTab("alt"); });
     if ($("tabData")) $("tabData").addEventListener("click", function () { switchDrawerTab("data"); });
@@ -7375,7 +7427,7 @@
       state.graph = buildGraph(idx, coords);
       try { recalcAndRender(false); } catch (e) {}
       initMap();
-      startOdptPolling();
+      setTimeout(function () { if (!state.odpt.pollStarted) startOdptPolling(); }, 4500);
     });
   }
 

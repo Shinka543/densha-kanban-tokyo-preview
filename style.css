@@ -235,7 +235,7 @@ button{font-family:inherit;color:inherit}
 
 /* ===== Tourist Spot Floating Info Card ===== */
 .spot-card{
-  position:absolute;z-index:32;right:14px;bottom:142px;width:min(310px,calc(100vw - 24px));
+  position:absolute;z-index:37;right:14px;bottom:142px;width:min(310px,calc(100vw - 24px));
   padding:14px 15px;border-radius:12px;
   background:linear-gradient(180deg,rgba(14,22,44,.95),rgba(6,12,28,.96));
   border:1px solid rgba(255,196,46,.65);
@@ -596,9 +596,12 @@ button{font-family:inherit;color:inherit}
 .sr-sub{font-size:10px;color:var(--muted)}
 .sr-item{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:7px 9px;border-radius:8px;margin-bottom:6px;
+  padding:7px 9px;border-radius:8px;margin-bottom:6px;cursor:pointer;
   background:rgba(12,24,52,.82);border:1px solid rgba(255,196,46,.28);
+  transition:border-color .16s ease,background .16s ease;
 }
+.sr-item:hover,.sr-item:active{border-color:rgba(0,240,255,.68);background:rgba(16,36,74,.92)}
+.sr-name .sr-cue{display:inline-block;margin-left:5px;font-size:13px;font-weight:700;color:rgba(0,240,255,.82)}
 .sr-info{min-width:0}
 .sr-name{font-size:12px;font-weight:800;color:#fff7e0}
 .sr-name span{display:block;font-size:10px;font-weight:600;color:#ffd166}
@@ -1611,8 +1614,8 @@ button{font-family:inherit;color:inherit}
 @media (max-width:899px){
   .hud-modes{flex-wrap:wrap !important;overflow-x:visible !important;justify-content:center !important;row-gap:5px}
   .hud-modes .mode-tab{flex:0 0 auto;white-space:nowrap}
-  .rp-grip{display:flex;justify-content:center;align-items:center;height:18px;margin:-4px 0 -4px;flex:none;touch-action:none;cursor:grab}
-  .rp-grip span{display:block;width:44px;height:5px;border-radius:999px;background:rgba(160,200,255,.55)}
+  .rp-grip{display:flex;justify-content:center;align-items:center;height:30px;margin:-6px 0 -2px;flex:none;touch-action:none;cursor:pointer}
+  .rp-grip span{display:block;width:46px;height:5px;border-radius:999px;background:rgba(160,200,255,.62)}
   .route-panel{
     background:#0a1224 !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
     left:8px;right:8px;width:auto;
@@ -1628,8 +1631,9 @@ button{font-family:inherit;color:inherit}
   .route-panel::-webkit-scrollbar-thumb{background:rgba(0,240,255,.55);border-radius:4px}
   .spot-card{background:#0a1224 !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
   .drawer{background:#08132b !important}
-  .drawer-handle{display:block;width:44px;height:5px;border-radius:999px;background:rgba(160,200,255,.55);position:absolute;left:50%;top:5px;transform:translateX(-50%)}
-  .drawer-handle-row{position:relative;padding-top:16px}
+  .drawer-handle{display:flex;align-items:center;justify-content:center;width:110px;height:28px;position:absolute;left:50%;top:0;transform:translateX(-50%);cursor:pointer;background:transparent;z-index:2}
+  .drawer-handle::after{content:"";display:block;width:46px;height:5px;border-radius:999px;background:rgba(160,200,255,.62)}
+  .drawer-handle-row{position:relative;padding-top:24px}
 }
 @media (max-width:899px){
   .route-panel:not(.open){transform:translateY(calc(100% + var(--hud-bottom-h, 240px) + 40px));visibility:hidden;transition:transform .24s ease,visibility 0s linear .24s}
@@ -2042,8 +2046,9 @@ body.walk-mode .od-lbl{display:none}
 .walk-card.walk-sheet{display:flex;flex-direction:column;padding:7px 10px 8px;overflow:hidden;box-sizing:border-box;transition:height .18s ease}
 /* T-55: .walk-sheet{display:flex} above tied .walk-card[hidden] on specificity and came later, so a closed card stayed visible. */
 .walk-card.walk-sheet[hidden],.walk-card[hidden]{display:none!important}
-.walk-card.walk-sheet .walk-grab{display:none;width:38px;height:4px;border-radius:99px;background:rgba(148,163,184,.75);margin:0 auto 5px;flex:0 0 auto;cursor:pointer}
-.walk-card.walk-sheet.is-expanded .walk-grab{display:block}
+.walk-card.walk-sheet .walk-grab{display:none;width:100%;height:26px;margin:-4px 0 2px;flex:0 0 auto;cursor:pointer;align-items:center;justify-content:center;background:transparent}
+.walk-card.walk-sheet .walk-grab::after{content:"";display:block;width:46px;height:5px;border-radius:999px;background:rgba(160,200,255,.68)}
+.walk-card.walk-sheet.is-expanded .walk-grab{display:flex}
 .walk-card.walk-sheet .walk-head{display:flex;align-items:center;gap:6px;flex:0 0 auto;cursor:pointer}
 .walk-card.walk-sheet .walk-head-txt{flex:1 1 auto;min-width:0}
 .walk-card.walk-sheet .walk-main{font-size:18px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

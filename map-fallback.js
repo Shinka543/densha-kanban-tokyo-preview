@@ -48,6 +48,7 @@
   function showOverlay(r) {
     if (reason && reason === "webgl" && r !== "webgl") return;
     reason = r;
+    if (window.DKT_HIDE_SPLASH) window.DKT_HIDE_SPLASH();
     ensureOverlay();
     renderOverlay();
     overlay.hidden = false;
