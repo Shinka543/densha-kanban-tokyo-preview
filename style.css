@@ -2389,3 +2389,50 @@ body.walk-mode .map-led-board .mlb-row:nth-child(n+4){display:none}
   .hud-top .quest-ribbon{gap:4px}
   .hud-top .quest-chip{padding-left:9px;padding-right:9px;font-size:12px}
 }
+
+/* T-72: train dot / airplane tap ripple + mini info cards */
+.tap-radar-ripple{
+  position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;
+  border:2px solid var(--tap-ripple,#7df9ff);pointer-events:none;z-index:3;
+  box-shadow:0 0 12px var(--tap-ripple,#7df9ff),inset 0 0 8px var(--tap-ripple,#7df9ff);
+  animation:tapRadarRipple .6s ease-out forwards;
+}
+.tap-radar-ripple::after{
+  content:"";position:absolute;inset:3px;border-radius:50%;background:var(--tap-ripple,#7df9ff);opacity:.55;
+}
+@keyframes tapRadarRipple{0%{transform:scale(.35);opacity:1}100%{transform:scale(4.4);opacity:0}}
+.tap-mini-card{
+  position:absolute;z-index:36;left:16px;top:calc(var(--hud-stack-bottom, 100px) + 52px);
+  width:272px;box-sizing:border-box;padding:22px 14px 12px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(10,18,40,.96),rgba(4,9,22,.97));
+  border:1px solid var(--tap-accent,#00f0ff);color:#e6f6ff;
+  box-shadow:0 12px 32px rgba(0,0,0,.65),0 0 18px color-mix(in srgb, var(--tap-accent,#00f0ff) 35%, transparent);
+  font:500 12.5px/1.45 system-ui,-apple-system,"Noto Sans JP",sans-serif;
+}
+.tap-mini-card[hidden]{display:none}
+.tap-grab{position:absolute;left:50%;top:0;transform:translateX(-50%);width:110px;height:22px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;cursor:pointer}
+.tap-grab span{display:block;width:46px;height:5px;border-radius:999px;background:rgba(160,200,255,.62)}
+.tap-close{position:absolute;right:6px;top:4px;width:28px;height:28px;border-radius:8px;border:1px solid rgba(140,190,255,.35);background:rgba(8,16,36,.8);color:#cfe9ff;font-size:14px;line-height:1;cursor:pointer}
+.tap-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-right:30px;min-height:24px}
+.tap-line-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:800;font-size:12.5px;color:#04101f;background:var(--tap-accent,#00f0ff);box-shadow:0 0 10px color-mix(in srgb, var(--tap-accent,#00f0ff) 55%, transparent)}
+.tap-line-badge.flight.dep{background:#ffd166}
+.tap-line-badge.flight.arr{background:#5ce1e6}
+.tap-fn{font-size:15px;letter-spacing:.3px;color:#f2fbff}
+.tap-kind{font-size:10.5px;padding:1px 6px;border-radius:6px;border:1px solid rgba(140,200,255,.35);color:#a9d4f5}
+.tap-kind.hyb{border-style:dashed}
+.tap-body{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.tap-dir{font-weight:800;font-size:14px;color:#ffffff}
+.tap-row{display:flex;justify-content:space-between;gap:10px}
+.tap-k{color:#8fb6d8;flex:none}
+.tap-v{color:#eaf7ff;text-align:right;font-weight:700}
+.tap-status{align-self:flex-start;padding:1px 8px;border-radius:6px;font-weight:800;font-size:12px}
+.tap-status.ontime{color:#7dffbf;background:rgba(0,255,157,.1);border:1px solid rgba(0,255,157,.4)}
+.tap-status.late{color:#ffe08a;background:rgba(255,183,3,.12);border:1px solid rgba(255,183,3,.5)}
+.tap-follow-btn{margin-top:4px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:7px 10px;border-radius:9px;cursor:pointer;font-weight:800;font-size:12.5px;color:#bff4ff;background:rgba(0,160,220,.12);border:1px solid rgba(0,240,255,.5)}
+.tap-follow-btn.on{color:#04101f;background:#5ce1e6;border-color:#9ff6ff;box-shadow:0 0 14px rgba(92,225,230,.6)}
+.tap-note{margin-top:2px;font-size:10.5px;color:#7f9fbf;line-height:1.35}
+.tap-mini-card.minimized .tap-body{display:none}
+.tap-mini-card.minimized{padding-bottom:8px}
+@media (max-width:899px){
+  .tap-mini-card{left:10px;right:56px;width:auto;top:calc(var(--hud-stack-bottom, 120px) + 8px)}
+}

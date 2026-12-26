@@ -667,6 +667,7 @@
     renderDrawerLockers();
     if (typeof walkState !== "undefined" && walkState && walkState.active) { syncWalkOdLabels(); renderWalkBar(); }
     if (mapBoardStation) { updateMapBoardHeader(); renderMapBoardLines(); renderMapBoardBody(); }
+    if (typeof refreshTapCardLang === "function") refreshTapCardLang();
     // Guard: the initial applyLanguage() call can run before these vars are initialised.
     if (airportMarkers && airportBoard) {
       refreshAirportMarkers();
@@ -2023,6 +2024,7 @@
       map.on("moveend", scheduleSpotDeclutter);
       map.on("zoomend", scheduleSpotDeclutter);
       startTrainAnimation();
+      setupTapInteractions(map);
     });
   }
 
@@ -2183,7 +2185,8 @@
         "toilet-clusters", "toilet-cluster-count", "tic-points", "tic-clusters",
         "tic-cluster-count", "bike-points", "bike-clusters", "bike-cluster-count",
         "haneda-planes-layer", "conv-points", "airport-bus-stops",
-        "airport-terminals-layer", "airport-terminals-labels"];
+        "airport-terminals-layer", "airport-terminals-labels",
+        "trains-core", "trains-glow"];
       var STATION_LAYERS = ["station-mini-labels", "station-mini-icons",
         "route-nodes-core", "station-bg-dots"];
       map.on("click", function (e) {
@@ -4639,6 +4642,7 @@
 
           nextMap[t.id] = {
             id: t.id, op: opShort, rw: (t.rw || "").replace(/^odpt.Railway:/, ""), color: color, delayed: isDelayed ? 1 : 0,
+            fromId: t.from || "", toId: t.to || "", delaySec: (typeof t.delay === "number" ? t.delay : null),
             inTransit: inTransit, startLng: startLng, startLat: startLat,
             targetLng: targetLng, targetLat: targetLat, startMs: now, durMs: durMs,
             phase: (i * 0.73) % (Math.PI * 2),
@@ -4935,33 +4939,9 @@
       map.on("click", "haneda-planes-layer", function (e) {
         var f = e.features && e.features[0];
         if (!f) return;
-        var p = f.properties || {};
-        var isDep = p.kind === "dep";
-        var homeCode = p.homeAirport === "NRT" ? "NRT" : "HND";
-        var hndLbl = trAp(homeCode);
-        var otherAp = p.airport ? trAp(p.airport) : "---";
-        var routeTxt = isDep ? (hndLbl + " → " + otherAp) : (otherAp + " → " + hndLbl);
-        var html =
-          '<div class="plane-pop">' +
-            '<div class="pp-head">' +
-              '<span class="pp-badge ' + (isDep ? "dep" : "arr") + '">' + escHtml(isDep ? t("planeDep") : t("planeArr")) + '</span>' +
-              '<strong class="pp-fn">' + escHtml(p.flightNo) + '</strong>' +
-              (p.airline ? '<span class="pp-al">' + escHtml(trAl(p.airline)) + '</span>' : '') +
-            '</div>' +
-            '<div class="pp-route">' + escHtml(routeTxt) + (p.terminal ? ' · ' + escHtml(p.terminal) : '') + '</div>' +
-            '<div class="pp-meta">' +
-              '<span>' + escHtml(t("planeSched")) + ': ' + escHtml(p.scheduled) + '</span>' +
-              (p.actual ? '<span>' + escHtml(t("planeAct")) + ': ' + escHtml(p.actual) + '</span>' : '') +
-              (p.aircraft ? '<span>' + escHtml(t("planeAircraft")) + ': ' + escHtml(p.aircraft) + '</span>' : '') +
-              (p.status ? '<span>' + escHtml(t("planeStatus")) + ': ' + escHtml(trFs(p.status)) + '</span>' : '') +
-            '</div>' +
-            '<div class="pp-note">' + escHtml(t("planeNote")) + (homeCode === "NRT" ? ' ' + escHtml(t("nrtNote")) : '') + '</div>' +
-          '</div>';
-        if (planePopup) planePopup.remove();
-        planePopup = new maplibregl.Popup({ closeButton: true, maxWidth: "280px", className: "plane-popup" })
-          .setLngLat(f.geometry.coordinates.slice())
-          .setHTML(html)
-          .addTo(map);
+        if (e.originalEvent) e.originalEvent._dktTapHandled = true;
+        if (planePopup) { planePopup.remove(); planePopup = null; }
+        openFlightTapCard(f.properties || {}, f.geometry.coordinates.slice());
       });
     }
     updateHanedaRadarPlanes();
@@ -5341,6 +5321,7 @@
         if (!d || !Array.isArray(d.st) || !Array.isArray(d.p) || !d.c) return;
         var hb = state.odpt.hybrid;
         hb.ops = d.ops || [];
+        hb.stIds = d.st;
         hb.stCoords = d.st.map(function (sid) {
           var c = state.coords[sid];
           return c ? [c[1], c[0]] : null;
@@ -5426,7 +5407,8 @@
                 live: 0,
                 delayed: 0,
                 moving: res.moving,
-                pulse: hpulse
+                pulse: hpulse,
+                tid: "h|" + run[0] + "|" + run[1] + "|" + run[2]
               },
               geometry: { type: "Point", coordinates: res.pt }
             });
@@ -5448,7 +5430,8 @@
                 live: 1,
                 delayed: rec.delayed,
                 moving: rec.inTransit ? 1 : 0,
-                pulse: pulse
+                pulse: pulse,
+                tid: "l|" + rec.id
               },
               geometry: { type: "Point", coordinates: pt }
             });
@@ -8337,6 +8320,457 @@
     setTimeout(layoutTopHud, 600);
     setTimeout(layoutTopHud, 1600);
   })();
+  // ---------- T-72: train dot / airplane tap interactions ----------
+  // Everything here is on-demand: handlers run only on click, and the follow /
+  // refresh timers exist only while a mini card is open.
+  var TAP_I18N = {
+    ja: { tapTrain: "列車情報", tapFlight: "フライト情報", tapNext: "次の駅", tapAt: "停車駅", tapToward: "{st}方面", tapFrom: "前の駅", tapOnTime: "定刻", tapDelay: "遅延 +{m}分", tapDelayLine: "路線遅延 約{m}分", tapLive: "リアルタイム", tapEst: "時刻表推算", tapFollow: "列車を追従", tapFollowing: "追従中（地図操作で解除）", tapClose: "閉じる", tapCollapse: "縮小・展開" },
+    en: { tapTrain: "Train info", tapFlight: "Flight info", tapNext: "Next station", tapAt: "At station", tapToward: "Toward {st}", tapFrom: "Previous station", tapOnTime: "On time", tapDelay: "Delayed +{m} min", tapDelayLine: "Line delay ~{m} min", tapLive: "Live", tapEst: "Timetable estimate", tapFollow: "Follow train", tapFollowing: "Following (move map to stop)", tapClose: "Close", tapCollapse: "Collapse or expand" },
+    "zh-TW": { tapTrain: "列車資訊", tapFlight: "航班資訊", tapNext: "下一站", tapAt: "停靠站", tapToward: "往{st}方向", tapFrom: "前一站", tapOnTime: "準點", tapDelay: "誤點 +{m} 分", tapDelayLine: "路線誤點約 {m} 分", tapLive: "即時資料", tapEst: "時刻表推算", tapFollow: "鏡頭跟隨", tapFollowing: "跟隨中（操作地圖即解除）", tapClose: "關閉", tapCollapse: "縮小或展開" },
+    "zh-CN": { tapTrain: "列车信息", tapFlight: "航班信息", tapNext: "下一站", tapAt: "停靠站", tapToward: "往{st}方向", tapFrom: "前一站", tapOnTime: "准点", tapDelay: "晚点 +{m} 分", tapDelayLine: "线路晚点约 {m} 分", tapLive: "实时数据", tapEst: "时刻表推算", tapFollow: "镜头跟随", tapFollowing: "跟随中（操作地图即解除）", tapClose: "关闭", tapCollapse: "缩小或展开" },
+    ko: { tapTrain: "열차 정보", tapFlight: "항공편 정보", tapNext: "다음 역", tapAt: "정차역", tapToward: "{st} 방면", tapFrom: "이전 역", tapOnTime: "정시", tapDelay: "지연 +{m}분", tapDelayLine: "노선 지연 약 {m}분", tapLive: "실시간", tapEst: "시간표 추정", tapFollow: "열차 따라가기", tapFollowing: "따라가는 중(지도 조작 시 해제)", tapClose: "닫기", tapCollapse: "접기 또는 펼치기" }
+  };
+  function tt(key, params) {
+    var d = TAP_I18N[currentLang] || TAP_I18N.ja;
+    var str = d[key] !== undefined ? d[key] : TAP_I18N.ja[key];
+    if (params) Object.keys(params).forEach(function (k) { str = str.split("{" + k + "}").join(String(params[k])); });
+    return str;
+  }
+
+  var tapCard = null;          // DOM element
+  var tapSel = null;           // { type: "train", tid } | { type: "flight", key, props, coord }
+  var tapFollow = false;
+  var tapFollowTimer = null;
+  var tapRefreshTimer = null;
+  var tapCollapsed = false;
+  var tapStationNames = null;
+  var tapRwLines = null;
+
+  function tapBuildIndexes() {
+    if (tapStationNames || !state.index || !state.index.operators) return;
+    tapStationNames = {};
+    tapRwLines = {};
+    state.index.operators.forEach(function (op) {
+      (op.lines || []).forEach(function (ln) {
+        (ln.rws || []).forEach(function (r) { if (!tapRwLines[r]) tapRwLines[r] = { op: op.id, line: ln.name, color: ln.color || "" }; });
+        (ln.stations || []).forEach(function (st) {
+          (st.ids || []).forEach(function (id) { if (!tapStationNames[id]) tapStationNames[id] = st.n; });
+        });
+      });
+    });
+  }
+  function tapStationName(id) {
+    if (!id) return "";
+    tapBuildIndexes();
+    var key = String(id).replace(/^odpt\.Station:/, "");
+    var n = tapStationNames && (tapStationNames[key] || tapStationNames[ODPT_STATION_ALIASES[key]]);
+    return n ? trSt(n) : "";
+  }
+  function tapLineForRw(rw) {
+    tapBuildIndexes();
+    if (!rw || !tapRwLines) return null;
+    return tapRwLines[String(rw).replace(/^odpt\.Railway:/, "")] || null;
+  }
+
+  // ---- resolve the tapped train from its feature id ----
+  function tapFindHybridRun(tid) {
+    var hb = state.odpt.hybrid;
+    var parts = tid.split("|");
+    var runs = hb.activeRuns || [];
+    for (var i = 0; i < runs.length; i++) {
+      var r = runs[i];
+      if (String(r[0]) === parts[1] && String(r[1]) === parts[2] && String(r[2]) === parts[3]) return r;
+    }
+    return null;
+  }
+  function tapHybridSegment(run) {
+    var hb = state.odpt.hybrid;
+    var pat = hb.pats[run[2]];
+    var m = jstTimeInfo().min;
+    var t0 = run[1];
+    if (m < 180 && t0 >= 1200) m += 1440;
+    var elapsed = Math.max(0, m - t0 - hybridDelayMin(hb, run[2]));
+    var acc = 0, prevSt = pat[0];
+    for (var k = 1; k < pat.length; k += 2) {
+      var dt = pat[k], nextSt = pat[k + 1];
+      if (elapsed <= acc + dt) {
+        var dwell = Math.min(0.2, dt * 0.18);
+        return { prev: prevSt, next: nextSt, atStation: (elapsed - acc) <= dwell };
+      }
+      acc += dt;
+      prevSt = nextSt;
+    }
+    return { prev: prevSt, next: null, atStation: true };
+  }
+  function tapTrainInfo(tid) {
+    if (!tid) return null;
+    var hb = state.odpt.hybrid;
+    if (tid.indexOf("h|") === 0) {
+      var run = tapFindHybridRun(tid);
+      if (!run) return null;
+      var opName = hb.ops[run[0]] || "";
+      var rw = (hb.patRw || [])[run[2]] || "";
+      var seg = tapHybridSegment(run);
+      var ids = hb.stIds || [];
+      var pos = evalHybridRunPos(run, jstTimeInfo().min, hb);
+      var li = tapLineForRw(rw);
+      var dly = hybridDelayMin(hb, run[2]);
+      var statusFresh = !!(state.odpt.statusReceivedAt && Date.now() - state.odpt.statusReceivedAt <= 180000);
+      return {
+        tid: tid, kind: "hyb", op: opName, rw: rw, line: li,
+        color: (li && li.color) || ODPT_OP_COLORS[opName] || "#38bdf8",
+        prevName: tapStationName(ids[seg.prev]),
+        nextName: seg.next !== null && seg.next !== undefined ? tapStationName(ids[seg.next]) : "",
+        atStation: seg.atStation,
+        delayMin: dly > 0 ? dly : 0,
+        statusKnown: statusFresh,
+        pt: pos ? pos.pt : null
+      };
+    }
+    var rec = (state.odpt.trainMap || {})[tid.slice(2)];
+    if (!rec) return null;
+    var li2 = tapLineForRw(rec.rw);
+    var opForLine = li2 ? li2.op : rec.op;
+    return {
+      tid: tid, kind: "live", op: rec.op, rw: rec.rw, line: li2, opForLine: opForLine,
+      color: (li2 && li2.color) || ODPT_OP_COLORS[rec.op] || rec.color || "#00f0ff",
+      prevName: tapStationName(rec.fromId),
+      nextName: rec.inTransit ? tapStationName(rec.toId) : "",
+      atStation: !rec.inTransit,
+      delaySec: rec.delaySec,
+      statusKnown: typeof rec.delaySec === "number",
+      pt: evalTrainPos(rec, performance.now()),
+      yokohama: rec.op === "YokohamaMunicipal"
+    };
+  }
+
+  // ---- ripple ----
+  function showTapRipple(lngLat, color) {
+    var map = state.map;
+    if (!map || !lngLat) return;
+    var pt = map.project(lngLat);
+    var host = map.getCanvasContainer();
+    var el = document.createElement("div");
+    el.className = "tap-radar-ripple";
+    if (color) el.style.setProperty("--tap-ripple", color);
+    el.style.left = pt.x + "px";
+    el.style.top = pt.y + "px";
+    host.appendChild(el);
+    var done = function () { if (el.parentNode) el.parentNode.removeChild(el); };
+    el.addEventListener("animationend", done);
+    setTimeout(done, 900);
+  }
+
+  // ---- highlight layers (created lazily on first tap) ----
+  function tapEnsureLayers() {
+    var map = state.map;
+    if (!map || !state.graph) return;
+    if (!map.getSource("tap-line-hl-src")) {
+      map.addSource("tap-line-hl-src", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      var before = map.getLayer("routes-outer-glow") ? "routes-outer-glow" : (map.getLayer("trains-glow") ? "trains-glow" : undefined);
+      map.addLayer({ id: "tap-line-hl-glow", type: "line", source: "tap-line-hl-src",
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: { "line-color": ["get", "color"], "line-width": 18, "line-blur": 6, "line-opacity": 0.9 } }, before);
+      map.addLayer({ id: "tap-line-hl-core", type: "line", source: "tap-line-hl-src",
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: { "line-color": ["get", "color"], "line-width": 4.2, "line-opacity": 1 } }, before);
+    }
+    if (!map.getSource("tap-flight-path-src")) {
+      map.addSource("tap-flight-path-src", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      var beforeP = map.getLayer("haneda-planes-layer") ? "haneda-planes-layer" : undefined;
+      map.addLayer({ id: "tap-flight-path-glow", type: "line", source: "tap-flight-path-src",
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: { "line-color": "#5ce1e6", "line-width": 6, "line-blur": 4, "line-opacity": 0.28 } }, beforeP);
+      map.addLayer({ id: "tap-flight-path", type: "line", source: "tap-flight-path-src",
+        layout: { "line-join": "round", "line-cap": "butt" },
+        paint: { "line-color": "#9ff6ff", "line-width": 1.8, "line-opacity": 0.85, "line-dasharray": [2, 2.2] } }, beforeP);
+    }
+  }
+  function tapSetLineHighlight(info) {
+    var map = state.map;
+    tapEnsureLayers();
+    var src = map.getSource("tap-line-hl-src");
+    if (!src) return;
+    var feats = [];
+    var rail = (state.graph && state.graph.railGeo && state.graph.railGeo.features) || [];
+    if (info && info.line) {
+      rail.forEach(function (f) {
+        var p = f.properties || {};
+        if (p.op === info.line.op && p.line === info.line.line) feats.push(f);
+      });
+    } else if (info && info.pt) {
+      // Railway id unknown (e.g. Yokohama GTFS-RT): highlight the nearest line of the same operator.
+      var best = null, bestD = Infinity;
+      rail.forEach(function (f) {
+        var p = f.properties || {};
+        if (info.op && p.op !== info.op) return;
+        var c = f.geometry && f.geometry.coordinates;
+        if (!c) return;
+        for (var i = 0; i < c.length; i++) {
+          var d = hav(info.pt[1], info.pt[0], c[i][1], c[i][0]);
+          if (d < bestD) { bestD = d; best = f; }
+        }
+      });
+      if (best && bestD < 1500) {
+        var bp = best.properties || {};
+        rail.forEach(function (f) { var p = f.properties || {}; if (p.op === bp.op && p.line === bp.line) feats.push(f); });
+        info.nearLine = { op: bp.op, line: bp.line, color: bp.color };
+      }
+    }
+    src.setData({ type: "FeatureCollection", features: feats.map(function (f) {
+      return { type: "Feature", properties: { color: info.color || "#00f0ff" }, geometry: f.geometry };
+    }) });
+  }
+  function tapClearLineHighlight() {
+    var src = state.map && state.map.getSource("tap-line-hl-src");
+    if (src) src.setData({ type: "FeatureCollection", features: [] });
+  }
+
+  // ---- flight path ----
+  function tapFlightKey(p) {
+    return [p.flightNo || "", p.kind || "", p.scheduled || "", p.homeAirport || ""].join("|");
+  }
+  function tapAirportCoord(code, terminal) {
+    var marks = AIRPORT_MARKS.filter(function (m) { return m.ap === code; });
+    if (!marks.length) return null;
+    var tn = /(\d)/.exec(String(terminal || ""));
+    if (tn) {
+      for (var i = 0; i < marks.length; i++) if (marks[i].term === tn[1]) return [marks[i].lng, marks[i].lat];
+    }
+    var lng = 0, lat = 0;
+    marks.forEach(function (m) { lng += m.lng; lat += m.lat; });
+    return [lng / marks.length, lat / marks.length];
+  }
+  function tapUpdateFlightPath() {
+    var map = state.map;
+    if (!map || !tapSel || tapSel.type !== "flight") return;
+    tapEnsureLayers();
+    var src = map.getSource("tap-flight-path-src");
+    if (!src) return;
+    var ps = map.getSource("haneda-planes-src");
+    var coord = tapSel.coord;
+    try {
+      var data = ps && ps._data;
+      if (data && data.features) {
+        for (var i = 0; i < data.features.length; i++) {
+          if (tapFlightKey(data.features[i].properties || {}) === tapSel.key) { coord = data.features[i].geometry.coordinates; break; }
+        }
+      }
+    } catch (e) {}
+    tapSel.coord = coord;
+    var p = tapSel.props;
+    var ap = tapAirportCoord(p.homeAirport === "NRT" ? "NRT" : "HND", p.terminal);
+    if (!ap || !coord) return;
+    src.setData({ type: "FeatureCollection", features: [{ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [coord, ap] } }] });
+  }
+  function tapClearFlightPath() {
+    var src = state.map && state.map.getSource("tap-flight-path-src");
+    if (src) src.setData({ type: "FeatureCollection", features: [] });
+  }
+
+  // ---- card ----
+  function tapEnsureCard() {
+    if (tapCard) return tapCard;
+    var el = document.createElement("div");
+    el.id = "tapMiniCard";
+    el.className = "tap-mini-card";
+    el.setAttribute("role", "dialog");
+    el.hidden = true;
+    (document.querySelector(".app") || document.body).appendChild(el);
+    el.addEventListener("click", function (ev) {
+      var tg = ev.target;
+      if (tg.closest && tg.closest(".tap-close")) { closeTapCard(); return; }
+      if (tg.closest && tg.closest(".tap-grab")) { tapCollapsed = !tapCollapsed; el.classList.toggle("minimized", tapCollapsed); return; }
+      var fb = tg.closest && tg.closest(".tap-follow-btn");
+      if (fb) { setTapFollow(!tapFollow); }
+    });
+    tapCard = el;
+    return el;
+  }
+  function tapRow(label, value, cls) {
+    if (!value) return "";
+    return '<div class="tap-row' + (cls ? " " + cls : "") + '"><span class="tap-k">' + escHtml(label) + '</span><span class="tap-v">' + escHtml(value) + '</span></div>';
+  }
+  function renderTrainTapCard() {
+    var el = tapEnsureCard();
+    var info = tapSel && tapSel.type === "train" ? tapTrainInfo(tapSel.tid) : null;
+    if (!info) { if (tapSel && tapSel.lastInfo) info = tapSel.lastInfo; else { closeTapCard(); return; } }
+    else tapSel.lastInfo = info;
+    var lineName = info.line ? trLn(info.line.line, null, info.line.op) : (info.nearLine ? trLn(info.nearLine.line, null, info.nearLine.op) : "");
+    var dir = (!info.atStation && info.nextName) ? tt("tapToward", { st: info.nextName }) : "";
+    var status = "", statusCls = "";
+    if (info.kind === "live" && info.statusKnown) {
+      if (info.delaySec > 0) { status = tt("tapDelay", { m: Math.max(1, Math.round(info.delaySec / 60)) }); statusCls = "late"; }
+      else { status = tt("tapOnTime"); statusCls = "ontime"; }
+    } else if (info.kind === "hyb" && info.statusKnown) {
+      if (info.delayMin > 0) { status = tt("tapDelayLine", { m: info.delayMin }); statusCls = "late"; }
+      else { status = tt("tapOnTime"); statusCls = "ontime"; }
+    }
+    el.className = "tap-mini-card train" + (tapCollapsed ? " minimized" : "");
+    el.style.setProperty("--tap-accent", info.color || "#00f0ff");
+    el.innerHTML =
+      '<button type="button" class="tap-grab" aria-label="' + escHtml(tt("tapCollapse")) + '"><span></span></button>' +
+      '<button type="button" class="tap-close" aria-label="' + escHtml(tt("tapClose")) + '">✕</button>' +
+      '<div class="tap-head">' +
+        (lineName ? '<span class="tap-line-badge">' + escHtml(lineName) + '</span>' : '') +
+        '<span class="tap-kind ' + info.kind + '">' + escHtml(info.kind === "live" ? tt("tapLive") : tt("tapEst")) + '</span>' +
+      '</div>' +
+      '<div class="tap-body">' +
+        (dir ? '<div class="tap-dir">' + escHtml(dir) + '</div>' : '') +
+        (info.atStation ? tapRow(tt("tapAt"), info.prevName) : tapRow(tt("tapFrom"), info.prevName) + tapRow(tt("tapNext"), info.nextName)) +
+        (status ? '<div class="tap-status ' + statusCls + '">' + escHtml(status) + '</div>' : '') +
+        '<button type="button" class="tap-follow-btn' + (tapFollow ? " on" : "") + '" aria-pressed="' + (tapFollow ? "true" : "false") + '">' +
+          '<span class="tap-follow-ico">' + (tapFollow ? "◉" : "◎") + '</span>' + escHtml(tapFollow ? tt("tapFollowing") : tt("tapFollow")) +
+        '</button>' +
+      '</div>';
+    el.hidden = false;
+  }
+  function renderFlightTapCard() {
+    var el = tapEnsureCard();
+    if (!tapSel || tapSel.type !== "flight") return;
+    var p = tapSel.props;
+    var isDep = p.kind === "dep";
+    var homeCode = p.homeAirport === "NRT" ? "NRT" : "HND";
+    var hndLbl = trAp(homeCode);
+    var otherAp = p.airport && p.airport !== "---" ? trAp(p.airport) : "";
+    var routeTxt = otherAp ? (isDep ? (hndLbl + " → " + otherAp) : (otherAp + " → " + hndLbl)) : hndLbl;
+    el.className = "tap-mini-card flight" + (tapCollapsed ? " minimized" : "");
+    el.style.setProperty("--tap-accent", isDep ? "#ffd166" : "#5ce1e6");
+    el.innerHTML =
+      '<button type="button" class="tap-grab" aria-label="' + escHtml(tt("tapCollapse")) + '"><span></span></button>' +
+      '<button type="button" class="tap-close" aria-label="' + escHtml(tt("tapClose")) + '">✕</button>' +
+      '<div class="tap-head">' +
+        '<span class="tap-line-badge flight ' + (isDep ? "dep" : "arr") + '">' + escHtml(isDep ? t("planeDep") : t("planeArr")) + '</span>' +
+        '<strong class="tap-fn">✈ ' + escHtml(p.flightNo || "") + '</strong>' +
+        (p.airline ? '<span class="tap-kind">' + escHtml(trAl(p.airline)) + '</span>' : '') +
+      '</div>' +
+      '<div class="tap-body">' +
+        '<div class="tap-dir">' + escHtml(routeTxt) + (p.terminal ? ' · ' + escHtml(p.terminal) : '') + '</div>' +
+        tapRow(t("planeSched"), p.scheduled && p.scheduled !== "--:--" ? p.scheduled : "") +
+        tapRow(t("planeAct"), p.actual) +
+        tapRow(t("planeAircraft"), p.aircraft) +
+        tapRow(t("planeStatus"), p.status ? trFs(p.status) : "") +
+        '<div class="tap-note">' + escHtml(t("planeNote")) + (homeCode === "NRT" ? ' ' + escHtml(t("nrtNote")) : '') + '</div>' +
+      '</div>';
+    el.hidden = false;
+  }
+  function refreshTapCardLang() {
+    if (!tapSel || !tapCard || tapCard.hidden) return;
+    if (tapSel.type === "train") renderTrainTapCard(); else renderFlightTapCard();
+  }
+
+  function openTrainTapCard(tid, lngLat) {
+    closeTapCard(true);
+    tapSel = { type: "train", tid: tid };
+    tapCollapsed = false;
+    showTapRipple(lngLat, "#7df9ff");
+    var info = tapTrainInfo(tid);
+    if (!info) { tapSel = null; return; }
+    tapSetLineHighlight(info);
+    renderTrainTapCard();
+    if (tapRefreshTimer) clearInterval(tapRefreshTimer);
+    tapRefreshTimer = setInterval(function () {
+      if (tapSel && tapSel.type === "train") renderTrainTapCard();
+    }, 5000);
+  }
+  function openFlightTapCard(props, lngLat) {
+    closeTapCard(true);
+    tapSel = { type: "flight", key: tapFlightKey(props), props: props, coord: lngLat };
+    tapCollapsed = false;
+    showTapRipple(lngLat, props.kind === "dep" ? "#ffd166" : "#5ce1e6");
+    tapUpdateFlightPath();
+    renderFlightTapCard();
+    if (tapRefreshTimer) clearInterval(tapRefreshTimer);
+    tapRefreshTimer = setInterval(tapUpdateFlightPath, 1000);
+  }
+  function closeTapCard() {
+    setTapFollow(false);
+    if (tapRefreshTimer) { clearInterval(tapRefreshTimer); tapRefreshTimer = null; }
+    tapSel = null;
+    tapCollapsed = false;
+    if (tapCard) { tapCard.hidden = true; tapCard.classList.remove("minimized"); }
+    tapClearLineHighlight();
+    tapClearFlightPath();
+  }
+
+  // ---- follow (every ~1.8 s, never per frame) ----
+  function tapFollowStep(first) {
+    if (!tapFollow || !tapSel || tapSel.type !== "train") return;
+    var info = tapTrainInfo(tapSel.tid);
+    if (!info || !info.pt) { setTapFollow(false); renderTrainTapCard(); return; }
+    try {
+      state.map.easeTo({ center: info.pt, duration: first ? 700 : 1400, easing: function (x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; } });
+    } catch (e) {}
+  }
+  function setTapFollow(on) {
+    on = !!on;
+    if (tapFollowTimer) { clearInterval(tapFollowTimer); tapFollowTimer = null; }
+    var changed = tapFollow !== on;
+    tapFollow = on;
+    if (on) {
+      tapFollowStep(true);
+      tapFollowTimer = setInterval(function () { tapFollowStep(false); }, 1800);
+    }
+    if (changed && tapSel && tapSel.type === "train" && tapCard && !tapCard.hidden) renderTrainTapCard();
+  }
+
+  function setupTapInteractions(map) {
+    if (!map || map._dktTapBound) return;
+    map._dktTapBound = true;
+    map.on("click", function (e) {
+      if (e.originalEvent && e.originalEvent._dktTapHandled) return;
+      var tol = 12;
+      var box = [[e.point.x - tol, e.point.y - tol], [e.point.x + tol, e.point.y + tol]];
+      var planes = ["haneda-planes-layer"].filter(function (id) { return map.getLayer(id); });
+      if (planes.length && map.queryRenderedFeatures(box, { layers: planes }).length) return; // plane layer handler
+      var layers = ["trains-core", "trains-glow"].filter(function (id) { return map.getLayer(id); });
+      if (!layers.length) return;
+      var feats = [];
+      try { feats = map.queryRenderedFeatures(box, { layers: layers }); } catch (err) { feats = []; }
+      var best = null, bestD = Infinity;
+      feats.forEach(function (f) {
+        if (!f.properties || !f.properties.tid || !f.geometry || f.geometry.type !== "Point") return;
+        var pt = map.project(f.geometry.coordinates);
+        var d = Math.hypot(pt.x - e.point.x, pt.y - e.point.y);
+        if (f.properties.live === 1) d -= 1;
+        if (d < bestD) { bestD = d; best = f; }
+      });
+      if (!best) return;
+      if (e.originalEvent) e.originalEvent._dktTapHandled = true;
+      openTrainTapCard(best.properties.tid, best.geometry.coordinates.slice());
+    });
+    // Any user gesture on the map releases follow.
+    var release = function (e) { if (tapFollow && e && e.originalEvent) setTapFollow(false); };
+    map.on("dragstart", release);
+    map.on("movestart", release);
+    map.on("zoomstart", release);
+    map.on("rotatestart", release);
+    map.on("pitchstart", release);
+    window.DKT_TAP = {
+      map: map,
+      state: function () { return { sel: tapSel ? tapSel.type : null, tid: tapSel && tapSel.tid, follow: tapFollow, followTimer: !!tapFollowTimer }; },
+      trainPoints: function () {
+        var out = [];
+        var src = map.getSource("trains-src");
+        var data = src && src._data;
+        ((data && data.features) || []).forEach(function (f) {
+          var pt = map.project(f.geometry.coordinates);
+          out.push({ tid: f.properties.tid, live: f.properties.live, x: pt.x, y: pt.y });
+        });
+        return out;
+      },
+      planePoints: function () {
+        var out = [];
+        if (!map.getLayer("haneda-planes-layer")) return out;
+        map.queryRenderedFeatures({ layers: ["haneda-planes-layer"] }).forEach(function (f) {
+          var pt = map.project(f.geometry.coordinates);
+          out.push({ key: tapFlightKey(f.properties || {}), x: pt.x, y: pt.y, p: f.properties });
+        });
+        return out;
+      }
+    };
+  }
+
   window.DKT_HUD = {
     openBoard: function () { openBoardingBoard(state.origin.name, state.origin.op, state.origin.line); }
   };
