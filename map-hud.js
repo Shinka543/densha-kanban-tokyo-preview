@@ -5,6 +5,23 @@
   ["gesturestart", "gesturechange", "gestureend"].forEach(function (ev) {
     document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false });
   });
+  // T-75: minimum map zoom at which tapping a vehicle opens its mini-card.
+  var BUS_TAP_MIN_ZOOM = 12.5;
+  var TRAIN_TAP_MIN_ZOOM = 13.5;
+  var VEHICLE_TAP_MIN_ZOOM = {
+    "toei-buses-squares": BUS_TAP_MIN_ZOOM,
+    "trains-core": TRAIN_TAP_MIN_ZOOM,
+    "trains-glow": TRAIN_TAP_MIN_ZOOM
+  };
+  window.DKT_VEHICLE_TAP = {
+    busMinZoom: BUS_TAP_MIN_ZOOM,
+    trainMinZoom: TRAIN_TAP_MIN_ZOOM
+  };
+  function vehicleLayerTapEnabled(map, id) {
+    if (!Object.prototype.hasOwnProperty.call(VEHICLE_TAP_MIN_ZOOM, id)) return true;
+    return map.getZoom() >= VEHICLE_TAP_MIN_ZOOM[id];
+  }
+
   var $ = function (id) { return document.getElementById(id); };
   function trSt(n, en) { return (window.DKT_TR && window.DKT_TR.trStation) ? window.DKT_TR.trStation(n, en) : (n || en || ""); }
   function trLn(n, id, op) { return (window.DKT_TR && window.DKT_TR.trLine) ? window.DKT_TR.trLine(n, id, op) : (n || ""); }
@@ -2208,11 +2225,11 @@
         if (map.getZoom() < 9.5) return;
         var tol = 14; // px touch tolerance around the tap point
         var box = [[e.point.x - tol, e.point.y - tol], [e.point.x + tol, e.point.y + tol]];
-        var others = OTHER_LAYERS.filter(function (id) { return map.getLayer(id); });
+        var others = OTHER_LAYERS.filter(function (id) { return map.getLayer(id) && vehicleLayerTapEnabled(map, id); });
         if (others.length && map.queryRenderedFeatures(box, { layers: others }).length) return;
         // T-74: only the train dot itself (tight ~7px box) takes priority; the
         // wide trains-glow halo no longer swallows taps on a nearby station.
-        if (map.getLayer("trains-core")) {
+        if (map.getLayer("trains-core") && map.getZoom() >= TRAIN_TAP_MIN_ZOOM) {
           var tTol = 7;
           var tBox = [[e.point.x - tTol, e.point.y - tTol], [e.point.x + tTol, e.point.y + tTol]];
           if (map.queryRenderedFeatures(tBox, { layers: ["trains-core"] }).length) return;
@@ -8823,6 +8840,7 @@
   }
 
   function openTrainTapCard(tid, lngLat) {
+    if (!state.map || state.map.getZoom() < TRAIN_TAP_MIN_ZOOM) return;
     closeLayerListDrawer();
     stopGpsForVehicleTap();
     closeTapCard(true);
@@ -8860,6 +8878,7 @@
     tapStartFollow();
   }
   function openBusTapCard(props, lngLat) {
+    if (!state.map || state.map.getZoom() < BUS_TAP_MIN_ZOOM) return;
     closeLayerListDrawer();
     stopGpsForVehicleTap();
     closeTapCard(true);
@@ -8897,7 +8916,7 @@
       if (!lfDrawer || lfDrawer.hidden || !e.point) return;
       var tol = 14;
       var box = [[e.point.x - tol, e.point.y - tol], [e.point.x + tol, e.point.y + tol]];
-      var layers = LIST_ICON_LAYERS.filter(function (id) { return map.getLayer(id); });
+      var layers = LIST_ICON_LAYERS.filter(function (id) { return map.getLayer(id) && vehicleLayerTapEnabled(map, id); });
       if (!layers.length) return;
       var hit = [];
       try { hit = map.queryRenderedFeatures(box, { layers: layers }); } catch (err) { hit = []; }
@@ -8941,6 +8960,7 @@
         try { hitOther = map.queryRenderedFeatures(box, { layers: otherLayers }); } catch (err) { hitOther = []; }
         if (hitOther.length) { if (tapSel) closeTapCard(); return; }
       }
+      if (map.getZoom() < TRAIN_TAP_MIN_ZOOM) { if (tapSel) closeTapCard(); return; }
       var layers = ["trains-core", "trains-glow"].filter(function (id) { return map.getLayer(id); });
       if (!layers.length) { if (tapSel) closeTapCard(); return; }
       // T-74: a tap near a station dot that is not on the train dot itself

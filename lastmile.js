@@ -799,7 +799,7 @@ function busStopLabel(ja, en) {
         id: "toei-buses-squares",
         type: "symbol",
         source: "toei-buses-src",
-        minzoom: 13.0,
+        minzoom: window.DKT_VEHICLE_TAP ? window.DKT_VEHICLE_TAP.busMinZoom : 13.0,
         layout: {
           "icon-image": "bus-square-icon",
           "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.65, 13, 0.88, 16, 1.05],
@@ -809,9 +809,10 @@ function busStopLabel(ja, en) {
         },
         paint: { "icon-opacity": 0.9 }
       }, beforeLbl);
-      map.on("mouseenter", "toei-buses-squares", function () { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseenter", "toei-buses-squares", function () { if (window.DKT_VEHICLE_TAP && map.getZoom() >= window.DKT_VEHICLE_TAP.busMinZoom) map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", "toei-buses-squares", function () { map.getCanvas().style.cursor = ""; });
       map.on("click", "toei-buses-squares", function (e) {
+        if (window.DKT_VEHICLE_TAP && map.getZoom() < window.DKT_VEHICLE_TAP.busMinZoom) return;
         var f = e.features && e.features[0];
         if (!f) return;
         var p = f.properties || {};
