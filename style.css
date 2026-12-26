@@ -2414,6 +2414,7 @@ body.walk-mode .map-led-board .mlb-row:nth-child(n+4){display:none}
 .tap-line-badge{display:inline-block;padding:1px 7px;border-radius:999px;font-weight:800;font-size:11px;color:#04101f;background:var(--tap-accent,#00f0ff);box-shadow:0 0 8px color-mix(in srgb, var(--tap-accent,#00f0ff) 50%, transparent)}
 .tap-line-badge.flight.dep{background:#ffd166}
 .tap-line-badge.flight.arr{background:#5ce1e6}
+.tap-line-badge.bus{background:#ffb703;color:#140c00}
 .tap-fn{font-size:13px;letter-spacing:.2px;color:#f2fbff}
 .tap-kind{font-size:9.5px;padding:0 5px;border-radius:5px;border:1px solid rgba(140,200,255,.35);color:#a9d4f5}
 .tap-kind.hyb{border-style:dashed}

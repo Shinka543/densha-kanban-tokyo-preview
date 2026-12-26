@@ -809,6 +809,22 @@ function busStopLabel(ja, en) {
         var p = f.properties || {};
         var fromName = busStopLabel(p.fromJa, p.fromEn);
         var termName = busStopLabel(p.termJa, p.termEn);
+        if (busState.popup) { busState.popup.remove(); busState.popup = null; }
+        if (window.DKT_TAP && window.DKT_TAP.openBus) {
+          if (e.originalEvent) { e.originalEvent._dktTapHandled = true; e.originalEvent._dktTapCardOpened = true; }
+          window.DKT_TAP.openBus({
+            busKey: (p.route || "") + "|" + (p.busNo || ""),
+            route: p.route || "",
+            busNo: p.busNo || "",
+            fromLabel: fromName,
+            termLabel: termName,
+            title: lt("busTitle"),
+            routeLbl: lt("busRoute"),
+            fromLbl: lt("busFrom"),
+            termLbl: lt("busTerm")
+          }, f.geometry.coordinates.slice());
+          return;
+        }
         var html =
           '<div class="lm-pop bus-pop">' +
             '<div class="lmp-head"><span class="lmp-sq">■</span><strong>' + escHtml(lt("busTitle")) + '</strong></div>' +
@@ -816,12 +832,9 @@ function busStopLabel(ja, en) {
               (p.route ? '<div><b>' + escHtml(lt("busRoute")) + ':</b> ' + escHtml(p.route) + (p.busNo ? ' (' + escHtml(p.busNo) + ')' : '') + '</div>' : '') +
               (fromName ? '<div><b>' + escHtml(lt("busFrom")) + ':</b> ' + escHtml(fromName) + '</div>' : '') +
               (termName ? '<div><b>' + escHtml(lt("busTerm")) + ':</b> ' + escHtml(termName) + '</div>' : '') +
-              (p.note && getLang() === "ja" ? '<div class="lmp-note">' + escHtml(p.note) + '</div>' : '') +
             '</div>' +
-            '<div class="lmp-src">' + escHtml(lt("busSrc")) + '</div>' +
           '</div>';
-        if (busState.popup) busState.popup.remove();
-        busState.popup = new maplibregl.Popup({ closeButton: true, maxWidth: "280px", className: "lm-popup" })
+        busState.popup = new maplibregl.Popup({ closeButton: true, maxWidth: "240px", className: "lm-popup" })
           .setLngLat(f.geometry.coordinates.slice())
           .setHTML(html)
           .addTo(map);
@@ -943,7 +956,8 @@ function busStopLabel(ja, en) {
   function busTick(now) {
     busMotion.raf = 0;
     if (!busState.on || document.hidden) return;
-    if (now - busMotion.lastPaint >= 36) {
+    var busPaintGap = (window.matchMedia && window.matchMedia("(max-width: 899px), (pointer: coarse)").matches) ? 400 : 150;
+    if (now - busMotion.lastPaint >= busPaintGap) {
       busMotion.lastPaint = now;
       paintBuses();
     }

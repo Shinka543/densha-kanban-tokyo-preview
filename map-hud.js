@@ -8358,7 +8358,9 @@
   }
 
   var tapCard = null;          // DOM element
-  var tapSel = null;           // { type: "train", tid } | { type: "flight", key, props, coord }
+  var tapSel = null;           // { type: "train", tid } | { type: "flight", key, props, coord } | { type: "bus", key, props, coord }
+  var tapFollow = false;
+  var tapFollowTimer = null;
   var tapRefreshTimer = null;
   var tapCollapsed = false;
   var tapStationNames = null;
@@ -8665,9 +8667,94 @@
       '</div>';
     el.hidden = false;
   }
+  function renderBusTapCard() {
+    var el = tapEnsureCard();
+    if (!tapSel || tapSel.type !== "bus") return;
+    var p = tapSel.props || {};
+    el.className = "tap-mini-card bus" + (tapCollapsed ? " minimized" : "");
+    el.style.setProperty("--tap-accent", "#ffb703");
+    el.innerHTML =
+      '<button type="button" class="tap-grab" aria-label="' + escHtml(tt("tapClose")) + '"><span></span></button>' +
+      '<button type="button" class="tap-close" aria-label="' + escHtml(tt("tapClose")) + '">✕</button>' +
+      '<div class="tap-head">' +
+        '<span class="tap-line-badge bus">■ ' + escHtml(p.route || p.title || "BUS") + '</span>' +
+        (p.busNo ? '<span class="tap-kind">' + escHtml(p.busNo) + '</span>' : '') +
+      '</div>' +
+      '<div class="tap-body">' +
+        (p.termLabel ? '<div class="tap-dir">' + escHtml(tt("tapToward", { st: p.termLabel })) + '</div>' : '') +
+        tapRow(p.fromLbl || tt("tapFrom"), p.fromLabel) +
+      '</div>';
+    el.hidden = false;
+  }
   function refreshTapCardLang() {
     if (!tapSel || !tapCard || tapCard.hidden) return;
-    if (tapSel.type === "train") renderTrainTapCard(); else renderFlightTapCard();
+    if (tapSel.type === "train") renderTrainTapCard();
+    else if (tapSel.type === "bus") renderBusTapCard();
+    else renderFlightTapCard();
+  }
+
+  // ---- lightweight auto-follow (every ~1.9s, never per-frame; stops on user map move without closing card) ----
+  function tapCurrentCoord() {
+    var map = state.map;
+    if (!map || !tapSel) return null;
+    if (tapSel.type === "train") {
+      var info = tapTrainInfo(tapSel.tid);
+      return info && info.pt ? info.pt : null;
+    }
+    if (tapSel.type === "flight") {
+      var ps = map.getSource("haneda-planes-src");
+      try {
+        var pdata = ps && ps._data;
+        if (pdata && pdata.features) {
+          for (var i = 0; i < pdata.features.length; i++) {
+            if (tapFlightKey(pdata.features[i].properties || {}) === tapSel.key) {
+              tapSel.coord = pdata.features[i].geometry.coordinates;
+              return tapSel.coord;
+            }
+          }
+        }
+      } catch (e) {}
+      return tapSel.coord || null;
+    }
+    if (tapSel.type === "bus") {
+      var bs = map.getSource("toei-buses-src");
+      try {
+        var bdata = bs && bs._data;
+        if (bdata && bdata.features) {
+          for (var j = 0; j < bdata.features.length; j++) {
+            var bp = bdata.features[j].properties || {};
+            if (((bp.route || "") + "|" + (bp.busNo || "")) === tapSel.key) {
+              tapSel.coord = bdata.features[j].geometry.coordinates;
+              return tapSel.coord;
+            }
+          }
+        }
+      } catch (e) {}
+      return tapSel.coord || null;
+    }
+    return null;
+  }
+  function tapFollowStep(first) {
+    if (!tapFollow || !tapSel || !state.map || document.hidden) return;
+    var pt = tapCurrentCoord();
+    if (!pt) return;
+    try {
+      state.map.easeTo({
+        center: pt,
+        duration: first ? 650 : 1200,
+        easing: function (x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+      });
+    } catch (e) {}
+  }
+  function tapStartFollow() {
+    if (tapFollowTimer) { clearInterval(tapFollowTimer); tapFollowTimer = null; }
+    tapFollow = true;
+    tapFollowStep(true);
+    tapFollowTimer = setInterval(function () { tapFollowStep(false); }, 1900);
+  }
+  function tapStopFollow() {
+    tapFollow = false;
+    if (tapFollowTimer) { clearInterval(tapFollowTimer); tapFollowTimer = null; }
   }
 
   function openTrainTapCard(tid, lngLat) {
@@ -8679,6 +8766,7 @@
     if (!info) { tapSel = null; return; }
     tapSetLineHighlight(info);
     renderTrainTapCard();
+    tapStartFollow();
     if (tapRefreshTimer) clearInterval(tapRefreshTimer);
     tapRefreshTimer = setInterval(function () {
       if (tapSel && tapSel.type === "train") renderTrainTapCard();
@@ -8700,8 +8788,18 @@
       }, state.isMobileGpu ? 2500 : 1500);
     }
     renderFlightTapCard();
+    tapStartFollow();
+  }
+  function openBusTapCard(props, lngLat) {
+    closeTapCard(true);
+    tapSel = { type: "bus", key: (props && props.busKey) || "", props: props || {}, coord: lngLat };
+    tapCollapsed = false;
+    showTapRipple(lngLat, "#ffb703");
+    renderBusTapCard();
+    tapStartFollow();
   }
   function closeTapCard() {
+    tapStopFollow();
     if (tapRefreshTimer) { clearInterval(tapRefreshTimer); tapRefreshTimer = null; }
     tapSel = null;
     tapCollapsed = false;
@@ -8735,10 +8833,10 @@
       if (planes.length && map.queryRenderedFeatures(box, { layers: planes }).length) return; // plane layer handler
       // If another interactive icon layer (station, TIC, toilet, store, bus, bike, manhole) was tapped, close mini-card and let it handle.
       var otherLayers = [
-        "station-all-layer", "station-bg-layer", "station-labels-layer",
+        "station-all-layer", "station-bg-layer", "station-labels-layer", "station-mini-icons", "station-mini-labels",
         "tic-points", "mh-card-points", "toilet-points", "toilet-clusters",
-        "conv-points", "airport-bus-layer", "airport-terminals-layer",
-        "kanto-busstops-layer", "toei-busstops-layer", "toei-buses-layer",
+        "conv-points", "airport-bus-stops", "airport-terminals-layer",
+        "kanto-busstop-icons", "toei-busstop-icons",
         "gbfs-bikes-layer", "gbfs-clusters"
       ].filter(function (id) { return map.getLayer(id); });
       if (otherLayers.length) {
@@ -8762,9 +8860,27 @@
       if (e.originalEvent) { e.originalEvent._dktTapHandled = true; e.originalEvent._dktTapCardOpened = true; }
       openTrainTapCard(best.properties.tid, best.geometry.coordinates.slice());
     });
+    // T-73: user map interaction stops auto-follow WITHOUT closing the mini-card.
+    var stopFollowOnUserMove = function (ev) {
+      if (tapFollow && ev && ev.originalEvent) tapStopFollow();
+    };
+    map.on("dragstart", stopFollowOnUserMove);
+    map.on("zoomstart", stopFollowOnUserMove);
+    map.on("rotatestart", stopFollowOnUserMove);
+    map.on("pitchstart", stopFollowOnUserMove);
     window.DKT_TAP = {
       map: map,
-      state: function () { return { sel: tapSel ? tapSel.type : null, tid: tapSel && tapSel.tid }; },
+      openBus: openBusTapCard,
+      state: function () { return { sel: tapSel ? tapSel.type : null, tid: tapSel && tapSel.tid, key: tapSel && tapSel.key, follow: tapFollow, followTimer: !!tapFollowTimer }; },
+      busPoints: function () {
+        var out = [];
+        if (!map.getLayer("toei-buses-squares")) return out;
+        map.queryRenderedFeatures({ layers: ["toei-buses-squares"] }).forEach(function (f) {
+          var pt = map.project(f.geometry.coordinates);
+          out.push({ key: ((f.properties && f.properties.route) || "") + "|" + ((f.properties && f.properties.busNo) || ""), x: pt.x, y: pt.y, p: f.properties });
+        });
+        return out;
+      },
       trainPoints: function () {
         var out = [];
         var src = map.getSource("trains-src");
